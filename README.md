@@ -3,7 +3,7 @@
 **Share Al Dhafra, earn rewards at local businesses, ride safely.**
 Tatweer Hackathon Edition 2, Track 2: Community. Team SDG.
 
-**Clickable prototype:** [`index.html`](index.html) · **Brand and asset pack:** [`brand.html`](brand.html) · logos, icons and tokens in [`assets/`](assets/) · **[Screenshots](SCREENSHOTS.md)**
+**Clickable prototype:** [`index.html`](index.html) · **Brand and asset pack:** [`brand.html`](brand.html) · logos, icons and tokens in [`assets/`](assets/) · **[Screenshots](SCREENSHOTS.md)** · **[Innovation roadmap](docs/INNOVATION.md)**
 
 ![Athar overview](screenshots/06-desktop-overview.png)
 
