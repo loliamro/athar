@@ -3,7 +3,9 @@
 **Share Al Dhafra, earn rewards at local businesses, ride safely.**
 Tatweer Hackathon Edition 2, Track 2: Community. Team SDG.
 
-**Clickable prototype:** [`index.html`](index.html) · **Brand and asset pack:** [`brand.html`](brand.html) · logos, icons and tokens in [`assets/`](assets/)
+**Clickable prototype:** [`index.html`](index.html) · **Brand and asset pack:** [`brand.html`](brand.html) · logos, icons and tokens in [`assets/`](assets/) · **[Screenshots](SCREENSHOTS.md)**
+
+![Athar overview](screenshots/06-desktop-overview.png)
 
 Status: Check-in 2 (10 December 2026): plan and first prototype. Working core due 15 December 2026.
 
