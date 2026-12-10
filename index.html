@@ -360,8 +360,49 @@
   .feed-tabs button.on{border-bottom:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 8'%3E%3Cpath d='M2 5C8 1 14 1 20 4S32 7 38 3' fill='none' stroke='%23ff6a3d' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") bottom/100% 7px no-repeat;padding-bottom:8px}
   .seg{clip-path:url(#dune);border-radius:0;padding:6px 3px}
   .bub-goo i{border-radius:52% 48% 46% 54% / 40% 42% 58% 60%}
+
+  /* ===== working core: sheet, scanner, results ===== */
+  .sheet{position:absolute;inset:0;z-index:40;display:none;align-items:flex-end;background:rgb(42 23 8/.45)}
+  .sheet.on{display:flex}
+  .sheet .in{width:100%;max-height:92%;overflow:auto;background:var(--sand);padding:24px 18px 28px;border-radius:38px 38px 0 0;animation:sheetup .55s var(--whip)}
+  @keyframes sheetup{from{transform:translateY(100%)}}
+  .sheet h3{font-size:22px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}
+  .sheet .lead{padding:0 0 14px}
+  .scan{position:relative;border-radius:30px;overflow:hidden;background:#1a1008;aspect-ratio:3/4}
+  .scan video{width:100%;height:100%;object-fit:cover;display:block}
+  .scan-frame{position:absolute;inset:18% 14%;border:4px solid var(--gold);border-radius:28px;box-shadow:0 0 0 999px rgb(0 0 0/.35);animation:breathe 2.4s ease-in-out infinite}
+  .scan-hint{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#fff;font-size:14px}
+  .paste{margin-top:12px}.paste summary{font-size:13.5px;color:var(--ink-2);cursor:pointer}
+  .paste textarea{width:100%;margin:10px 0;border:0;border-radius:14px;padding:12px;font:12px ui-monospace,monospace;box-shadow:0 3px 12px rgb(120 60 10/.08)}
+  .paste .btn,.sheet .btn{height:46px;padding:0 18px}
+  .res{text-align:center;padding:6px 0}
+  .res .big{font-size:54px;font-weight:700;color:var(--palm);letter-spacing:-.03em;line-height:1.1}
+  .res.bad .big{font-size:22px;color:var(--clay);line-height:1.35;font-weight:600}
+  .burst{position:relative;height:84px;filter:url(#goo)}
+  .burst i{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:var(--gold);animation:pop 1s var(--whip) both}
+  .burst i:nth-child(1){--x:-56px;--y:-12px}.burst i:nth-child(2){--x:56px;--y:-12px}.burst i:nth-child(3){--x:0;--y:-30px;width:50px;height:50px;margin:-25px}.burst i:nth-child(4){--x:-26px;--y:20px}.burst i:nth-child(5){--x:28px;--y:18px}
+  @keyframes pop{0%{transform:scale(.2)}40%{transform:translate(var(--x),var(--y)) scale(1.1)}100%{transform:translate(calc(var(--x)*.4),calc(var(--y)*.4)) scale(.9)}}
+  .badge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--palm-soft);color:var(--palm)}
+  .badge.warn{background:var(--gold-soft);color:#7a5513}
+  .qrbox{display:flex;justify-content:center;margin:6px 0 14px}.qrbox svg{background:#fff;border-radius:28px;padding:10px;width:min(70%,260px);height:auto;box-shadow:0 14px 30px rgb(120 60 10/.16)}
+  .mfield{display:block;margin-bottom:12px}.mfield span{display:block;font-size:12.5px;color:var(--ink-3);margin-bottom:5px}
+  .mfield input,.mfield textarea{width:100%;border:0;background:#fff;border-radius:16px;padding:12px 14px;font:inherit;box-shadow:0 3px 12px rgb(120 60 10/.08)}
+  .row2{display:flex;gap:10px}.row2>*{flex:1}
+  .empty-note{margin:0 20px 18px;padding:16px 18px;border-radius:26px 32px 24px 34px;background:var(--gold-soft);color:#7a5513;font-size:13.5px;line-height:1.5}
+  .empty-note b{color:var(--ink)}
+  .st.toggle{cursor:pointer;background:#fff;color:var(--ink-3);box-shadow:0 3px 10px rgb(120 60 10/.08)}
+  .st.toggle.on{background:var(--palm-soft);color:var(--palm)}
+  .ride-live{margin:14px 20px 0;padding:24px 20px 28px;color:#fff;background:var(--gulf);clip-path:url(#dune2)}
+  .ride-live.late{background:#d6362a}
+  .ride-live .clockbig{font-size:40px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .sample-title{padding:18px 20px 4px;font-size:13px;color:var(--ink-3)}
+  .my-reel.nophoto{height:340px}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script>window.ATHAR_REGISTRY = 'app/places.json';</script>
+<script src="app/core.js"></script>
 </head>
 <body>
 
@@ -387,6 +428,7 @@
     <path d="M0 114C30 104 70 108 120 100V120H0Z" fill="url(#lg-front)"/>
     <g fill="#fff6e6"><ellipse cx="44" cy="94" rx="2.6" ry="3.8" transform="rotate(-50 44 94)"/><ellipse cx="58" cy="86" rx="2.3" ry="3.4" transform="rotate(-50 58 86)" opacity=".85"/><ellipse cx="71" cy="76" rx="2" ry="3" transform="rotate(-50 71 76)" opacity=".7"/></g>
   </g></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3-5-3.5-5-1.2C7 8 9 8 12 8zm0 0c1.5-3 5-3.5 5-1.2C17 8 15 8 12 8z"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
@@ -416,6 +458,7 @@
 
 <div class="device"><div class="app">
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="sheet" id="sheet"><div class="in" id="sheet-in"></div></div>
 
   <!-- ========== FOR YOU ========== -->
   <section class="screen on" id="s-home" aria-label="For you">
@@ -428,6 +471,7 @@
       <div class="bub-goo"><i class="hot"></i><i class="hot"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
       <div class="bub-front"><button class="bub"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Moreeb_dunes.jpg/330px-Moreeb_dunes.jpg" alt=""><span>Moreeb</span></button><button class="bub"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Liwa_Fort.jpg/330px-Liwa_Fort.jpg" alt=""><span>Liwa Fort</span></button><button class="bub"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Liwa_oasis_camels.jpg/330px-Liwa_oasis_camels.jpg" alt=""><span>Camels</span></button><button class="bub"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Falcon_uae.jpg/330px-Falcon_uae.jpg" alt=""><span>Falconry</span></button><button class="bub"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Palm_Grove_in_Abu_Dhabi.jpg/330px-Palm_Grove_in_Abu_Dhabi.jpg" alt=""><span>Farms</span></button><button class="bub"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Liwa_Sunsets.jpg/330px-Liwa_Sunsets.jpg" alt=""><span>Sunsets</span></button></div>
     </div>
+    <div id="my-moments"></div>
     <article class="reel">
       <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Moreeb_dunes.jpg/960px-Moreeb_dunes.jpg" alt="Moreeb dunes in Liwa">
       <div class="drop-card">
@@ -550,11 +594,15 @@
       </div>
     </div>
     <div class="seg" id="seg"><span class="knob"></span><button class="on">Spend locally</button><button>League</button></div>
-    <div class="list" id="spend">
-      <div class="row"><div class="thumb"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Palm_Grove_in_Abu_Dhabi.jpg/330px-Palm_Grove_in_Abu_Dhabi.jpg" alt=""></div><div class="t"><b>1 kg fresh dates</b><span>Family farm, Liwa</span></div><button class="btn soft" data-cost="600">600</button></div>
-      <div class="row"><div class="thumb"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Liwa_oasis_camels.jpg/330px-Liwa_oasis_camels.jpg" alt=""></div><div class="t"><b>Camel farm visit</b><span>Liwa Oasis</span></div><button class="btn soft" data-cost="900">900</button></div>
-      <div class="row"><div class="thumb"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Falcon_uae.jpg/330px-Falcon_uae.jpg" alt=""></div><div class="t"><b>Falconry session</b><span>Young host, Madinat Zayed</span></div><button class="btn soft" data-cost="1500">1,500</button></div>
-      <div class="row"><div class="thumb"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Liwa_Sunsets.jpg/330px-Liwa_Sunsets.jpg" alt=""></div><div class="t"><b>Sunset desert walk</b><span>Local guide, Liwa</span></div><button class="btn soft" data-cost="1200">1,200</button></div>
+    <div id="spend-wrap">
+    <div class="list" id="spend"></div>
+    <p class="sample-title">Example partners, to show the idea</p>
+    <div class="list" id="sample-spend">
+      <div class="row"><div class="thumb"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Palm_Grove_in_Abu_Dhabi.jpg/330px-Palm_Grove_in_Abu_Dhabi.jpg" alt=""></div><div class="t"><b>1 kg fresh dates</b><span>Family farm, Liwa</span></div><span class="badge warn">Example</span></div>
+      <div class="row"><div class="thumb"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Liwa_oasis_camels.jpg/330px-Liwa_oasis_camels.jpg" alt=""></div><div class="t"><b>Camel farm visit</b><span>Liwa Oasis</span></div><span class="badge warn">Example</span></div>
+      <div class="row"><div class="thumb"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Falcon_uae.jpg/330px-Falcon_uae.jpg" alt=""></div><div class="t"><b>Falconry session</b><span>Young host, Madinat Zayed</span></div><span class="badge warn">Example</span></div>
+      <div class="row"><div class="thumb"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Liwa_Sunsets.jpg/330px-Liwa_Sunsets.jpg" alt=""></div><div class="t"><b>Sunset desert walk</b><span>Local guide, Liwa</span></div><span class="badge warn">Example</span></div>
+    </div>
     </div>
     <div class="list" id="league" hidden>
       <div class="row"><span class="rank">1</span><div class="t"><b>Squad Sanaam</b><span>Most places visited</span></div><span class="score">9,840</span></div>
@@ -562,7 +610,7 @@
       <div class="row"><span class="rank">3</span><div class="t"><b>Squad Rabaa</b><span>Most spent locally</span></div><span class="score">6,520</span></div>
       <div class="row"><span class="rank">4</span><div class="t"><b>Squad Dhafrawi</b><span>Longest streak, 21 days</span></div><span class="score">5,980</span></div>
     </div>
-    <p class="fine">Sample partners and prices.</p>
+    <p class="fine">Real rewards appear at the top once you check in at a place. Examples are sample data.</p>
   </section>
 
   <!-- ========== RIDE ========== -->
@@ -572,19 +620,8 @@
       <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Moreeb.jpg/960px-Moreeb.jpg" alt="Moreeb dune">
       <div><b>Tal Moreeb, approved zone</b><span>Open 12 PM to 1 AM during the festival</span></div>
     </div>
-    <div class="card">
-      <div class="field"><svg class="i"><use href="#i-users"/></svg><div style="flex:1"><label for="g">Group</label><input id="g" value="Squad Rimal, 3 riders"></div></div>
-      <div class="field"><svg class="i"><use href="#i-route"/></svg><div style="flex:1"><label for="r">Route</label><input id="r" value="Moreeb hill, east side"></div></div>
-      <div class="field"><svg class="i"><use href="#i-clock"/></svg><div style="flex:1"><label for="b">Back by</label><input id="b" value="9:30 PM"></div></div>
-    </div>
-    <div class="status">
-      <div class="st"><svg class="i"><use href="#i-helmet"/></svg>Helmets on</div>
-      <div class="st"><svg class="i"><use href="#i-check"/></svg>Approved zone</div>
-      <div class="st"><svg class="i"><use href="#i-sun"/></svg>Heat normal</div>
-      <div class="st warn"><svg class="i"><use href="#i-wind"/></svg>Wind after 10 PM</div>
-    </div>
-    <div class="ride-actions"><button class="btn" id="start">Start ride</button><button class="btn sos" id="sos">SOS</button></div>
-    <p class="fine">Alerts go to your own group. Location is shared only during a ride. Safe-riding points never reward speed. Photo: Slywire, CC BY-SA 4.0.</p>
+    <div id="ride-real"></div>
+    <p class="fine">Your group is told through your phone share sheet. Athar does not replace emergency services: in an emergency call 999. Safe-riding points never reward speed. Photo: Slywire, CC BY-SA 4.0.</p>
   </section>
 
   <nav class="tabbar dark" id="tabbar" aria-label="Main">
@@ -613,18 +650,155 @@
   function replay(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
   const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('seen')),{threshold:.6});
   $$('.reel').forEach(r=>io.observe(r));
-  let pts=1240;const fmt=n=>n.toLocaleString('en');
-  function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1900)}
-  function setPts(n){pts=n;$$('.pill').forEach(p=>replay(p,'bump'));$$('.pts').forEach(e=>e.textContent=fmt(n));$$('[data-cost]').forEach(b=>b.disabled=+b.dataset.cost>pts)}
-  setPts(pts);
-  $('#postbtn').onclick=()=>{replay($('#postgoo'),'burst');setPts(pts+500);toast('Posted at the Golden Drop. +500 points')};
-  $$('[data-cost]').forEach(b=>b.onclick=()=>{setPts(pts-b.dataset.cost);toast('Reward ready. Show the code at the counter.')});
-  $$('.like').forEach(b=>b.onclick=()=>{b.classList.toggle('liked');replay(b,'pop')});
-  $$('.feed-tabs button').forEach(b=>b.onclick=()=>{$$('.feed-tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
-  $$('.chip').forEach(b=>b.onclick=()=>{$$('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
-  const seg=$$('.seg button');seg.forEach((b,i)=>b.onclick=()=>{seg.forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#seg').classList.toggle('right',i===1);$('#spend').hidden=i!==0;$('#league').hidden=i!==1});
-  $('#start').onclick=e=>{e.target.textContent='Riding · back 9:30 PM';e.target.disabled=true;toast('Group notified. Ride safe.')};
-  $('#sos').onclick=()=>toast('SOS sent to your group with your location');
+  // ================= WORKING CORE (app/core.js) wired into the design =================
+  const fmt=n=>n.toLocaleString('en');
+  const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2400)}
+  let REG={places:[],drops:[]};
+  function renderPts(){const n=ATHAR.balance();$$('.pts').forEach(e=>e.textContent=fmt(n));$$('.pill').forEach(p=>replay(p,'bump'))}
+  // ---- sheet ----
+  function openSheet(html){$('#sheet-in').innerHTML=html;$('#sheet').classList.add('on')}
+  function closeSheet(){$('#sheet').classList.remove('on');$('#sheet-in').innerHTML=''}
+  $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+  function bad(m){$('#sheet-in').innerHTML=`<div class="res bad"><div class="big">${esc(m)}</div><button class="btn" style="margin-top:18px" onclick="closeSheet()">Close</button></div>`}
+  // ---- Post = scan the Athar Seal, then add your moment ----
+  function openScan(title,lead){
+    openSheet(`<h3>${title}</h3><p class="lead">${lead}</p><div id="sc"></div><button class="btn soft" style="margin-top:12px" onclick="closeSheet()">Cancel</button>`);
+    ATHAR.scanner($('#sc'),handleCode);
+  }
+  $('#postbtn').onclick=()=>{replay($('#postgoo'),'burst');setTimeout(()=>openScan('Post from a place','Scan the Athar Seal on the place\'s screen. Posts are only possible where you really are.'),350)};
+  async function handleCode(text){
+    const c=ATHAR.parse(text);
+    if(!c)return bad('This is not an Athar code.');
+    if(c.kind==='card'){ATHAR.addLocalPlace(c);REG=await ATHAR.registry();renderRewards();return bad(`${c.name} was added (unverified). Now scan their live Seal.`)}
+    if(c.kind==='receipt')return finishRedeem(c);
+    if(c.kind!=='seal')return bad('Scan the Seal on the place\'s screen.');
+    $('#sheet-in').innerHTML='<div class="res"><p class="lead">Checking the Seal…</p></div>';
+    const r=await ATHAR.checkIn(text);
+    if(!r.ok)return bad(r.why);
+    renderPts();renderRewards();
+    $('#sheet-in').innerHTML=`<div class="res"><div class="burst"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="big">+${r.pts}</div><p style="font-weight:500;font-size:18px">${esc(r.place.name)}</p>
+      <p style="margin:8px 0 4px">${r.place.verified?'<span class="badge"><svg class="i" style="width:14px;height:14px"><use href="#i-check"/></svg>Verified place</span>':'<span class="badge warn">Unverified place</span>'}
+      ${r.drop?`<span class="badge warn">Golden Drop +${r.drop.bonus}</span>`:''}</p>
+      <p class="fine" style="margin:6px 0 0">${r.gps==='near'?'Location confirmed nearby.':'Confirmed by the live signed code.'}</p>
+      <div class="row2" style="margin-top:18px"><button class="btn soft" onclick="closeSheet()">Done</button><button class="btn" style="background:var(--clay)" id="mm">Post a moment</button></div></div>`;
+    $('#mm').onclick=()=>momentForm(r.place);
+  }
+  // ---- moments: shown at the top of For You with the Athar Seal tag ----
+  function momentForm(place){
+    $('#sheet-in').innerHTML=`<h3>Your moment at ${esc(place.name)}</h3>
+      <label class="mfield"><span>Photo</span><input type="file" accept="image/*" capture="environment" id="m-photo"></label>
+      <label class="mfield"><span>Caption, Arabic or English</span><textarea id="m-cap" rows="3" maxlength="220" dir="auto" placeholder="Say something about this place"></textarea></label>
+      <div class="row2"><button class="btn soft" onclick="closeSheet()">Skip</button><button class="btn" style="background:var(--clay)" id="m-save">Post</button></div>`;
+    $('#m-save').onclick=async()=>{
+      const f=$('#m-photo').files[0];const photo=f?await shrink(f):null;
+      const list=(await ATHAR.kvGet('moments'))||[];
+      list.unshift({t:Date.now(),place:place.name,verified:place.verified,caption:$('#m-cap').value.trim(),photo});
+      await ATHAR.kvSet('moments',list.slice(0,60));closeSheet();await renderMoments();$('#s-home').scrollTo({top:0,behavior:'smooth'});toast('Posted with the Athar Seal');
+    };
+  }
+  function shrink(file){return new Promise(ok=>{const img=new Image();img.onload=()=>{const s=Math.min(1,1080/Math.max(img.width,img.height)),c=document.createElement('canvas');
+    c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>ok(b),'image/jpeg',.82);URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(file)})}
+  const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':new Date(t).toLocaleDateString()};
+  async function renderMoments(){
+    const list=(await ATHAR.kvGet('moments'))||[];
+    if(!list.length){$('#my-moments').innerHTML=`<div class="empty-note"><b>Your posts appear here.</b> Tap Post, scan the Athar Seal at a local place, and share your moment. The feed below shows examples.</div>`;return}
+    $('#my-moments').innerHTML=list.map((m,i)=>`<article class="reel seen my-reel${m.photo?'':' nophoto'}">
+      ${m.photo?`<img data-i="${i}" alt="Your moment at ${esc(m.place)}">`:`<div style="position:absolute;inset:0;background:linear-gradient(135deg,var(--clay),var(--gold))"></div>`}
+      <div class="rail"><button class="like"><svg class="i"><use href="#i-heart"/></svg>0</button><button><svg class="i"><use href="#i-send"/></svg>Share</button></div>
+      <div class="reel-info"><div class="who"><div class="avatar" style="background:var(--clay)">Me</div><b>You</b><span class="tag">${ago(m.t)}</span></div>
+        ${m.caption?`<p class="caption" dir="auto">${esc(m.caption)}</p>`:''}
+        <div class="tagrow"><span class="tag"><svg class="i"><use href="#i-pin"/></svg>${esc(m.place)}</span>${m.verified?'<span class="tag earn">Athar Seal</span>':'<span class="tag">Unverified place</span>'}</div></div></article>`).join('')
+      +`<p class="sample-title" style="padding:0 20px 10px">Examples from the community</p>`;
+    $$('#my-moments img').forEach(img=>img.src=URL.createObjectURL(list[+img.dataset.i].photo));
+    $$('#my-moments .like').forEach(b=>b.onclick=()=>{b.classList.toggle('liked');replay(b,'pop')});
+  }
+  // ---- wallet: real rewards, two-sided handshake ----
+  function renderRewards(){
+    const bal=ATHAR.balance();const places=REG.places.filter(p=>(p.rewards||[]).length);
+    $('#spend').innerHTML=places.map(p=>p.rewards.map(r=>`<div class="row"><div class="thumb" style="display:grid;place-items:center;background:var(--gold-soft);color:#7a5513"><svg class="i"><use href="#i-gift"/></svg></div>
+      <div class="t"><b>${esc(r.name)}</b><span>${esc(p.name)}${p.verified?'':' · unverified'}</span></div>
+      <button class="btn soft" ${bal>=r.cost?'':'disabled'} onclick="requestReward('${p.id}','${r.id}')">${fmt(r.cost)}</button></div>`).join('')).join('')
+      ||`<div class="empty-note" style="margin:12px 0">No real rewards yet. Check in at an Athar place and its rewards appear here.</div>`;
+  }
+  function requestReward(placeId,rewardId){
+    const p=REG.places.find(x=>x.id===placeId),r=p.rewards.find(x=>x.id===rewardId),nonce=ATHAR.rid(10);
+    const pend=JSON.parse(localStorage.getItem('athar.pending')||'{}');pend[nonce]={placeId,rewardId,cost:r.cost,name:r.name,place:p.name};localStorage.setItem('athar.pending',JSON.stringify(pend));
+    openSheet(`<h3>${esc(r.name)}</h3><p class="lead">Show this to ${esc(p.name)}. After they confirm, scan the receipt on their screen.</p>
+      <div class="qrbox">${ATHAR.qrSvg(['ATHARR',placeId,rewardId,nonce].join('|'),300)}</div>
+      <div class="row2"><button class="btn soft" onclick="closeSheet()">Cancel</button><button class="btn" style="background:var(--gold);color:var(--ink)" id="sr">Scan their receipt</button></div>`);
+    $('#sr').onclick=()=>openScan('Scan the receipt','Point at the receipt on the place\'s screen.');
+  }
+  async function finishRedeem(c){
+    const pend=JSON.parse(localStorage.getItem('athar.pending')||'{}'),req=pend[c.nonce];
+    if(!req||req.placeId!==c.placeId||req.rewardId!==c.rewardId)return bad('This receipt does not match a reward you asked for.');
+    const p=REG.places.find(x=>x.id===c.placeId);
+    if(!p||!(await ATHAR.verify(p.pub,c.body,c.sig)))return bad('The receipt signature is not valid.');
+    if(ATHAR.balance()<req.cost)return bad('Not enough points.');
+    ATHAR.addEntry({type:'redeem',place:c.placeId,placeName:req.place,pts:-req.cost,reward:req.name});
+    delete pend[c.nonce];localStorage.setItem('athar.pending',JSON.stringify(pend));renderPts();renderRewards();
+    $('#sheet-in').innerHTML=`<div class="res"><div class="burst"><i></i><i></i><i></i><i></i><i></i></div><div class="big" style="color:var(--clay)">Enjoy</div>
+      <p style="font-weight:500;font-size:18px">${esc(req.name)}</p><p class="fine" style="margin:4px 0 0">−${fmt(req.cost)} points at ${esc(req.place)}</p><button class="btn" style="margin-top:18px" onclick="closeSheet()">Done</button></div>`;
+  }
+  // ---- ride: real check-in, share with group, overdue alert ----
+  const getRide=()=>JSON.parse(localStorage.getItem('athar.ride')||'null');
+  const setRide=r=>r?localStorage.setItem('athar.ride',JSON.stringify(r)):localStorage.removeItem('athar.ride');
+  let helmetOn=false;
+  function renderRide(){
+    const r=getRide();
+    if(!r){
+      const d=new Date(Date.now()+2*3600e3),v=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+      $('#ride-real').innerHTML=`<div class="card">
+        <div class="field"><svg class="i"><use href="#i-users"/></svg><div style="flex:1"><label for="g">Who is riding</label><input id="g" placeholder="e.g. Squad Rimal, 3 riders" maxlength="60"></div></div>
+        <div class="field"><svg class="i"><use href="#i-route"/></svg><div style="flex:1"><label for="r">Route</label><input id="r" placeholder="e.g. Moreeb hill, east side" maxlength="80"></div></div>
+        <div class="field"><svg class="i"><use href="#i-clock"/></svg><div style="flex:1"><label for="b">Back by</label><input id="b" type="time" value="${v}"></div></div></div>
+        <div class="status"><button class="st toggle ${helmetOn?'on':''}" id="helmet"><svg class="i"><use href="#i-helmet"/></svg>${helmetOn?'Helmets on, +40':'Tap: helmets on?'}</button>
+        <div class="st"><svg class="i"><use href="#i-check"/></svg>Approved zone</div></div>
+        <div class="ride-actions"><button class="btn" id="start">Start ride, tell my group</button><a class="btn sos" href="tel:999" style="text-decoration:none;display:flex;align-items:center;justify-content:center">999</a></div>`;
+      $('#helmet').onclick=()=>{helmetOn=!helmetOn;renderRide()};$('#start').onclick=startRide;return;
+    }
+    const late=Date.now()>r.backBy;
+    $('#ride-real').innerHTML=`<div class="ride-live ${late?'late':''}"><div class="small" style="opacity:.9;font-size:13px">${late?'You are past your return time':'Ride in progress'}</div>
+        <div class="clockbig" id="rclock"></div><p style="margin-top:6px">${esc(r.group)} · ${esc(r.route)}</p>
+        <p style="font-size:13px;opacity:.9">Back by ${new Date(r.backBy).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</p></div>
+      <div class="ride-actions"><button class="btn" id="back" style="background:var(--gold);color:var(--ink)">I'm back safe</button><a class="btn sos" href="tel:999" style="text-decoration:none;display:flex;align-items:center;justify-content:center">999</a></div>
+      <div class="ride-actions" style="margin-top:10px"><button class="btn" style="background:#fff;color:var(--ink)" id="alert">Message my group with my location</button></div>`;
+    $('#back').onclick=endRide;$('#alert').onclick=()=>shareRide(true);tickRide();
+  }
+  function startRide(){
+    const group=$('#g').value.trim()||'My group',route=$('#r').value.trim()||'Desert ride';
+    const [h,m]=$('#b').value.split(':').map(Number),b=new Date();b.setHours(h,m,0,0);if(b<new Date())b.setDate(b.getDate()+1);
+    setRide({group,route,backBy:+b,started:Date.now(),warned:false});
+    if(helmetOn){ATHAR.addEntry({type:'ride',note:'Helmet check-in',pts:ATHAR.PTS.helmet});renderPts();helmetOn=false}
+    if('Notification' in window&&Notification.permission==='default')Notification.requestPermission();
+    renderRide();shareRide(false);
+  }
+  async function shareRide(alert){
+    const r=getRide();if(!r)return;const me=await ATHAR.myLocation(6000);
+    const where=me?`\nLocation: https://maps.google.com/?q=${me.lat.toFixed(5)},${me.lon.toFixed(5)}`:'';
+    const back=new Date(r.backBy).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+    const text=alert?`Athar ride alert: ${r.group} on ${r.route} was due back at ${back} and has not checked in safe. Please call. If there is no answer, call 999.${where}`
+      :`Athar ride check-in: ${r.group}, route ${r.route}, back by ${back}. If I'm not back and don't answer, call 999.${where}`;
+    if(navigator.share)navigator.share({text}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+  }
+  function endRide(){const r=getRide();if(!r)return;
+    if(Date.now()<=r.backBy){ATHAR.addEntry({type:'ride',note:'Back on time',pts:ATHAR.PTS.rideOnTime});toast('Welcome back. +'+ATHAR.PTS.rideOnTime+' points')}else toast('Welcome back. Tell your group you are safe.');
+    setRide(null);renderPts();renderRide()}
+  function tickRide(){const r=getRide();if(!r)return;
+    const left=r.backBy-Date.now(),a=Math.abs(left),hh=Math.floor(a/3600e3),mm=Math.floor(a/60000)%60,ss=Math.floor(a/1000)%60;
+    const el=$('#rclock');if(el)el.textContent=(left<0?'+':'')+hh+':'+String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0');
+    if(left<0&&!r.warned){r.warned=true;setRide(r);
+      if('Notification' in window&&Notification.permission==='granted')new Notification('Athar: you are past your return time',{body:'Tap "I\'m back safe", or message your group.'});
+      if(navigator.vibrate)navigator.vibrate([300,150,300]);renderRide()}}
+  setInterval(tickRide,1000);
+  // ---- Golden Drop: real one from the registry if live, otherwise the example card ----
+  function renderDrop(){const now=Date.now(),d=(REG.drops||[]).find(x=>Date.parse(x.start)<=now&&now<=Date.parse(x.end));
+    if(!d)return;const p=REG.places.find(x=>x.id===d.placeId);
+    $('.drop-card .t').innerHTML=`<b>Golden Drop: ${esc(d.title)}</b><span>${esc(p?p.name:'')} · +${d.bonus} bonus points</span>`;
+    s=Math.max(0,Math.floor((Date.parse(d.end)-now)/1000));}
+  // ---- boot ----
+  (async()=>{REG=await ATHAR.registry();renderPts();renderRewards();renderRide();renderMoments();renderDrop()})();
   let s=58*60+12;setInterval(()=>{s=Math.max(0,s-1);$('#clock').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
   const deep={'#explore':'s-explore','#wallet':'s-wallet','#ride':'s-ride'}[location.hash];
   if(deep)requestAnimationFrame(()=>document.querySelector('.tab[data-s='+deep+']').click());

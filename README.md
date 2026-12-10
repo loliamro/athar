@@ -15,7 +15,7 @@ Status: Check-in 2 (10 December 2026): plan and first prototype. Working core du
 
 | App | Link |
 |---|---|
-| Visitor app: scan, points, rewards, moments, ride check-in | https://loliamro.github.io/athar/app/ |
+| Visitor app: scan, points, rewards, moments, ride check-in | https://loliamro.github.io/athar/ |
 | Business app: the Athar Seal and reward confirmation | https://loliamro.github.io/athar/app/business.html |
 
 Check-ins are proven with **signed, rotating codes** (ECDSA P-256 via the browser's Web Crypto API): the business phone's private key never leaves the device, and each code expires within about a minute. How it works, what was tested, known limits and the tester plan: [docs/TESTING.md](docs/TESTING.md).

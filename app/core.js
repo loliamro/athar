@@ -79,7 +79,7 @@ const ATHAR = (() => {
   async function registry() {
     let reg = { places: [], drops: [] };
     try {
-      const r = await fetch('places.json', { cache: 'no-store' });
+      const r = await fetch(window.ATHAR_REGISTRY || 'places.json', { cache: 'no-store' });
       if (r.ok) { reg = await r.json(); localStorage.setItem('athar.registry', JSON.stringify(reg)); }
     } catch {
       reg = JSON.parse(localStorage.getItem('athar.registry') || '{"places":[],"drops":[]}');

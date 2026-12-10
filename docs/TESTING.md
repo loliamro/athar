@@ -7,7 +7,7 @@ Milestone 3 (15 December 2026) needs a **working core tested by at least 2 real 
 | Who | Link | What it does |
 |---|---|---|
 | Business (stall, cafe, farm, guide) | https://loliamro.github.io/athar/app/business.html | Creates the place's Athar Seal and confirms rewards |
-| Visitor | https://loliamro.github.io/athar/app/ | Scans the Seal to check in, earns points, gets rewards, posts moments, ride check-in |
+| Visitor | https://loliamro.github.io/athar/ | Scans the Seal to check in, earns points, gets rewards, posts moments, ride check-in |
 
 Both work in the phone's browser (Chrome on Android, Safari on iPhone). No install, no account, no personal data.
 
