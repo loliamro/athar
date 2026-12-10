@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff7e8">
+<title>Athar for businesses · أثر</title>
+<link rel="icon" href="../assets/brand/athar-app-icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="core.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/><feColorMatrix in="b" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter>
+  <clipPath id="dune" clipPathUnits="objectBoundingBox"><path d="M0,.06C.12,.02 .22,0 .36,.035S.6,.09 .74,.04 .9,0 1,.025V.95C.88,.99 .76,.93 .62,.96S.34,1 .2,.95 .06,.97 0,.99Z"/></clipPath>
+</defs></svg>
+
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><img src="../assets/brand/athar-app-icon.svg" alt=""><b>athar</b><span>for business</span></div>
+  </div>
+
+  <!-- SETUP -->
+  <section class="view" id="v-setup">
+    <h1>Set up your place</h1>
+    <p class="lead">This phone becomes your Athar Seal. It creates a secret key that never leaves this phone, and shows a code that changes every 30 seconds. Visitors scan it to prove they really came.</p>
+    <label class="field"><span>Place name</span><input id="s-name" placeholder="e.g. Liwa Karak Corner" maxlength="40"></label>
+    <label class="field"><span>Type</span><select id="s-cat"><option>Cafe or restaurant</option><option>Farm</option><option>Craft or artisan</option><option>Guide or experience</option><option>Hotel or camp</option><option>Shop</option></select></label>
+    <h2>Rewards visitors can get with points</h2>
+    <div id="s-rewards"></div>
+    <button class="btn soft" id="s-addr" type="button">Add a reward</button>
+    <h2>Location</h2>
+    <p class="small" id="s-locnote">Optional but recommended: visitors far away from your saved location cannot check in.</p>
+    <button class="btn soft" id="s-loc" type="button" style="margin-top:10px">Use this phone's location</button>
+    <div style="margin-top:26px"><button class="btn big clay" id="s-go">Create my Athar Seal</button></div>
+  </section>
+
+  <!-- SEAL -->
+  <section class="view" id="v-seal">
+    <h1 id="p-name">Your Seal</h1>
+    <p class="lead">Keep this screen open at your counter. Visitors scan it to check in.</p>
+    <div class="seal">
+      <div class="qr" id="seal-qr"></div>
+      <div class="row" style="align-items:center;gap:12px;flex:none">
+        <svg class="ring" viewBox="0 0 60 60"><circle class="bg" cx="30" cy="30" r="24"/><circle class="fg" id="ring" cx="30" cy="30" r="24" stroke-dasharray="150.8" stroke-dashoffset="0"/></svg>
+        <div style="text-align:left"><b>New code in <span id="secs">30</span> s</b><div class="small">Screenshots stop working within a minute</div></div>
+      </div>
+    </div>
+    <div style="margin-top:22px" class="row">
+      <button class="btn big gold" id="b-redeem">Scan a reward</button>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn soft" id="b-card">Place card</button><button class="btn soft" id="b-log">Today's log</button></div>
+  </section>
+
+  <!-- PLACE CARD -->
+  <section class="view" id="v-card">
+    <h1>Place card</h1>
+    <p class="lead">Visitors scan this once to add your place, until the Athar team verifies it. It is safe to print: it contains only your public key.</p>
+    <div class="seal"><div class="qr" id="card-qr"></div></div>
+    <h2>Send to the Athar team to get verified</h2>
+    <textarea id="reg-json" class="small" rows="8" style="width:100%;border:0;border-radius:16px;padding:12px;font-family:ui-monospace,monospace" readonly></textarea>
+    <div class="row" style="margin-top:10px"><button class="btn soft" id="b-copy">Copy</button><button class="btn" id="b-back1">Back to Seal</button></div>
+  </section>
+
+  <!-- LOG -->
+  <section class="view" id="v-log">
+    <h1>Today's log</h1>
+    <div class="list" id="log"></div>
+    <div style="margin-top:18px"><button class="btn" id="b-back2">Back to Seal</button></div>
+  </section>
+</div>
+
+<div class="sheet" id="sheet"><div class="in" id="sheet-in"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+let place = null, privateKey = null, sealTimer = null;
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2400); };
+const show = id => { document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === id)); };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// ---------- setup ----------
+const defaults = [{ name: 'Karak and luqaimat', cost: 300 }, { name: '1 kg fresh dates', cost: 600 }];
+function rewardRow(r = { name: '', cost: '' }) {
+  const d = document.createElement('div'); d.className = 'row'; d.style.marginBottom = '8px';
+  d.innerHTML = `<label class="field" style="flex:2;margin:0"><input placeholder="Reward" value="${esc(r.name)}" maxlength="40"></label>
+    <label class="field" style="margin:0"><input type="number" inputmode="numeric" placeholder="Points" value="${r.cost}" min="50" step="50"></label>`;
+  $('#s-rewards').append(d);
+}
+defaults.forEach(rewardRow);
+$('#s-addr').onclick = () => rewardRow();
+let loc = null;
+$('#s-loc').onclick = async () => {
+  $('#s-locnote').textContent = 'Getting location…';
+  loc = await ATHAR.myLocation(12000);
+  $('#s-locnote').textContent = loc ? `Saved: ${loc.lat.toFixed(4)}, ${loc.lon.toFixed(4)} (about ${Math.round(loc.acc)} m accuracy)` : 'Could not get location. You can continue without it.';
+};
+$('#s-go').onclick = async () => {
+  const name = $('#s-name').value.trim();
+  if (!name) return toast('Add your place name first');
+  const rewards = [...$('#s-rewards').children].map((row, i) => {
+    const [n, c] = row.querySelectorAll('input'); return { id: 'r' + (i + 1), name: n.value.trim(), cost: Math.max(50, +c.value || 0) };
+  }).filter(r => r.name);
+  const kp = await ATHAR.newKeyPair();
+  place = { id: ATHAR.rid(8), name, category: $('#s-cat').value, pub: kp.pub, lat: loc ? +loc.lat.toFixed(4) : null, lon: loc ? +loc.lon.toFixed(4) : null, rewards };
+  privateKey = kp.privateKey;
+  await ATHAR.kvSet('biz.place', place); await ATHAR.kvSet('biz.key', privateKey);
+  startSeal();
+};
+
+// ---------- seal ----------
+async function drawSeal() {
+  $('#seal-qr').innerHTML = ATHAR.qrSvg(await ATHAR.makeSeal(place, privateKey), 320);
+}
+function startSeal() {
+  $('#p-name').textContent = place.name; show('v-seal'); drawSeal();
+  clearInterval(sealTimer);
+  let lastWin = ATHAR.windowNow();
+  sealTimer = setInterval(() => {
+    const left = ATHAR.WINDOW_MS - (Date.now() % ATHAR.WINDOW_MS);
+    $('#secs').textContent = Math.ceil(left / 1000);
+    $('#ring').style.strokeDashoffset = 150.8 * (1 - left / ATHAR.WINDOW_MS);
+    if (ATHAR.windowNow() !== lastWin) { lastWin = ATHAR.windowNow(); drawSeal(); }
+  }, 250);
+  if ('wakeLock' in navigator) navigator.wakeLock.request('screen').catch(() => {});
+}
+
+// ---------- place card ----------
+$('#b-card').onclick = () => {
+  const rw = place.rewards.map(r => [r.id, r.name.replace(/[~;|]/g, ' '), r.cost].join('~')).join(';');
+  const card = ['ATHARP', place.id, place.pub, encodeURIComponent(place.name), place.lat ?? '', place.lon ?? '', encodeURIComponent(rw)].join('|');
+  $('#card-qr').innerHTML = ATHAR.qrSvg(card, 300);
+  $('#reg-json').value = JSON.stringify({ id: place.id, name: place.name, category: place.category, pub: place.pub, lat: place.lat, lon: place.lon, rewards: place.rewards }, null, 2);
+  show('v-card');
+};
+$('#b-copy').onclick = () => navigator.clipboard.writeText($('#reg-json').value).then(() => toast('Copied. Send it to the Athar team.'));
+$('#b-back1').onclick = $('#b-back2').onclick = () => show('v-seal');
+
+// ---------- redemption: scan visitor's request, confirm, show signed receipt ----------
+const used = () => JSON.parse(localStorage.getItem('biz.used') || '[]');
+const bizLog = () => JSON.parse(localStorage.getItem('biz.log') || '[]');
+$('#b-redeem').onclick = () => {
+  openSheet(`<h1>Scan the visitor's reward code</h1><div id="sc"></div><button class="btn soft" style="margin-top:12px" onclick="closeSheet()">Cancel</button>`);
+  ATHAR.scanner($('#sc'), async text => {
+    const r = ATHAR.parse(text);
+    if (!r || r.kind !== 'redeem') return sheetMsg('This is not an Athar reward code.');
+    if (r.placeId !== place.id) return sheetMsg('This reward belongs to a different place.');
+    const reward = place.rewards.find(x => x.id === r.rewardId);
+    if (!reward) return sheetMsg('This reward is not on your list.');
+    if (used().includes(r.nonce)) return sheetMsg('This reward code was already used.');
+    $('#sheet-in').innerHTML = `<div class="result"><p class="small">Give the visitor</p><div class="big" style="font-size:30px;color:var(--ink)">${esc(reward.name)}</div>
+      <p class="small" style="margin:6px 0 20px">${reward.cost} points</p>
+      <button class="btn big clay" id="ok">Confirm and show receipt</button><button class="btn soft" style="margin-top:10px" onclick="closeSheet()">Cancel</button></div>`;
+    $('#ok').onclick = async () => {
+      localStorage.setItem('biz.used', JSON.stringify([...used(), r.nonce]));
+      localStorage.setItem('biz.log', JSON.stringify([...bizLog(), { t: Date.now(), reward: reward.name, cost: reward.cost }]));
+      const receipt = await ATHAR.makeReceipt(place.id, reward.id, r.nonce, privateKey);
+      $('#sheet-in').innerHTML = `<div class="seal"><h1>Visitor: scan this receipt</h1><div class="qr">${ATHAR.qrSvg(receipt, 300)}</div>
+        <p class="small">Their points are taken only after they scan it.</p><button class="btn" onclick="closeSheet()">Done</button></div>`;
+    };
+  });
+};
+function sheetMsg(m) { $('#sheet-in').innerHTML = `<div class="result bad"><div class="big">${esc(m)}</div><button class="btn" style="margin-top:18px" onclick="closeSheet()">Close</button></div>`; }
+function openSheet(html) { $('#sheet-in').innerHTML = html; $('#sheet').classList.add('on'); }
+function closeSheet() { $('#sheet').classList.remove('on'); $('#sheet-in').innerHTML = ''; }
+
+$('#b-log').onclick = () => {
+  const today = new Date().toDateString();
+  const l = bizLog().filter(e => new Date(e.t).toDateString() === today);
+  $('#log').innerHTML = l.length ? l.reverse().map(e => `<div class="item"><div class="dot"><svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div><div class="t"><b>${esc(e.reward)}</b><span>${new Date(e.t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span></div><div class="v">${e.cost}</div></div>`).join('')
+    : '<p class="empty">No rewards given today yet.</p>';
+  show('v-log');
+};
+
+// ---------- boot ----------
+(async () => {
+  place = await ATHAR.kvGet('biz.place'); privateKey = await ATHAR.kvGet('biz.key');
+  if (place && privateKey) startSeal(); else show('v-setup');
+})();
+</script>
+</body>
+</html>

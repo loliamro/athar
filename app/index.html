@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff7e8">
+<title>Athar · أثر</title>
+<link rel="icon" href="../assets/brand/athar-app-icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="core.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/><feColorMatrix in="b" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter>
+  <clipPath id="dune" clipPathUnits="objectBoundingBox"><path d="M0,.06C.12,.02 .22,0 .36,.035S.6,.09 .74,.04 .9,0 1,.025V.95C.88,.99 .76,.93 .62,.96S.34,1 .2,.95 .06,.97 0,.99Z"/></clipPath>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3-5-3.5-5-1.2C7 8 9 8 12 8zm0 0c1.5-3 5-3.5 5-1.2C17 8 15 8 12 8z"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 5.5 6v5c0 4.3 2.8 7.6 6.5 9.5 3.7-1.9 6.5-5.2 6.5-9.5V6z"/><path d="m9.2 12 2 2 3.8-4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10.5a6 6 0 0 1 12 0C18 15.7 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2-5.2-1.8 5.2-1.8z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.5-2h6l1.5 2h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  <symbol id="i-helmet" viewBox="0 0 24 24"><path d="M4 15a8 8 0 0 1 16 0v2H4z"/><path d="M12 7v4h8"/></symbol>
+</defs></svg>
+
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><img src="../assets/brand/athar-app-icon.svg" alt=""><b>athar</b><span>أثر</span></div>
+    <div class="pts" id="pts" title="Your points"><span id="bal">0</span>&nbsp;pts</div>
+  </div>
+
+  <!-- HOME -->
+  <section class="view on" id="v-home">
+    <div id="drop"></div>
+    <div class="dune clay">
+      <div class="small" style="color:#fff;opacity:.85">Your points</div>
+      <div class="balance"><span id="bal2">0</span><small>pts</small></div>
+      <p class="small" style="color:#fff;opacity:.9;margin-top:10px">Scan the Athar Seal at a local place to check in. Spend points only at Al Dhafra businesses.</p>
+    </div>
+    <button class="btn big gold" data-go="scan"><svg class="i"><use href="#i-scan"/></svg>Scan an Athar Seal</button>
+    <h2>Your moments</h2>
+    <div id="moments"></div>
+  </section>
+
+  <!-- REWARDS -->
+  <section class="view" id="v-rewards">
+    <h1>Rewards</h1>
+    <p class="lead">Show the reward code to the place. They confirm and show you a receipt to scan.</p>
+    <div id="places"></div>
+  </section>
+
+  <!-- RIDE -->
+  <section class="view" id="v-ride">
+    <h1>Ride check-in</h1>
+    <div id="ride"></div>
+  </section>
+
+  <!-- ME -->
+  <section class="view" id="v-me">
+    <h1>Activity</h1>
+    <div class="list" id="history"></div>
+    <h2>About this test version</h2>
+    <p class="small">Points and moments are saved on this phone only. Athar never asks for your name, number or email. Location is used only at the moment you check in or start a ride, to confirm you are nearby.</p>
+    <button class="btn soft" id="add-card" style="margin-top:14px">Add a place by its place card</button>
+  </section>
+</div>
+
+<nav class="tabbar" aria-label="Main">
+  <div class="goo"><div class="blob tail" id="tail"></div><div class="blob lead" id="lead"></div></div>
+  <div class="tabs" style="grid-template-columns:repeat(5,1fr)">
+    <button class="tab on" data-v="v-home"><svg class="i"><use href="#i-home"/></svg>Home</button>
+    <button class="tab" data-v="v-rewards"><svg class="i"><use href="#i-gift"/></svg>Rewards</button>
+    <button class="tab scanbtn" data-go="scan" aria-label="Scan"><span class="plus"><svg class="i"><use href="#i-scan"/></svg></span>Scan</button>
+    <button class="tab" data-v="v-ride"><svg class="i"><use href="#i-shield"/></svg>Ride</button>
+    <button class="tab" data-v="v-me"><svg class="i"><use href="#i-user"/></svg>Me</button>
+  </div>
+</nav>
+
+<div class="sheet" id="sheet"><div class="in" id="sheet-in"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2600); };
+const time = t => new Date(t).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+let REG = { places: [], drops: [] };
+
+// ---------- tabs with gooey whiplash indicator ----------
+const tabs = $$('.tab[data-v]');
+function moveBlob(btn) { const r = btn.getBoundingClientRect(), p = btn.parentElement.getBoundingClientRect(), c = r.left - p.left + r.width / 2;
+  $('#lead').style.left = (c - 32) + 'px'; $('#tail').style.left = (c - 20) + 'px'; }
+function go(id) {
+  tabs.forEach(t => t.classList.toggle('on', t.dataset.v === id)); const on = tabs.find(t => t.dataset.v === id); on && moveBlob(on);
+  $$('.view').forEach(v => v.classList.toggle('on', v.id === id));
+  if (id === 'v-rewards') renderRewards(); if (id === 'v-me') renderHistory(); if (id === 'v-ride') renderRide();
+}
+tabs.forEach(t => t.onclick = () => go(t.dataset.v));
+$$('[data-go=scan]').forEach(b => b.onclick = openScan);
+requestAnimationFrame(() => moveBlob(tabs[0])); addEventListener('resize', () => moveBlob($('.tab.on')));
+
+// ---------- sheet ----------
+function openSheet(html) { $('#sheet-in').innerHTML = html; $('#sheet').classList.add('on'); }
+function closeSheet() { $('#sheet').classList.remove('on'); $('#sheet-in').innerHTML = ''; }
+function bad(m) { $('#sheet-in').innerHTML = `<div class="result bad"><div class="big">${esc(m)}</div><button class="btn" style="margin-top:18px" onclick="closeSheet()">Close</button></div>`; }
+
+// ---------- balance ----------
+function renderBalance() { const b = ATHAR.balance().toLocaleString('en'); $('#bal').textContent = b; $('#bal2').textContent = b;
+  const p = $('#pts'); p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump'); }
+
+// ---------- scan: Seal (check-in), place card, or reward receipt ----------
+function openScan() {
+  openSheet(`<h1>Scan</h1><p class="lead">Scan the Athar Seal at the counter, a place card, or a reward receipt.</p><div id="sc"></div>
+    <button class="btn soft" style="margin-top:12px" onclick="closeSheet()">Cancel</button>`);
+  ATHAR.scanner($('#sc'), handleCode);
+}
+async function handleCode(text) {
+  const c = ATHAR.parse(text);
+  if (!c) return bad('This is not an Athar code.');
+  if (c.kind === 'card') { ATHAR.addLocalPlace(c); REG = await ATHAR.registry(); return bad(`${c.name} was added as an unverified place. Now scan their live Seal to check in.`); }
+  if (c.kind === 'receipt') return finishRedeem(c);
+  if (c.kind !== 'seal') return bad('Scan the Seal on the place\'s screen.');
+  $('#sheet-in').innerHTML = `<div class="result"><p class="lead">Checking the Seal…</p></div>`;
+  const r = await ATHAR.checkIn(text);
+  if (!r.ok) return bad(r.why);
+  renderBalance(); renderDrop();
+  $('#sheet-in').innerHTML = `<div class="result"><div class="burst goo"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="big">+${r.pts}</div><p style="font-weight:500;font-size:18px">${esc(r.place.name)}</p>
+    <p style="margin:8px 0 4px">${r.place.verified ? '<span class="badge"><svg class="i" style="width:14px;height:14px"><use href="#i-check"/></svg>Verified place</span>' : '<span class="badge warn">Unverified place</span>'}
+    ${r.drop ? `<span class="badge warn">Golden Drop bonus +${r.drop.bonus}</span>` : ''}</p>
+    <p class="small">${r.gps === 'near' ? 'Location confirmed nearby.' : 'Checked by the live signed code.'}</p>
+    <div class="row" style="margin-top:20px"><button class="btn soft" onclick="closeSheet()">Done</button><button class="btn gold" id="add-moment"><svg class="i"><use href="#i-camera"/></svg>Add a moment</button></div></div>`;
+  $('#add-moment').onclick = () => momentForm(r.place);
+}
+
+// ---------- moments (photo + caption, on this phone) ----------
+function momentForm(place) {
+  $('#sheet-in').innerHTML = `<h1>Your moment at ${esc(place.name)}</h1>
+    <label class="field"><span>Photo</span><input type="file" accept="image/*" capture="environment" id="m-photo"></label>
+    <label class="field"><span>Caption (Arabic or English)</span><textarea id="m-cap" rows="3" maxlength="220" dir="auto" placeholder="Say something about this place"></textarea></label>
+    <div class="row"><button class="btn soft" onclick="closeSheet()">Skip</button><button class="btn clay" id="m-save">Post</button></div>`;
+  $('#m-save').onclick = async () => {
+    const f = $('#m-photo').files[0];
+    const photo = f ? await shrink(f) : null;
+    const list = (await ATHAR.kvGet('moments')) || [];
+    list.unshift({ t: Date.now(), place: place.name, verified: place.verified, caption: $('#m-cap').value.trim(), photo });
+    await ATHAR.kvSet('moments', list.slice(0, 60)); closeSheet(); renderMoments(); toast('Moment posted');
+  };
+}
+function shrink(file) { return new Promise(ok => { const img = new Image(); img.onload = () => {
+  const s = Math.min(1, 1080 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+  c.width = img.width * s; c.height = img.height * s; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  c.toBlob(b => ok(b), 'image/jpeg', .82); URL.revokeObjectURL(img.src); }; img.src = URL.createObjectURL(file); }); }
+async function renderMoments() {
+  const list = (await ATHAR.kvGet('moments')) || [];
+  $('#moments').innerHTML = list.length ? list.map((m, i) => `<article class="moment">${m.photo ? `<img data-i="${i}" alt="Moment at ${esc(m.place)}">` : ''}
+    ${m.caption ? `<p class="cap" dir="auto">${esc(m.caption)}</p>` : ''}
+    <div class="meta"><svg class="i" style="width:15px;height:15px"><use href="#i-pin"/></svg>${esc(m.place)}
+    ${m.verified ? '<span class="badge">Athar Seal</span>' : '<span class="badge warn">Unverified place</span>'}<span>${time(m.t)}</span></div></article>`).join('')
+    : '<p class="empty">Check in at a place, then add a moment. It shows here with the Athar Seal badge.</p>';
+  $$('#moments img').forEach(img => img.src = URL.createObjectURL(list[+img.dataset.i].photo));
+}
+
+// ---------- Golden Drop ----------
+function renderDrop() {
+  const now = Date.now();
+  const d = (REG.drops || []).find(x => Date.parse(x.start) <= now && now <= Date.parse(x.end));
+  if (!d) { $('#drop').innerHTML = ''; return; }
+  const p = REG.places.find(x => x.id === d.placeId);
+  $('#drop').innerHTML = `<div class="dune gold" style="display:flex;gap:12px;align-items:center"><svg class="i" style="width:34px;height:34px"><use href="#i-spark"/></svg>
+    <div style="flex:1"><b>Golden Drop: ${esc(d.title)}</b><div class="small" style="color:var(--ink-2)">${esc(p ? p.name : '')} · +${d.bonus} bonus points</div></div>
+    <b id="drop-clock" style="font-variant-numeric:tabular-nums"></b></div>`;
+  const tick = () => { const left = Math.max(0, Date.parse(d.end) - Date.now()), m = Math.floor(left / 60000), s = Math.floor(left / 1000) % 60;
+    const el = $('#drop-clock'); if (el) el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`; if (!left) renderDrop(); };
+  tick(); clearInterval(renderDrop._t); renderDrop._t = setInterval(tick, 1000);
+}
+
+// ---------- rewards: request code -> business confirms -> visitor scans signed receipt ----------
+function renderRewards() {
+  const bal = ATHAR.balance();
+  const places = REG.places.filter(p => (p.rewards || []).length);
+  $('#places').innerHTML = places.length ? places.map(p => `<h2>${esc(p.name)} ${p.verified ? '' : '<span class="badge warn">Unverified</span>'}</h2><div class="list">
+    ${p.rewards.map(r => `<div class="item"><div class="dot"><svg class="i"><use href="#i-gift"/></svg></div><div class="t"><b>${esc(r.name)}</b><span>${r.cost} points</span></div>
+    <button class="btn ${bal >= r.cost ? 'gold' : 'soft'}" ${bal >= r.cost ? '' : 'disabled'} onclick="requestReward('${p.id}','${r.id}')">Get</button></div>`).join('')}</div>`).join('')
+    : '<p class="empty">No places with rewards yet. Check in at a place first.</p>';
+}
+function requestReward(placeId, rewardId) {
+  const p = REG.places.find(x => x.id === placeId), r = p.rewards.find(x => x.id === rewardId);
+  const nonce = ATHAR.rid(10);
+  const pending = JSON.parse(localStorage.getItem('athar.pending') || '{}'); pending[nonce] = { placeId, rewardId, cost: r.cost, name: r.name, place: p.name };
+  localStorage.setItem('athar.pending', JSON.stringify(pending));
+  openSheet(`<div class="seal"><h1>${esc(r.name)}</h1><p class="lead">Show this to ${esc(p.name)}. After they confirm, scan the receipt on their screen.</p>
+    <div class="qr">${ATHAR.qrSvg(['ATHARR', placeId, rewardId, nonce].join('|'), 300)}</div>
+    <button class="btn big gold" id="scan-receipt"><svg class="i"><use href="#i-scan"/></svg>Scan their receipt</button><button class="btn soft" onclick="closeSheet()">Cancel</button></div>`);
+  $('#scan-receipt').onclick = () => { $('#sheet-in').innerHTML = `<h1>Scan the receipt</h1><div id="sc"></div>`; ATHAR.scanner($('#sc'), handleCode); };
+}
+async function finishRedeem(c) {
+  const pending = JSON.parse(localStorage.getItem('athar.pending') || '{}'), req = pending[c.nonce];
+  if (!req || req.placeId !== c.placeId || req.rewardId !== c.rewardId) return bad('This receipt does not match a reward you asked for.');
+  const p = REG.places.find(x => x.id === c.placeId);
+  if (!p || !(await ATHAR.verify(p.pub, c.body, c.sig))) return bad('The receipt signature is not valid.');
+  if (ATHAR.balance() < req.cost) return bad('Not enough points.');
+  ATHAR.addEntry({ type: 'redeem', place: c.placeId, placeName: req.place, pts: -req.cost, reward: req.name });
+  delete pending[c.nonce]; localStorage.setItem('athar.pending', JSON.stringify(pending));
+  renderBalance();
+  $('#sheet-in').innerHTML = `<div class="result"><div class="burst goo"><i></i><i></i><i></i><i></i><i></i></div><div class="big" style="color:var(--clay)">Enjoy</div>
+    <p style="font-weight:500;font-size:18px">${esc(req.name)}</p><p class="small">−${req.cost} points at ${esc(req.place)}</p><button class="btn" style="margin-top:18px" onclick="closeSheet()">Done</button></div>`;
+}
+
+// ---------- history ----------
+function renderHistory() {
+  const l = ATHAR.ledger().slice().reverse();
+  $('#history').innerHTML = l.length ? l.map(e => {
+    const label = e.type === 'checkin' ? `Checked in at ${esc(e.placeName)}` : e.type === 'redeem' ? `${esc(e.reward)} at ${esc(e.placeName)}` : esc(e.note || e.type);
+    const icon = e.type === 'checkin' ? 'i-pin' : e.type === 'redeem' ? 'i-gift' : 'i-helmet';
+    return `<div class="item"><div class="dot"><svg class="i"><use href="#${icon}"/></svg></div><div class="t"><b>${label}</b><span>${time(e.t)}${e.drop ? ' · Golden Drop' : ''}${e.verified === false ? ' · unverified place' : ''}</span></div>
+      <div class="v ${e.pts >= 0 ? 'plus' : 'minus'}">${e.pts >= 0 ? '+' : ''}${e.pts}</div></div>`; }).join('')
+    : '<p class="empty">Nothing yet. Scan your first Athar Seal.</p>';
+}
+$('#add-card').onclick = openScan;
+
+// ---------- ride check-in ----------
+const getRide = () => JSON.parse(localStorage.getItem('athar.ride') || 'null');
+const setRide = r => r ? localStorage.setItem('athar.ride', JSON.stringify(r)) : localStorage.removeItem('athar.ride');
+function renderRide() {
+  const r = getRide();
+  if (!r) {
+    const def = new Date(Date.now() + 2 * 3600e3); const hh = String(def.getHours()).padStart(2, '0'), mm = String(def.getMinutes()).padStart(2, '0');
+    $('#ride').innerHTML = `<p class="lead">Tell your group where you are going and when you will be back. If you are late, Athar reminds you to alert them.</p>
+      <label class="field"><span>Who is riding</span><input id="r-group" placeholder="e.g. Squad Rimal, 3 riders" maxlength="60"></label>
+      <label class="field"><span>Route</span><input id="r-route" placeholder="e.g. Tal Moreeb, approved zone" maxlength="80"></label>
+      <label class="field"><span>Back by</span><input id="r-back" type="time" value="${hh}:${mm}"></label>
+      <label class="field" style="display:flex;gap:10px;align-items:center"><input id="r-helmet" type="checkbox" style="width:22px;height:22px;box-shadow:none"><span style="margin:0;font-size:15px;color:var(--ink)">Everyone is wearing a helmet</span></label>
+      <button class="btn big clay" id="r-start">Start ride and tell my group</button>
+      <p class="small" style="margin-top:12px">Athar does not replace emergency services. In an emergency, call 999.</p>`;
+    $('#r-start').onclick = startRide; return;
+  }
+  const late = Date.now() > r.backBy;
+  $('#ride').innerHTML = `<div class="dune ${late ? 'overdue' : 'gulf'}" style="${late ? 'clip-path:url(#dune)' : ''}">
+      <div class="small" style="color:#fff;opacity:.9">${late ? 'You are past your return time' : 'Ride in progress'}</div>
+      <div class="balance" style="font-size:38px;margin-top:4px" id="r-clock"></div>
+      <p style="margin-top:8px">${esc(r.group)} · ${esc(r.route)}</p>
+      <p class="small" style="color:#fff;opacity:.9">Back by ${new Date(r.backBy).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p></div>
+    <button class="btn big gold" id="r-back">I'm back safe</button>
+    <div class="row" style="margin-top:10px"><button class="btn soft" id="r-alert">Message my group</button><a class="btn clay" href="tel:999" style="text-decoration:none">Call 999</a></div>`;
+  $('#r-back').onclick = endRide; $('#r-alert').onclick = () => shareRide(true);
+  tickRide();
+}
+async function startRide() {
+  const group = $('#r-group').value.trim() || 'My group', route = $('#r-route').value.trim() || 'Desert ride';
+  const [h, m] = $('#r-back').value.split(':').map(Number); const b = new Date(); b.setHours(h, m, 0, 0); if (b < new Date()) b.setDate(b.getDate() + 1);
+  const helmet = $('#r-helmet').checked;
+  setRide({ group, route, backBy: +b, started: Date.now(), helmet, warned: false });
+  if (helmet) { ATHAR.addEntry({ type: 'ride', note: 'Helmet check-in', pts: ATHAR.PTS.helmet }); renderBalance(); }
+  if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission();
+  renderRide(); shareRide(false);
+}
+async function shareRide(alert) {
+  const r = getRide(); if (!r) return;
+  const me = await ATHAR.myLocation(6000);
+  const where = me ? `\nLast location: https://maps.google.com/?q=${me.lat.toFixed(5)},${me.lon.toFixed(5)}` : '';
+  const back = new Date(r.backBy).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const text = alert
+    ? `Athar ride alert: ${r.group} on ${r.route} was due back at ${back} and has not checked in safe. Please call. If there is no answer, call 999.${where}`
+    : `Athar ride check-in: ${r.group}, route ${r.route}, back by ${back}. If I'm not back and don't answer, call 999.${where}`;
+  if (navigator.share) navigator.share({ text }).catch(() => {}); else window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+}
+function endRide() {
+  const r = getRide(); if (!r) return;
+  if (Date.now() <= r.backBy) { ATHAR.addEntry({ type: 'ride', note: 'Back on time', pts: ATHAR.PTS.rideOnTime }); toast(`Welcome back. +${ATHAR.PTS.rideOnTime} points`); }
+  else toast('Welcome back. Let your group know you are safe.');
+  setRide(null); renderBalance(); renderRide();
+}
+function tickRide() {
+  const r = getRide(); if (!r) return;
+  const left = r.backBy - Date.now(), a = Math.abs(left), hh = Math.floor(a / 3600e3), mm = Math.floor(a / 60000) % 60, ss = Math.floor(a / 1000) % 60;
+  const el = $('#r-clock'); if (el) el.textContent = (left < 0 ? '+' : '') + `${hh}:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+  if (left < 0 && !r.warned) {
+    r.warned = true; setRide(r);
+    if ('Notification' in window && Notification.permission === 'granted') new Notification('Athar: you are past your return time', { body: 'Tap "I\'m back safe", or message your group.' });
+    if (navigator.vibrate) navigator.vibrate([300, 150, 300]);
+    if ($('#v-ride').classList.contains('on')) renderRide();
+  }
+}
+setInterval(tickRide, 1000);
+
+// ---------- boot ----------
+(async () => {
+  REG = await ATHAR.registry();
+  renderBalance(); renderDrop(); renderMoments();
+  if (getRide()) go('v-ride');
+})();
+</script>
+</body>
+</html>
