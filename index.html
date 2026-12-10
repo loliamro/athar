@@ -471,6 +471,24 @@
   .intro-dots{display:flex;gap:6px;justify-content:center;margin-bottom:20px}
   .intro-dots span{width:8px;height:8px;border-radius:99px;background:var(--sand-3);transition:width .5s var(--whip)}
   .intro-dots span.on{width:26px;background:var(--clay)}
+
+  /* ===== language + right-to-left ===== */
+  .langbtn{pointer-events:auto;height:32px;padding:0 12px;border-radius:99px;background:#fff;color:var(--ink);font-weight:600;font-size:13px;box-shadow:0 3px 10px rgb(120 60 10/.12);margin-inline-start:8px}
+  .feed-top{gap:6px}
+  [dir=rtl] .head h2::after{left:auto;right:0}
+  [dir=rtl] .rail{right:auto;left:12px}
+  [dir=rtl] .reel-info{left:78px;right:22px}
+  [dir=rtl] .credit{right:auto;left:34px}
+  [dir=rtl] .drop-card .clock{margin-right:auto}
+  [dir=rtl] .feed-tabs button.on{background-position:bottom}
+  [dir=rtl] .tag,[dir=rtl] .pts,[dir=rtl] .score{unicode-bidi:isolate}
+  [dir=rtl] .tag.earn{direction:ltr}
+  [dir=rtl] .seg .knob{left:auto;right:3px}[dir=rtl] .seg.right .knob{transform:translateX(-100%)}
+  [dir=rtl] .tile span{left:auto;right:10px}[dir=rtl] .tile em{right:auto;left:8px}
+  [dir=rtl] .wallet svg.dune{right:auto;left:-10px;transform:scaleX(-1)}
+  [dir=rtl] .track i{inset:0 0 0 auto}
+  [dir=rtl] #s-ride .card::before{left:auto;right:19px}
+  [dir=rtl] #s-ride .card{padding:4px 8px 0 0}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
@@ -1057,7 +1075,9 @@
       :`<div class="empty-note" style="margin:8px 0">No activity yet. Your check-ins, rewards and safe rides show here.</div>`;
   }
   const _renderPts=renderPts;renderPts=function(){_renderPts();renderActivity()};
-  $$('.seg button').forEach((b,i)=>b.addEventListener('click',()=>{$('#activity-wrap').hidden=i!==0}));
+  $$('.seg button').forEach((b,i)=>b.addEventListener('click',()=>{
+    $$('.seg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#seg').classList.toggle('right',i===1);
+    $('#spend-wrap').hidden=i!==0;$('#activity-wrap').hidden=i!==0;$('#league').hidden=i!==1}));
   renderActivity();
 
   // ================= FIRST-RUN INTRO =================
@@ -1083,6 +1103,76 @@
   // ================= OFFLINE / INSTALL =================
   if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
   addEventListener('offline',()=>toast('You are offline. Saved posts and your Seal check-ins still work.'));
+</script>
+<script>
+  // ================= ARABIC / ENGLISH (Arabic drafted by the team, needs native review) =================
+  const AR={
+    'For you':'لك','Following':'متابَعون','Nearby':'قريب منك','Home':'الرئيسية','Explore':'استكشف','Post':'انشر','Wallet':'المحفظة','Ride':'الطلعة','Me':'أنا',
+    'Moreeb':'مريب','Liwa Fort':'حصن ليوا','Camels':'الإبل','Falconry':'الصقارة','Farms':'المزارع','Sunsets':'الغروب',
+    'Your posts appear here.':'منشوراتك تطلع هنا.','Meet the Athar team':'تعرّف على فريق أثر',
+    'Amr, Mohammad and Mousa · Team SDG. Find us at Liwa this week.':'عمرو ومحمد وموسى · فريق SDG. تلقونا في ليوا هالأسبوع.',
+    'Golden Drop: Tal Moreeb':'الهبّة الذهبية: تل مريب','First 50 posts here earn 500 points':'أول 50 منشور هنا ياخذون 500 نقطة',
+    'Follow':'تابع','Save':'حفظ','Saved':'محفوظ','Share':'مشاركة','Local business':'مشروع محلي','Local host':'مضيف محلي','Athar team':'فريق أثر','Athar Seal':'ختم أثر',
+    'Examples from the community':'أمثلة من المجتمع','Squad streak':'سلسلة الربع','12 days':'12 يوم','Camel race day':'يوم سباق الهجن','Fort at sunrise':'الحصن وقت الشروق',
+    'Comments':'التعليقات','Send':'إرسال','Add a comment, عربي or English':'اكتب تعليق، عربي أو English','You':'أنت',
+    'Places, farms, cafes in Al Dhafra':'أماكن، مزارع، مقاهي في الظفرة','All':'الكل','Desert':'صحراء','Heritage':'تراث','Coast':'ساحل','Food':'أكل','Events':'فعاليات',
+    'Tal Moreeb':'تل مريب','Family date farms':'مزارع الرطب العائلية','Liwa Oasis':'واحة ليوا','Falconry, Madinat Zayed':'الصقارة، مدينة زايد','Empty Quarter':'الربع الخالي',
+    'Liwa sunsets':'غروب ليوا','Liwa International Festival':'مهرجان ليوا الدولي','Mirfa beach':'شاطئ المرفأ','Karak corners of Liwa':'زوايا الكرك في ليوا',
+    'Directions':'الاتجاهات',"I'm here: scan":'أنا هنا: امسح','Moments here':'لحظات من هنا','+30 points with the Athar Seal':'+30 نقطة مع ختم أثر',
+    'Scan the live code at a local place here, then post your moment.':'امسح الرمز الحي في مكان محلي هنا، وبعدين انشر لحظتك.',
+    'Double points now':'نقاط مضاعفة الحين','Golden Drop nearby':'هبّة ذهبية قريبة','No places match. Try another word.':'ما في أماكن مطابقة. جرّب كلمة ثانية.',
+    'Your points':'نقاطك','Spend locally':'اصرف محلياً','League':'الدوري','Your activity':'نشاطك','Season 1 · Squad Rimal is 2nd':'الموسم 1 · ربع رمال في المركز الثاني',
+    'Liwa Festival':'مهرجان ليوا','Al Dhafra Festival':'مهرجان الظفرة','Final, Liwa':'النهائي، ليوا','Example partners, to show the idea':'شركاء كمثال، لتوضيح الفكرة','Example':'مثال',
+    '1 kg fresh dates':'كيلو رطب طازج','Family farm, Liwa':'مزرعة عائلية، ليوا','Camel farm visit':'زيارة عزبة الإبل','Falconry session':'جلسة صقارة',
+    'Young host, Madinat Zayed':'مضيف شاب، مدينة زايد','Sunset desert walk':'مشي في الصحراء وقت الغروب','Local guide, Liwa':'مرشد محلي، ليوا',
+    'Real rewards appear at the top once you check in at a place. Examples are sample data.':'المكافآت الحقيقية تطلع فوق لما تسجّل حضور في مكان. الأمثلة بيانات تجريبية.',
+    'No real rewards yet. Check in at an Athar place and its rewards appear here.':'ما في مكافآت حقيقية للحين. سجّل حضور في مكان على أثر وتطلع مكافآته هنا.',
+    'No activity yet. Your check-ins, rewards and safe rides show here.':'ما في نشاط للحين. حضورك ومكافآتك وطلعاتك الآمنة تطلع هنا.',
+    'Most places visited':'أكثر أماكن زارها','Safest riders this week':'أأمن ربع هالأسبوع','Most spent locally':'أكثر صرف محلي','Longest streak, 21 days':'أطول سلسلة، 21 يوم',
+    'Tal Moreeb, approved zone':'تل مريب، المنطقة المعتمدة','Open 12 PM to 1 AM during the festival':'مفتوح من 12 الظهر لين 1 الفجر وقت المهرجان',
+    'Who is riding':'مين طالع','Route':'المسار','Back by':'الرجعة الساعة','e.g. Squad Rimal, 3 riders':'مثلاً: ربع رمال، 3 أشخاص','e.g. Moreeb hill, east side':'مثلاً: تل مريب، الجهة الشرقية',
+    'Tap: helmets on?':'اضغط: لابسين الخوذ؟','Approved zone':'منطقة معتمدة','Start ride, tell my group':'ابدأ الطلعة وبلّغ ربعي',"I'm back safe":'رجعت بالسلامة',
+    'Message my group with my location':'أرسل موقعي لربعي','Ride in progress':'الطلعة شغّالة','You are past your return time':'تأخرت عن وقت الرجعة',
+    'Post from a place':'انشر من مكان',"Scan the Athar Seal on the place's screen. Posts are only possible where you really are.":'امسح ختم أثر على شاشة المكان. النشر يصير بس من المكان اللي أنت فيه فعلاً.',
+    'Cancel':'إلغاء','Close':'إغلاق','Done':'تم','Skip':'تخطي','Next':'التالي','Start exploring':'يلا نستكشف','Checking the Seal…':'جاري التحقق من الختم…',
+    'Verified place':'مكان موثّق','Unverified place':'مكان غير موثّق','Post a moment':'انشر لحظة','Photo':'صورة','Caption, Arabic or English':'التعليق، عربي أو English',
+    'Say something about this place':'قل شي عن هذا المكان','Posted with the Athar Seal':'تم النشر مع ختم أثر','Scan their receipt':'امسح الإيصال','Enjoy':'بالعافية',
+    'Location confirmed nearby.':'تم التأكد إنك قريب.','Confirmed by the live signed code.':'تم التأكيد بالرمز الحي الموقّع.',
+    'Welcome to Athar':'أهلاً بك في أثر','Post where you really are':'انشر من المكان نفسه','Spend only in Al Dhafra':'اصرف نقاطك في الظفرة','Never ride alone':'لا تطلع الطعوس بروحك',
+    'The social app for Al Dhafra. Every visit leaves a trace that pays the people who live here.':'التطبيق الاجتماعي للظفرة. كل زيارة تترك أثر يفيد أهل المكان.',
+    'Tap Post and scan the Athar Seal at a local place. You earn points and your moment gets the Seal.':'اضغط انشر وامسح ختم أثر في مكان محلي. تاخذ نقاط ولحظتك تطلع عليها شارة الختم.',
+    'Karak, fresh dates, a falconry session. Your points go to local farms, cafes and young hosts.':'كرك، رطب طازج، جلسة صقارة. نقاطك تروح للمزارع والمقاهي والشباب من أهل المنطقة.',
+    'Before the dunes, tell your group your route and return time. Helmets earn points. Speed never does.':'قبل الطعوس، بلّغ ربعك بالمسار ووقت الرجعة. الخوذة تعطيك نقاط، والسرعة أبداً.',
+    'Tap Post, scan the Athar Seal at a local place, and share your moment. The feed below shows examples.':'اضغط انشر، امسح ختم أثر في مكان محلي، وشارك لحظتك. المنشورات تحت أمثلة.',
+    'Your group is told through your phone share sheet. Athar does not replace emergency services: in an emergency call 999. Safe-riding points never reward speed. Photo: Slywire, CC BY-SA 4.0.':'ربعك يوصلهم الخبر من خيار المشاركة في جوالك. أثر ما يغني عن خدمات الطوارئ: في الطوارئ اتصل 999. نقاط الطلعة الآمنة ما تكافئ السرعة أبداً. الصورة: Slywire، CC BY-SA 4.0.',
+    'Rewards':'المكافآت','Golden Drop':'الهبّة الذهبية',
+    'posts':'منشور','followers':'متابِع','following':'يتابع','Nobody followed yet.':'ما تابعت أحد للحين.',
+    'Tap Follow on a post or a profile, and their posts show here.':'اضغط تابع على منشور أو صفحة، ومنشوراتهم تطلع هنا.',
+    'You are offline. Saved posts and your Seal check-ins still work.':'أنت بدون إنترنت. المنشورات المحفوظة وتسجيل الحضور بالختم لا زالت تشتغل.',
+    'Welcome back. Tell your group you are safe.':'حمد لله على السلامة. بلّغ ربعك إنك بخير.','Copied to share':'تم النسخ للمشاركة',
+    'Saved to your trip':'انحفظ في رحلتك','Removed from saved':'انشال من المحفوظات','Real team member.':'عضو حقيقي في الفريق.',
+    'Sample account for the prototype. Avatar is an illustration.':'حساب تجريبي للنموذج. الصورة رسمة.','Local business on Athar':'مشروع محلي على أثر'
+  };
+  const EN_OF=new Map(Object.entries(AR).map(([e,a])=>[a,e]));
+  let LANG=localStorage.getItem('athar.lang')||'en';
+  function trNode(n){
+    const raw=n.nodeValue,t=raw.trim();if(!t)return;
+    const out=LANG==='ar'?AR[t]:EN_OF.get(t);if(out)n.nodeValue=raw.replace(t,out);
+  }
+  function trAttr(el){['placeholder','aria-label'].forEach(a=>{const v=el.getAttribute&&el.getAttribute(a);if(!v)return;const o=LANG==='ar'?AR[v]:EN_OF.get(v);if(o)el.setAttribute(a,o)})}
+  function translate(root){
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest('.caption,.cm p,.sp-cap,.tip-body p,script,style,svg')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+    let n;while(n=w.nextNode())trNode(n);
+    if(root.querySelectorAll)root.querySelectorAll('[placeholder],[aria-label]').forEach(trAttr);
+  }
+  function setLang(l,persist=true){LANG=l;if(persist)localStorage.setItem('athar.lang',l);document.documentElement.lang=l;$('.app').dir=l==='ar'?'rtl':'ltr';
+    $('#langbtn').textContent=l==='ar'?'EN':'عربي';translate(document.body);requestAnimationFrame(()=>move($('.tab.on')))}
+  $('.feed-top').insertAdjacentHTML('beforeend','<button class="langbtn" id="langbtn" aria-label="Language">عربي</button>');
+  $('#langbtn').onclick=()=>setLang(LANG==='ar'?'en':'ar');
+  new MutationObserver(ms=>{if(LANG!=='ar')return;ms.forEach(m=>m.addedNodes.forEach(n=>n.nodeType===1?translate(n):n.nodeType===3&&trNode(n)))})
+    .observe(document.body,{childList:true,subtree:true});
+  const qLang=new URLSearchParams(location.search).get('lang');if(qLang==='ar'||qLang==='en')LANG=qLang;
+  if(LANG==='ar')setLang('ar',!qLang);
 </script>
 </body>
 </html>

@@ -1,23 +1,28 @@
 # Athar (أثر): screenshots
 
-Clickable prototype: https://loliamro.github.io/athar/ · Brand pack: https://loliamro.github.io/athar/brand.html
+Live app: https://loliamro.github.io/athar/ · Business app: https://loliamro.github.io/athar/app/business.html · Brand pack: https://loliamro.github.io/athar/brand.html
 
-All people, businesses and numbers are sample data. Photos are from Wikimedia Commons (credits in the [README](README.md#photo-credits-wikimedia-commons)).
+Sample accounts, posts and numbers are prototype data; the Athar team accounts are real. Photos are from Wikimedia Commons, credited in the [README](README.md#photo-credits-wikimedia-commons). Avatars of sample accounts are illustrations, not real people.
 
 ## Overview
-![Athar overview on desktop](screenshots/06-desktop-overview.png)
+![Athar on desktop](screenshots/09-desktop-overview.png)
 
-## App screens
+## Visitor app
 
-| For you | Squad post and local tip | Explore |
+| First-run intro | For you | Squad post and local tip |
 |---|---|---|
-| ![For you feed](screenshots/01-for-you.png) | ![Squad group post and local host tip](screenshots/02-squad-and-tips.png) | ![Explore Al Dhafra](screenshots/03-explore.png) |
-| Places row, Golden Drop, dune-shaped photo posts, Arabic and English captions | Squad prints with a streak sticker; a local host's tip as a speech blob | Search, filters and a photo grid of Al Dhafra places |
+| ![Intro](screenshots/01-intro.png) | ![For you feed](screenshots/02-for-you.png) | ![Squad and tip posts](screenshots/03-squad-and-tips.png) |
+| What Athar is, in 4 steps, English with Arabic | Places row, Athar team, Golden Drop, dune-shaped posts | Different post formats instead of identical cards |
 
-| Wallet | Ride |
+| Explore | Wallet | Ride |
+|---|---|---|
+| ![Explore](screenshots/04-explore.png) | ![Wallet](screenshots/05-wallet.png) | ![Ride check-in](screenshots/06-ride.png) |
+| Filters, search, place pages with directions | Real points, rewards at local businesses, activity, league | Group check-in, helmet bonus, overdue alert, 999 |
+
+| Arabic (right to left) | Business app |
 |---|---|
-| ![Wallet and rewards](screenshots/04-wallet.png) | ![Ride check-in](screenshots/05-ride.png) |
-| Points, season path to the Grand Final in Liwa, rewards only at local businesses | Group check-in as a route line, safety status, Start ride and SOS |
+| ![Arabic](screenshots/07-arabic.png) | ![Business app](screenshots/08-business-app.png) |
+| One tap switches the whole app to Arabic | Sets up the Athar Seal, Golden Drops and rewards (English or Arabic) |
 
 ## Brand and asset pack
-![Athar brand and asset pack](screenshots/07-brand-pack.png)
+![Brand pack](screenshots/10-brand-pack.png)

@@ -282,8 +282,14 @@ $('#b-log').onclick = () => {
 // ---------- boot ----------
 (async () => {
   applyLang();
-  place = await ATHAR.kvGet('biz.place'); privateKey = await ATHAR.kvGet('biz.key');
-  if (place && privateKey) startSeal(); else show('v-setup');
+  show('v-setup');                       // visible straight away
+  try {
+    const [p, k] = await Promise.race([
+      Promise.all([ATHAR.kvGet('biz.place'), ATHAR.kvGet('biz.key')]),
+      new Promise((_, no) => setTimeout(() => no(new Error('storage timeout')), 4000))
+    ]);
+    if (p && k) { place = p; privateKey = k; startSeal(); }
+  } catch (e) { console.warn('Athar: could not read saved place', e); }
 })();
 </script>
 </body>
