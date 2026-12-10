@@ -2,7 +2,7 @@
 
 What makes Athar more than "a social app with points", based on research into what exists, what failed elsewhere, and what Al Dhafra is missing. Each feature lists the evidence behind it. Where evidence is weak or missing, we say so.
 
-Last updated: 10 December 2026.
+Last updated: 11 December 2026 (research round 2 added).
 
 ---
 
@@ -71,6 +71,43 @@ Points multiply for overnight stays (verified at a partner hotel or camp), and a
 
 ### 8. Insights for the region (anonymous)
 Businesses and partners see **anonymous, combined** numbers: which places are busy, when, and where visitors go next. No personal data, nothing about individuals, and below a minimum crowd size nothing is shown at all.
+
+---
+
+## Research round 2 (11 December 2026): going deeper
+
+| Finding | What it means for Athar | Source |
+|---|---|---|
+| Meshtastic is open-source LoRa mesh texting that works with no phone signal. Range is a few km per hop, more with height and line of sight; messages hop between nodes. Text only, and it needs several nodes in the area. | Dunes often have weak signal. A small network of radio nodes at camps could keep convoy check-ins working off-grid. | [Wikipedia](https://en.wikipedia.org/wiki/Meshtastic), [Linux Magazine](https://www.linux-magazine.com/Online/Features/Meshtastic) |
+| The National Center of Meteorology issues colour-coded warnings (green, orange, red) for fog, dust and more, through its apps, SMS and RSS. We found no public developer API. | Ride check-ins and Golden Drops should respect official warnings. | [u.ae](https://u.ae/en/information-and-services/environment-and-energy/weather-conditions-and-environmental-status), [Gulf News](https://gulfnews.com/uae/weather/uae-issues-red-and-yellow-alerts-for-thick-fog-abu-dhabi-police-warn-motorists-1.500286206), [Weather UAE app](https://apps.apple.com/app/id497964984) |
+| UAE health advice is to stay indoors in peak heat, 11 am to 4 pm. The outdoor midday work break runs 15 June to 15 September. | Summer is Athar's low season and its biggest growth chance, but outdoor activity at midday is dangerous. | [Gulf News](https://gulfnews.com/uae/health/uae-steps-up-awareness-campaign-to-prevent-heat-stress-during-summer-1.500621317), [The National](https://www.thenationalnews.com/news/uae/2025/07/22/summer-warning-uae-weather-workers-elderly) |
+| Japan's Sarubobo Coin is a regional digital currency used at member stores in the Hida region. One study models 200 million yen in circulation raising regional production by 313 million yen (a model, not a measurement), and observers say long-term sustainability is unproven. | Points that can only be spent locally can multiply local spending, but Athar points should stay business-funded rewards, not money. | [JSCE study](https://www.jstage.jst.go.jp/article/jscejipm/76/5/76_I_461/_article/-char/en), [Japan Times](https://www.japantimes.co.jp/news/2021/03/22/business/tech/local-digital-currencies) |
+| UAE PASS, the national digital identity, can be integrated by private companies with a valid UAE commercial licence after an onboarding assessment. There is no self-service route to production. Visitors may hold a visitor profile without an Emirates ID. | UAE PASS could verify **businesses** joining Athar, without ever forcing visitors to sign in. | [UAE PASS docs](https://docs.uaepass.ae/getting-onboarded-with-uae-pass), [UAE PASS FAQ](https://docs.uaepass.ae/faq), [Mecanik guide](https://mecanik.dev/en/posts/uae-pass-integration/) |
+
+### 9. Dune Mesh: check-ins that work without signal
+- Partner camps and young local hosts run small **LoRa radio nodes** (Meshtastic, open source) at high points around Liwa.
+- A rider's phone pairs with a node by Bluetooth. Ride start, "I'm back safe" and late alerts travel node to node to the camp, even with no phone signal.
+- Text only, which is all a check-in needs.
+- **Honest limits:** needs hardware and field tests in the dunes. UAE radio rules for these devices must be checked with the regulator before any use. Not for Milestone 3.
+
+### 10. Official warnings built in
+- When the National Center of Meteorology has an **orange or red** warning for the area (fog, dust, wind), Athar shows it on the ride check-in, and **pauses outdoor Golden Drops** automatically.
+- Version 1: a host or the team sets the warning level by hand from the official channels. Later: an official data feed, if NCM agrees.
+
+### 11. Summer heat mode
+- Between 15 June and 15 September, **no outdoor Golden Drops from 11 am to 4 pm**. Drops move to early morning, evening and indoor places (cafes, craft workshops, museums, hotels).
+- Indoor and evening check-ins earn extra in summer, so the low season gets visitors **without** sending them into the midday heat.
+- The ride check-in asks one heat question (water, shade, time out), and suggests ending before the peak hours.
+
+### 12. Points that stay local, and stay rewards
+- Points can only be spent at Al Dhafra businesses, which is the same idea as regional currencies like Sarubobo Coin.
+- But Athar points are **not money**: they can't be bought, sold or cashed out. Businesses fund them as marketing. This keeps Athar simple, legal, and honest about what is proven.
+- Later: track how many points turn into real local purchases, and publish the numbers.
+
+### 13. Trusted businesses with UAE PASS
+- Today a business is verified by the team adding it to `app/places.json`.
+- Phase 2: business owners sign in with **UAE PASS** once to prove who they are. Visitors never have to.
+- **Honest limit:** UAE PASS requires a licensed company and an onboarding assessment, so this comes after Athar is registered.
 
 ---
 
