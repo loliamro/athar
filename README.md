@@ -1,0 +1,85 @@
+# Athar (أثر)
+
+**Share Al Dhafra, earn rewards at local businesses, ride safely.**
+Tatweer Hackathon Edition 2, Track 2: Community. Team SDG.
+
+**Clickable prototype:** [`index.html`](index.html) · **Brand and asset pack:** [`brand.html`](brand.html) · logos, icons and tokens in [`assets/`](assets/)
+
+Status: Check-in 2 (10 December 2026): plan and first prototype. Working core due 15 December 2026.
+
+---
+
+## The problem
+
+| Gap | Evidence |
+|---|---|
+| Huge winter crowds, value stays at the festival grounds | Liwa International Festival drew 700,000+ visitors last edition. [1] |
+| Summer is low season | One Liwa-area resort charges from AED 600 a night in summer and up to AED 3,000 at peak. [2] |
+| Small local businesses have no loyalty programme | Points programmes work in Abu Dhabi (Baadr, Darna, Etihad Guest) but cover large brands or other goals, not small Al Dhafra businesses. [3][4] |
+| Dune driving is the main draw and a real risk | This year the festival organisers, Abu Dhabi Police, Civil Defence and the Red Crescent launched a safety initiative; helmets are required on Tal Moreeb. [5][6] |
+| The official festival app covers schedule, announcements and camping bookings | Athar adds what it does not: social, local rewards and group safety. [7] |
+
+## The idea
+
+1. **Snap and earn:** photos and short videos at verified places (location or QR) appear on a live map of Al Dhafra, with heritage camera filters (falcon, Liwa fort, sunset dunes). Squads compete; streaks reward return visits.
+2. **Golden Drops:** a surprise spot goes live for one hour; the first visitors to snap it win big points, sending crowds to local businesses at quiet times and in summer.
+3. **Local rewards:** points are spent only at Al Dhafra businesses: farms, cafes, crafts, hotels, young local guides.
+4. **Dune Guardian:** riders check in their group, route and return time; opt-in live location, SOS, overdue alerts to the group, heat and sandstorm warnings.
+5. **Safe Rider league:** points for helmet check-in, approved zones and on-time return, never for speed.
+6. **Seasons:** all year, with the Grand Final at Liwa International Festival and a shareable "My Year in Al Dhafra" recap.
+
+## Who in Al Dhafra gains
+
+| Who | What they gain |
+|---|---|
+| Local businesses | Customers sent to them, a loyalty programme they could not run alone |
+| Young people of Al Dhafra | Paid to host Golden Drops and quests |
+| The region | Visitors beyond the festival grounds and in summer; anonymous heatmaps for planning |
+| Visitors | Rewards, fun, and safer dune trips |
+
+## Business model
+Businesses pay a small fee per redeemed reward and per Golden Drop (paid marketing), plus sponsors for seasons and the Grand Final. Prices are assumptions until confirmed with local businesses.
+
+## Plan
+- **By 15 December:** web app with photo check-in, points, live map, a Golden Drop, rewards with real local partners, Dune Guardian and leaderboard. Tested by at least 2 real people at Liwa International Festival, with recording and written feedback.
+- **By 19 December:** demo video, pitch deck, comparison with the official app, Baadr and loyalty apps, list of AI tools used.
+
+## Assumptions and limits
+- Dune Guardian alerts go to the rider's own group. Links to marshals or emergency services would need an official partnership.
+- Location is opt-in. No personal data without consent; names removed before submission.
+- Everything shown in the prototype (names, businesses, points) is sample data.
+
+## Sources
+1. WAM, Liwa International Festival visitors: https://www.wam.ae/en/article/bywhjcw-liwa-international-festival-2026-welcomes-over
+2. The National, Liwa-area resort review: https://www.thenationalnews.com/travel/2026/05/17/aldhafra-resort-review-hotel-in-abu-dhabis-empty-quarter-is-full-of-life/
+3. Gulf News, Baadr app: https://gulfnews.com/uae/environment/protect-the-environment-to-avail-discounts-in-abu-dhabi-through-new-baadr-app-1.85177437
+4. Zawya, Aldar Darna loyalty: https://www.zawya.com/en/press-release/aldar-unveils-darna-digital-loyalty-programme-ee99k6x2
+5. Abu Dhabi Media Office, festival safety initiative: https://www.mediaoffice.abudhabi/en/security/organising-committee-of-liwa-international-festival-2026-launches-safety-initiative-to-prioritise-visitor-and-participant-wellbeing/
+6. Arabwheels, helmets on Tal Moreeb: https://www.arabwheels.ae/blog/?p=164615
+7. Khaleej Times, official festival app: https://www.khaleejtimes.com/travel/uae-attractions/abu-dhabi-liwa-international-festival-2026-start-official-app
+
+## Asset pack
+- `assets/brand/`: mark, app icon, mono marks, English and Arabic wordmarks, lockup (all made for this project)
+- `assets/icons/`: 19 line icons, 24 px grid, 1.6 stroke
+- `assets/tokens.css`, `assets/tokens.json`: colour, type, radius and motion tokens
+- Font: Readex Pro, SIL Open Font License, loaded from Google Fonts
+
+## Photo credits (Wikimedia Commons)
+| Photo | Author | Licence |
+|---|---|---|
+| [Moreeb dunes](https://commons.wikimedia.org/wiki/File:Moreeb_dunes.jpg) | Zamir | Public domain |
+| [Moreeb](https://commons.wikimedia.org/wiki/File:Moreeb.jpg) | Slywire | CC BY-SA 4.0 |
+| [Liwa Fort](https://commons.wikimedia.org/wiki/File:Liwa_Fort.jpg) | Riaksharma | CC BY-SA 4.0 |
+| [Liwa oasis camels](https://commons.wikimedia.org/wiki/File:Liwa_oasis_camels.jpg) | Hendrik Scholz | CC BY-SA 1.0 |
+| [Car Sand Race, Liwa International Festival 2022](https://commons.wikimedia.org/wiki/File:Liwa_Sports_Club_Car_Sand_Race_in_Liwa_International_Festival_2022.jpg) | DMPenAd | CC BY-SA 4.0 |
+| [Liwa International Festival](https://commons.wikimedia.org/wiki/File:Liwa_International_Festival.jpg) | DMPenAd | CC BY-SA 4.0 |
+| [Liwa Sunsets](https://commons.wikimedia.org/wiki/File:Liwa_Sunsets.jpg) | Almzo7e | CC BY-SA 4.0 |
+| [Falcon uae](https://commons.wikimedia.org/wiki/File:Falcon_uae.jpg) | TaniaRudenskykh | CC BY-SA 4.0 |
+| [Liwa Oasis](https://commons.wikimedia.org/wiki/File:Liwa_Oasis_-_panoramio.jpg) | Xiaotong Gao | CC BY-SA 3.0 |
+| [Palm Grove in Abu Dhabi](https://commons.wikimedia.org/wiki/File:Palm_Grove_in_Abu_Dhabi.jpg) | Slywire | CC BY-SA 4.0 |
+| [Desert near Qasr Al-Sarab](https://commons.wikimedia.org/wiki/File:Desert_near_Qasr_Al-Sarab.jpg) | Steven Sun | CC BY-SA 4.0 |
+
+Photos are shown unmodified and linked from Wikimedia Commons. Usernames, posts and captions in the prototype are sample data.
+
+## Team
+SDG: three registered team members.

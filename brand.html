@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Athar · Brand and asset pack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/tokens.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font);color:var(--ink);background:var(--sand);line-height:1.5}
+  main{max-width:1080px;margin:0 auto;padding:clamp(32px,6vw,72px) clamp(18px,4vw,32px) 96px}
+  header{display:flex;align-items:center;gap:22px;margin-bottom:64px;flex-wrap:wrap}
+  header img{width:96px;height:96px}
+  h1{font-size:clamp(34px,7vw,48px);font-weight:600;letter-spacing:-.03em;line-height:1}
+  h1 span{color:var(--clay);font-weight:500;margin-left:12px}
+  header p{color:var(--ink-2);font-weight:300;margin-top:8px}
+  h2{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:64px 0 6px}
+  .note{color:var(--ink-3);font-weight:300;font-size:14px;margin-bottom:22px;max-width:62ch}
+  .grid{display:grid;gap:16px}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .g6{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .tile{border:1px solid var(--line);border-radius:18px;background:#fff;padding:24px;display:flex;flex-direction:column;gap:14px}
+  .tile .art{height:150px;display:grid;place-items:center;border-radius:12px}
+  .tile .art img{max-width:80%;max-height:120px}
+  .tile b{font-weight:500;font-size:14px} .tile small{color:var(--ink-3);font-size:12.5px;font-weight:300}
+  .dark{background:var(--ink)}
+  .sw{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff}
+  .sw div{height:84px} .sw p{padding:10px 12px;font-size:13px;font-weight:500} .sw p span{display:block;color:var(--ink-3);font-weight:300;font-family:ui-monospace,monospace;font-size:12px}
+  .type{border:1px solid var(--line);border-radius:18px;background:#fff;padding:28px}
+  .type .row{display:flex;align-items:baseline;gap:24px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .type .row:last-child{border:0}
+  .type .row small{width:90px;flex:none;color:var(--ink-3);font-size:12px;font-family:ui-monospace,monospace}
+  .icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+  .icons div{border:1px solid var(--line);border-radius:14px;background:#fff;height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:11.5px;color:var(--ink-3)}
+  .icons img{width:26px;height:26px}
+  .motion{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .demo{border:1px solid var(--line);border-radius:18px;background:#fff;padding:22px;display:flex;flex-direction:column;gap:16px}
+  .stage{height:110px;border-radius:12px;background:var(--sand-2);position:relative;overflow:hidden;cursor:pointer}
+  .goo{position:absolute;inset:0;filter:url(#goo)}
+  .b{position:absolute;top:36px;width:56px;height:38px;border-radius:19px;background:var(--clay)}
+  .b1{left:20px;transition:left .55s var(--ease-whiplash)} .b2{left:28px;width:38px;top:40px;height:30px;transition:left .9s cubic-bezier(.3,1.5,.35,1) .05s}
+  .stage.go .b1{left:calc(100% - 76px)} .stage.go .b2{left:calc(100% - 66px)}
+  .squash{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:var(--gold)}
+  .stage.go .squash{animation:squish .7s var(--ease-settle)}
+  @keyframes squish{0%{transform:scale(1)}18%{transform:scale(1.32,.72)}38%{transform:scale(.82,1.22)}58%{transform:scale(1.1,.93)}78%{transform:scale(.97,1.03)}100%{transform:scale(1)}}
+  .drip{position:absolute;left:50%;top:60%;width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--palm)}
+  .core{position:absolute;left:50%;top:60%;width:44px;height:32px;margin:-16px -22px;border-radius:12px;background:var(--palm)}
+  .stage.go .drip{animation:drip .75s var(--ease-whiplash)}
+  .stage.go .drip:nth-child(2){--x:-30px;--y:-30px}.stage.go .drip:nth-child(3){--x:0;--y:-42px}.stage.go .drip:nth-child(4){--x:30px;--y:-30px}
+  @keyframes drip{45%{transform:translate(var(--x),var(--y)) scale(1.1)}100%{transform:none}}
+  code{font-family:ui-monospace,monospace;font-size:12.5px;color:var(--ink-2)}
+  footer{margin-top:72px;color:var(--ink-3);font-size:12.5px;font-weight:300}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/><feColorMatrix in="b" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter></svg>
+<main>
+  <header>
+    <img src="assets/brand/athar-app-icon.svg" alt="Athar app icon">
+    <div><h1>athar<span>أثر</span></h1><p>Brand and asset pack · v0.1 · Tatweer Hackathon Edition 2</p></div>
+  </header>
+
+  <h2>The mark</h2>
+  <p class="note">A dune crest lit from the west, with three footprints climbing it. Athar means trace: the mark you leave in Al Dhafra, and the value that stays there.</p>
+  <div class="grid g3">
+    <div class="tile"><div class="art" style="background:var(--sand-2)"><img src="assets/brand/athar-mark.svg" alt=""></div><b>Mark, full colour</b><small>assets/brand/athar-mark.svg</small></div>
+    <div class="tile"><div class="art" style="background:var(--sand-2)"><img src="assets/brand/athar-app-icon.svg" alt=""></div><b>App icon</b><small>athar-app-icon.svg · 1024 px · radius 27/120</small></div>
+    <div class="tile"><div class="art"><img src="assets/brand/athar-lockup.svg" alt=""></div><b>Lockup, English and Arabic</b><small>athar-lockup.svg</small></div>
+    <div class="tile"><div class="art"><img src="assets/brand/athar-mark-mono.svg" alt=""></div><b>Mono, on light</b><small>athar-mark-mono.svg · print, stamps, QR stands</small></div>
+    <div class="tile"><div class="art dark"><img src="assets/brand/athar-mark-mono-light.svg" alt=""></div><b>Mono, on dark</b><small>athar-mark-mono-light.svg</small></div>
+    <div class="tile"><div class="art"><img src="assets/brand/athar-wordmark-ar.svg" alt=""></div><b>Arabic wordmark</b><small>athar-wordmark-ar.svg</small></div>
+  </div>
+
+  <h2>Colour</h2>
+  <p class="note">Taken from the place: sand, fort clay, palm green, Gulf blue, and the gold of dates and Golden Drops.</p>
+  <div class="grid g6">
+    <div class="sw"><div style="background:#f6f0e6"></div><p>Sand<span>#f6f0e6</span></p></div>
+    <div class="sw"><div style="background:#1e1913"></div><p>Ink<span>#1e1913</span></p></div>
+    <div class="sw"><div style="background:#b0532a"></div><p>Fort clay<span>#b0532a</span></p></div>
+    <div class="sw"><div style="background:#2e5a3e"></div><p>Palm<span>#2e5a3e</span></p></div>
+    <div class="sw"><div style="background:#1d5b73"></div><p>Gulf<span>#1d5b73</span></p></div>
+    <div class="sw"><div style="background:#c99230"></div><p>Date gold<span>#c99230</span></p></div>
+  </div>
+
+  <h2>Type</h2>
+  <p class="note">Readex Pro, one family for Arabic and English, so both languages share the same weight and rhythm. Open Font License.</p>
+  <div class="type">
+    <div class="row"><small>26 / 600</small><span style="font-size:26px;font-weight:600;letter-spacing:-.02em">Explore Al Dhafra</span></div>
+    <div class="row"><small>26 / 600</small><span dir="rtl" style="font-size:26px;font-weight:600">اكتشف الظفرة</span></div>
+    <div class="row"><small>15 / 500</small><span style="font-size:15px;font-weight:500">Golden Drop: Tal Moreeb</span></div>
+    <div class="row"><small>15.5 / 400</small><span dir="rtl" style="font-size:15.5px">غروب مريب ما له حل، والربع كلهم وصلوا بالسلامة</span></div>
+    <div class="row"><small>13 / 300</small><span style="font-size:13px;font-weight:300;color:var(--ink-3)">Family farm, Liwa</span></div>
+  </div>
+
+  <h2>Icons</h2>
+  <p class="note">19 icons on a 24 px grid, 1.6 stroke, round caps and joins. One set, one weight. assets/icons/</p>
+  <div class="icons" id="icons"></div>
+
+  <h2>Motion</h2>
+  <p class="note">Gooey and stretchy, with a whiplash spring: things overshoot, then snap back. Click each stage. Tokens: <code>--ease-whiplash</code>, <code>--ease-settle</code>, goo filter (blur 7, alpha 22 / -9).</p>
+  <div class="motion">
+    <div class="demo"><div class="stage" onclick="go(this)"><div class="goo"><div class="b b2"></div><div class="b b1"></div></div></div><b>Tab indicator</b><small>Lead blob whips ahead, tail follows; the goo stretches between them.</small></div>
+    <div class="demo"><div class="stage" onclick="go(this)"><div class="squash"></div></div><b>Squash and stretch</b><small>Likes, points, buttons.</small></div>
+    <div class="demo"><div class="stage" onclick="go(this)"><div class="goo"><div class="core"></div><i class="drip"></i><i class="drip"></i><i class="drip"></i></div></div><b>Post burst</b><small>Drops fly out and are pulled back in.</small></div>
+  </div>
+
+  <footer>Athar · Tatweer Hackathon Edition 2, Track 2 · Font: Readex Pro (OFL) · All brand assets made for this project.</footer>
+</main>
+<script>
+  const names=['home','search','plus','wallet','shield','pin','heart','chat','send','save','spark','coin','users','route','clock','check','sun','wind','helmet'];
+  document.getElementById('icons').innerHTML=names.map(n=>`<div><img src="assets/icons/${n}.svg" alt="">${n}</div>`).join('');
+  function go(el){el.classList.toggle('go');if(!el.querySelector('.b1')){el.classList.remove('go');void el.offsetWidth;el.classList.add('go')}}
+</script>
+</body>
+</html>

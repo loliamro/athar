@@ -1,0 +1,19 @@
+Athar: share Al Dhafra, earn rewards at local businesses, ride safely.
+
+Problem: Liwa International Festival drew 700,000+ visitors last edition, but spending concentrates at the festival grounds and summer is low season. Small local businesses are not part of big loyalty programmes. Dune driving is the main draw and a known risk; this year the organisers and police launched a safety push and helmets are required.
+
+What we build: a bilingual Arabic/English web app that adds what the official festival app (schedule, camping bookings) does not.
+1. Snap and earn: photos and short videos at verified places (location or QR) appear on a live map of Al Dhafra, with heritage camera filters. Squads compete; streaks reward return visits.
+2. Golden Drops: a surprise spot goes live for one hour; first visitors to snap it win big points, sending crowds to local businesses at quiet times and in summer.
+3. Local rewards: points are spent only at Al Dhafra businesses.
+4. Dune Guardian: riders check in group, route and return time; opt-in live location, SOS, overdue alerts to the group, heat and sandstorm warnings.
+5. Safe Rider league: points for helmet check-in, approved zones and on-time return, not speed.
+6. Seasons: all year, Grand Final at Liwa International Festival, and a shareable 'My Year in Al Dhafra' recap.
+
+For whom: Al Dhafra businesses and young people (paid to host Golden Drops) gain customers and income; visitors gain rewards and safer trips.
+
+By 15 December: web app with photo check-in, points, live map, a Golden Drop, rewards with real local partners, Dune Guardian and leaderboard. Tested by at least 2 real people at the festival, with recording and written feedback.
+
+By 19 December: demo video, pitch deck, comparison with the official app, Baadr and loyalty apps.
+
+Business model: businesses pay per redeemed reward and per Golden Drop, plus season sponsors. Anonymous visitor heatmaps help the region plan.
