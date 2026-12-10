@@ -400,7 +400,8 @@
 
   /* ===== social: avatars, likes, comments, profiles ===== */
   .av{border-radius:50%;flex:none;display:inline-grid;place-items:center}
-  img.av-photo{position:static!important;inset:auto!important;transform:none!important;clip-path:none!important;object-fit:cover;display:block;transition:none}
+  .av-photo{position:relative;overflow:hidden;display:block;background:#e9dccb}
+  .av-photo img{position:absolute!important;right:auto!important;bottom:auto!important;max-width:none;transform:none!important;clip-path:none!important;object-fit:fill!important;transition:none!important}
   .who .av{border:3px solid var(--gold)}
   .who-btn{display:flex;align-items:center;gap:10px;color:#fff}
   .who-btn b{font-weight:600;font-size:15px}
@@ -782,9 +783,9 @@
   // ================= SAMPLE COMMUNITY (fictional accounts, illustrated avatars) =================
   const W='https://upload.wikimedia.org/wikipedia/commons/thumb/';
   const ACCOUNTS={
-    'amr.sdg':{name:'Amr',role:'Team SDG · building Athar',kind:'team',photo:'team/amr.png',av:['beard','#ff6a3d','#d8a27a','#1d140c','#2a1708'],bio:'Building Athar so visits to Al Dhafra keep paying the people who live there.',followers:312,following:58},
-    'mousa.sdg':{name:'Mousa',role:'Team SDG · building Athar',kind:'team',photo:'team/mousa.png',av:['beard','#119fc7','#e3b48c','#5a3a22','#2a1708'],bio:'Team SDG. Testing the Athar Seal at Liwa this week.',followers:207,following:61},
-    'mohammad.sdg':{name:'Mohammad',role:'Team SDG · building Athar',kind:'team',photo:'team/mohammad.png',av:['beard','#18a06a','#d8a27a','#1d140c','#2a1708'],bio:'Team SDG. Ask me about Golden Drops.',followers:244,following:73},
+    'amr.sdg':{name:'Amr',role:'Team SDG · building Athar',kind:'team',photo:'team/amr.png',focus:{w:106,h:119,x:.5,y:.38,z:1.35},av:['beard','#ff6a3d','#d8a27a','#1d140c','#2a1708'],bio:'Building Athar so visits to Al Dhafra keep paying the people who live there.',followers:312,following:58},
+    'mousa.sdg':{name:'Mousa',role:'Team SDG · building Athar',kind:'team',photo:'team/mousa.png',focus:{w:82,h:140,x:.48,y:.25,z:1.5},av:['beard','#119fc7','#e3b48c','#5a3a22','#2a1708'],bio:'Team SDG. Testing the Athar Seal at Liwa this week.',followers:207,following:61},
+    'mohammad.sdg':{name:'Mohammad',role:'Team SDG · building Athar',kind:'team',photo:'team/mohammad.png',focus:{w:76,h:111,x:.5,y:.3,z:1.45},av:['beard','#18a06a','#d8a27a','#1d140c','#2a1708'],bio:'Team SDG. Ask me about Golden Drops.',followers:244,following:73},
     'mariam.k':{name:'Mariam',role:'Visitor from Abu Dhabi',kind:'visitor',av:['shayla','#ff6a3d','#c98a5a'],bio:'Weekend dune girl. Karak first, then sunsets.',followers:1284,following:211},
     'hamad.liwa':{name:'Hamad',role:'Local guide, Liwa',kind:'host',av:['ghutra','#119fc7','#a86b45'],bio:'Born in Liwa. Dawn tours to the fort and the oasis.',followers:3410,following:180},
     'saeed.farm':{name:'Saeed',role:'Family date farm',kind:'business',av:['ghutra','#18a06a','#b97a4e'],bio:'Third generation on the farm. Visits and fresh dates for Athar points.',followers:2275,following:96},
@@ -851,7 +852,12 @@
   function avatar(handle,size=38){
     if(handle==='me')return `<div class="av" style="width:${size}px;height:${size}px;background:var(--clay);font-weight:700;color:#fff;font-size:${size*.34}px">Me</div>`;
     const a=ACCOUNTS[handle];if(!a)return '';
-    if(a.photo)return `<img class="av av-photo" src="${a.photo}" width="${size}" height="${size}" alt="${esc(a.name)}" style="width:${size}px;height:${size}px">`;
+    if(a.photo){
+      const f=a.focus||{w:1,h:1,x:.5,y:.5,z:1};
+      const s=size/Math.min(f.w,f.h)*f.z, W=f.w*s, H=f.h*s;
+      const left=Math.min(0,Math.max(size-W,size/2-f.x*W)), top=Math.min(0,Math.max(size-H,size/2-f.y*H));
+      return `<span class="av av-photo" role="img" aria-label="${esc(a.name)}" style="width:${size}px;height:${size}px"><img src="${a.photo}" alt="" style="width:${W}px;height:${H}px;left:${left}px;top:${top}px"></span>`;
+    }
     const [style,bg,skin]=a.av;
     let g='';
     if(style==='squad')g=`<circle cx="15" cy="20" r="6" fill="#fff7e8"/><circle cx="25" cy="20" r="6" fill="#2a1708"/><circle cx="20" cy="16" r="6.5" fill="#fff"/><path d="M6 36c1-7 7-9 14-9s13 2 14 9" fill="#fff7e8"/>`;
