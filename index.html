@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Athar · أثر</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#fff7e8">
+<link rel="icon" href="assets/brand/athar-app-icon.svg">
+<link rel="apple-touch-icon" href="assets/icons-app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Athar">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -436,6 +442,35 @@
   .ts-faces .av{border:2px solid var(--gold)}
   .ts-text{line-height:1.35}.ts-text b{display:block;font-weight:600;font-size:15px}.ts-text span{font-size:12.5px;color:var(--ink-3)}
   .stack3{display:flex}.stack3 .av{margin-inline-start:-10px;border:2px solid var(--gold)!important}.stack3 .av:first-child{margin-inline-start:0}
+
+  /* ===== explore, place pages, intro ===== */
+  .search input{flex:1;border:0;background:none;font:inherit;color:var(--ink);outline:none;min-width:0}
+  .tile{display:block;padding:0;border:0;cursor:pointer;text-align:start}
+  .tile-fill{position:absolute;inset:0}.tile.noimg{aspect-ratio:3/4}
+  .tile-fill.Coast{background:linear-gradient(160deg,#9fdcef,#119fc7 55%,#f3d6a2 56%,#e8b878)}
+  .tile-fill.Food{background:radial-gradient(circle at 70% 30%,#ffd98a,transparent 40%),linear-gradient(160deg,#ff9a3d,#b0532a)}
+  .place-sheet h3{margin-top:12px}.place-sheet h4{font-size:14px;font-weight:600;margin:16px 0 0}
+  .ps-img{width:100%;height:190px;object-fit:cover;display:block;clip-path:url(#dune);position:relative}
+  .ps-tags{display:flex;gap:6px;margin:6px 0 8px}
+  .ps-desc{font-weight:300;line-height:1.55}
+  .ps-earn{display:flex;gap:12px;align-items:center;margin-top:14px;padding:14px;border-radius:22px 28px 20px 30px;background:var(--gold-soft);color:#7a5513}
+  .ps-earn b{display:block;color:var(--ink);font-weight:600}.ps-earn span{font-size:13px}
+  .intro{position:absolute;inset:0;z-index:60;background:radial-gradient(120% 60% at 100% 0%,#ffe3a6,transparent 55%),var(--sand);display:flex;align-items:center;justify-content:center;padding:28px;animation:sheetup .5s var(--settle)}
+  .intro.out{opacity:0;transform:scale(1.04);transition:.45s var(--settle)}
+  .intro-in{width:100%;text-align:center}
+  .intro-art{position:relative;height:170px;display:grid;place-items:center;margin-bottom:10px}
+  .intro-art i{position:absolute;width:70px;height:70px;border-radius:50%;background:var(--gold);animation:orbit 4s ease-in-out infinite}
+  .intro-art i:nth-child(2){background:var(--clay);animation-delay:-1.3s}.intro-art i:nth-child(3){background:var(--palm);animation-delay:-2.6s;width:50px;height:50px}
+  @keyframes orbit{0%,100%{transform:translate(-46px,10px)}33%{transform:translate(44px,-18px)}66%{transform:translate(10px,38px)}}
+  .intro-ic{position:relative;z-index:2;width:110px;height:110px;border-radius:50%;background:var(--ink);color:var(--gold);display:grid;place-items:center;animation:squish 1s var(--settle)}
+  .intro-ic svg{width:46px;height:46px}
+  .intro-ic:has(img){background:none}
+  .intro-ar{font-size:18px;color:var(--clay);font-weight:500}
+  .intro h3{font-size:26px;font-weight:600;letter-spacing:-.02em;margin:4px 0 8px}
+  .intro-text{font-weight:300;line-height:1.55;color:var(--ink-2);max-width:30ch;margin:0 auto 18px}
+  .intro-dots{display:flex;gap:6px;justify-content:center;margin-bottom:20px}
+  .intro-dots span{width:8px;height:8px;border-radius:99px;background:var(--sand-3);transition:width .5s var(--whip)}
+  .intro-dots span.on{width:26px;background:var(--clay)}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
@@ -468,6 +503,7 @@
     <g fill="#fff6e6"><ellipse cx="44" cy="94" rx="2.6" ry="3.8" transform="rotate(-50 44 94)"/><ellipse cx="58" cy="86" rx="2.3" ry="3.4" transform="rotate(-50 58 86)" opacity=".85"/><ellipse cx="71" cy="76" rx="2" ry="3" transform="rotate(-50 71 76)" opacity=".7"/></g>
   </g></symbol>
   <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3-5-3.5-5-1.2C7 8 9 8 12 8zm0 0c1.5-3 5-3.5 5-1.2C17 8 15 8 12 8z"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
@@ -972,6 +1008,81 @@
   $$('.feed-tabs button').forEach(b=>b.onclick=()=>{$$('.feed-tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
     feedMode=b.textContent.trim()==='Following'?'following':b.textContent.trim()==='Nearby'?'nearby':'foryou';renderFeed();$('#s-home').scrollTo({top:0,behavior:'smooth'})});
   renderFeed();
+</script>
+<script>
+  // ================= EXPLORE: real filters, search, place pages =================
+  const PLACES=[
+    {id:'moreeb',name:'Tal Moreeb',cat:'Desert',img:W+'7/75/Moreeb_dunes.jpg/960px-Moreeb_dunes.jpg',match:/Moreeb/,tag:'Drop',desc:'One of the tallest dunes in the UAE and home of the Liwa International Festival. Ride only in approved zones, helmets on.'},
+    {id:'fort',name:'Liwa Fort',cat:'Heritage',img:W+'3/36/Liwa_Fort.jpg/960px-Liwa_Fort.jpg',match:/Fort/,desc:'A restored mud-brick fort in Liwa. Best at sunrise, then karak at the cafe by the gate.'},
+    {id:'farm',name:'Family date farms',cat:'Farms',img:W+'f/f3/Palm_Grove_in_Abu_Dhabi.jpg/960px-Palm_Grove_in_Abu_Dhabi.jpg',match:/farm/i,tag:'Drop',desc:'Family farms around Liwa. Pick dates in season and spend your points on fresh rutab.'},
+    {id:'oasis',name:'Liwa Oasis',cat:'Farms',img:W+'4/48/Liwa_Oasis_-_panoramio.jpg/960px-Liwa_Oasis_-_panoramio.jpg',match:/Oasis/,desc:'Green palm groves in the middle of the sand. Dawn tours with local guides.'},
+    {id:'falcon',name:'Falconry, Madinat Zayed',cat:'Heritage',img:W+'c/c3/Falcon_uae.jpg/960px-Falcon_uae.jpg',match:/Madinat Zayed/,desc:'Small family sessions with a local falconry host. Book with Athar points.'},
+    {id:'empty',name:'Empty Quarter',cat:'Desert',img:W+'2/2a/Empty_Quarter.jpg/960px-Empty_Quarter.jpg',match:/Empty Quarter/,tag:'x2',desc:'Endless dunes south of Liwa. Go with a group, tell someone your route, carry water.'},
+    {id:'sunsets',name:'Liwa sunsets',cat:'Desert',img:W+'4/43/Liwa_Sunsets.jpg/960px-Liwa_Sunsets.jpg',match:/^Liwa$/,tag:'x2',desc:'Golden hour over the dunes. Evening check-ins earn double in summer.'},
+    {id:'festival',name:'Liwa International Festival',cat:'Events',img:W+'9/92/Liwa_International_Festival.jpg/960px-Liwa_International_Festival.jpg',match:/Festival/,desc:'Winter festival at Tal Moreeb: races, camel events, markets. The Athar Grand Final happens here.'},
+    {id:'mirfa',name:'Mirfa beach',cat:'Coast',img:null,match:/Mirfa/,tag:'x2',desc:'The Al Dhafra coast. Quiet most days, double points this week, luqaimat stand by the corniche.'},
+    {id:'karak',name:'Karak corners of Liwa',cat:'Food',img:null,match:/cafe|karak/i,desc:'Small cafes and karak spots run by local families. Most take Athar points.'}
+  ];
+  let exCat='All',exQ='';
+  function renderExplore(){
+    const q=exQ.toLowerCase();
+    const list=PLACES.filter(p=>(exCat==='All'||p.cat===exCat)&&(!q||(p.name+' '+p.cat+' '+p.desc).toLowerCase().includes(q)));
+    $('.grid').innerHTML=list.map(p=>`<button class="tile ${p.img?'':'noimg'}" data-place="${p.id}">${p.img?`<img src="${p.img}" alt="" loading="lazy">`:`<div class="tile-fill ${p.cat}"></div>`}<span>${esc(p.name)}</span>${p.tag?`<em>${p.tag}</em>`:''}</button>`).join('')
+      ||`<div class="empty-note" style="grid-column:1/-1;margin:12px 6px">No places match. Try another word.</div>`;
+  }
+  $('.search').outerHTML=`<label class="search"><svg class="i"><use href="#i-search"/></svg><input id="ex-q" type="search" placeholder="Places, farms, cafes in Al Dhafra" aria-label="Search places"></label>`;
+  $('#ex-q').addEventListener('input',e=>{exQ=e.target.value;renderExplore()});
+  $$('.chip').forEach(b=>b.addEventListener('click',()=>{exCat=b.textContent.trim();renderExplore()}));
+  if(!$$('.chip').some(c=>c.textContent.trim()==='Events'))$('.chips').insertAdjacentHTML('beforeend','<button class="chip">Events</button>'),$$('.chip').at(-1).addEventListener('click',e=>{$$('.chip').forEach(x=>x.classList.remove('on'));e.target.classList.add('on');exCat='Events';renderExplore()});
+  document.addEventListener('click',e=>{const t=e.target.closest('[data-place]');if(!t)return;openPlace(t.dataset.place)});
+  function openPlace(id){
+    const p=PLACES.find(x=>x.id===id);const posts=POSTS.filter(x=>p.match.test(x.place));
+    openSheet(`<div class="place-sheet">${p.img?`<img class="ps-img" src="${p.img}" alt="${esc(p.name)}">`:`<div class="ps-img tile-fill ${p.cat}"></div>`}
+      <h3>${esc(p.name)}</h3><div class="ps-tags"><span class="badge">${p.cat}</span>${p.tag==='x2'?'<span class="badge warn">Double points now</span>':p.tag==='Drop'?'<span class="badge warn">Golden Drop nearby</span>':''}</div>
+      <p class="ps-desc">${esc(p.desc)}</p>
+      <div class="ps-earn"><svg class="i"><use href="#i-coin"/></svg><div><b>+30 points with the Athar Seal</b><span>Scan the live code at a local place here, then post your moment.</span></div></div>
+      ${posts.length?`<h4>Moments here</h4><div class="pf-grid">${posts.map(x=>`<img src="${x.img.replace('/960px-','/330px-')}" alt="${esc(x.alt)}">`).join('')}</div>`:''}
+      <div class="row2" style="margin-top:16px"><a class="btn" style="background:#fff;color:var(--ink);text-decoration:none;display:flex;align-items:center;justify-content:center" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name+', Al Dhafra, Abu Dhabi')}">Directions</a>
+      <button class="btn" style="background:var(--clay)" onclick="closeSheet();$('#postbtn').click()">I'm here: scan</button></div></div>`);
+  }
+  renderExplore();
+
+  // ================= WALLET: points activity =================
+  $('#spend-wrap').insertAdjacentHTML('afterend','<div id="activity-wrap"><p class="sample-title" style="padding-top:22px">Your activity</p><div class="list" id="activity"></div></div>');
+  function renderActivity(){
+    const l=ATHAR.ledger().slice().reverse().slice(0,30);
+    $('#activity').innerHTML=l.length?l.map(e=>{const label=e.type==='checkin'?`Checked in at ${esc(e.placeName)}${e.drop?' · Golden Drop':''}`:e.type==='redeem'?`${esc(e.reward)} at ${esc(e.placeName)}`:esc(e.note||e.type);
+      const ic=e.type==='checkin'?'i-pin':e.type==='redeem'?'i-gift':'i-helmet';
+      return `<div class="row"><div class="thumb" style="display:grid;place-items:center;background:var(--gold-soft);color:#7a5513"><svg class="i"><use href="#${ic}"/></svg></div><div class="t"><b>${label}</b><span>${new Date(e.t).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span></div><span class="score" style="color:${e.pts>=0?'var(--palm)':'var(--clay)'}">${e.pts>=0?'+':''}${e.pts}</span></div>`}).join('')
+      :`<div class="empty-note" style="margin:8px 0">No activity yet. Your check-ins, rewards and safe rides show here.</div>`;
+  }
+  const _renderPts=renderPts;renderPts=function(){_renderPts();renderActivity()};
+  $$('.seg button').forEach((b,i)=>b.addEventListener('click',()=>{$('#activity-wrap').hidden=i!==0}));
+  renderActivity();
+
+  // ================= FIRST-RUN INTRO =================
+  const STEPS=[
+    {icon:'logo',title:'Welcome to Athar',ar:'أهلاً بك في أثر',text:'The social app for Al Dhafra. Every visit leaves a trace that pays the people who live here.'},
+    {icon:'i-scan',title:'Post where you really are',ar:'انشر من المكان نفسه',text:'Tap Post and scan the Athar Seal at a local place. You earn points and your moment gets the Seal.'},
+    {icon:'i-gift',title:'Spend only in Al Dhafra',ar:'اصرف نقاطك في الظفرة',text:'Karak, fresh dates, a falconry session. Your points go to local farms, cafes and young hosts.'},
+    {icon:'i-shield',title:'Never ride alone',ar:'لا تطلع الطعوس بروحك',text:'Before the dunes, tell your group your route and return time. Helmets earn points. Speed never does.'}
+  ];
+  function showIntro(){
+    let i=0;const box=document.createElement('div');box.className='intro';$('.app').appendChild(box);
+    const draw=()=>{const s=STEPS[i];
+      box.innerHTML=`<div class="intro-in"><div class="intro-art goo">${s.icon==='logo'?'':'<i></i><i></i><i></i>'}<div class="intro-ic">${s.icon==='logo'?'<img src="assets/brand/athar-app-icon.svg" alt="" style="width:96px;height:96px">':`<svg class="i"><use href="#${s.icon}"/></svg>`}</div></div>
+        <p class="intro-ar" dir="rtl">${s.ar}</p><h3>${s.title}</h3><p class="intro-text">${s.text}</p>
+        <div class="intro-dots">${STEPS.map((_,k)=>`<span class="${k===i?'on':''}"></span>`).join('')}</div>
+        <div class="row2"><button class="btn" style="background:#fff;color:var(--ink)" id="in-skip">Skip</button><button class="btn" style="background:var(--clay)" id="in-next">${i<STEPS.length-1?'Next':'Start exploring'}</button></div></div>`;
+      $('#in-skip').onclick=done;$('#in-next').onclick=()=>{if(i<STEPS.length-1){i++;draw()}else done()}};
+    const done=()=>{localStorage.setItem('athar.onboarded','1');box.classList.add('out');setTimeout(()=>box.remove(),450)};
+    draw();
+  }
+  if(!localStorage.getItem('athar.onboarded')&&!location.hash)showIntro();
+
+  // ================= OFFLINE / INSTALL =================
+  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+  addEventListener('offline',()=>toast('You are offline. Saved posts and your Seal check-ins still work.'));
 </script>
 </body>
 </html>
