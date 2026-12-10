@@ -8,6 +8,7 @@ const ATHAR = (() => {
   const COOLDOWN_MS = 4 * 3600e3;   // one check-in per place every 4 hours
   const MAX_DISTANCE_M = 600;       // if both sides know their location, visitor must be this close
   const PTS = { checkin: 30, helmet: 40, rideOnTime: 20 };
+  const MAX_DROP_BONUS = 500;
 
   // ---------- base64url ----------
   const b64u = {
@@ -52,12 +53,16 @@ const ATHAR = (() => {
 
   // ---------- payloads ----------
   // Seal (check-in):   ATHAR1|placeId|window|lat|lon|sig       sig over everything before it
+  //   with a Golden Drop: ATHAR1|placeId|window|lat|lon|bonus|dropEndMinute|sig
+  //   The business signs its own Drop and funds the bonus; visitors cap it at MAX_DROP_BONUS.
   // Place card:        ATHARP|placeId|pub|name|lat|lon|rewards   rewards = id~name~cost;...
   // Redeem request:    ATHARR|placeId|rewardId|nonce
   // Redeem receipt:    ATHARC|placeId|rewardId|nonce|sig       sig over everything before it
   const fmt = n => (n == null || n === '' ? '' : Number(n).toFixed(4));
-  async function makeSeal(place, privateKey) {
-    const body = ['ATHAR1', place.id, windowNow(), fmt(place.lat), fmt(place.lon)].join('|');
+  async function makeSeal(place, privateKey, drop) {
+    const parts = ['ATHAR1', place.id, windowNow(), fmt(place.lat), fmt(place.lon)];
+    if (drop && drop.end > Date.now()) parts.push(Math.min(MAX_DROP_BONUS, drop.bonus | 0), Math.floor(drop.end / 60000));
+    const body = parts.join('|');
     return body + '|' + await sign(privateKey, body);
   }
   async function makeReceipt(placeId, rewardId, nonce, privateKey) {
@@ -68,6 +73,7 @@ const ATHAR = (() => {
     const p = String(text || '').trim().split('|');
     const kind = p[0];
     if (kind === 'ATHAR1' && p.length === 6) return { kind: 'seal', placeId: p[1], win: +p[2], lat: p[3], lon: p[4], sig: p[5], body: p.slice(0, 5).join('|') };
+    if (kind === 'ATHAR1' && p.length === 8) return { kind: 'seal', placeId: p[1], win: +p[2], lat: p[3], lon: p[4], bonus: +p[5], dropEnd: +p[6] * 60000, sig: p[7], body: p.slice(0, 7).join('|') };
     if (kind === 'ATHARP' && p.length >= 6) return { kind: 'card', placeId: p[1], pub: p[2], name: decodeURIComponent(p[3]), lat: p[4], lon: p[5],
       rewards: (p[6] ? decodeURIComponent(p[6]).split(';').filter(Boolean).map(x => { const [id, name, cost] = x.split('~'); return { id, name, cost: +cost }; }) : []) };
     if (kind === 'ATHARR' && p.length === 4) return { kind: 'redeem', placeId: p[1], rewardId: p[2], nonce: p[3] };
@@ -137,7 +143,11 @@ const ATHAR = (() => {
       }
     }
     const now = Date.now();
-    const drop = (reg.drops || []).find(d => d.placeId === place.id && Date.parse(d.start) <= now && now <= Date.parse(d.end));
+    let drop = (reg.drops || []).find(d => d.placeId === place.id && Date.parse(d.start) <= now && now <= Date.parse(d.end));
+    if (s.bonus > 0 && now <= s.dropEnd) {           // Drop signed by the business itself
+      const b = Math.min(MAX_DROP_BONUS, s.bonus);
+      if (!drop || b > drop.bonus) drop = { title: 'Golden Drop at ' + place.name, bonus: b, end: s.dropEnd };
+    }
     const pts = PTS.checkin + (drop ? drop.bonus : 0);
     addEntry({ type: 'checkin', place: place.id, placeName: place.name, pts, verified: place.verified, gps, drop: drop ? drop.title : null });
     return { ok: true, place, pts, drop, gps };
@@ -179,6 +189,6 @@ const ATHAR = (() => {
     return stop;
   }
 
-  return { WINDOW_MS, PTS, b64u, rid, windowNow, kvGet, kvSet, newKeyPair, sign, verify, makeSeal, makeReceipt, parse,
+  return { WINDOW_MS, PTS, MAX_DROP_BONUS, b64u, rid, windowNow, kvGet, kvSet, newKeyPair, sign, verify, makeSeal, makeReceipt, parse,
     registry, addLocalPlace, ledger, balance, addEntry, metersBetween, myLocation, checkIn, qrSvg, scanner };
 })();
