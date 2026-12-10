@@ -426,6 +426,15 @@
   .follow-big{width:100%;height:46px;background:var(--ink);color:#fff}.follow-big.on{background:var(--gold);color:var(--ink)}
   .pf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:100%;margin-top:14px}
   .pf-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:42% 58% 50% 50%/48% 44% 56% 52%}
+
+  .team-strip{display:flex;align-items:center;gap:14px;margin:0 16px 18px;padding:14px 16px;background:#fff;border-radius:30px 38px 28px 40px;box-shadow:0 10px 24px rgb(120 60 10/.1)}
+  .ts-faces{display:flex;flex:none}
+  .ts-faces button{margin-inline-start:-12px;border-radius:50%;box-shadow:0 0 0 3px #fff;transition:transform .5s var(--whip)}
+  .ts-faces button:first-child{margin-inline-start:0}
+  .ts-faces button:active{transform:scale(.88,1.08)}
+  .ts-faces .av{border:2px solid var(--gold)}
+  .ts-text{line-height:1.35}.ts-text b{display:block;font-weight:600;font-size:15px}.ts-text span{font-size:12.5px;color:var(--ink-3)}
+  .stack3{display:flex}.stack3 .av{margin-inline-start:-10px;border:2px solid var(--gold)!important}.stack3 .av:first-child{margin-inline-start:0}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
@@ -878,7 +887,7 @@
         <button data-share="${p.id}" aria-label="Share"><svg class="i"><use href="#i-send"/></svg>Share</button>
       </div>
       <div class="reel-info">
-        <div class="who"><button class="who-btn" data-profile="${p.by}">${avatar(p.by)}<b>${p.by}</b></button>
+        <div class="who"><button class="who-btn" data-profile="${p.by}">${p.id==='p13'?`<span class="stack3">${['amr.sdg','mohammad.sdg','mousa.sdg'].map(t=>avatar(t,34)).join('')}</span>`:avatar(p.by)}<b>${p.id==='p13'?'Team SDG':p.by}</b></button>
           ${a.kind==='business'?'<span class="tag">Local business</span>':a.kind==='host'?'<span class="tag">Local host</span>':a.kind==='team'?'<span class="tag earn">Athar team</span>':''}
           <button class="follow ${isFollowing(p.by)?'on':''}" data-follow="${p.by}">${isFollowing(p.by)?'Following':'Follow'}</button></div>
         <p class="caption" dir="auto">${esc(p.cap)}</p>
@@ -892,7 +901,9 @@
     if(feedMode==='following')list=POSTS.filter(p=>isFollowing(p.by));
     if(feedMode==='nearby')list=POSTS.filter(p=>/Liwa|Moreeb|Oasis/.test(p.place));
     const order=['p1','p13','p11','p2','p10','p5','p12','p3','p4','p6','p7','p8','p9'];list=[...list].sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
-    $('#feed-a').innerHTML=list.slice(0,2).map(postHTML).join('')||(feedMode==='following'?`<div class="empty-note"><b>Nobody followed yet.</b> Tap Follow on a post or a profile, and their posts show here.</div>`:'');
+    const teamStrip=feedMode==='following'?'':`<div class="team-strip"><div class="ts-faces">${['amr.sdg','mohammad.sdg','mousa.sdg'].map(t=>`<button data-profile="${t}" aria-label="${ACCOUNTS[t].name}">${avatar(t,46)}</button>`).join('')}</div>
+      <div class="ts-text"><b>Meet the Athar team</b><span>Amr, Mohammad and Mousa · Team SDG. Find us at Liwa this week.</span></div></div>`;
+    $('#feed-a').innerHTML=teamStrip+list.slice(0,2).map(postHTML).join('')||(feedMode==='following'?`<div class="empty-note"><b>Nobody followed yet.</b> Tap Follow on a post or a profile, and their posts show here.</div>`:'');
     $('#feed-b').innerHTML=list.slice(2).map(postHTML).join('');
     $$('.squad-post,.tip-post').forEach(el=>el.hidden=feedMode==='following');
     if(typeof renderDrop==='function'&&$('.drop-card'))try{renderDrop()}catch(e){}
