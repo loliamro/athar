@@ -91,6 +91,11 @@ Businesses pay a small fee per redeemed reward and per Golden Drop (paid marketi
 | [Liwa Oasis](https://commons.wikimedia.org/wiki/File:Liwa_Oasis_-_panoramio.jpg) | Xiaotong Gao | CC BY-SA 3.0 |
 | [Palm Grove in Abu Dhabi](https://commons.wikimedia.org/wiki/File:Palm_Grove_in_Abu_Dhabi.jpg) | Slywire | CC BY-SA 4.0 |
 | [Desert near Qasr Al-Sarab](https://commons.wikimedia.org/wiki/File:Desert_near_Qasr_Al-Sarab.jpg) | Steven Sun | CC BY-SA 4.0 |
+| [Liwa Oasis (1)](https://commons.wikimedia.org/wiki/File:Liwa_Oasis_-_panoramio_(1).jpg) | Xiaotong Gao | CC BY-SA 3.0 |
+| [The desert in Qasr Al Sarab](https://commons.wikimedia.org/wiki/File:The_desert_in_qasr_al_sarab.jpg) | Kunfang98927 | CC BY-SA 4.0 |
+| [Empty Quarter](https://commons.wikimedia.org/wiki/File:Empty_Quarter.jpg) | Almzo7e | CC BY-SA 4.0 |
+| [Moreeb001](https://commons.wikimedia.org/wiki/File:Moreeb001.jpg) | Nepenthes | CC BY-SA 3.0 |
+| [Qasr al Sarab](https://commons.wikimedia.org/wiki/File:Qasr_al_sarab.jpg) | Darthjipsu | CC BY-SA 4.0 |
 
 Photos are shown unmodified and linked from Wikimedia Commons. Usernames, posts and captions in the prototype are sample data.
 

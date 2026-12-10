@@ -840,6 +840,12 @@
     ,{id:'p13',by:'amr.sdg',img:W+'9/92/Liwa_International_Festival.jpg/960px-Liwa_International_Festival.jpg',alt:'Camel race at Liwa International Festival',place:'Liwa International Festival',likes:486,
      cap:'We are testing Athar at Liwa this week. If you run a stall, cafe or farm, let us set up your Athar Seal in 2 minutes. Find Team SDG at the festival.',credit:['DMPenAd, CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Liwa_International_Festival.jpg'],
      comments:[['mousa.sdg','I am at the market side, come say hi'],['mohammad.sdg','Golden Drop at 5 pm, stay tuned'],['saeed.farm','مرحبا بكم، نبي نجرب']]}
+    ,{id:'p14',by:'mohammad.sdg',img:W+'3/38/Liwa_Oasis_-_panoramio_%281%29.jpg/960px-Liwa_Oasis_-_panoramio_%281%29.jpg',alt:'Date palms in Liwa Oasis',place:'Date farm, Liwa',pts:30,likes:634,
+     cap:'Golden Drop today at a Liwa date farm, 4 to 5 pm. +200 points for everyone who checks in at the Seal. Come early, the rutab goes fast.',credit:['Xiaotong Gao, CC BY-SA 3.0','https://commons.wikimedia.org/wiki/File:Liwa_Oasis_-_panoramio_(1).jpg'],
+     comments:[['joy.ph','Omw!! Saving my points for dates'],['saeed.farm','حياكم، جهزنا الرطب'],['amr.sdg','Bring your friends, the Drop counts for everyone']]},
+    {id:'p15',by:'mousa.sdg',img:W+'8/89/The_desert_in_qasr_al_sarab.jpg/960px-The_desert_in_qasr_al_sarab.jpg',alt:'Open desert near Liwa',place:'Empty Quarter, near Liwa',safe:40,likes:521,
+     cap:'Tested the ride check-in with the squad today. Told the group our route, back on time, helmets on. Never ride alone in the dunes.',credit:['Kunfang98927, CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:The_desert_in_qasr_al_sarab.jpg'],
+     comments:[['ahmed.rides','This is the way'],['kofi.d','Need this for the Ruwais crew'],['mohammad.sdg','الله يسلمكم، كذا الطلعة الصح']]}
   ];
   // ---- illustrated avatars (no real people) ----
   function avatar(handle,size=38){
@@ -900,7 +906,7 @@
     let list=POSTS;
     if(feedMode==='following')list=POSTS.filter(p=>isFollowing(p.by));
     if(feedMode==='nearby')list=POSTS.filter(p=>/Liwa|Moreeb|Oasis/.test(p.place));
-    const order=['p1','p13','p11','p2','p10','p5','p12','p3','p4','p6','p7','p8','p9'];list=[...list].sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
+    const order=['p1','p13','p14','p11','p2','p15','p10','p5','p12','p3','p4','p6','p7','p8','p9'];list=[...list].sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
     const teamStrip=feedMode==='following'?'':`<div class="team-strip"><div class="ts-faces">${['amr.sdg','mohammad.sdg','mousa.sdg'].map(t=>`<button data-profile="${t}" aria-label="${ACCOUNTS[t].name}">${avatar(t,46)}</button>`).join('')}</div>
       <div class="ts-text"><b>Meet the Athar team</b><span>Amr, Mohammad and Mousa · Team SDG. Find us at Liwa this week.</span></div></div>`;
     $('#feed-a').innerHTML=teamStrip+list.slice(0,2).map(postHTML).join('')||(feedMode==='following'?`<div class="empty-note"><b>Nobody followed yet.</b> Tap Follow on a post or a profile, and their posts show here.</div>`:'');
