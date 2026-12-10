@@ -772,6 +772,9 @@
   // ================= SAMPLE COMMUNITY (fictional accounts, illustrated avatars) =================
   const W='https://upload.wikimedia.org/wikipedia/commons/thumb/';
   const ACCOUNTS={
+    'amr.sdg':{name:'Amr',role:'Team SDG · building Athar',kind:'team',photo:'team/amr.png',av:['beard','#ff6a3d','#d8a27a','#1d140c','#2a1708'],bio:'Building Athar so visits to Al Dhafra keep paying the people who live there.',followers:312,following:58},
+    'mousa.sdg':{name:'Mousa',role:'Team SDG · building Athar',kind:'team',av:['beard','#119fc7','#e3b48c','#5a3a22','#2a1708'],bio:'Team SDG. Testing the Athar Seal at Liwa this week.',followers:207,following:61},
+    'mohammad.sdg':{name:'Mohammad',role:'Team SDG · building Athar',kind:'team',av:['beard','#18a06a','#d8a27a','#1d140c','#2a1708'],bio:'Team SDG. Ask me about Golden Drops.',followers:244,following:73},
     'mariam.k':{name:'Mariam',role:'Visitor from Abu Dhabi',kind:'visitor',av:['shayla','#ff6a3d','#c98a5a'],bio:'Weekend dune girl. Karak first, then sunsets.',followers:1284,following:211},
     'hamad.liwa':{name:'Hamad',role:'Local guide, Liwa',kind:'host',av:['ghutra','#119fc7','#a86b45'],bio:'Born in Liwa. Dawn tours to the fort and the oasis.',followers:3410,following:180},
     'saeed.farm':{name:'Saeed',role:'Family date farm',kind:'business',av:['ghutra','#18a06a','#b97a4e'],bio:'Third generation on the farm. Visits and fresh dates for Athar points.',followers:2275,following:96},
@@ -824,11 +827,16 @@
     {id:'p12',by:'arjun.trips',img:W+'5/57/Moreeb001.jpg/960px-Moreeb001.jpg',alt:'Moreeb dune from the road',place:'Tal Moreeb, Liwa',pts:30,safe:40,likes:1184,
      cap:'Weekend drive from Dubai to Moreeb. Ride checked in, back by 7. The karak stop in Liwa is not optional.',credit:['Nepenthes, CC BY-SA 3.0','https://commons.wikimedia.org/wiki/File:Moreeb001.jpg'],
      comments:[['kofi.d','We were there Friday! East side'],['bilal.pk','Next Liwa Run is Thursday if you want dates delivered'],['rania.jo','أحلى طلعة']]}
+    ,{id:'p13',by:'amr.sdg',img:W+'9/92/Liwa_International_Festival.jpg/960px-Liwa_International_Festival.jpg',alt:'Camel race at Liwa International Festival',place:'Liwa International Festival',likes:486,
+     cap:'We are testing Athar at Liwa this week. If you run a stall, cafe or farm, let us set up your Athar Seal in 2 minutes. Find Team SDG at the festival.',credit:['DMPenAd, CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Liwa_International_Festival.jpg'],
+     comments:[['mousa.sdg','I am at the market side, come say hi'],['mohammad.sdg','Golden Drop at 5 pm, stay tuned'],['saeed.farm','مرحبا بكم، نبي نجرب']]}
   ];
   // ---- illustrated avatars (no real people) ----
   function avatar(handle,size=38){
     if(handle==='me')return `<div class="av" style="width:${size}px;height:${size}px;background:var(--clay);font-weight:700;color:#fff;font-size:${size*.34}px">Me</div>`;
-    const a=ACCOUNTS[handle];if(!a)return '';const [style,bg,skin]=a.av;
+    const a=ACCOUNTS[handle];if(!a)return '';
+    if(a.photo)return `<img class="av" src="${a.photo}" width="${size}" height="${size}" alt="${esc(a.name)}" style="object-fit:cover">`;
+    const [style,bg,skin]=a.av;
     let g='';
     if(style==='squad')g=`<circle cx="15" cy="20" r="6" fill="#fff7e8"/><circle cx="25" cy="20" r="6" fill="#2a1708"/><circle cx="20" cy="16" r="6.5" fill="#fff"/><path d="M6 36c1-7 7-9 14-9s13 2 14 9" fill="#fff7e8"/>`;
     else{
@@ -870,7 +878,7 @@
       </div>
       <div class="reel-info">
         <div class="who"><button class="who-btn" data-profile="${p.by}">${avatar(p.by)}<b>${p.by}</b></button>
-          ${a.kind==='business'?'<span class="tag">Local business</span>':a.kind==='host'?'<span class="tag">Local host</span>':''}
+          ${a.kind==='business'?'<span class="tag">Local business</span>':a.kind==='host'?'<span class="tag">Local host</span>':a.kind==='team'?'<span class="tag earn">Athar team</span>':''}
           <button class="follow ${isFollowing(p.by)?'on':''}" data-follow="${p.by}">${isFollowing(p.by)?'Following':'Follow'}</button></div>
         <p class="caption" dir="auto">${esc(p.cap)}</p>
         <div class="tagrow"><span class="tag"><svg class="i"><use href="#i-pin"/></svg>${esc(p.place)}</span>${p.pts?`<span class="tag earn">+${p.pts} pts</span>`:''}${p.safe?`<span class="tag earn">+${p.safe} safe ride</span>`:''}</div>
@@ -882,7 +890,7 @@
     let list=POSTS;
     if(feedMode==='following')list=POSTS.filter(p=>isFollowing(p.by));
     if(feedMode==='nearby')list=POSTS.filter(p=>/Liwa|Moreeb|Oasis/.test(p.place));
-    const order=['p1','p11','p2','p10','p5','p12','p3','p4','p6','p7','p8','p9'];list=[...list].sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
+    const order=['p1','p13','p11','p2','p10','p5','p12','p3','p4','p6','p7','p8','p9'];list=[...list].sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
     $('#feed-a').innerHTML=list.slice(0,2).map(postHTML).join('')||(feedMode==='following'?`<div class="empty-note"><b>Nobody followed yet.</b> Tap Follow on a post or a profile, and their posts show here.</div>`:'');
     $('#feed-b').innerHTML=list.slice(2).map(postHTML).join('');
     $$('.squad-post,.tip-post').forEach(el=>el.hidden=feedMode==='following');
@@ -929,12 +937,12 @@
   function openProfile(h){
     const a=ACCOUNTS[h],posts=POSTS.filter(p=>p.by===h);
     openSheet(`<div class="pf">${avatar(h,84)}<h3>${esc(a.name)}</h3><p class="pf-handle">@${h} · ${esc(a.role)}</p>
-      ${a.kind==='business'?'<span class="badge">Local business on Athar</span>':a.kind==='host'?'<span class="badge">Local host</span>':''}
+      ${a.kind==='business'?'<span class="badge">Local business on Athar</span>':a.kind==='host'?'<span class="badge">Local host</span>':a.kind==='team'?'<span class="badge">Athar team</span>':''}
       <p class="pf-bio" dir="auto">${esc(a.bio)}</p>
       <div class="pf-stats"><div><b>${posts.length}</b>posts</div><div><b id="pf-followers">${fmtN(a.followers+(isFollowing(h)?1:0))}</b>followers</div><div><b>${a.following}</b>following</div></div>
       <button class="btn follow-big ${isFollowing(h)?'on':''}" data-follow="${h}">${isFollowing(h)?'Following':'Follow'}</button>
       <div class="pf-grid">${posts.map(p=>`<img src="${p.img.replace('/960px-','/330px-')}" alt="${esc(p.alt)}">`).join('')}</div>
-      <p class="fine" style="margin:12px 0 0">Sample account for the prototype. Avatar is an illustration.</p></div>`);
+      <p class="fine" style="margin:12px 0 0">${a.kind==='team'?'Real team member.':'Sample account for the prototype. Avatar is an illustration.'}</p></div>`);
   }
   // ---- feed tabs: For you / Following / Nearby ----
   $$('.feed-tabs button').forEach(b=>b.onclick=()=>{$$('.feed-tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
