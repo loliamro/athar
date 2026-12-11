@@ -248,6 +248,30 @@
   .hint{background:rgb(42 23 8/.55);color:var(--sand-0);backdrop-filter:blur(6px)}
   .whereami span{background:rgb(255 248 236/.5)}.whereami span.on{background:var(--sand-0)}
   .trail .fp{fill:#5a3416}
+
+  /* ===== language, right to left, intro ===== */
+  .langbtn{height:40px;padding:0 14px;border-radius:99px;background:rgb(255 248 236/.92);font-weight:700;font-size:13.5px;box-shadow:0 6px 16px rgb(40 20 5/.25);margin-inline-start:auto;margin-inline-end:8px}
+  .hud{gap:8px}
+  .world,.whereami{direction:ltr}                       /* the landscape is geographic: west to east in both languages */
+  [dir=rtl] .sheet .in{text-align:right}
+  [dir=rtl] .hero .t{text-align:right}
+  [dir=rtl] .pc{direction:rtl}
+  .intro{position:absolute;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:28px;background:linear-gradient(180deg,rgb(42 23 8/.25),rgb(42 23 8/.6)),url("https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Rub_al_Khali_002.JPG/1280px-Rub_al_Khali_002.JPG") 40% 100%/cover;animation:rise .6s var(--settle)}
+  .intro.out{opacity:0;transform:scale(1.05);transition:.45s var(--settle)}
+  .intro-in{width:100%;text-align:center;background:rgb(255 248 236/.94);padding:26px 20px 18px;clip-path:path("M0,26 C60,4 120,0 190,16 S320,24 400,6 L400,800 L0,800 Z");border-radius:0 0 34px 34px}
+  .intro-art{position:relative;height:150px;display:grid;place-items:center}
+  .intro-goo{position:absolute;inset:0;filter:url(#goo)}
+  .intro-goo i{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px;border-radius:50%;background:var(--gold);animation:orbit 4s ease-in-out infinite}
+  .intro-goo i:nth-child(2){background:var(--clay);animation-delay:-1.3s}.intro-goo i:nth-child(3){background:var(--oasis);animation-delay:-2.6s;width:46px;height:46px;margin:-23px}
+  @keyframes orbit{0%,100%{transform:translate(-44px,8px)}33%{transform:translate(42px,-16px)}66%{transform:translate(8px,34px)}}
+  .intro-ic{position:relative;z-index:2;width:104px;height:104px;border-radius:50%;background:var(--ink);color:var(--gold);display:grid;place-items:center;animation:squish .9s var(--settle)}
+  .intro-ic svg{width:46px;height:46px}.intro-ic:has(img){background:none}
+  .intro-sub{color:var(--clay);font-weight:500;font-size:16px}
+  .intro h3{font-size:25px;font-weight:600;letter-spacing:-.02em;margin:2px 0 8px}
+  .intro-text{color:var(--ink-2);font-weight:300;line-height:1.55;max-width:30ch;margin:0 auto 16px}
+  .intro-dots{display:flex;gap:6px;justify-content:center;margin-bottom:16px}
+  .intro-dots span{width:8px;height:8px;border-radius:99px;background:var(--sand-3);transition:width .5s var(--whip)}.intro-dots span.on{width:26px;background:var(--clay)}
+  .intro-lang{margin-top:12px;font-weight:600;color:var(--ink-2);text-decoration:underline;text-underline-offset:4px}
   @keyframes squish{0%{transform:scale(1)}18%{transform:scale(1.3,.74)}38%{transform:scale(.84,1.2)}58%{transform:scale(1.08,.94)}100%{transform:scale(1)}}
   @keyframes breathe{50%{transform:scale(1.06,.95)}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -681,6 +705,120 @@ $('#grains').onclick=openPouch;
   REG=await ATHAR.registry();setInterval(drawSky,60000);if(getRide())openRide();
   const deep={'#cup':openCup,'#oasis':()=>openOasis('palm'),'#collection':()=>openOasis('collection'),'#family':()=>openOasis('family'),'#place':()=>openPlace('fort'),'#shots':()=>openPlace('moreeb','shots'),'#jar':()=>openPlace('farm','jar'),'#bloom':()=>bloom(true)}[location.hash];if(deep)deep();
   if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})})();
+</script>
+<script>
+// ===== ARABIC / ENGLISH (Arabic drafted by the team, needs a native check). Posts people write stay in their own language. =====
+const AR={
+ 'Swipe across the dunes. Tap a place.':'اسحب على الطعوس واضغط على أي مكان.','Liwa Fort':'حصن ليوا','Tal Moreeb':'تل مريب','Date farms':'مزارع الرطب','Madinat Zayed':'مدينة زايد','Mirfa coast':'ساحل المرفأ',
+ 'Trace':'أثر','Shot':'لقطة','Oasis':'الواحة','Ride':'الطلعة','Pouch':'الصرّة','Open actions':'افتح الخيارات','Your pouch':'صرّتك','Season and Place Cup':'الموسم وكأس الأماكن',
+ 'Winter':'الشتاء','Spring':'الربيع','Summer':'الصيف','Autumn':'الخريف','Traces':'الآثار','Shot of the week':'لقطة الأسبوع','Sand jar':'جرّة الرمل','Keepers':'الحرّاس',
+ 'Traces are instant moments left here. The wind takes them after 24 hours.':'الآثار لحظات سريعة تنترك هنا، والريح تاخذها بعد 24 ساعة.',
+ 'No traces here right now. The wind is calm: be the first.':'ما في آثار هنا الحين. الريح هادية: كن أول واحد.','Leave a trace here':'اترك أثرك هنا',
+ 'Traces can only be left by scanning the Athar Seal at the place, so every trace is real.':'ما تقدر تترك أثر إلا إذا مسحت ختم أثر في المكان، فكل أثر حقيقي.',
+ 'No entries yet this week. Yours could be first.':'ما في مشاركات هالأسبوع. يمكن تكون الأولى لك.','Enter my shot':'شارك بلقطتي','Replace my entry':'استبدل مشاركتي',
+ 'You left a trace here, so your vote counts.':'تركت أثر هنا، فصوتك محسوب.','Only people who left a trace here can vote and enter. That keeps it fair and local.':'بس اللي تركوا أثر هنا يقدرون يصوتون ويشاركون. كذا تبقى عادلة ومحلية.',
+ 'Every trace adds a layer of that season\'s sand. A place alive all year has a striped jar.':'كل أثر يضيف طبقة من رمل ذاك الموسم. المكان الحي طول السنة جرّته مخططة.',
+ 'Cup score':'نقاط الكأس','Your Four Seasons Seal here':'ختم الفصول الأربعة هنا',
+ 'Keepers are local people who look after this place. When it climbs the Place Cup, they share the season prize.':'الحرّاس ناس من أهل المنطقة يهتمون بهذا المكان. لما يتقدم في كأس الأماكن، يتقاسمون جائزة الموسم.',
+ 'What\'s on, all year':'شو في طول السنة','Summer offers avoid the midday heat (11 am to 4 pm), following UAE health advice.':'عروض الصيف تتجنب حر الظهر (من 11 الصبح لين 4 العصر)، حسب النصائح الصحية في الإمارات.',
+ 'Place Cup':'كأس الأماكن','Places compete all year. Off-season visits count more, so locals create something for every season.':'الأماكن تتنافس طول السنة. زيارات خارج الموسم تُحسب أكثر، فأهل المنطقة يسوون شي لكل موسم.',
+ 'Leave a trace':'اترك أثر','Scan the Athar Seal on the place\'s screen. Traces can only be left where you really are.':'امسح ختم أثر على شاشة المكان. الأثر ينترك بس من المكان اللي أنت فيه فعلاً.',
+ 'Cancel':'إلغاء','Close':'إغلاق','Done':'تم','Skip':'تخطي','Back':'رجوع','Enter':'شارك','Add':'أضف','Invite':'ادعُ','Next':'التالي',
+ 'Reading the Seal…':'جاري قراءة الختم…','Verified place':'مكان موثّق','Unverified place':'مكان غير موثّق','Add a photo to your trace':'أضف صورة لأثرك',
+ 'A few words, Arabic or English':'كلمتين، عربي أو English','What\'s it like here right now?':'كيف المكان الحين؟','Leave the trace':'اترك الأثر',
+ 'This is not an Athar code.':'هذا مو رمز من أثر.','Every place runs its own photo competition, with a prize from its keeper.':'كل مكان عنده مسابقة صور خاصة، وجائزتها من حارس المكان.',
+ 'Enter your shot':'شارك بلقطتك','Your photo':'صورتك','Choose a photo first':'اختر صورة أول','Leave a trace at this place first, then enter':'اترك أثر في هذا المكان أول، وبعدين شارك','Leave a trace here first to vote':'اترك أثر هنا أول عشان تصوّت',
+ 'Your oasis':'واحتك','A real palm in Liwa, the things you\'ve discovered, and your family\'s oasis.':'نخلة حقيقية في ليوا، والأشياء اللي اكتشفتها، وواحة عائلتك.',
+ 'My palm':'نخلتي','Collection':'المجموعة','Family oasis':'واحة العائلة','Adopt':'تبنَّ',
+ 'Adopt a real date palm on a family farm in Liwa. The farmer sends you photos and updates through the year, and you come back to harvest.':'تبنَّ نخلة حقيقية في مزرعة عائلية في ليوا. المزارع يرسل لك صور وأخبار طول السنة، وترجع وقت الحصاد.',
+ 'In this prototype adoption is a reservation, not a payment. With a partner farm, adoption becomes a yearly fee that goes straight to the farmer.':'في هذا النموذج التبني حجز مو دفع. مع مزرعة شريكة، يصير التبني رسوم سنوية تروح للمزارع مباشرة.',
+ 'From the farmer':'من المزارع','Visit the farm':'زور المزرعة','Ask for an update':'اطلب أخبار جديدة',
+ 'Rest':'راحة','Pollination':'تلقيح','Green':'خضراء','Yellow':'صفراء','Rutab':'رطب','Tamr':'تمر','Green (kimri)':'خضراء (كمري)','Yellow (khalal)':'صفراء (خلال)',
+ 'The palm rests through the cool months. The farmer cleans the crown.':'النخلة ترتاح في الشهور الباردة، والمزارع ينظف رأسها.',
+ 'Hand pollination: the farmer climbs and ties male strands into the flowers.':'التلقيح باليد: المزارع يطلع ويربط شماريخ الفحل في الطلع.',
+ 'Small green dates form and grow fast.':'تتكون حبات خضراء صغيرة وتكبر بسرعة.','Dates turn yellow or red and crunchy. Bunches are tied and covered.':'التمر يصير أصفر أو أحمر ومقرمش. العذوق تنربط وتتغطى.',
+ 'Soft, sweet rutab season. Harvest by hand at dawn. Liwa Date Festival time.':'موسم الرطب الطري الحلو. الحصاد باليد وقت الفجر. وقت مهرجان ليوا للرطب.',
+ 'Dates dry on the palm into tamr, ready to store and share.':'الرطب ينشف على النخلة ويصير تمر، جاهز للتخزين والتوزيع.',
+ 'Cleaned the crown and checked the trunk. Your palm is healthy and resting.':'نظفت رأس النخلة وشيكت الجذع. نخلتك بخير وترتاح.','Watered at dawn. The new fronds came in strong this month.':'سقيتها الفجر. السعف الجديد طلع قوي هالشهر.',
+ 'Welcome to the farm! Come visit any time, the gate is open after Asr.':'حياك في المزرعة! تعال أي وقت، الباب مفتوح بعد العصر.',
+ 'Discover the plants, animals and objects of Al Dhafra by visiting, sharing and riding safely. Each one grows into your oasis.':'اكتشف نباتات وحيوانات وأشياء الظفرة بالزيارة والمشاركة والطلعات الآمنة. كل واحد منها ينضاف لواحتك.',
+ 'Ghaf tree':'شجرة الغاف','Arabian oryx':'المها العربي','Falcon':'الصقر','Dallah':'الدلّة','Sadu weave':'نسيج السدو','Camel':'الناقة','Sand gazelle':'غزال الرمل','Dhow':'السفينة الشراعية',
+ 'Leave your first trace':'اترك أول أثر','Trace at Tal Moreeb':'أثر في تل مريب','Trace at Madinat Zayed':'أثر في مدينة زايد','Leave 3 traces':'اترك 3 آثار','Enter a Shot of the week':'شارك في لقطة الأسبوع',
+ 'Come back on time from a ride':'ارجع من الطلعة في الوقت','Leave a trace in summer':'اترك أثر في الصيف','Trace at Mirfa coast':'أثر في ساحل المرفأ',
+ 'Everyone in the family adds what they discover. Plant the palm together, then fill the oasis visit by visit, all year.':'كل واحد في العائلة يضيف اللي يكتشفه. ازرعوا النخلة مع بعض، وعبّوا الواحة زيارة بعد زيارة طول السنة.',
+ 'Add a family member':'أضف فرد من العائلة','Name':'الاسم','Adopt a palm to plant it here':'تبنَّ نخلة عشان تزرعها هنا','Invite copied':'تم نسخ الدعوة',
+ 'Sharing the oasis across phones needs the shared Athar server, which is the next build step. For now, family members are kept on this phone.':'مشاركة الواحة بين الجوالات تحتاج خادم أثر المشترك، وهو الخطوة الجاية. للحين أفراد العائلة محفوظين في هذا الجوال.',
+ 'No rewards yet. Leave a trace at an Athar place and its rewards appear here.':'ما في مكافآت للحين. اترك أثر في مكان على أثر وتطلع مكافآته هنا.','Your trail':'دربك',
+ 'Your trail is empty. Walk to a place and leave your first trace.':'دربك فاضي. امشِ لمكان واترك أول أثر.','Scan their receipt':'امسح الإيصال','Enjoy':'بالعافية','Not enough grains.':'الحبات ما تكفي.',
+ 'The receipt signature is not valid.':'توقيع الإيصال غير صحيح.','This receipt does not match a reward you asked for.':'هذا الإيصال ما يطابق مكافأة طلبتها.',
+ 'Ride check-in':'تسجيل الطلعة','Before the dunes, tell your group where you\'re going and when you\'ll be back.':'قبل الطعوس، بلّغ ربعك وين رايح ومتى راجع.',
+ 'Who is riding':'مين طالع','Route':'المسار','Back by':'الرجعة الساعة','e.g. 3 friends':'مثلاً: 3 ربع','e.g. Tal Moreeb, approved zone':'مثلاً: تل مريب، المنطقة المعتمدة',
+ 'Tap if everyone wears a helmet':'اضغط إذا الكل لابس خوذة','Helmets on: +40 grains':'الخوذ ملبوسة: +40 حبة','Start, tell my group':'ابدأ وبلّغ ربعي',
+ 'Athar doesn\'t replace emergency services. Safe riding earns grains; speed never does.':'أثر ما يغني عن خدمات الطوارئ. الطلعة الآمنة تعطيك حبات، والسرعة أبداً.',
+ 'Ride in progress':'الطلعة شغّالة','You are past your return time':'تأخرت عن وقت الرجعة',"I'm back safe":'رجعت بالسلامة','Message my group with my location':'أرسل موقعي لربعي',
+ 'Welcome back. Tell your group you are safe.':'حمد لله على السلامة. بلّغ ربعك إنك بخير.','Photo: Nepenthes, CC BY-SA 3.0':'الصورة: Nepenthes، CC BY-SA 3.0',
+ 'Sunrise fort walk, 7 am':'مشي في الحصن وقت الشروق، 7 الصبح','Heritage stories for school groups':'حكايات التراث لطلاب المدارس','Night lantern tour, 8 pm, cool inside the walls':'جولة الفوانيس الليلية، 8 المسا، الجو بارد داخل الأسوار','Camel season talks at the gate':'سوالف موسم الإبل عند البوابة',
+ 'Festival hill climbs, safe zone only':'تحدي التل في المهرجان، من المنطقة الآمنة بس','Sunset dune walk':'مشي في الطعوس وقت الغروب','Star nights after 9 pm, never at midday':'ليالي النجوم بعد 9 المسا، أبداً وقت الظهر','Quiet dune picnics':'كشتات هادية في الطعوس',
+ 'Farm breakfast under the palms':'ريوق في المزرعة تحت النخل','Pollination season, visit your adopted palm':'موسم التلقيح، زور نخلتك','Rutab picking at dawn, Liwa Date Festival':'خراف الرطب الفجر، مهرجان ليوا للرطب','Camel milk and farm stays':'حليب النوق والمبيت في المزرعة',
+ 'Falconry sessions for families':'جلسات صقارة للعائلات','Majlis evenings':'أمسيات المجلس','Indoor falconry talks, air-conditioned':'سوالف الصقارة داخل مكان مكيّف','Al Dhafra Festival camel days':'أيام الإبل في مهرجان الظفرة',
+ 'Maritime festival days':'أيام المهرجان البحري','Watersports and calm sea':'رياضات مائية وبحر هادي','Evening beach, luqaimat by the corniche':'البحر وقت المغرب، ولقيمات عند الكورنيش','Fishing boats at sunrise':'قوارب الصيد وقت الشروق',
+ 'Golden hour at the fort':'الساعة الذهبية في الحصن','The dune at blue hour':'الطعس في الساعة الزرقاء','Hands that grow dates':'أيادي تزرع الرطب','Eye of the falcon':'عين الصقر','Where the desert meets the sea':'وين الصحراء تلاقي البحر',
+ 'Free karak for a week from the gate cafe':'كرك ببلاش أسبوع من قهوة البوابة','Liwa Run delivery of 1 kg dates':'توصيل كيلو رطب مع مشوار ليوا','A day with the farm family':'يوم مع عائلة المزرعة','Private falconry session':'جلسة صقارة خاصة','Boat trip with a local fisherman':'رحلة بحرية مع صياد من المنطقة',
+ 'Keeper of Liwa Fort, local guide':'حارس حصن ليوا، مرشد محلي','Keeper of the date farms, farmer':'حارس مزارع الرطب، مزارع','Keeper of Madinat Zayed, falconry host':'حارس مدينة زايد، مضيف صقارة','Keeper of Mirfa coast':'حارس ساحل المرفأ',
+ 'Keeper of Tal Moreeb, Liwa Run driver':'حارس تل مريب، سائق مشوار ليوا','Teacher in Madinat Zayed, school trips':'معلمة في مدينة زايد، رحلات مدرسية','Athar team':'فريق أثر','Me':'أنا','You':'أنت','· now':'· الحين',
+ 'Khalas palm #17':'نخلة خلاص رقم 17','Fard palm #4':'نخلة فرض رقم 4','Barhi palm #9':'نخلة برحي رقم 9'
+};
+const RULES=[
+ [/^(Winter|Spring|Summer|Autumn) · Place Cup$/,(m,s)=>AR[s]+' · كأس الأماكن'],
+ [/^Visits ×(\d) now · summer ×3$/,(m,n)=>`×${n} الحين · الصيف ×3`],
+ [/^#(\d) Cup$/,(m,n)=>`#${n} بالكأس`],[/^(\d+) traces?$/,(m,n)=>`${n} أثر`],
+ [/^(Winter|Spring|Summer|Autumn) now: (.+)$/,(m,s,o)=>`${AR[s]} الحين: ${AR[o]||o}`],
+ [/^Ends (\w+) · Prize from the keeper: (.+)$/,(m,d,p)=>`تنتهي ${{Thursday:'الخميس',Friday:'الجمعة',Saturday:'السبت',Sunday:'الأحد'}[d]||d} · الجائزة من الحارس: ${AR[p]||p}`],
+ [/^(\d+) h left$/,(m,n)=>`باقي ${n} ساعة`],[/^(\d+) of 8 discovered\.$/,(m,n)=>`اكتشفت ${n} من 8.`],
+ [/^(\d+) grains · spend them only in Al Dhafra$/,(m,n)=>`${n} حبة · اصرفها بس في الظفرة`],
+ [/^Keepers: (.+)$/,(m,k)=>'الحرّاس: '+k],[/^Trace at (.+)$/,(m,p)=>'أثر في '+(AR[p]||p)],
+ [/^(.+) · ends (\w+)$/,(m,p,d)=>`${AR[p]||p} · تنتهي ${{Thursday:'الخميس',Friday:'الجمعة',Saturday:'السبت',Sunday:'الأحد'}[d]||d}`],
+ [/^(\d+) in$/,(m,n)=>`${n} مشاركة`],[/^(\d+) live view of your palm$/,(m)=>m],
+ [/^(Rest|Pollination|Green \(kimri\)|Yellow \(khalal\)|Rutab|Tamr) · live view of your palm$/,(m,s)=>`${AR[s]} · بث حي لنخلتك`],
+ [/^Leave a trace here in all four seasons to become a Dhafrawi of (.+)\. (\d) of 4 so far\. Jar numbers are sample data\.$/,(m,p,n)=>`اترك أثر هنا في الفصول الأربعة عشان تصير ظفراوي في ${AR[p]||p}. ${n} من 4 للحين. أرقام الجرّة تجريبية.`],
+ [/^Score = .+$/,()=>'النقاط = الآثار في كل موسم × معامل ذاك الموسم. المكان الفائز بالموسم يتتوّج في النهائي الكبير في ليوا، وحرّاسه يتقاسمون جائزة الراعي. أرقام تجريبية.'],
+ [/^×(\d) for the Place Cup$/,(m,n)=>`×${n} لكأس الأماكن`],[/^Golden Drop \+(\d+)$/,(m,n)=>`الهبّة الذهبية +${n}`]
+];
+const EN_OF=new Map(Object.entries(AR).map(([e,a])=>[a,e]));
+let LANG=localStorage.getItem('athar.lang')||'en';
+const ORIG=new WeakMap();
+function trText(t){if(AR[t])return AR[t];for(const [re,fn] of RULES){const m=t.match(re);if(m)return fn(...m)}return null}
+function trNode(n){const raw=n.nodeValue,t=raw.trim();if(!t)return;
+  if(LANG==='ar'){const o=trText(t);if(o&&o!==t){ORIG.set(n,raw);n.nodeValue=raw.replace(t,o)}}
+  else if(ORIG.has(n)){n.nodeValue=ORIG.get(n);ORIG.delete(n)}else{const e=EN_OF.get(t);if(e)n.nodeValue=raw.replace(t,e)}}
+function trAttr(el){['placeholder','aria-label'].forEach(a=>{const v=el.getAttribute(a);if(!v)return;const k='data-en-'+a;
+  if(LANG==='ar'){const o=trText(v);if(o){el.setAttribute(k,v);el.setAttribute(a,o)}}else if(el.hasAttribute(k)){el.setAttribute(a,el.getAttribute(k));el.removeAttribute(k)}})}
+function translate(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest('.pc p,script,style,svg,.who b,.side')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  let n;while(n=w.nextNode())trNode(n);if(root.querySelectorAll)root.querySelectorAll('[placeholder],[aria-label]').forEach(trAttr)}
+function setLang(l,persist=true){LANG=l;if(persist)localStorage.setItem('athar.lang',l);document.documentElement.lang=l;$('#app').dir=l==='ar'?'rtl':'ltr';$('#langbtn').textContent=l==='ar'?'EN':'عربي';translate($('#app'))}
+$('#grains').insertAdjacentHTML('beforebegin','<button class="langbtn" id="langbtn" aria-label="Language">عربي</button>');
+$('#langbtn').onclick=()=>setLang(LANG==='ar'?'en':'ar');
+new MutationObserver(ms=>{if(LANG!=='ar')return;ms.forEach(m=>{m.addedNodes.forEach(n=>n.nodeType===1?translate(n):n.nodeType===3&&trNode(n));if(m.type==='characterData')trNode(m.target)})})
+  .observe($('#app'),{childList:true,subtree:true,characterData:true});
+const qLang=new URLSearchParams(location.search).get('lang');if(qLang==='ar'||qLang==='en')LANG=qLang;
+if(LANG==='ar')setLang('ar',!qLang);
+
+// ===== FIRST-RUN INTRO for the Dune =====
+const INTRO=[
+ {art:'logo',ar:'أهلاً بك في أثر',en:'Welcome to Athar',t:'Walk across the dunes of Al Dhafra. Every visit leaves a trace that pays the people who live here.',ta:'امشِ على طعوس الظفرة. كل زيارة تترك أثر يفيد أهل المكان.'},
+ {art:'i-trace',ar:'اترك أثرك',en:'Leave a trace',t:'At a local place, scan its Athar Seal and leave an instant moment. The wind takes it after 24 hours.',ta:'في أي مكان محلي، امسح ختم أثر واترك لحظة سريعة. الريح تاخذها بعد 24 ساعة.'},
+ {art:'i-shot',ar:'كأس الأماكن',en:'Help places win the Cup',t:'Places compete all year. Summer visits count three times, so come back every season.',ta:'الأماكن تتنافس طول السنة. زيارات الصيف تنحسب ثلاث مرات، فارجع كل موسم.'},
+ {art:'i-palm',ar:'واحتك في ليوا',en:'Grow your oasis',t:'Adopt a real palm in Liwa, unlock the plants and animals of Al Dhafra, and build an oasis with your family.',ta:'تبنَّ نخلة حقيقية في ليوا، واكتشف نباتات وحيوانات الظفرة، وابنِ واحة مع عائلتك.'}];
+function showIntro(){let i=0;const box=document.createElement('div');box.className='intro';$('#app').appendChild(box);
+  const draw=()=>{const s=INTRO[i],ar=LANG==='ar';
+    box.innerHTML=`<div class="intro-in"><div class="intro-art"><div class="intro-goo"><i></i><i></i><i></i></div><div class="intro-ic">${s.art==='logo'?'<img src="assets/brand/athar-app-icon.svg" alt="" style="width:100px;height:100px;border-radius:24px">':`<svg class="i"><use href="#${s.art}"/></svg>`}</div></div>
+      <p class="intro-sub" dir="rtl">${ar?s.en:s.ar}</p><h3>${ar?s.ar:s.en}</h3><p class="intro-text">${ar?s.ta:s.t}</p>
+      <div class="intro-dots">${INTRO.map((_,k)=>`<span class="${k===i?'on':''}"></span>`).join('')}</div>
+      <div class="row2"><button class="btn soft" id="in-skip">${ar?'تخطي':'Skip'}</button><button class="btn clay" id="in-next">${i<INTRO.length-1?(ar?'التالي':'Next'):(ar?'يلا نمشي':'Start walking')}</button></div>
+      <button class="intro-lang" id="in-lang">${ar?'English':'عربي'}</button></div>`;
+    $('#in-skip').onclick=done;$('#in-next').onclick=()=>{i<INTRO.length-1?(i++,draw()):done()};$('#in-lang').onclick=()=>{setLang(LANG==='ar'?'en':'ar');draw()}};
+  const done=()=>{localStorage.setItem('athar.onboarded','1');box.classList.add('out');setTimeout(()=>box.remove(),450)};draw()}
+if(!localStorage.getItem('athar.onboarded')&&!location.hash)showIntro();
 </script>
 </body>
 </html>
