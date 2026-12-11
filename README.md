@@ -11,6 +11,19 @@ Status: Check-in 2 (10 December 2026): plan and first prototype. Working core du
 
 ---
 
+## The Dune (new design, 11 December 2026)
+
+No tab bar and no post-by-post feed. Athar is a walk across a living dune landscape of Al Dhafra:
+- **Places on the dunes:** Liwa Fort, Tal Moreeb, the date farms, Madinat Zayed and the Mirfa coast, each with its sand jar and Place Cup rank. The sky follows the real time of day.
+- **One gooey sand button** opens Trace, Shot, Oasis, Ride and Pouch.
+- **Traces:** instant moments left at a place by scanning its Athar Seal. The wind takes them after 24 hours.
+- **Shot of the week:** a photo competition at every place, judged by people who really visited, with a prize from the local keeper.
+- **Place Cup:** places compete all year; visits count ×1 in winter, ×2 in spring and autumn, ×3 in summer, so keepers create something for every season.
+- **Sand jar and Four Seasons Seal:** each place fills a jar with a layer per season; visitors who leave a trace in all four seasons become a Dhafrawi of that place.
+- **Oasis:** adopt a real date palm on a Liwa farm and follow it through the real date calendar with farmer updates; unlock plants, animals and objects (ghaf, oryx, falcon, dallah, Sadu, camel, gazelle, dhow) by playing; build a family oasis.
+
+The previous design stays available at [classic.html](classic.html).
+
 ## Working core (Milestone 3)
 
 | App | Link |

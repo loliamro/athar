@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Athar classic · أثر</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#fff7e8">
+<link rel="icon" href="assets/brand/athar-app-icon.svg">
+<link rel="apple-touch-icon" href="assets/icons-app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Athar">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand:#f6f0e6; --sand-2:#ece2d2; --sand-3:#dccdb5;
+    --ink:#1e1913; --ink-2:#5a4e41; --ink-3:#8a7b69;
+    --clay:#b0532a; --clay-soft:#f3dfd3;
+    --palm:#2e5a3e; --palm-soft:#e1eadc;
+    --gulf:#1d5b73; --gulf-soft:#dbe8ec;
+    --gold:#c99230; --gold-soft:#f6ead0;
+    --line:#e4d8c5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  ::selection{background:var(--gold-soft)}
+  html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body{font-family:"Readex Pro",system-ui,sans-serif;color:var(--ink);background:#e6dccb;
+    min-height:100vh;display:flex;align-items:center;justify-content:center;gap:64px;padding:40px 24px;flex-wrap:wrap}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--gulf);outline-offset:2px;border-radius:10px}
+  a{color:inherit}
+  svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+  /* ---------- side panel (desktop) ---------- */
+  .about{max-width:330px}
+  .about .brand{display:flex;align-items:center;gap:14px}
+  .about .brand svg{width:56px;height:56px}
+  .about h1{font-size:34px;font-weight:600;letter-spacing:-.02em;line-height:1}
+  .about h1 span{display:block;font-size:20px;font-weight:500;color:var(--clay);margin-top:6px}
+  .about p{margin-top:18px;color:var(--ink-2);line-height:1.65;font-weight:300}
+  .about small{display:block;margin-top:20px;color:var(--ink-3);font-size:12px;line-height:1.55}
+
+  /* ---------- device ---------- */
+  .device{width:392px;height:830px;border-radius:54px;padding:10px;background:#16120d;box-shadow:0 2px 4px rgb(30 25 19/.2),0 40px 90px rgb(30 25 19/.3)}
+  .app{position:relative;width:100%;height:100%;border-radius:45px;overflow:hidden;background:var(--sand)}
+  @media (max-width:520px){
+    body{padding:0;gap:0;background:var(--sand)} .about{display:none}
+    .device{width:100vw;height:100dvh;border-radius:0;padding:0;box-shadow:none} .app{border-radius:0}
+  }
+  .screen{position:absolute;inset:0 0 82px;overflow-y:auto;display:none;scrollbar-width:none}
+  .screen::-webkit-scrollbar{display:none}
+  .screen.on{display:block}
+
+  /* ---------- FOR YOU: full-bleed vertical feed ---------- */
+  #s-home{background:#000;inset:0 0 82px;scroll-snap-type:y mandatory}
+  .reel{position:relative;height:100%;scroll-snap-align:start;overflow:hidden;color:#fff}
+  .reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .reel::after{content:"";position:absolute;inset:0;background:
+    linear-gradient(180deg,rgb(0 0 0/.42) 0%,rgb(0 0 0/0) 22%,rgb(0 0 0/0) 52%,rgb(0 0 0/.66) 100%)}
+  .feed-top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:34px 26px 0;color:#fff;pointer-events:none}
+  .feed-top>*{pointer-events:auto}
+  .feed-tabs{display:flex;gap:18px;font-size:15px;font-weight:500}
+  .feed-tabs button{opacity:.62;padding-bottom:4px;border-bottom:2px solid transparent}
+  .feed-tabs button.on{opacity:1;border-color:#fff}
+  .pill{display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:99px;background:rgb(255 255 255/.18);
+    backdrop-filter:blur(10px);font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;color:#fff}
+  .pill svg{width:16px;height:16px}
+  .reel-info{position:absolute;left:18px;right:84px;bottom:22px;z-index:2}
+  .who{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:15px;color:#fff;flex:none;border:2px solid #fff}
+  .who b{font-weight:600;font-size:15px}
+  .follow{height:28px;padding:0 12px;border-radius:9px;border:1px solid rgb(255 255 255/.7);font-size:13px;font-weight:500}
+  .caption{font-size:14.5px;line-height:1.6;font-weight:300}
+  .caption[dir=rtl]{font-size:15.5px;font-weight:400;text-align:right}
+  .tagrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .tag{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:9px;background:rgb(0 0 0/.35);
+    backdrop-filter:blur(8px);font-size:12.5px;font-weight:500}
+  .tag svg{width:14px;height:14px}
+  .tag.earn{background:var(--gold);color:var(--ink)}
+  .credit{position:absolute;right:18px;bottom:6px;z-index:2;font-size:10px;opacity:.7;text-decoration:none}
+  .rail{position:absolute;right:10px;bottom:70px;z-index:2;display:flex;flex-direction:column;gap:18px;align-items:center}
+  .rail button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:500;width:56px}
+  .rail svg{width:30px;height:30px;stroke-width:1.5;filter:drop-shadow(0 1px 2px rgb(0 0 0/.35))}
+  .rail .liked svg{fill:#e2553f;stroke:#e2553f}
+  .drop-card{position:absolute;left:18px;right:18px;top:84px;z-index:2;display:flex;align-items:center;gap:12px;
+    padding:12px 14px;border-radius:16px;background:rgb(30 25 19/.72);backdrop-filter:blur(12px)}
+  .drop-card .ic{width:38px;height:38px;border-radius:12px;background:var(--gold);color:var(--ink);display:grid;place-items:center;flex:none}
+  .drop-card .t{flex:1;line-height:1.3}
+  .drop-card .t b{font-weight:600;font-size:14px}
+  .drop-card .t span{display:block;font-size:12.5px;opacity:.75}
+  .drop-card .clock{font-variant-numeric:tabular-nums;font-weight:600;color:var(--gold)}
+
+  /* ---------- shared light screens ---------- */
+  .head{display:flex;align-items:center;justify-content:space-between;padding:24px 20px 6px}
+  .head h2{font-size:26px;font-weight:600;letter-spacing:-.02em}
+  .head .pill{background:var(--gold-soft);color:#7a5513;backdrop-filter:none}
+  .lead{padding:0 20px 18px;color:var(--ink-2);font-size:14px;line-height:1.55;font-weight:300}
+  .section-title{padding:22px 20px 10px;font-size:15px;font-weight:600;display:flex;justify-content:space-between;align-items:baseline}
+  .section-title a{font-size:13px;font-weight:400;color:var(--ink-3);text-decoration:none}
+
+  /* explore */
+  .search{margin:0 20px 6px;height:46px;border-radius:14px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 14px;color:var(--ink-3);font-size:14.5px;font-weight:300}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 20px 4px;scrollbar-width:none}
+  .chip{flex:none;height:34px;padding:0 14px;border-radius:11px;border:1px solid var(--line);background:#fff;font-size:13.5px;font-weight:500;color:var(--ink-2)}
+  .chip.on{background:var(--ink);border-color:var(--ink);color:var(--sand)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:10px 0 0}
+  .tile{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--sand-2)}
+  .tile:nth-child(3n+1){grid-row:span 2;aspect-ratio:auto}
+  .tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+  .tile:hover img{transform:scale(1.04)}
+  .tile span{position:absolute;left:10px;bottom:9px;color:#fff;font-size:12.5px;font-weight:500;text-shadow:0 1px 3px rgb(0 0 0/.5)}
+  .tile em{position:absolute;right:8px;top:8px;font-style:normal;font-size:11.5px;font-weight:600;background:var(--gold);color:var(--ink);padding:3px 7px;border-radius:7px}
+
+  /* rewards */
+  .wallet{margin:0 20px;border-radius:22px;padding:20px;background:var(--ink);color:var(--sand);position:relative;overflow:hidden}
+  .wallet small{font-size:12.5px;color:var(--sand-3);font-weight:300}
+  .wallet .n{font-size:40px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:2px}
+  .wallet .n .unit{font-size:15px;font-weight:400;color:var(--sand-3);margin-left:6px}
+  .wallet svg.dune{position:absolute;right:-10px;bottom:-6px;width:210px;opacity:.9}
+  .season{margin-top:16px;position:relative}
+  .track{height:4px;border-radius:4px;background:rgb(255 255 255/.15);position:relative}
+  .track i{position:absolute;inset:0 auto 0 0;width:40%;border-radius:4px;background:var(--gold)}
+  .stops{display:flex;justify-content:space-between;margin-top:8px;font-size:11.5px;color:var(--sand-3)}
+  .seg{display:flex;background:var(--sand-2);border-radius:13px;padding:3px;margin:18px 20px 4px}
+  .seg button{flex:1;height:36px;border-radius:10px;font-size:14px;font-weight:500;color:var(--ink-2)}
+  .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgb(30 25 19/.08),0 4px 12px rgb(30 25 19/.06)}
+  .list{padding:0 20px}
+  .row{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:0}
+  .thumb{width:56px;height:56px;border-radius:14px;flex:none;overflow:hidden;background:var(--sand-2)}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .row .t{flex:1;line-height:1.35;min-width:0}
+  .row .t b{font-size:15px;font-weight:500}
+  .row .t span{display:block;font-size:13px;color:var(--ink-3);font-weight:300}
+  .btn{height:38px;padding:0 16px;border-radius:12px;background:var(--ink);color:var(--sand);font-weight:500;font-size:14px;font-variant-numeric:tabular-nums}
+  .btn.soft{background:var(--sand-2);color:var(--ink)}
+  .btn:disabled{opacity:.38;cursor:not-allowed}
+  .rank{width:22px;font-weight:600;color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .score{font-weight:600;font-variant-numeric:tabular-nums}
+
+  /* ride */
+  .ride-hero{margin:0 20px;border-radius:22px;overflow:hidden;position:relative;height:150px}
+  .ride-hero img{width:100%;height:100%;object-fit:cover;object-position:0% 50%;display:block}
+  .ride-hero div{position:absolute;inset:auto 0 0 0;padding:14px 16px;color:#fff;background:linear-gradient(0deg,rgb(0 0 0/.6),transparent)}
+  .ride-hero b{font-weight:600;font-size:16px} .ride-hero span{display:block;font-size:12.5px;opacity:.85;font-weight:300}
+  .card{margin:14px 20px 0;border-radius:18px;border:1px solid var(--line);background:#fff;padding:2px 16px}
+  .field{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);color:var(--ink-3)}
+  .field:last-child{border-bottom:0}
+  .field label{font-size:12px;display:block;font-weight:400}
+  .field input{border:0;background:none;font:inherit;font-size:15px;color:var(--ink);width:100%;padding:2px 0;font-weight:500}
+  .status{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 20px 0}
+  .st{display:flex;align-items:center;gap:8px;padding:12px;border-radius:14px;background:var(--palm-soft);color:var(--palm);font-size:13.5px;font-weight:500}
+  .st svg{width:20px;height:20px}
+  .st.warn{background:var(--gold-soft);color:#7a5513}
+  .ride-actions{display:flex;gap:10px;margin:14px 20px 0}
+  .ride-actions .btn{flex:1;height:52px;border-radius:16px;font-size:15.5px}
+  .btn.sos{flex:0 0 110px;background:var(--clay)}
+  .fine{margin:14px 20px 22px;font-size:12px;color:var(--ink-3);line-height:1.55;font-weight:300}
+
+  /* ---------- tab bar ---------- */
+  .tabbar{position:absolute;left:0;right:0;bottom:0;height:82px;background:var(--sand);border-top:1px solid var(--line);z-index:20}
+  .tabbar.dark{background:#0d0b08;border-color:#231e17}
+  .tabs{display:grid;grid-template-columns:repeat(5,1fr);height:100%}
+  .tab{display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:12px;font-size:11px;font-weight:500;color:var(--ink-3);position:relative}
+  .tab.on{color:var(--ink)}
+  .dark .tab{color:#8b8172} .dark .tab.on{color:#fff}
+  .tab .dot{position:absolute;top:4px;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:0;transition:opacity .2s}
+  .tab.on .dot{opacity:1}
+  .tab.post{padding-top:6px}
+  .tab.post .plus{width:48px;height:34px;border-radius:12px;background:var(--clay);color:#fff;display:grid;place-items:center;margin-top:-2px;
+    transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+  .tab.post:active .plus{transform:scale(.9)}
+
+  .toast{position:absolute;left:50%;top:14px;transform:translate(-50%,-100px);background:var(--ink);color:var(--sand);z-index:30;
+    padding:11px 16px;border-radius:14px;font-size:14px;font-weight:500;white-space:nowrap;transition:transform .5s cubic-bezier(.16,1,.3,1);
+    box-shadow:0 2px 4px rgb(0 0 0/.15),0 12px 30px rgb(0 0 0/.2)}
+  .toast.show{transform:translate(-50%,0)}
+
+  /* ---------- motion: gooey, stretchy, whiplash ---------- */
+  :root{--whip:cubic-bezier(.68,-0.55,.27,1.55);--settle:cubic-bezier(.16,1,.3,1)}
+  .tabbar .goo{position:absolute;inset:0;filter:url(#goo);pointer-events:none}
+  .tabbar .blob{position:absolute;top:7px;height:38px;border-radius:19px;background:var(--sand-2)}
+  .tabbar.dark .blob{background:#2b241b}
+  .blob.lead{width:56px;transition:left .55s var(--whip)}
+  .blob.tail{width:38px;top:11px;height:30px;transition:left .9s cubic-bezier(.3,1.5,.35,1) .05s}
+  .tabs{position:relative}
+  .tab .dot{display:none}
+  .tab svg{transition:transform .5s var(--whip)}
+  .tab.on svg{transform:translateY(-1px) scale(1.08)}
+  .post-goo{position:relative;width:60px;height:40px;filter:url(#goo);display:grid;place-items:center}
+  .post-goo .plus{position:relative;z-index:2}
+  .drip{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:var(--clay)}
+  .burst .drip{animation:drip .75s var(--whip)}
+  .burst .drip:nth-child(2){--x:-22px;--y:-26px}.burst .drip:nth-child(3){--x:0px;--y:-34px;animation-delay:.04s}.burst .drip:nth-child(4){--x:22px;--y:-26px;animation-delay:.08s}
+  @keyframes drip{45%{transform:translate(var(--x),var(--y)) scale(1.1)}100%{transform:none}}
+  .burst .plus{animation:squish .7s var(--settle)}
+  @keyframes squish{0%{transform:scale(1)}18%{transform:scale(1.32,.72)}38%{transform:scale(.82,1.22)}58%{transform:scale(1.1,.93)}78%{transform:scale(.97,1.03)}100%{transform:scale(1)}}
+  .rail .pop svg{animation:squish .65s var(--settle)}
+  .pill.bump{animation:squish .6s var(--settle)}
+  .toast.show{animation:jelly .7s var(--settle)}
+  @keyframes jelly{0%{transform:translate(-50%,-100px) scale(.9,1.2)}45%{transform:translate(-50%,6px) scale(1.12,.86)}65%{transform:translate(-50%,-2px) scale(.95,1.05)}100%{transform:translate(-50%,0) scale(1)}}
+  .seg{position:relative}
+  .seg .knob{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:10px;background:#fff;
+    box-shadow:0 1px 2px rgb(30 25 19/.08),0 4px 12px rgb(30 25 19/.06);transition:transform .6s var(--whip)}
+  .seg.right .knob{transform:translateX(100%)}
+  .seg button{position:relative;z-index:1}
+  .seg button.on{background:none;box-shadow:none}
+  .chip{transition:transform .5s var(--whip),background .2s,color .2s}
+  .chip:active{transform:scale(.9,1.08)}
+  .btn{transition:transform .5s var(--whip)}
+  .btn:active:not(:disabled){transform:scale(.92,1.06)}
+  .reel img{transform:scale(1.06);transition:transform 1.4s var(--settle)}
+  .reel.seen img{transform:scale(1)}
+
+  /* ================= BRIGHT GOOEY STYLE ================= */
+  :root{--sand:#fff7e8;--sand-2:#ffecc8;--sand-3:#f3d6a2;--ink:#2a1708;--ink-2:#6b4a2c;--ink-3:#a07b55;
+    --clay:#ff6a3d;--clay-soft:#ffe1d4;--palm:#18a06a;--palm-soft:#d8f5e6;--gulf:#119fc7;--gulf-soft:#d5f1fa;
+    --gold:#ffb21e;--gold-soft:#fff0c9;--line:#f3dcb4}
+  body{background:#ffe9c2}
+  .app{background:radial-gradient(120% 60% at 100% 0%,#ffe3a6 0%,transparent 55%),radial-gradient(90% 50% at 0% 100%,#ffd6c4 0%,transparent 60%),var(--sand)}
+  .screen{inset:0 0 96px}
+  /* feed: blob cards instead of full-bleed video */
+  #s-home{background:none;scroll-snap-type:none;padding:0 0 10px}
+  .feed-top{position:sticky;color:var(--ink);background:linear-gradient(var(--sand) 70%,transparent);padding:34px 22px 14px}
+  .feed-tabs button{border-color:transparent;opacity:.5}
+  .feed-tabs button.on{opacity:1;border-color:var(--clay)}
+  .pill{background:var(--gold);color:var(--ink);backdrop-filter:none;box-shadow:0 6px 16px rgb(255 178 30/.45)}
+  .reel{height:560px;margin:4px 16px 26px;scroll-margin-top:80px;border-radius:46px 58px 50px 62px / 52px 46px 60px 50px;
+    animation:morph 14s ease-in-out infinite alternate;box-shadow:0 18px 40px rgb(120 60 10/.22);isolation:isolate}
+  .reel:nth-child(odd){animation-duration:17s;animation-direction:alternate-reverse}
+  @keyframes morph{0%{border-radius:46px 58px 50px 62px / 52px 46px 60px 50px}50%{border-radius:62px 44px 60px 48px / 46px 60px 48px 58px}100%{border-radius:50px 64px 44px 56px / 58px 50px 54px 46px}}
+  .reel::after{background:linear-gradient(180deg,rgb(42 23 8/.0) 45%,rgb(42 23 8/.72) 100%)}
+  .drop-card{top:18px;left:14px;right:14px;background:var(--gold);color:var(--ink);backdrop-filter:none;border-radius:22px;
+    box-shadow:0 10px 24px rgb(255 178 30/.5);animation:wobble 3.2s ease-in-out infinite}
+  .drop-card .ic{background:var(--ink);color:var(--gold);border-radius:50%}
+  .drop-card .clock{color:var(--ink)} .drop-card .t span{opacity:.8}
+  @keyframes wobble{0%,100%{border-radius:22px 26px 20px 28px}50%{border-radius:28px 20px 26px 22px}}
+  .rail{bottom:100px;right:12px;gap:10px}
+  .rail button{width:52px;height:52px;border-radius:50%;background:rgb(255 247 232/.9);color:var(--ink);justify-content:center;font-size:10.5px;gap:1px;
+    box-shadow:0 6px 14px rgb(0 0 0/.18)}
+  .rail svg{width:22px;height:22px;filter:none}
+  .rail .liked{background:var(--clay);color:#fff}.rail .liked svg{fill:#fff;stroke:#fff}
+  .reel-info{bottom:26px;left:22px;right:78px}
+  .avatar{border:3px solid var(--gold)}
+  .follow{background:#fff;color:var(--ink);border:0;border-radius:99px;font-weight:600}
+  .tag{border-radius:99px;background:rgb(255 247 232/.92);color:var(--ink);backdrop-filter:none}
+  .tag.earn{background:var(--palm);color:#fff}
+  .credit{bottom:10px;right:34px}
+  /* floating gooey tab bar */
+  .tabbar,.tabbar.dark{left:14px;right:14px;bottom:14px;height:70px;border-radius:35px;background:var(--ink);border:0;box-shadow:0 14px 34px rgb(42 23 8/.35)}
+  .tabbar .goo{border-radius:35px;overflow:hidden}
+  .tabbar .blob,.tabbar.dark .blob{background:var(--gold);top:11px;height:48px;border-radius:24px}
+  .blob.lead{width:60px}.blob.tail{width:40px;top:16px;height:38px}
+  .tab,.dark .tab{color:#cdb491;padding-top:16px;font-size:10.5px}
+  .tab.on,.dark .tab.on{color:var(--ink)}
+  .tab.post{padding-top:4px;color:#cdb491}
+  .tab.post .plus{background:var(--clay);border-radius:50%;width:46px;height:46px;margin-top:-22px;box-shadow:0 8px 18px rgb(255 106 61/.55)}
+  .drip{background:var(--clay)}
+  /* bright light screens */
+  .head h2{font-size:30px}
+  .chip{border-radius:99px;border:0;background:#fff;box-shadow:0 2px 8px rgb(120 60 10/.08)}
+  .chip.on{background:var(--clay);color:#fff}
+  .search{border-radius:99px;border:0;box-shadow:0 4px 14px rgb(120 60 10/.08)}
+  .grid{gap:10px;padding:14px 14px 0}
+  .tile{border-radius:38% 62% 46% 54% / 30% 28% 32% 30%;animation:morph 16s ease-in-out infinite alternate}
+  .tile em{background:var(--gold);border-radius:99px}
+  .wallet{background:linear-gradient(135deg,var(--clay),#ff9a3d 60%,var(--gold));color:#fff;border-radius:34px 28px 36px 30px;
+    box-shadow:0 18px 36px rgb(255 106 61/.4);animation:wobble 6s ease-in-out infinite}
+  .wallet small,.wallet .n .unit,.stops{color:rgb(255 255 255/.85)}
+  .track{background:rgb(255 255 255/.3)} .track i{background:#fff}
+  .wallet svg.dune{opacity:.35}
+  .seg{background:#fff;border-radius:99px;box-shadow:0 4px 14px rgb(120 60 10/.08)}
+  .seg .knob{background:var(--ink);border-radius:99px}
+  .seg button.on{color:#fff}
+  .thumb{border-radius:40% 60% 52% 48% / 46% 44% 56% 54%}
+  .btn{border-radius:99px;background:var(--ink)}
+  .btn.soft{background:var(--gold);color:var(--ink)}
+  .ride-hero{border-radius:40px 30px 44px 34px}
+  .card{border-radius:26px;border:0;box-shadow:0 6px 18px rgb(120 60 10/.08)}
+  .st{border-radius:99px;background:var(--palm-soft)}
+  .ride-actions .btn{border-radius:99px}
+  .btn.sos{background:var(--clay);box-shadow:0 10px 22px rgb(255 106 61/.45)}
+  .about h1 span{color:var(--clay)}
+
+  .bubbles{position:relative;height:104px;margin:2px 0 12px;overflow-x:auto;scrollbar-width:none}
+  .bubbles::-webkit-scrollbar{display:none}
+  .bub-goo,.bub-front{position:absolute;top:4px;left:0;display:flex;gap:4px;padding:0 16px;width:max-content}
+  .bub-goo{filter:url(#goo)}
+  .bub-goo i{width:68px;height:68px;border-radius:50%;background:var(--sand-3);animation:breathe 3s ease-in-out infinite}
+  .bub-goo i.hot{background:var(--gold)}
+  .bub-goo i:nth-child(2){animation-delay:-.6s}.bub-goo i:nth-child(3){animation-delay:-1.2s}.bub-goo i:nth-child(4){animation-delay:-1.8s}.bub-goo i:nth-child(5){animation-delay:-2.4s}
+  @keyframes breathe{50%{transform:scale(1.08,.94)}}
+  .bub{width:68px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;font-weight:500;color:var(--ink-2)}
+  .bub img{width:58px;height:58px;margin-top:5px;border-radius:50%;object-fit:cover;border:3px solid var(--sand);transition:transform .5s var(--whip)}
+  .bub:active img{transform:scale(.86,1.08)}
+
+  /* squad group post: overlapping prints */
+  .squad-post{margin:6px 20px 38px}
+  .sp-head{display:flex;align-items:center;gap:12px}
+  .sp-head b{display:block;font-weight:600;font-size:15px}.sp-head small{color:var(--ink-3);font-size:12.5px;font-weight:300}
+  .stack{display:flex}.stack span{width:30px;height:30px;border-radius:50%;border:2.5px solid #fff;margin-left:-9px;display:grid;place-items:center;color:#fff;font-size:11.5px;font-weight:600}
+  .stack span:first-child{margin-left:0}
+  .prints{position:relative;height:min(330px,86vw);margin:14px 0 18px}
+  .print{position:absolute;width:56%;background:#fff;padding:8px 8px 26px;box-shadow:0 10px 22px rgb(42 23 8/.2);border-radius:6px;transition:transform .6s var(--whip)}
+  .print img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:3px}
+  .print figcaption{position:absolute;bottom:5px;left:10px;font-size:12px;color:var(--ink-2)}
+  .p1{left:0;top:12px;transform:rotate(-6deg)}.p2{right:0;top:44px;transform:rotate(5deg)}
+  .prints:hover .p1{transform:rotate(-9deg) translate(-6px,-4px)}.prints:hover .p2{transform:rotate(8deg) translate(6px,4px)}
+  .sticker-goo{position:absolute;left:34%;bottom:-4px;width:130px;height:70px;filter:url(#goo)}
+  .sticker-goo i{position:absolute;border-radius:50%;background:var(--gold);animation:breathe 2.6s ease-in-out infinite}
+  .sticker-goo i:nth-child(1){left:6px;top:14px;width:70px;height:50px}.sticker-goo i:nth-child(2){left:52px;top:8px;width:66px;height:56px;animation-delay:-.8s}.sticker-goo i:nth-child(3){left:96px;top:4px;width:22px;height:22px;animation-delay:-1.6s}
+  .sticker{position:absolute;left:34%;bottom:6px;width:124px;text-align:center;font-size:11.5px;font-weight:500;line-height:1.15;color:var(--ink);transform:rotate(-4deg)}
+  .sticker b{display:block;font-size:18px;font-weight:700}
+  .sp-cap{font-size:14.5px;line-height:1.55;font-weight:300;margin-top:10px}
+  .sp-foot{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .like-pill{display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:99px;background:var(--clay-soft);color:var(--clay);font-weight:600;font-size:13px}
+  .like-pill svg{width:18px;height:18px}.like-pill.liked{background:var(--clay);color:#fff}.like-pill.liked svg{fill:#fff}
+  .like-pill.pop svg{animation:squish .65s var(--settle)}
+  .sp-credit{font-size:10px;color:var(--ink-3);text-decoration:none;width:100%}
+  /* local tip post: gooey speech blob */
+  .tip-post{position:relative;margin:0 16px 34px;min-height:200px}
+  .tip-goo{position:absolute;inset:0;filter:url(#goo)}
+  .tip-goo i{position:absolute;background:var(--gulf);border-radius:40px}
+  .tip-goo .t1{inset:0 0 26px 0;border-radius:40px 52px 44px 36px;animation:wobble 5s ease-in-out infinite}
+  .tip-goo .t2{left:34px;bottom:4px;width:44px;height:44px;border-radius:50%}
+  .tip-goo .t3{left:22px;bottom:-14px;width:20px;height:20px;border-radius:50%}
+  .tip-body{position:relative;padding:20px 22px 44px;color:#fff}
+  .tip-who{display:flex;align-items:center;gap:10px}.tip-who .avatar{width:32px;height:32px;font-size:13px;border:2px solid #fff}
+  .tip-who b{font-weight:600;font-size:14px}
+  .host{font-size:11px;font-weight:600;background:#fff;color:var(--gulf);padding:3px 8px;border-radius:99px}
+  .tip-body p{font-size:18px;line-height:1.4;font-weight:500;letter-spacing:-.01em;margin-top:12px}
+  .tip-tags{display:flex;gap:8px;margin-top:12px}
+  .tip-tags span{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:500;background:rgb(255 255 255/.2);padding:5px 10px;border-radius:99px}
+  .tip-tags svg{width:14px;height:14px}
+
+  /* photo posts: dune-skyline cut-outs, not cards */
+  .reel{border-radius:0!important;animation:none!important;box-shadow:none;clip-path:url(#dune);margin:0 0 8px;height:600px}
+  .reel:nth-of-type(even){clip-path:url(#dune2)}
+  .reel .drop-card{top:46px}
+  .reel-info{bottom:46px}.rail{bottom:120px}.credit{bottom:30px}
+  /* ride: route line instead of a form card */
+  #s-ride .card{background:none;box-shadow:none;border-radius:0;padding:4px 0 0 8px;margin:18px 22px 0;position:relative}
+  #s-ride .card::before{content:"";position:absolute;left:19px;top:30px;bottom:30px;width:6px;border-radius:6px;
+    background:repeating-linear-gradient(var(--clay) 0 10px,transparent 10px 18px)}
+  #s-ride .field{border:0;padding:10px 0}
+  #s-ride .field svg{width:40px;height:40px;padding:9px;border-radius:50%;background:var(--clay);color:#fff;position:relative;z-index:1;
+    box-shadow:0 0 0 5px var(--sand)}
+  #s-ride .field:nth-child(2) svg{background:var(--gold);color:var(--ink)}
+  #s-ride .field:nth-child(3) svg{background:var(--palm)}
+  #s-ride .field input{font-size:17px;font-weight:600}
+  .ride-hero{clip-path:url(#dune2);border-radius:0;height:180px}
+
+  /* ===== more dunes ===== */
+  .app::before{content:"";position:absolute;left:0;right:0;bottom:0;height:260px;pointer-events:none;z-index:0;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 260' preserveAspectRatio='none'%3E%3Cpath d='M0 120C60 70 120 90 180 110S300 60 400 90V260H0Z' fill='%23ffd9a0' opacity='.55'/%3E%3Cpath d='M0 170C80 130 150 160 220 150S330 120 400 140V260H0Z' fill='%23ffc477' opacity='.55'/%3E%3Cpath d='M0 215C90 190 170 215 260 200S350 185 400 195V260H0Z' fill='%23ffb05a' opacity='.5'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+  .screen{z-index:1}
+  .head h2{position:relative;padding-bottom:10px}
+  .head h2::after{content:"";position:absolute;left:0;bottom:0;width:86px;height:10px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 86 10'%3E%3Cpath d='M2 7C12 2 20 2 30 6S48 9 58 4 76 2 84 6' fill='none' stroke='%23ff6a3d' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat}
+  .wallet{clip-path:url(#dune2);border-radius:0;animation:none;padding:30px 22px 34px}
+  .tile{clip-path:url(#dune);border-radius:0;animation:none}
+  .tile:nth-child(even){clip-path:url(#dune2)}
+  .drop-card{border-radius:22px 22px 22px 22px;clip-path:url(#dune2);animation:none;padding:16px 14px 18px}
+  .feed-tabs button.on{border-bottom:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 8'%3E%3Cpath d='M2 5C8 1 14 1 20 4S32 7 38 3' fill='none' stroke='%23ff6a3d' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") bottom/100% 7px no-repeat;padding-bottom:8px}
+  .seg{clip-path:url(#dune);border-radius:0;padding:6px 3px}
+  .bub-goo i{border-radius:52% 48% 46% 54% / 40% 42% 58% 60%}
+
+  /* ===== working core: sheet, scanner, results ===== */
+  .sheet{position:absolute;inset:0;z-index:40;display:none;align-items:flex-end;background:rgb(42 23 8/.45)}
+  .sheet.on{display:flex}
+  .sheet .in{width:100%;max-height:92%;overflow:auto;background:var(--sand);padding:24px 18px 28px;border-radius:38px 38px 0 0;animation:sheetup .55s var(--whip)}
+  @keyframes sheetup{from{transform:translateY(100%)}}
+  .sheet h3{font-size:22px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}
+  .sheet .lead{padding:0 0 14px}
+  .scan{position:relative;border-radius:30px;overflow:hidden;background:#1a1008;aspect-ratio:3/4}
+  .scan video{width:100%;height:100%;object-fit:cover;display:block}
+  .scan-frame{position:absolute;inset:18% 14%;border:4px solid var(--gold);border-radius:28px;box-shadow:0 0 0 999px rgb(0 0 0/.35);animation:breathe 2.4s ease-in-out infinite}
+  .scan-hint{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#fff;font-size:14px}
+  .paste{margin-top:12px}.paste summary{font-size:13.5px;color:var(--ink-2);cursor:pointer}
+  .paste textarea{width:100%;margin:10px 0;border:0;border-radius:14px;padding:12px;font:12px ui-monospace,monospace;box-shadow:0 3px 12px rgb(120 60 10/.08)}
+  .paste .btn,.sheet .btn{height:46px;padding:0 18px}
+  .res{text-align:center;padding:6px 0}
+  .res .big{font-size:54px;font-weight:700;color:var(--palm);letter-spacing:-.03em;line-height:1.1}
+  .res.bad .big{font-size:22px;color:var(--clay);line-height:1.35;font-weight:600}
+  .burst{position:relative;height:84px;filter:url(#goo)}
+  .burst i{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:var(--gold);animation:pop 1s var(--whip) both}
+  .burst i:nth-child(1){--x:-56px;--y:-12px}.burst i:nth-child(2){--x:56px;--y:-12px}.burst i:nth-child(3){--x:0;--y:-30px;width:50px;height:50px;margin:-25px}.burst i:nth-child(4){--x:-26px;--y:20px}.burst i:nth-child(5){--x:28px;--y:18px}
+  @keyframes pop{0%{transform:scale(.2)}40%{transform:translate(var(--x),var(--y)) scale(1.1)}100%{transform:translate(calc(var(--x)*.4),calc(var(--y)*.4)) scale(.9)}}
+  .badge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--palm-soft);color:var(--palm)}
+  .badge.warn{background:var(--gold-soft);color:#7a5513}
+  .qrbox{display:flex;justify-content:center;margin:6px 0 14px}.qrbox svg{background:#fff;border-radius:28px;padding:10px;width:min(70%,260px);height:auto;box-shadow:0 14px 30px rgb(120 60 10/.16)}
+  .mfield{display:block;margin-bottom:12px}.mfield span{display:block;font-size:12.5px;color:var(--ink-3);margin-bottom:5px}
+  .mfield input,.mfield textarea{width:100%;border:0;background:#fff;border-radius:16px;padding:12px 14px;font:inherit;box-shadow:0 3px 12px rgb(120 60 10/.08)}
+  .row2{display:flex;gap:10px}.row2>*{flex:1}
+  .empty-note{margin:0 20px 18px;padding:16px 18px;border-radius:26px 32px 24px 34px;background:var(--gold-soft);color:#7a5513;font-size:13.5px;line-height:1.5}
+  .empty-note b{color:var(--ink)}
+  .st.toggle{cursor:pointer;background:#fff;color:var(--ink-3);box-shadow:0 3px 10px rgb(120 60 10/.08)}
+  .st.toggle.on{background:var(--palm-soft);color:var(--palm)}
+  .ride-live{margin:14px 20px 0;padding:24px 20px 28px;color:#fff;background:var(--gulf);clip-path:url(#dune2)}
+  .ride-live.late{background:#d6362a}
+  .ride-live .clockbig{font-size:40px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .sample-title{padding:18px 20px 4px;font-size:13px;color:var(--ink-3)}
+  .my-reel.nophoto{height:340px}
+
+  /* ===== social: avatars, likes, comments, profiles ===== */
+  .av{border-radius:50%;flex:none;display:inline-grid;place-items:center}
+  .av-photo{position:relative;overflow:hidden;display:block;background:#e9dccb}
+  .av-photo img{position:absolute!important;right:auto!important;bottom:auto!important;max-width:none;transform:none!important;clip-path:none!important;object-fit:fill!important;transition:none!important}
+  .who .av{border:3px solid var(--gold)}
+  .who-btn{display:flex;align-items:center;gap:10px;color:#fff}
+  .who-btn b{font-weight:600;font-size:15px}
+  .follow.on{background:var(--gold);color:var(--ink)}
+  .rail .saved{background:var(--ink);color:var(--gold)}
+  .rail .pop svg,.follow.pop{animation:squish .65s var(--settle)}
+  .heart-pop{position:absolute;left:50%;top:42%;width:120px;height:120px;margin:-60px;z-index:3;pointer-events:none;opacity:0;filter:url(#goo)}
+  .heart-pop svg{width:100%;height:100%;fill:#ff6a3d;filter:drop-shadow(0 8px 20px rgb(0 0 0/.3))}
+  .heart-pop.go{animation:heartgo .9s var(--whip)}
+  @keyframes heartgo{0%{opacity:0;transform:scale(.2)}25%{opacity:1;transform:scale(1.25,.85)}45%{transform:scale(.9,1.12)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.1) translateY(-30px)}}
+  .cm-list{display:flex;flex-direction:column;gap:14px;margin:12px 0 16px;max-height:46vh;overflow:auto}
+  .cm{display:flex;gap:10px;align-items:flex-start}
+  .cm b{font-size:13.5px;font-weight:600}.cm p{font-size:14.5px;line-height:1.45;font-weight:300}
+  .cm.new{animation:squish .6s var(--settle)}
+  .cm-add{display:flex;gap:8px}
+  .cm-add input{flex:1;border:0;background:#fff;border-radius:99px;padding:0 16px;height:46px;font:inherit;box-shadow:0 3px 12px rgb(120 60 10/.08)}
+  .pf{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+  .pf .av{border:4px solid var(--gold);margin-bottom:4px}
+  .pf-handle{color:var(--ink-3);font-size:13.5px}
+  .pf-bio{font-weight:300;line-height:1.5;max-width:32ch;margin:6px 0}
+  .pf-stats{display:flex;gap:26px;margin:6px 0 10px;font-size:12.5px;color:var(--ink-3)}
+  .pf-stats b{display:block;font-size:19px;color:var(--ink);font-weight:600}
+  .follow-big{width:100%;height:46px;background:var(--ink);color:#fff}.follow-big.on{background:var(--gold);color:var(--ink)}
+  .pf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:100%;margin-top:14px}
+  .pf-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:42% 58% 50% 50%/48% 44% 56% 52%}
+
+  .team-strip{display:flex;align-items:center;gap:14px;margin:0 16px 18px;padding:14px 16px;background:#fff;border-radius:30px 38px 28px 40px;box-shadow:0 10px 24px rgb(120 60 10/.1)}
+  .ts-faces{display:flex;flex:none}
+  .ts-faces button{margin-inline-start:-12px;border-radius:50%;box-shadow:0 0 0 3px #fff;transition:transform .5s var(--whip)}
+  .ts-faces button:first-child{margin-inline-start:0}
+  .ts-faces button:active{transform:scale(.88,1.08)}
+  .ts-faces .av{border:2px solid var(--gold)}
+  .ts-text{line-height:1.35}.ts-text b{display:block;font-weight:600;font-size:15px}.ts-text span{font-size:12.5px;color:var(--ink-3)}
+  .stack3{display:flex}.stack3 .av{margin-inline-start:-10px;border:2px solid var(--gold)!important}.stack3 .av:first-child{margin-inline-start:0}
+
+  /* ===== explore, place pages, intro ===== */
+  .search input{flex:1;border:0;background:none;font:inherit;color:var(--ink);outline:none;min-width:0}
+  .tile{display:block;padding:0;border:0;cursor:pointer;text-align:start}
+  .tile-fill{position:absolute;inset:0}.tile.noimg{aspect-ratio:3/4}
+  .tile-fill.Coast{background:linear-gradient(160deg,#9fdcef,#119fc7 55%,#f3d6a2 56%,#e8b878)}
+  .tile-fill.Food{background:radial-gradient(circle at 70% 30%,#ffd98a,transparent 40%),linear-gradient(160deg,#ff9a3d,#b0532a)}
+  .place-sheet h3{margin-top:12px}.place-sheet h4{font-size:14px;font-weight:600;margin:16px 0 0}
+  .ps-img{width:100%;height:190px;object-fit:cover;display:block;clip-path:url(#dune);position:relative}
+  .ps-tags{display:flex;gap:6px;margin:6px 0 8px}
+  .ps-desc{font-weight:300;line-height:1.55}
+  .ps-earn{display:flex;gap:12px;align-items:center;margin-top:14px;padding:14px;border-radius:22px 28px 20px 30px;background:var(--gold-soft);color:#7a5513}
+  .ps-earn b{display:block;color:var(--ink);font-weight:600}.ps-earn span{font-size:13px}
+  .intro{position:absolute;inset:0;z-index:60;background:radial-gradient(120% 60% at 100% 0%,#ffe3a6,transparent 55%),var(--sand);display:flex;align-items:center;justify-content:center;padding:28px;animation:sheetup .5s var(--settle)}
+  .intro.out{opacity:0;transform:scale(1.04);transition:.45s var(--settle)}
+  .intro-in{width:100%;text-align:center}
+  .intro-art{position:relative;height:170px;display:grid;place-items:center;margin-bottom:10px}
+  .intro-art i{position:absolute;width:70px;height:70px;border-radius:50%;background:var(--gold);animation:orbit 4s ease-in-out infinite}
+  .intro-art i:nth-child(2){background:var(--clay);animation-delay:-1.3s}.intro-art i:nth-child(3){background:var(--palm);animation-delay:-2.6s;width:50px;height:50px}
+  @keyframes orbit{0%,100%{transform:translate(-46px,10px)}33%{transform:translate(44px,-18px)}66%{transform:translate(10px,38px)}}
+  .intro-ic{position:relative;z-index:2;width:110px;height:110px;border-radius:50%;background:var(--ink);color:var(--gold);display:grid;place-items:center;animation:squish 1s var(--settle)}
+  .intro-ic svg{width:46px;height:46px}
+  .intro-ic:has(img){background:none}
+  .intro-ar{font-size:18px;color:var(--clay);font-weight:500}
+  .intro h3{font-size:26px;font-weight:600;letter-spacing:-.02em;margin:4px 0 8px}
+  .intro-text{font-weight:300;line-height:1.55;color:var(--ink-2);max-width:30ch;margin:0 auto 18px}
+  .intro-dots{display:flex;gap:6px;justify-content:center;margin-bottom:20px}
+  .intro-dots span{width:8px;height:8px;border-radius:99px;background:var(--sand-3);transition:width .5s var(--whip)}
+  .intro-dots span.on{width:26px;background:var(--clay)}
+
+  /* ===== language + right-to-left ===== */
+  .langbtn{pointer-events:auto;height:32px;padding:0 12px;border-radius:99px;background:#fff;color:var(--ink);font-weight:600;font-size:13px;box-shadow:0 3px 10px rgb(120 60 10/.12);margin-inline-start:8px}
+  .feed-top{gap:6px}
+  [dir=rtl] .head h2::after{left:auto;right:0}
+  [dir=rtl] .rail{right:auto;left:12px}
+  [dir=rtl] .reel-info{left:78px;right:22px}
+  [dir=rtl] .credit{right:auto;left:34px}
+  [dir=rtl] .drop-card .clock{margin-right:auto}
+  [dir=rtl] .feed-tabs button.on{background-position:bottom}
+  [dir=rtl] .tag,[dir=rtl] .pts,[dir=rtl] .score{unicode-bidi:isolate}
+  [dir=rtl] .tag.earn{direction:ltr}
+  [dir=rtl] .seg .knob{left:auto;right:3px}[dir=rtl] .seg.right .knob{transform:translateX(-100%)}
+  [dir=rtl] .tile span{left:auto;right:10px}[dir=rtl] .tile em{right:auto;left:8px}
+  [dir=rtl] .wallet svg.dune{right:auto;left:-10px;transform:scaleX(-1)}
+  [dir=rtl] .track i{inset:0 0 0 auto}
+  [dir=rtl] #s-ride .card::before{left:auto;right:19px}
+  [dir=rtl] #s-ride .card{padding:4px 8px 0 0}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script>window.ATHAR_REGISTRY = 'app/places.json';</script>
+<script src="app/core.js"></script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/>
+    <feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="g"/>
+    <feComposite in="SourceGraphic" in2="g" operator="atop"/></filter>
+  <linearGradient id="lg-lit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4c56c"/><stop offset="1" stop-color="#d98a3a"/></linearGradient>
+  <linearGradient id="lg-shade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a5481f"/><stop offset="1" stop-color="#6b2a14"/></linearGradient>
+  <linearGradient id="lg-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8b878"/><stop offset="1" stop-color="#c98a4c"/></linearGradient>
+  <radialGradient id="lg-sun"><stop offset="0" stop-color="#fff3d6"/><stop offset="1" stop-color="#f7d79a"/></radialGradient>
+  <linearGradient id="lg-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1b16"/><stop offset=".65" stop-color="#6e3320"/><stop offset="1" stop-color="#a5552c"/></linearGradient>
+  <clipPath id="dune" clipPathUnits="objectBoundingBox"><path d="M0,.07C.12,.03 .22,.0 .36,.04S.6,.11 .74,.05 .9,.0 1,.03V.95C.88,.99 .76,.93 .62,.96S.34,1 .2,.95 .06,.97 0,.99Z"/></clipPath>
+  <clipPath id="dune2" clipPathUnits="objectBoundingBox"><path d="M0,.03C.1,.0 .26,.08 .42,.05S.7,.0 .84,.06 .96,.05 1,.07V.97C.9,.94 .78,1 .6,.96S.3,.93 .16,.98 .04,.96 0,.95Z"/></clipPath>
+  <clipPath id="tile"><rect width="120" height="120" rx="27"/></clipPath>
+  <!-- Athar mark: a lit dune crest with footprints climbing it (athar = trace) -->
+  <symbol id="logo" viewBox="0 0 120 120"><g clip-path="url(#tile)">
+    <rect width="120" height="120" fill="url(#lg-sky)"/>
+    <circle cx="34" cy="34" r="10" fill="url(#lg-sun)"/>
+    <path d="M-4 84C14 72 34 68 52 72C42 80 36 92 34 104H-4Z" fill="#8e4a26" opacity=".55"/><path d="M2 104C30 98 54 84 68 72C78 64 86 60 94 58C94 74 97 90 104 104Z" fill="url(#lg-lit)"/>
+    <path d="M94 58C105 64 114 76 122 90V104H104C97 90 94 74 94 58Z" fill="url(#lg-shade)"/>
+    <path d="M94 58C94 74 97 90 104 104" fill="none" stroke="#fff1d8" stroke-opacity=".55" stroke-width="1.2"/>
+    <path d="M0 114C30 104 70 108 120 100V120H0Z" fill="url(#lg-front)"/>
+    <g fill="#fff6e6"><ellipse cx="44" cy="94" rx="2.6" ry="3.8" transform="rotate(-50 44 94)"/><ellipse cx="58" cy="86" rx="2.3" ry="3.4" transform="rotate(-50 58 86)" opacity=".85"/><ellipse cx="71" cy="76" rx="2" ry="3" transform="rotate(-50 71 76)" opacity=".7"/></g>
+  </g></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3-5-3.5-5-1.2C7 8 9 8 12 8zm0 0c1.5-3 5-3.5 5-1.2C17 8 15 8 12 8z"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="13" rx="2.5"/><path d="M3.5 10h17M16 14.5h1.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 5.5 6v5c0 4.3 2.8 7.6 6.5 9.5 3.7-1.9 6.5-5.2 6.5-9.5V6z"/><path d="m9.2 12 2 2 3.8-4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10.5a6 6 0 0 1 12 0C18 15.7 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 18.5v-12A1.5 1.5 0 0 1 6.5 5h11A1.5 1.5 0 0 1 19 6.5v8a1.5 1.5 0 0 1-1.5 1.5H8z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M20 4 3 11l7 2.5L12.5 20z"/><path d="m10 13.5 4-4"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M6.5 4h11v16L12 16l-5.5 4z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2-5.2-1.8 5.2-1.8z"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 6.5a3 3 0 0 1 0 5.5M17.5 14.5A5 5 0 0 1 20.5 19"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 9h11a2.5 2.5 0 1 0-2.5-2.5M3 13h15a2.5 2.5 0 1 1-2.5 2.5M3 17h7"/></symbol>
+  <symbol id="i-helmet" viewBox="0 0 24 24"><path d="M4 15a8 8 0 0 1 16 0v2H4z"/><path d="M12 7v4h8"/></symbol>
+</defs></svg>
+
+<aside class="about">
+  <div class="brand"><svg viewBox="0 0 120 120"><use href="#logo"/></svg><h1>athar<span>أثر</span></h1></div>
+  <p>The social app for Al Dhafra. Post from the places you visit, earn points, and spend them only at local businesses. Check in before you ride the dunes. The season ends with a Grand Final at Liwa.</p>
+  <small>Tatweer Hackathon Edition 2, Track 2. Clickable prototype. People, businesses and numbers are sample data. Photos: Wikimedia Commons, credited on each image.</small>
+</aside>
+
+<div class="device"><div class="app">
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="sheet" id="sheet"><div class="in" id="sheet-in"></div></div>
+
+  <!-- ========== FOR YOU ========== -->
+  <section class="screen on" id="s-home" aria-label="For you">
+    <div class="feed-top">
+      <div class="feed-tabs"><button>Following</button><button class="on">For you</button><button>Nearby</button></div>
+      <div class="pill"><svg class="i"><use href="#i-coin"/></svg><span class="pts">1,240</span></div>
+    </div>
+
+    <div class="bubbles" aria-label="Places live now">
+      <div class="bub-goo"><i class="hot"></i><i class="hot"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+      <div class="bub-front"><button class="bub"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Moreeb_dunes.jpg/330px-Moreeb_dunes.jpg" alt=""><span>Moreeb</span></button><button class="bub"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Liwa_Fort.jpg/330px-Liwa_Fort.jpg" alt=""><span>Liwa Fort</span></button><button class="bub"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Liwa_oasis_camels.jpg/330px-Liwa_oasis_camels.jpg" alt=""><span>Camels</span></button><button class="bub"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Falcon_uae.jpg/330px-Falcon_uae.jpg" alt=""><span>Falconry</span></button><button class="bub"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Palm_Grove_in_Abu_Dhabi.jpg/330px-Palm_Grove_in_Abu_Dhabi.jpg" alt=""><span>Farms</span></button><button class="bub"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Liwa_Sunsets.jpg/330px-Liwa_Sunsets.jpg" alt=""><span>Sunsets</span></button></div>
+    </div>
+    <div id="my-moments"></div>
+    <div id="feed-a"></div>
+
+    <article class="squad-post">
+      <div class="sp-head"><div class="stack"><span style="background:#ff6a3d">R</span><span style="background:#18a06a">A</span><span style="background:#119fc7">N</span><span style="background:#ffb21e">+1</span></div>
+        <div><b>Squad Rimal</b><small>4 friends · Liwa International Festival</small></div></div>
+      <div class="prints">
+        <figure class="print p1"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Liwa_International_Festival.jpg/960px-Liwa_International_Festival.jpg" alt="Camel race at Liwa International Festival"><figcaption>Camel race day</figcaption></figure>
+        <figure class="print p2"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Liwa_Fort.jpg/960px-Liwa_Fort.jpg" alt="Liwa Fort"><figcaption>Fort at sunrise</figcaption></figure>
+        <div class="sticker-goo"><i></i><i></i><i></i></div><div class="sticker">Squad streak<b>12 days</b></div>
+      </div>
+      <p class="sp-cap">First Liwa trip with the whole squad. Fort at sunrise, karak on points, and nobody got lost in the dunes. Same time next season?</p>
+      <div class="sp-foot"><button class="like-pill like"><svg class="i"><use href="#i-heart"/></svg>1.1k</button><span class="tag earn">+120 squad pts</span>
+        <a class="sp-credit" href="https://commons.wikimedia.org/wiki/File:Liwa_International_Festival.jpg" target="_blank" rel="noopener">Photos: DMPenAd, Riaksharma · CC BY-SA 4.0</a></div>
+    </article>
+
+    <article class="tip-post">
+      <div class="tip-goo"><i class="t1"></i><i class="t2"></i><i class="t3"></i></div>
+      <div class="tip-body">
+        <div class="tip-who"><div class="avatar" style="background:#0d6f8c">H</div><b>hassan.mirfa</b><span class="host">Local host</span></div>
+        <p>Mirfa beach is quiet today. Double points until 6 PM, and my mum's luqaimat stand is open by the corniche. Come say hi.</p>
+        <div class="tip-tags"><span><svg class="i"><use href="#i-pin"/></svg>Mirfa coast</span><span>x2 points</span></div>
+      </div>
+    </article>
+
+
+    <div id="feed-b"></div>
+
+  </section>
+
+  <!-- ========== EXPLORE ========== -->
+  <section class="screen" id="s-explore" aria-label="Explore">
+    <div class="head"><h2>Explore</h2></div>
+    <div class="search"><svg class="i"><use href="#i-search"/></svg>Places, farms, cafes in Al Dhafra</div>
+    <div class="chips"><button class="chip on">All</button><button class="chip">Desert</button><button class="chip">Heritage</button><button class="chip">Farms</button><button class="chip">Coast</button><button class="chip">Food</button></div>
+    <div class="grid">
+      <div class="tile"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Liwa_Sunsets.jpg/960px-Liwa_Sunsets.jpg" alt="Sunset in Liwa" loading="lazy"><span>Liwa sunsets</span><em>x2</em></div>
+      <div class="tile"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Falcon_uae.jpg/960px-Falcon_uae.jpg" alt="Falcon" loading="lazy"><span>Falconry</span></div>
+      <div class="tile"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Liwa_Oasis_-_panoramio.jpg/960px-Liwa_Oasis_-_panoramio.jpg" alt="Liwa Oasis" loading="lazy"><span>Liwa Oasis</span></div>
+      <div class="tile"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Palm_Grove_in_Abu_Dhabi.jpg/960px-Palm_Grove_in_Abu_Dhabi.jpg" alt="Palm grove" loading="lazy"><span>Date farms</span><em>Drop</em></div>
+      <div class="tile"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Desert_near_Qasr_Al-Sarab.jpg/960px-Desert_near_Qasr_Al-Sarab.jpg" alt="Desert near Qasr Al Sarab" loading="lazy"><span>Empty Quarter</span></div>
+      <div class="tile"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Liwa_International_Festival.jpg/960px-Liwa_International_Festival.jpg" alt="Liwa International Festival" loading="lazy"><span>Liwa Festival</span></div>
+    </div>
+    <p class="fine">Photos from Wikimedia Commons: Almzo7e, TaniaRudenskykh, Xiaotong Gao, Slywire, Steven Sun, DMPenAd (CC BY-SA). Full credits in the README.</p>
+  </section>
+
+  <!-- ========== WALLET ========== -->
+  <section class="screen" id="s-wallet" aria-label="Wallet">
+    <div class="head"><h2>Wallet</h2></div>
+    <div class="wallet">
+      <small>Your points</small>
+      <div class="n"><span class="pts">1,240</span><span class="unit">pts</span></div>
+      <svg class="dune" viewBox="0 0 210 80" aria-hidden="true"><path d="M0 80V55c30-22 60-30 95-18s70 4 115-25v68z" fill="#b0532a" opacity=".55"/><path d="M0 80V66c40-14 80-16 120-6s60 2 90-10v30z" fill="#c99230" opacity=".6"/></svg>
+      <div class="season">
+        <small>Season 1 · Squad Rimal is 2nd</small>
+        <div class="track" style="margin-top:10px"><i></i></div>
+        <div class="stops"><span>Liwa Festival</span><span>Al Dhafra Festival</span><span>Final, Liwa</span></div>
+      </div>
+    </div>
+    <div class="seg" id="seg"><span class="knob"></span><button class="on">Spend locally</button><button>League</button></div>
+    <div id="spend-wrap">
+    <div class="list" id="spend"></div>
+    <p class="sample-title">Example partners, to show the idea</p>
+    <div class="list" id="sample-spend">
+      <div class="row"><div class="thumb"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Palm_Grove_in_Abu_Dhabi.jpg/330px-Palm_Grove_in_Abu_Dhabi.jpg" alt=""></div><div class="t"><b>1 kg fresh dates</b><span>Family farm, Liwa</span></div><span class="badge warn">Example</span></div>
+      <div class="row"><div class="thumb"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Liwa_oasis_camels.jpg/330px-Liwa_oasis_camels.jpg" alt=""></div><div class="t"><b>Camel farm visit</b><span>Liwa Oasis</span></div><span class="badge warn">Example</span></div>
+      <div class="row"><div class="thumb"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Falcon_uae.jpg/330px-Falcon_uae.jpg" alt=""></div><div class="t"><b>Falconry session</b><span>Young host, Madinat Zayed</span></div><span class="badge warn">Example</span></div>
+      <div class="row"><div class="thumb"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Liwa_Sunsets.jpg/330px-Liwa_Sunsets.jpg" alt=""></div><div class="t"><b>Sunset desert walk</b><span>Local guide, Liwa</span></div><span class="badge warn">Example</span></div>
+    </div>
+    </div>
+    <div class="list" id="league" hidden>
+      <div class="row"><span class="rank">1</span><div class="t"><b>Squad Sanaam</b><span>Most places visited</span></div><span class="score">9,840</span></div>
+      <div class="row"><span class="rank">2</span><div class="t"><b>Squad Rimal</b><span>Safest riders this week</span></div><span class="score">8,310</span></div>
+      <div class="row"><span class="rank">3</span><div class="t"><b>Squad Rabaa</b><span>Most spent locally</span></div><span class="score">6,520</span></div>
+      <div class="row"><span class="rank">4</span><div class="t"><b>Squad Dhafrawi</b><span>Longest streak, 21 days</span></div><span class="score">5,980</span></div>
+    </div>
+    <p class="fine">Real rewards appear at the top once you check in at a place. Examples are sample data.</p>
+  </section>
+
+  <!-- ========== RIDE ========== -->
+  <section class="screen" id="s-ride" aria-label="Ride">
+    <div class="head"><h2>Ride</h2></div>
+    <div class="ride-hero">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Moreeb.jpg/960px-Moreeb.jpg" alt="Moreeb dune">
+      <div><b>Tal Moreeb, approved zone</b><span>Open 12 PM to 1 AM during the festival</span></div>
+    </div>
+    <div id="ride-real"></div>
+    <p class="fine">Your group is told through your phone share sheet. Athar does not replace emergency services: in an emergency call 999. Safe-riding points never reward speed. Photo: Slywire, CC BY-SA 4.0.</p>
+  </section>
+
+  <nav class="tabbar dark" id="tabbar" aria-label="Main">
+    <div class="goo"><div class="blob tail" id="tail"></div><div class="blob lead" id="lead"></div></div>
+    <div class="tabs">
+      <button class="tab on" data-s="s-home"><span class="dot"></span><svg class="i"><use href="#i-home"/></svg>Home</button>
+      <button class="tab" data-s="s-explore"><span class="dot"></span><svg class="i"><use href="#i-search"/></svg>Explore</button>
+      <button class="tab post" id="postbtn" aria-label="New post"><span class="post-goo" id="postgoo"><span class="plus"><svg class="i"><use href="#i-plus"/></svg></span><i class="drip"></i><i class="drip"></i><i class="drip"></i></span>Post</button>
+      <button class="tab" data-s="s-wallet"><span class="dot"></span><svg class="i"><use href="#i-wallet"/></svg>Wallet</button>
+      <button class="tab" data-s="s-ride"><span class="dot"></span><svg class="i"><use href="#i-shield"/></svg>Ride</button>
+    </div>
+  </nav>
+</div></div>
+
+<script>
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const tabs=$$('.tab[data-s]');
+  function move(btn){const r=btn.getBoundingClientRect(),p=btn.parentElement.getBoundingClientRect(),c=r.left-p.left+r.width/2;
+    $('#lead').style.left=(c-28)+'px';$('#tail').style.left=(c-19)+'px'}
+  tabs.forEach(t=>t.addEventListener('click',()=>{
+    tabs.forEach(x=>x.classList.remove('on'));t.classList.add('on');move(t);
+    $$('.screen').forEach(s=>s.classList.remove('on'));$('#'+t.dataset.s).classList.add('on');
+    $('#tabbar').classList.toggle('dark',t.dataset.s==='s-home');
+  }));
+  requestAnimationFrame(()=>move(tabs[0]));addEventListener('resize',()=>move($('.tab.on')));
+  function replay(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
+  const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('seen')),{threshold:.6});
+  $$('.reel').forEach(r=>io.observe(r));
+  // ================= WORKING CORE (app/core.js) wired into the design =================
+  const fmt=n=>n.toLocaleString('en');
+  const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2400)}
+  let REG={places:[],drops:[]};
+  function renderPts(){const n=ATHAR.balance();$$('.pts').forEach(e=>e.textContent=fmt(n));$$('.pill').forEach(p=>replay(p,'bump'))}
+  // ---- sheet ----
+  function openSheet(html){$('#sheet-in').innerHTML=html;$('#sheet').classList.add('on')}
+  function closeSheet(){$('#sheet').classList.remove('on');$('#sheet-in').innerHTML=''}
+  $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+  function bad(m){$('#sheet-in').innerHTML=`<div class="res bad"><div class="big">${esc(m)}</div><button class="btn" style="margin-top:18px" onclick="closeSheet()">Close</button></div>`}
+  // ---- Post = scan the Athar Seal, then add your moment ----
+  function openScan(title,lead){
+    openSheet(`<h3>${title}</h3><p class="lead">${lead}</p><div id="sc"></div><button class="btn soft" style="margin-top:12px" onclick="closeSheet()">Cancel</button>`);
+    ATHAR.scanner($('#sc'),handleCode);
+  }
+  $('#postbtn').onclick=()=>{replay($('#postgoo'),'burst');setTimeout(()=>openScan('Post from a place','Scan the Athar Seal on the place\'s screen. Posts are only possible where you really are.'),350)};
+  async function handleCode(text){
+    const c=ATHAR.parse(text);
+    if(!c)return bad('This is not an Athar code.');
+    if(c.kind==='card'){ATHAR.addLocalPlace(c);REG=await ATHAR.registry();renderRewards();return bad(`${c.name} was added (unverified). Now scan their live Seal.`)}
+    if(c.kind==='receipt')return finishRedeem(c);
+    if(c.kind!=='seal')return bad('Scan the Seal on the place\'s screen.');
+    $('#sheet-in').innerHTML='<div class="res"><p class="lead">Checking the Seal…</p></div>';
+    const r=await ATHAR.checkIn(text);
+    if(!r.ok)return bad(r.why);
+    renderPts();renderRewards();
+    $('#sheet-in').innerHTML=`<div class="res"><div class="burst"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="big">+${r.pts}</div><p style="font-weight:500;font-size:18px">${esc(r.place.name)}</p>
+      <p style="margin:8px 0 4px">${r.place.verified?'<span class="badge"><svg class="i" style="width:14px;height:14px"><use href="#i-check"/></svg>Verified place</span>':'<span class="badge warn">Unverified place</span>'}
+      ${r.drop?`<span class="badge warn">Golden Drop +${r.drop.bonus}</span>`:''}</p>
+      <p class="fine" style="margin:6px 0 0">${r.gps==='near'?'Location confirmed nearby.':'Confirmed by the live signed code.'}</p>
+      <div class="row2" style="margin-top:18px"><button class="btn soft" onclick="closeSheet()">Done</button><button class="btn" style="background:var(--clay)" id="mm">Post a moment</button></div></div>`;
+    $('#mm').onclick=()=>momentForm(r.place);
+  }
+  // ---- moments: shown at the top of For You with the Athar Seal tag ----
+  function momentForm(place){
+    $('#sheet-in').innerHTML=`<h3>Your moment at ${esc(place.name)}</h3>
+      <label class="mfield"><span>Photo</span><input type="file" accept="image/*" capture="environment" id="m-photo"></label>
+      <label class="mfield"><span>Caption, Arabic or English</span><textarea id="m-cap" rows="3" maxlength="220" dir="auto" placeholder="Say something about this place"></textarea></label>
+      <div class="row2"><button class="btn soft" onclick="closeSheet()">Skip</button><button class="btn" style="background:var(--clay)" id="m-save">Post</button></div>`;
+    $('#m-save').onclick=async()=>{
+      const f=$('#m-photo').files[0];const photo=f?await shrink(f):null;
+      const list=(await ATHAR.kvGet('moments'))||[];
+      list.unshift({t:Date.now(),place:place.name,verified:place.verified,caption:$('#m-cap').value.trim(),photo});
+      await ATHAR.kvSet('moments',list.slice(0,60));closeSheet();await renderMoments();$('#s-home').scrollTo({top:0,behavior:'smooth'});toast('Posted with the Athar Seal');
+    };
+  }
+  function shrink(file){return new Promise(ok=>{const img=new Image();img.onload=()=>{const s=Math.min(1,1080/Math.max(img.width,img.height)),c=document.createElement('canvas');
+    c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>ok(b),'image/jpeg',.82);URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(file)})}
+  const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':new Date(t).toLocaleDateString()};
+  async function renderMoments(){
+    const list=(await ATHAR.kvGet('moments'))||[];
+    if(!list.length){$('#my-moments').innerHTML=`<div class="empty-note"><b>Your posts appear here.</b> Tap Post, scan the Athar Seal at a local place, and share your moment. The feed below shows examples.</div>`;return}
+    $('#my-moments').innerHTML=list.map((m,i)=>`<article class="reel seen my-reel${m.photo?'':' nophoto'}">
+      ${m.photo?`<img data-i="${i}" alt="Your moment at ${esc(m.place)}">`:`<div style="position:absolute;inset:0;background:linear-gradient(135deg,var(--clay),var(--gold))"></div>`}
+      
+      <div class="reel-info"><div class="who"><div class="avatar" style="background:var(--clay)">Me</div><b>You</b><span class="tag">${ago(m.t)}</span></div>
+        ${m.caption?`<p class="caption" dir="auto">${esc(m.caption)}</p>`:''}
+        <div class="tagrow"><span class="tag"><svg class="i"><use href="#i-pin"/></svg>${esc(m.place)}</span>${m.verified?'<span class="tag earn">Athar Seal</span>':'<span class="tag">Unverified place</span>'}</div></div></article>`).join('')
+      +`<p class="sample-title" style="padding:0 20px 10px">Examples from the community</p>`;
+    $$('#my-moments img').forEach(img=>img.src=URL.createObjectURL(list[+img.dataset.i].photo));
+  }
+  // ---- wallet: real rewards, two-sided handshake ----
+  function renderRewards(){
+    const bal=ATHAR.balance();const places=REG.places.filter(p=>(p.rewards||[]).length);
+    $('#spend').innerHTML=places.map(p=>p.rewards.map(r=>`<div class="row"><div class="thumb" style="display:grid;place-items:center;background:var(--gold-soft);color:#7a5513"><svg class="i"><use href="#i-gift"/></svg></div>
+      <div class="t"><b>${esc(r.name)}</b><span>${esc(p.name)}${p.verified?'':' · unverified'}</span></div>
+      <button class="btn soft" ${bal>=r.cost?'':'disabled'} onclick="requestReward('${p.id}','${r.id}')">${fmt(r.cost)}</button></div>`).join('')).join('')
+      ||`<div class="empty-note" style="margin:12px 0">No real rewards yet. Check in at an Athar place and its rewards appear here.</div>`;
+  }
+  function requestReward(placeId,rewardId){
+    const p=REG.places.find(x=>x.id===placeId),r=p.rewards.find(x=>x.id===rewardId),nonce=ATHAR.rid(10);
+    const pend=JSON.parse(localStorage.getItem('athar.pending')||'{}');pend[nonce]={placeId,rewardId,cost:r.cost,name:r.name,place:p.name};localStorage.setItem('athar.pending',JSON.stringify(pend));
+    openSheet(`<h3>${esc(r.name)}</h3><p class="lead">Show this to ${esc(p.name)}. After they confirm, scan the receipt on their screen.</p>
+      <div class="qrbox">${ATHAR.qrSvg(['ATHARR',placeId,rewardId,nonce].join('|'),300)}</div>
+      <div class="row2"><button class="btn soft" onclick="closeSheet()">Cancel</button><button class="btn" style="background:var(--gold);color:var(--ink)" id="sr">Scan their receipt</button></div>`);
+    $('#sr').onclick=()=>openScan('Scan the receipt','Point at the receipt on the place\'s screen.');
+  }
+  async function finishRedeem(c){
+    const pend=JSON.parse(localStorage.getItem('athar.pending')||'{}'),req=pend[c.nonce];
+    if(!req||req.placeId!==c.placeId||req.rewardId!==c.rewardId)return bad('This receipt does not match a reward you asked for.');
+    const p=REG.places.find(x=>x.id===c.placeId);
+    if(!p||!(await ATHAR.verify(p.pub,c.body,c.sig)))return bad('The receipt signature is not valid.');
+    if(ATHAR.balance()<req.cost)return bad('Not enough points.');
+    ATHAR.addEntry({type:'redeem',place:c.placeId,placeName:req.place,pts:-req.cost,reward:req.name});
+    delete pend[c.nonce];localStorage.setItem('athar.pending',JSON.stringify(pend));renderPts();renderRewards();
+    $('#sheet-in').innerHTML=`<div class="res"><div class="burst"><i></i><i></i><i></i><i></i><i></i></div><div class="big" style="color:var(--clay)">Enjoy</div>
+      <p style="font-weight:500;font-size:18px">${esc(req.name)}</p><p class="fine" style="margin:4px 0 0">−${fmt(req.cost)} points at ${esc(req.place)}</p><button class="btn" style="margin-top:18px" onclick="closeSheet()">Done</button></div>`;
+  }
+  // ---- ride: real check-in, share with group, overdue alert ----
+  const getRide=()=>JSON.parse(localStorage.getItem('athar.ride')||'null');
+  const setRide=r=>r?localStorage.setItem('athar.ride',JSON.stringify(r)):localStorage.removeItem('athar.ride');
+  let helmetOn=false;
+  function renderRide(){
+    const r=getRide();
+    if(!r){
+      const d=new Date(Date.now()+2*3600e3),v=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+      $('#ride-real').innerHTML=`<div class="card">
+        <div class="field"><svg class="i"><use href="#i-users"/></svg><div style="flex:1"><label for="g">Who is riding</label><input id="g" placeholder="e.g. Squad Rimal, 3 riders" maxlength="60"></div></div>
+        <div class="field"><svg class="i"><use href="#i-route"/></svg><div style="flex:1"><label for="r">Route</label><input id="r" placeholder="e.g. Moreeb hill, east side" maxlength="80"></div></div>
+        <div class="field"><svg class="i"><use href="#i-clock"/></svg><div style="flex:1"><label for="b">Back by</label><input id="b" type="time" value="${v}"></div></div></div>
+        <div class="status"><button class="st toggle ${helmetOn?'on':''}" id="helmet"><svg class="i"><use href="#i-helmet"/></svg>${helmetOn?'Helmets on, +40':'Tap: helmets on?'}</button>
+        <div class="st"><svg class="i"><use href="#i-check"/></svg>Approved zone</div></div>
+        <div class="ride-actions"><button class="btn" id="start">Start ride, tell my group</button><a class="btn sos" href="tel:999" style="text-decoration:none;display:flex;align-items:center;justify-content:center">999</a></div>`;
+      $('#helmet').onclick=()=>{helmetOn=!helmetOn;renderRide()};$('#start').onclick=startRide;return;
+    }
+    const late=Date.now()>r.backBy;
+    $('#ride-real').innerHTML=`<div class="ride-live ${late?'late':''}"><div class="small" style="opacity:.9;font-size:13px">${late?'You are past your return time':'Ride in progress'}</div>
+        <div class="clockbig" id="rclock"></div><p style="margin-top:6px">${esc(r.group)} · ${esc(r.route)}</p>
+        <p style="font-size:13px;opacity:.9">Back by ${new Date(r.backBy).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</p></div>
+      <div class="ride-actions"><button class="btn" id="back" style="background:var(--gold);color:var(--ink)">I'm back safe</button><a class="btn sos" href="tel:999" style="text-decoration:none;display:flex;align-items:center;justify-content:center">999</a></div>
+      <div class="ride-actions" style="margin-top:10px"><button class="btn" style="background:#fff;color:var(--ink)" id="alert">Message my group with my location</button></div>`;
+    $('#back').onclick=endRide;$('#alert').onclick=()=>shareRide(true);tickRide();
+  }
+  function startRide(){
+    const group=$('#g').value.trim()||'My group',route=$('#r').value.trim()||'Desert ride';
+    const [h,m]=$('#b').value.split(':').map(Number),b=new Date();b.setHours(h,m,0,0);if(b<new Date())b.setDate(b.getDate()+1);
+    setRide({group,route,backBy:+b,started:Date.now(),warned:false});
+    if(helmetOn){ATHAR.addEntry({type:'ride',note:'Helmet check-in',pts:ATHAR.PTS.helmet});renderPts();helmetOn=false}
+    if('Notification' in window&&Notification.permission==='default')Notification.requestPermission();
+    renderRide();shareRide(false);
+  }
+  async function shareRide(alert){
+    const r=getRide();if(!r)return;const me=await ATHAR.myLocation(6000);
+    const where=me?`\nLocation: https://maps.google.com/?q=${me.lat.toFixed(5)},${me.lon.toFixed(5)}`:'';
+    const back=new Date(r.backBy).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+    const text=alert?`Athar ride alert: ${r.group} on ${r.route} was due back at ${back} and has not checked in safe. Please call. If there is no answer, call 999.${where}`
+      :`Athar ride check-in: ${r.group}, route ${r.route}, back by ${back}. If I'm not back and don't answer, call 999.${where}`;
+    if(navigator.share)navigator.share({text}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+  }
+  function endRide(){const r=getRide();if(!r)return;
+    if(Date.now()<=r.backBy){ATHAR.addEntry({type:'ride',note:'Back on time',pts:ATHAR.PTS.rideOnTime});toast('Welcome back. +'+ATHAR.PTS.rideOnTime+' points')}else toast('Welcome back. Tell your group you are safe.');
+    setRide(null);renderPts();renderRide()}
+  function tickRide(){const r=getRide();if(!r)return;
+    const left=r.backBy-Date.now(),a=Math.abs(left),hh=Math.floor(a/3600e3),mm=Math.floor(a/60000)%60,ss=Math.floor(a/1000)%60;
+    const el=$('#rclock');if(el)el.textContent=(left<0?'+':'')+hh+':'+String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0');
+    if(left<0&&!r.warned){r.warned=true;setRide(r);
+      if('Notification' in window&&Notification.permission==='granted')new Notification('Athar: you are past your return time',{body:'Tap "I\'m back safe", or message your group.'});
+      if(navigator.vibrate)navigator.vibrate([300,150,300]);renderRide()}}
+  setInterval(tickRide,1000);
+  // ---- Golden Drop: real one from the registry if live, otherwise the example card ----
+  function renderDrop(){const now=Date.now(),d=(REG.drops||[]).find(x=>Date.parse(x.start)<=now&&now<=Date.parse(x.end));
+    if(!d)return;const p=REG.places.find(x=>x.id===d.placeId);
+    $('.drop-card .t').innerHTML=`<b>Golden Drop: ${esc(d.title)}</b><span>${esc(p?p.name:'')} · +${d.bonus} bonus points</span>`;
+    s=Math.max(0,Math.floor((Date.parse(d.end)-now)/1000));}
+  // ---- boot ----
+  (async()=>{REG=await ATHAR.registry();renderPts();renderRewards();renderRide();renderMoments();renderDrop()})();
+  let s=58*60+12;setInterval(()=>{s=Math.max(0,s-1);$('#clock').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
+  const deep={'#explore':'s-explore','#wallet':'s-wallet','#ride':'s-ride'}[location.hash];
+  if(deep)requestAnimationFrame(()=>document.querySelector('.tab[data-s='+deep+']').click());
+  if(location.hash==='#squad')requestAnimationFrame(()=>{const s=document.querySelector('#s-home');s.scrollTop=document.querySelector('.squad-post').offsetTop-90});
+</script>
+<script>
+  // ================= SAMPLE COMMUNITY (fictional accounts, illustrated avatars) =================
+  const W='https://upload.wikimedia.org/wikipedia/commons/thumb/';
+  const ACCOUNTS={
+    'amr.sdg':{name:'Amr',role:'Team SDG · building Athar',kind:'team',photo:'team/amr.png',focus:{w:106,h:119,x:.5,y:.38,z:1.35},av:['beard','#ff6a3d','#d8a27a','#1d140c','#2a1708'],bio:'Building Athar so visits to Al Dhafra keep paying the people who live there.',followers:312,following:58},
+    'mousa.sdg':{name:'Mousa',role:'Team SDG · building Athar',kind:'team',photo:'team/mousa.png',focus:{w:82,h:140,x:.48,y:.25,z:1.5},av:['beard','#119fc7','#e3b48c','#5a3a22','#2a1708'],bio:'Team SDG. Testing the Athar Seal at Liwa this week.',followers:207,following:61},
+    'mohammad.sdg':{name:'Mohammad',role:'Team SDG · building Athar',kind:'team',photo:'team/mohammad.png',focus:{w:76,h:111,x:.5,y:.3,z:1.45},av:['beard','#18a06a','#d8a27a','#1d140c','#2a1708'],bio:'Team SDG. Ask me about Golden Drops.',followers:244,following:73},
+    'mariam.k':{name:'Mariam',role:'Visitor from Abu Dhabi',kind:'visitor',av:['shayla','#ff6a3d','#c98a5a'],bio:'Weekend dune girl. Karak first, then sunsets.',followers:1284,following:211},
+    'hamad.liwa':{name:'Hamad',role:'Local guide, Liwa',kind:'host',av:['ghutra','#119fc7','#a86b45'],bio:'Born in Liwa. Dawn tours to the fort and the oasis.',followers:3410,following:180},
+    'saeed.farm':{name:'Saeed',role:'Family date farm',kind:'business',av:['ghutra','#18a06a','#b97a4e'],bio:'Third generation on the farm. Visits and fresh dates for Athar points.',followers:2275,following:96},
+    'squad.rimal':{name:'Squad Rimal',role:'Squad of 4',kind:'squad',av:['squad','#ffb21e'],bio:'Four friends, one season. Safest riders, week 3.',followers:640,following:52},
+    'falcon.majlis':{name:'Majlis Al Saqar',role:'Falconry host, Madinat Zayed',kind:'host',av:['ghutra','#6b4a2c','#a86b45'],bio:'Falconry sessions for families. Small groups only.',followers:5120,following:40},
+    'ahmed.rides':{name:'Ahmed',role:'Rider',kind:'visitor',av:['cap','#2a1708','#c98a5a'],bio:'Helmet on, back on time. Every time.',followers:890,following:302},
+    'joy.ph':{name:'Joy',role:'Nurse in Abu Dhabi, from the Philippines',kind:'visitor',av:['long','#119fc7','#c99a6e','#1d140c','#ffb21e'],bio:'Weekend explorer. Collecting every Athar stamp in Al Dhafra.',followers:2104,following:388},
+    'arjun.trips':{name:'Arjun',role:'Engineer in Dubai, from India',kind:'visitor',av:['beard','#18a06a','#8d5a3b','#1d140c','#fff7e8'],bio:'Road trips, karak stops, and checking in every ride.',followers:1376,following:265},
+    'amina.sd':{name:'Amina',role:'Teacher in Madinat Zayed, from Sudan',kind:'visitor',av:['hijab','#ffb21e','#6b4026','#2e5a3e'],bio:'معلمة، أحب أعرّف طلابي على تراث الظفرة.',followers:742,following:120},
+    'lena.travels':{name:'Lena',role:'Tourist from Germany',kind:'visitor',av:['bun','#ff6a3d','#f1c9a5','#d9a65a','#fff7e8'],bio:'Slow travel. Stayed in Al Dhafra one night longer than planned.',followers:3020,following:410},
+    'kofi.d':{name:'Kofi',role:'Engineer in Ruwais, from Ghana',kind:'visitor',av:['curly','#0d6f8c','#4a2c1a','#1d140c','#ffb21e'],bio:'Friday dune drives with the Ruwais crew.',followers:618,following:233},
+    'rania.jo':{name:'Rania',role:'Lives in Abu Dhabi, from Jordan',kind:'visitor',av:['hijab','#18a06a','#d8a27a','#c2436b'],bio:'مصوّرة هاوية، الظفرة أحلى مكان للغروب.',followers:1890,following:302},
+    'bilal.pk':{name:'Bilal',role:'Driver in Ghayathi, from Pakistan',kind:'host',av:['beard','#ffb21e','#a8724a','#2a1708','#119fc7'],bio:'I know every road in Al Dhafra. Weekly Liwa Run driver.',followers:960,following:88},
+    'hassan.mirfa':{name:'Hassan',role:'Local host, Mirfa',kind:'host',av:['ghutra','#0d6f8c','#a86b45'],bio:'Mirfa coast tips, and my mum\'s luqaimat.',followers:1560,following:144}
+  };
+  const POSTS=[
+    {id:'p1',by:'mariam.k',img:W+'7/75/Moreeb_dunes.jpg/960px-Moreeb_dunes.jpg',alt:'Moreeb dunes in Liwa',place:'Tal Moreeb, Liwa',pts:30,drop:true,likes:2412,
+     cap:'غروب مريب ما له حل، والربع كلهم وصلوا بالسلامة. الطلعة الجاية عليكم',credit:['Zamir, public domain','https://commons.wikimedia.org/wiki/File:Moreeb_dunes.jpg'],
+     comments:[['hamad.liwa','الله الله، المنظر من فوق التل غير'],['joy.ph','Ang ganda talaga! Going next weekend'],['ahmed.rides','Next time call us, we were at the east side'],['squad.rimal','حمد لله على السلامة']]},
+    {id:'p2',by:'hamad.liwa',img:W+'3/36/Liwa_Fort.jpg/960px-Liwa_Fort.jpg',alt:'Liwa Fort',place:'Liwa Fort',pts:30,likes:918,
+     cap:'صباح الخير من حصن ليوا. الكرك بعدها من القهوة اللي جنبه، والحساب بالنقاط',credit:['Riaksharma, CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Liwa_Fort.jpg'],
+     comments:[['mariam.k','Which cafe? Need that karak'],['lena.travels','We went at 7 am, nobody there. Magical.'],['hamad.liwa','@mariam.k the one by the gate, ask for Umm Salem']]},
+    {id:'p3',by:'saeed.farm',img:W+'2/29/Liwa_oasis_camels.jpg/960px-Liwa_oasis_camels.jpg',alt:'Camels at Liwa Oasis',place:'Liwa Oasis',likes:1630,biz:true,
+     cap:'حياكم في العزبة هالأسبوع، حليب النوق طازج لأعضاء أثر. لا تنسون تصورون الحلال',credit:['Hendrik Scholz, CC BY-SA 1.0','https://commons.wikimedia.org/wiki/File:Liwa_oasis_camels.jpg'],
+     comments:[['ahmed.rides','How many points for the visit?'],['amina.sd','ممكن أجيب طلاب المدرسة؟'],['saeed.farm','900 points, kids free']]},
+    {id:'p4',by:'squad.rimal',img:W+'0/0c/Liwa_Sports_Club_Car_Sand_Race_in_Liwa_International_Festival_2022.jpg/960px-Liwa_Sports_Club_Car_Sand_Race_in_Liwa_International_Festival_2022.jpg',alt:'Sand race at Liwa International Festival',place:'Liwa International Festival',safe:40,likes:5104,
+     cap:'Watched the hill climb from the safe zone. Helmets on first, guys. 40 safe-rider points.',credit:['DMPenAd, CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Liwa_Sports_Club_Car_Sand_Race_in_Liwa_International_Festival_2022.jpg'],
+     comments:[['falcon.majlis','ما شاء الله، كذا تكون الطلعة'],['mariam.k','Squad goals honestly']]},
+    {id:'p5',by:'falcon.majlis',img:W+'c/c3/Falcon_uae.jpg/960px-Falcon_uae.jpg',alt:'A falcon',place:'Madinat Zayed',likes:3388,biz:true,
+     cap:'جلسة صقارة الجمعة بعد المغرب، 6 أماكن بس. الحجز بنقاط أثر',credit:['TaniaRudenskykh, CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Falcon_uae.jpg'],
+     comments:[['hamad.liwa','أنصح فيها، الشباب مرتبين'],['kofi.d','Booked for Friday with the Ruwais crew'],['mariam.k','Is it okay for kids?'],['falcon.majlis','@mariam.k yes, from 8 years']]},
+    {id:'p6',by:'ahmed.rides',img:W+'4/43/Liwa_Sunsets.jpg/960px-Liwa_Sunsets.jpg',alt:'Sunset in Liwa',place:'Liwa',safe:20,likes:742,
+     cap:'Sunset run done, back before the deadline. Helmet streak: 9 rides.',credit:['Almzo7e, CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Liwa_Sunsets.jpg'],
+     comments:[['squad.rimal','9! respect'],['hassan.mirfa','Come to Mirfa next, x2 points this week']]},
+    {id:'p7',by:'saeed.farm',img:W+'f/f3/Palm_Grove_in_Abu_Dhabi.jpg/960px-Palm_Grove_in_Abu_Dhabi.jpg',alt:'Palm grove',place:'Family farm, Liwa',likes:1207,biz:true,
+     cap:'الخلاص خلص، والحين الخنيزي. اللي عنده 600 نقطة كيلو عليه',credit:['Slywire, CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Palm_Grove_in_Abu_Dhabi.jpg'],
+     comments:[['mariam.k','حجزت كيلو، الله يبارك لك'],['bilal.pk','I can bring them to Abu Dhabi on Thursday\'s Liwa Run'],['rania.jo','الخنيزي أطيب شي']]},
+    {id:'p8',by:'mariam.k',img:W+'e/e0/Desert_near_Qasr_Al-Sarab.jpg/960px-Desert_near_Qasr_Al-Sarab.jpg',alt:'Desert near Qasr Al Sarab',place:'Empty Quarter',pts:30,likes:1960,
+     cap:'Empty Quarter quiet. Nobody for miles, just wind and us.',credit:['Steven Sun, CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Desert_near_Qasr_Al-Sarab.jpg'],
+     comments:[['hamad.liwa','Best time is just after Fajr'],['ahmed.rides','Did you check in your ride before going?']]},
+    {id:'p9',by:'hamad.liwa',img:W+'4/48/Liwa_Oasis_-_panoramio.jpg/960px-Liwa_Oasis_-_panoramio.jpg',alt:'Liwa Oasis from above',place:'Liwa Oasis',pts:30,likes:1105,
+     cap:'الواحة من فوق الطعس. جولة بكرة الساعة 7 الصبح، باقي 3 أماكن',credit:['Xiaotong Gao, CC BY-SA 3.0','https://commons.wikimedia.org/wiki/File:Liwa_Oasis_-_panoramio.jpg'],
+     comments:[['falcon.majlis','نشوفك هناك']]}
+    ,{id:'p10',by:'lena.travels',img:W+'0/0b/Qasr_al_sarab.jpg/960px-Qasr_al_sarab.jpg',alt:'Hotel in the desert near Liwa',place:'Empty Quarter, near Liwa',pts:30,likes:2288,
+     cap:'Day 3 in Al Dhafra. Stayed one more night because of the Return Pass. No regrets at all.',credit:['Darthjipsu, CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Qasr_al_sarab.jpg'],
+     comments:[['hamad.liwa','حياج الله! Come to the fort tour tomorrow'],['joy.ph','Saving this for my next day off']]},
+    {id:'p11',by:'joy.ph',img:W+'2/2a/Empty_Quarter.jpg/960px-Empty_Quarter.jpg',alt:'Dunes of the Empty Quarter',place:'Empty Quarter',pts:30,likes:3412,
+     cap:'Ang ganda! First time in the Empty Quarter. My 12th Athar stamp, 3 more for the Liwa badge.',credit:['Almzo7e, CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Empty_Quarter.jpg'],
+     comments:[['arjun.trips','12 already? Teach me'],['amina.sd','ما شاء الله، صورة حلوة'],['joy.ph','@arjun.trips Golden Drops on weekdays!']]},
+    {id:'p12',by:'arjun.trips',img:W+'5/57/Moreeb001.jpg/960px-Moreeb001.jpg',alt:'Moreeb dune from the road',place:'Tal Moreeb, Liwa',pts:30,safe:40,likes:1184,
+     cap:'Weekend drive from Dubai to Moreeb. Ride checked in, back by 7. The karak stop in Liwa is not optional.',credit:['Nepenthes, CC BY-SA 3.0','https://commons.wikimedia.org/wiki/File:Moreeb001.jpg'],
+     comments:[['kofi.d','We were there Friday! East side'],['bilal.pk','Next Liwa Run is Thursday if you want dates delivered'],['rania.jo','أحلى طلعة']]}
+    ,{id:'p13',by:'amr.sdg',img:W+'9/92/Liwa_International_Festival.jpg/960px-Liwa_International_Festival.jpg',alt:'Camel race at Liwa International Festival',place:'Liwa International Festival',likes:486,
+     cap:'We are testing Athar at Liwa this week. If you run a stall, cafe or farm, let us set up your Athar Seal in 2 minutes. Find Team SDG at the festival.',credit:['DMPenAd, CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Liwa_International_Festival.jpg'],
+     comments:[['mousa.sdg','I am at the market side, come say hi'],['mohammad.sdg','Golden Drop at 5 pm, stay tuned'],['saeed.farm','مرحبا بكم، نبي نجرب']]}
+    ,{id:'p14',by:'mohammad.sdg',img:W+'3/38/Liwa_Oasis_-_panoramio_%281%29.jpg/960px-Liwa_Oasis_-_panoramio_%281%29.jpg',alt:'Date palms in Liwa Oasis',place:'Date farm, Liwa',pts:30,likes:634,
+     cap:'Golden Drop today at a Liwa date farm, 4 to 5 pm. +200 points for everyone who checks in at the Seal. Come early, the rutab goes fast.',credit:['Xiaotong Gao, CC BY-SA 3.0','https://commons.wikimedia.org/wiki/File:Liwa_Oasis_-_panoramio_(1).jpg'],
+     comments:[['joy.ph','Omw!! Saving my points for dates'],['saeed.farm','حياكم، جهزنا الرطب'],['amr.sdg','Bring your friends, the Drop counts for everyone']]},
+    {id:'p15',by:'mousa.sdg',img:W+'8/89/The_desert_in_qasr_al_sarab.jpg/960px-The_desert_in_qasr_al_sarab.jpg',alt:'Open desert near Liwa',place:'Empty Quarter, near Liwa',safe:40,likes:521,
+     cap:'Tested the ride check-in with the squad today. Told the group our route, back on time, helmets on. Never ride alone in the dunes.',credit:['Kunfang98927, CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:The_desert_in_qasr_al_sarab.jpg'],
+     comments:[['ahmed.rides','This is the way'],['kofi.d','Need this for the Ruwais crew'],['mohammad.sdg','الله يسلمكم، كذا الطلعة الصح']]}
+  ];
+  // ---- illustrated avatars (no real people) ----
+  function avatar(handle,size=38){
+    if(handle==='me')return `<div class="av" style="width:${size}px;height:${size}px;background:var(--clay);font-weight:700;color:#fff;font-size:${size*.34}px">Me</div>`;
+    const a=ACCOUNTS[handle];if(!a)return '';
+    if(a.photo){
+      const f=a.focus||{w:1,h:1,x:.5,y:.5,z:1};
+      const s=size/Math.min(f.w,f.h)*f.z, W=f.w*s, H=f.h*s;
+      const left=Math.min(0,Math.max(size-W,size/2-f.x*W)), top=Math.min(0,Math.max(size-H,size/2-f.y*H));
+      return `<span class="av av-photo" role="img" aria-label="${esc(a.name)}" style="width:${size}px;height:${size}px"><img src="${a.photo}" alt="" style="width:${W}px;height:${H}px;left:${left}px;top:${top}px"></span>`;
+    }
+    const [style,bg,skin]=a.av;
+    let g='';
+    if(style==='squad')g=`<circle cx="15" cy="20" r="6" fill="#fff7e8"/><circle cx="25" cy="20" r="6" fill="#2a1708"/><circle cx="20" cy="16" r="6.5" fill="#fff"/><path d="M6 36c1-7 7-9 14-9s13 2 14 9" fill="#fff7e8"/>`;
+    else{
+      const head=`<circle cx="20" cy="17" r="7" fill="${skin}"/>`;
+      if(style==='ghutra')g=`<path d="M10 22c0-9 4-14 10-14s10 5 10 14l3 14H7z" fill="#fff"/><rect x="12" y="9.5" width="16" height="3" rx="1.5" fill="#2a1708"/>${head}<path d="M11 40c1-8 5-11 9-11s8 3 9 11" fill="#fff"/>`;
+      if(style==='shayla')g=`<path d="M9 24c0-10 5-16 11-16s11 6 11 16l2 14H7z" fill="#1d140c"/>${head}<path d="M10 40c1-8 5-11 10-11s9 3 10 11" fill="#1d140c"/>`;
+      const hair=a.av[3]||'#1d140c';
+      const body=`<path d="M9 40c1-8 6-11 11-11s10 3 11 11" fill="${a.av[4]||'#fff7e8'}"/>`;
+      if(style==='hijab')g=`<path d="M9 24c0-10 5-16 11-16s11 6 11 16l2 14H7z" fill="${hair}"/>${head}<path d="M10 40c1-8 5-11 10-11s9 3 10 11" fill="${hair}"/>`;
+      if(style==='long')g=`<path d="M10 33c-1-15 3-24 10-24s11 9 10 24z" fill="${hair}"/>${head}<path d="M13 15.5c2.5-5 11.5-5 14 0c-4-2-10-2-14 0z" fill="${hair}"/>${body}`;
+      if(style==='bun')g=`<circle cx="20" cy="7.5" r="4" fill="${hair}"/>${head}<path d="M13 15c1.5-6 12.5-6 14 0c-4-2.5-10-2.5-14 0z" fill="${hair}"/>${body}`;
+      if(style==='curly')g=`${head}${[[13,12],[17,9.5],[22,9.5],[26.5,12],[15,10.5],[24.5,10.5]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.4" fill="${hair}"/>`).join('')}${body}`;
+      if(style==='beard')g=`${head}<path d="M13 15c1-5.5 13-5.5 14 0c-4-2-10-2-14 0z" fill="${hair}"/><path d="M14 19c1 6 11 6 12 0c-1 3-11 3-12 0z" fill="${hair}"/>${body}`;
+      if(style==='cap')g=`${head}<path d="M12.5 14a7.5 7.5 0 0 1 15 0z" fill="#ffb21e"/><path d="M26 13.5h6" stroke="#ffb21e" stroke-width="2.5" stroke-linecap="round"/><path d="M9 40c1-8 6-11 11-11s10 3 11 11" fill="#fff7e8"/>`;
+    }
+    return `<svg class="av" width="${size}" height="${size}" viewBox="0 0 40 40" aria-label="${esc(a.name)}"><circle cx="20" cy="20" r="20" fill="${bg}"/><g clip-path="circle(20px at 20px 20px)">${g}</g></svg>`;
+  }
+  // ---- state on this phone ----
+  const store=k=>JSON.parse(localStorage.getItem('athar.social.'+k)||'{}');
+  const save=(k,v)=>localStorage.setItem('athar.social.'+k,JSON.stringify(v));
+  const fmtN=n=>n>=10000?(n/1000).toFixed(1).replace(/\.0$/,'')+'k':n.toLocaleString('en');
+  const isLiked=id=>!!store('likes')[id];
+  const likeCount=p=>p.likes+(isLiked(p.id)?1:0);
+  const myComments=id=>(store('comments')[id]||[]);
+  const isFollowing=h=>!!store('follow')[h];
+  let feedMode='foryou';
+  // ---- render a post ----
+  function postHTML(p){
+    const a=ACCOUNTS[p.by];const nC=p.comments.length+myComments(p.id).length;
+    return `<article class="reel seen" data-post="${p.id}">
+      <img src="${p.img}" alt="${esc(p.alt)}" loading="lazy">
+      ${p.drop?`<div class="drop-card"><div class="ic"><svg class="i"><use href="#i-spark"/></svg></div><div class="t"><b>Golden Drop: Tal Moreeb</b><span>First 50 posts here earn 500 points</span></div><div class="clock" id="clock">58:12</div></div>`:''}
+      <div class="heart-pop"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div>
+      <div class="rail">
+        <button class="like ${isLiked(p.id)?'liked':''}" data-like="${p.id}" aria-label="Like"><svg class="i"><use href="#i-heart"/></svg><span>${fmtN(likeCount(p))}</span></button>
+        <button data-comments="${p.id}" aria-label="Comments"><svg class="i"><use href="#i-chat"/></svg><span>${nC}</span></button>
+        <button data-save="${p.id}" class="${store('saved')[p.id]?'saved':''}" aria-label="Save"><svg class="i"><use href="#i-save"/></svg>${store('saved')[p.id]?'Saved':'Save'}</button>
+        <button data-share="${p.id}" aria-label="Share"><svg class="i"><use href="#i-send"/></svg>Share</button>
+      </div>
+      <div class="reel-info">
+        <div class="who"><button class="who-btn" data-profile="${p.by}">${p.id==='p13'?`<span class="stack3">${['amr.sdg','mohammad.sdg','mousa.sdg'].map(t=>avatar(t,34)).join('')}</span>`:avatar(p.by)}<b>${p.id==='p13'?'Team SDG':p.by}</b></button>
+          ${a.kind==='business'?'<span class="tag">Local business</span>':a.kind==='host'?'<span class="tag">Local host</span>':a.kind==='team'?'<span class="tag earn">Athar team</span>':''}
+          <button class="follow ${isFollowing(p.by)?'on':''}" data-follow="${p.by}">${isFollowing(p.by)?'Following':'Follow'}</button></div>
+        <p class="caption" dir="auto">${esc(p.cap)}</p>
+        <div class="tagrow"><span class="tag"><svg class="i"><use href="#i-pin"/></svg>${esc(p.place)}</span>${p.pts?`<span class="tag earn">+${p.pts} pts</span>`:''}${p.safe?`<span class="tag earn">+${p.safe} safe ride</span>`:''}</div>
+      </div>
+      <a class="credit" href="${p.credit[1]}" target="_blank" rel="noopener">Photo: ${esc(p.credit[0])}</a>
+    </article>`;
+  }
+  function renderFeed(){
+    let list=POSTS;
+    if(feedMode==='following')list=POSTS.filter(p=>isFollowing(p.by));
+    if(feedMode==='nearby')list=POSTS.filter(p=>/Liwa|Moreeb|Oasis/.test(p.place));
+    const order=['p1','p13','p14','p11','p2','p15','p10','p5','p12','p3','p4','p6','p7','p8','p9'];list=[...list].sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
+    const teamStrip=feedMode==='following'?'':`<div class="team-strip"><div class="ts-faces">${['amr.sdg','mohammad.sdg','mousa.sdg'].map(t=>`<button data-profile="${t}" aria-label="${ACCOUNTS[t].name}">${avatar(t,46)}</button>`).join('')}</div>
+      <div class="ts-text"><b>Meet the Athar team</b><span>Amr, Mohammad and Mousa · Team SDG. Find us at Liwa this week.</span></div></div>`;
+    $('#feed-a').innerHTML=teamStrip+list.slice(0,2).map(postHTML).join('')||(feedMode==='following'?`<div class="empty-note"><b>Nobody followed yet.</b> Tap Follow on a post or a profile, and their posts show here.</div>`:'');
+    $('#feed-b').innerHTML=list.slice(2).map(postHTML).join('');
+    $$('.squad-post,.tip-post').forEach(el=>el.hidden=feedMode==='following');
+    if(typeof renderDrop==='function'&&$('.drop-card'))try{renderDrop()}catch(e){}
+  }
+  // ---- interactions (event delegation, so new posts work too) ----
+  function toggleLike(id,force){
+    const l=store('likes');const on=force??!l[id];if(on)l[id]=1;else delete l[id];save('likes',l);
+    const p=POSTS.find(x=>x.id===id);
+    $$(`[data-like="${id}"]`).forEach(b=>{b.classList.toggle('liked',on);b.querySelector('span').textContent=fmtN(likeCount(p));replay(b,'pop')});
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-like],[data-comments],[data-save],[data-share],[data-follow],[data-profile]');if(!b)return;
+    if(b.dataset.like)return toggleLike(b.dataset.like);
+    if(b.dataset.comments)return openComments(b.dataset.comments);
+    if(b.dataset.save){const s=store('saved');s[b.dataset.save]?delete s[b.dataset.save]:s[b.dataset.save]=1;save('saved',s);
+      b.classList.toggle('saved');b.lastChild.textContent=s[b.dataset.save]?'Saved':'Save';replay(b,'pop');return toast(s[b.dataset.save]?'Saved to your trip':'Removed from saved')}
+    if(b.dataset.share){const p=POSTS.find(x=>x.id===b.dataset.share);const text=`${p.cap}\n${p.place} on Athar`;
+      return navigator.share?navigator.share({text}).catch(()=>{}):navigator.clipboard.writeText(text).then(()=>toast('Copied to share'))}
+    if(b.dataset.follow)return toggleFollow(b.dataset.follow);
+    if(b.dataset.profile)return openProfile(b.dataset.profile);
+  });
+  // double-tap a photo to like, with a gooey heart
+  document.addEventListener('dblclick',e=>{const r=e.target.closest('.reel[data-post]');if(!r||e.target.closest('button,a'))return;
+    toggleLike(r.dataset.post,true);const h=r.querySelector('.heart-pop');replay(h,'go')});
+  let lastTap=0;document.addEventListener('touchend',e=>{const r=e.target.closest('.reel[data-post]');if(!r||e.target.closest('button,a'))return;
+    const now=Date.now();if(now-lastTap<300){toggleLike(r.dataset.post,true);replay(r.querySelector('.heart-pop'),'go');e.preventDefault()}lastTap=now});
+  function toggleFollow(h){const f=store('follow');f[h]?delete f[h]:f[h]=1;save('follow',f);
+    $$(`[data-follow="${h}"]`).forEach(b=>{b.classList.toggle('on',!!f[h]);b.textContent=f[h]?'Following':'Follow';replay(b,'pop')});
+    const pf=$('#pf-followers');if(pf)pf.textContent=fmtN(ACCOUNTS[h].followers+(f[h]?1:0));
+    toast(f[h]?`Following ${ACCOUNTS[h].name}`:`Unfollowed ${ACCOUNTS[h].name}`)}
+  // ---- comments sheet ----
+  function openComments(id){
+    const p=POSTS.find(x=>x.id===id);
+    const all=[...p.comments.map(([by,t])=>({by,t})),...myComments(id).map(t=>({by:'me',t}))];
+    openSheet(`<h3>Comments</h3><div class="cm-list">${all.map(c=>`<div class="cm">${avatar(c.by,34)}<div><b>${c.by==='me'?'You':c.by}</b><p dir="auto">${esc(c.t)}</p></div></div>`).join('')}</div>
+      <div class="cm-add"><input id="cm-in" dir="auto" maxlength="200" placeholder="Add a comment, عربي or English"><button class="btn" id="cm-send" style="background:var(--clay)">Send</button></div>`);
+    const send=()=>{const v=$('#cm-in').value.trim();if(!v)return;const c=store('comments');(c[id]=c[id]||[]).push(v);save('comments',c);
+      $('.cm-list').insertAdjacentHTML('beforeend',`<div class="cm new">${avatar('me',34)}<div><b>You</b><p dir="auto">${esc(v)}</p></div></div>`);$('#cm-in').value='';
+      $$(`[data-comments="${id}"] span`).forEach(s=>s.textContent=p.comments.length+myComments(id).length)};
+    $('#cm-send').onclick=send;$('#cm-in').onkeydown=e=>{if(e.key==='Enter')send()};
+  }
+  // ---- profile sheet ----
+  function openProfile(h){
+    const a=ACCOUNTS[h],posts=POSTS.filter(p=>p.by===h);
+    openSheet(`<div class="pf">${avatar(h,84)}<h3>${esc(a.name)}</h3><p class="pf-handle">@${h} · ${esc(a.role)}</p>
+      ${a.kind==='business'?'<span class="badge">Local business on Athar</span>':a.kind==='host'?'<span class="badge">Local host</span>':a.kind==='team'?'<span class="badge">Athar team</span>':''}
+      <p class="pf-bio" dir="auto">${esc(a.bio)}</p>
+      <div class="pf-stats"><div><b>${posts.length}</b>posts</div><div><b id="pf-followers">${fmtN(a.followers+(isFollowing(h)?1:0))}</b>followers</div><div><b>${a.following}</b>following</div></div>
+      <button class="btn follow-big ${isFollowing(h)?'on':''}" data-follow="${h}">${isFollowing(h)?'Following':'Follow'}</button>
+      <div class="pf-grid">${posts.map(p=>`<img src="${p.img.replace('/960px-','/330px-')}" alt="${esc(p.alt)}">`).join('')}</div>
+      <p class="fine" style="margin:12px 0 0">${a.kind==='team'?'Real team member.':'Sample account for the prototype. Avatar is an illustration.'}</p></div>`);
+  }
+  // ---- feed tabs: For you / Following / Nearby ----
+  $$('.feed-tabs button').forEach(b=>b.onclick=()=>{$$('.feed-tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    feedMode=b.textContent.trim()==='Following'?'following':b.textContent.trim()==='Nearby'?'nearby':'foryou';renderFeed();$('#s-home').scrollTo({top:0,behavior:'smooth'})});
+  renderFeed();
+</script>
+<script>
+  // ================= EXPLORE: real filters, search, place pages =================
+  const PLACES=[
+    {id:'moreeb',name:'Tal Moreeb',cat:'Desert',img:W+'7/75/Moreeb_dunes.jpg/960px-Moreeb_dunes.jpg',match:/Moreeb/,tag:'Drop',desc:'One of the tallest dunes in the UAE and home of the Liwa International Festival. Ride only in approved zones, helmets on.'},
+    {id:'fort',name:'Liwa Fort',cat:'Heritage',img:W+'3/36/Liwa_Fort.jpg/960px-Liwa_Fort.jpg',match:/Fort/,desc:'A restored mud-brick fort in Liwa. Best at sunrise, then karak at the cafe by the gate.'},
+    {id:'farm',name:'Family date farms',cat:'Farms',img:W+'f/f3/Palm_Grove_in_Abu_Dhabi.jpg/960px-Palm_Grove_in_Abu_Dhabi.jpg',match:/farm/i,tag:'Drop',desc:'Family farms around Liwa. Pick dates in season and spend your points on fresh rutab.'},
+    {id:'oasis',name:'Liwa Oasis',cat:'Farms',img:W+'4/48/Liwa_Oasis_-_panoramio.jpg/960px-Liwa_Oasis_-_panoramio.jpg',match:/Oasis/,desc:'Green palm groves in the middle of the sand. Dawn tours with local guides.'},
+    {id:'falcon',name:'Falconry, Madinat Zayed',cat:'Heritage',img:W+'c/c3/Falcon_uae.jpg/960px-Falcon_uae.jpg',match:/Madinat Zayed/,desc:'Small family sessions with a local falconry host. Book with Athar points.'},
+    {id:'empty',name:'Empty Quarter',cat:'Desert',img:W+'2/2a/Empty_Quarter.jpg/960px-Empty_Quarter.jpg',match:/Empty Quarter/,tag:'x2',desc:'Endless dunes south of Liwa. Go with a group, tell someone your route, carry water.'},
+    {id:'sunsets',name:'Liwa sunsets',cat:'Desert',img:W+'4/43/Liwa_Sunsets.jpg/960px-Liwa_Sunsets.jpg',match:/^Liwa$/,tag:'x2',desc:'Golden hour over the dunes. Evening check-ins earn double in summer.'},
+    {id:'festival',name:'Liwa International Festival',cat:'Events',img:W+'9/92/Liwa_International_Festival.jpg/960px-Liwa_International_Festival.jpg',match:/Festival/,desc:'Winter festival at Tal Moreeb: races, camel events, markets. The Athar Grand Final happens here.'},
+    {id:'mirfa',name:'Mirfa beach',cat:'Coast',img:null,match:/Mirfa/,tag:'x2',desc:'The Al Dhafra coast. Quiet most days, double points this week, luqaimat stand by the corniche.'},
+    {id:'karak',name:'Karak corners of Liwa',cat:'Food',img:null,match:/cafe|karak/i,desc:'Small cafes and karak spots run by local families. Most take Athar points.'}
+  ];
+  let exCat='All',exQ='';
+  function renderExplore(){
+    const q=exQ.toLowerCase();
+    const list=PLACES.filter(p=>(exCat==='All'||p.cat===exCat)&&(!q||(p.name+' '+p.cat+' '+p.desc).toLowerCase().includes(q)));
+    $('.grid').innerHTML=list.map(p=>`<button class="tile ${p.img?'':'noimg'}" data-place="${p.id}">${p.img?`<img src="${p.img}" alt="" loading="lazy">`:`<div class="tile-fill ${p.cat}"></div>`}<span>${esc(p.name)}</span>${p.tag?`<em>${p.tag}</em>`:''}</button>`).join('')
+      ||`<div class="empty-note" style="grid-column:1/-1;margin:12px 6px">No places match. Try another word.</div>`;
+  }
+  $('.search').outerHTML=`<label class="search"><svg class="i"><use href="#i-search"/></svg><input id="ex-q" type="search" placeholder="Places, farms, cafes in Al Dhafra" aria-label="Search places"></label>`;
+  $('#ex-q').addEventListener('input',e=>{exQ=e.target.value;renderExplore()});
+  $$('.chip').forEach(b=>b.addEventListener('click',()=>{exCat=b.textContent.trim();renderExplore()}));
+  if(!$$('.chip').some(c=>c.textContent.trim()==='Events'))$('.chips').insertAdjacentHTML('beforeend','<button class="chip">Events</button>'),$$('.chip').at(-1).addEventListener('click',e=>{$$('.chip').forEach(x=>x.classList.remove('on'));e.target.classList.add('on');exCat='Events';renderExplore()});
+  document.addEventListener('click',e=>{const t=e.target.closest('[data-place]');if(!t)return;openPlace(t.dataset.place)});
+  function openPlace(id){
+    const p=PLACES.find(x=>x.id===id);const posts=POSTS.filter(x=>p.match.test(x.place));
+    openSheet(`<div class="place-sheet">${p.img?`<img class="ps-img" src="${p.img}" alt="${esc(p.name)}">`:`<div class="ps-img tile-fill ${p.cat}"></div>`}
+      <h3>${esc(p.name)}</h3><div class="ps-tags"><span class="badge">${p.cat}</span>${p.tag==='x2'?'<span class="badge warn">Double points now</span>':p.tag==='Drop'?'<span class="badge warn">Golden Drop nearby</span>':''}</div>
+      <p class="ps-desc">${esc(p.desc)}</p>
+      <div class="ps-earn"><svg class="i"><use href="#i-coin"/></svg><div><b>+30 points with the Athar Seal</b><span>Scan the live code at a local place here, then post your moment.</span></div></div>
+      ${posts.length?`<h4>Moments here</h4><div class="pf-grid">${posts.map(x=>`<img src="${x.img.replace('/960px-','/330px-')}" alt="${esc(x.alt)}">`).join('')}</div>`:''}
+      <div class="row2" style="margin-top:16px"><a class="btn" style="background:#fff;color:var(--ink);text-decoration:none;display:flex;align-items:center;justify-content:center" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name+', Al Dhafra, Abu Dhabi')}">Directions</a>
+      <button class="btn" style="background:var(--clay)" onclick="closeSheet();$('#postbtn').click()">I'm here: scan</button></div></div>`);
+  }
+  renderExplore();
+
+  // ================= WALLET: points activity =================
+  $('#spend-wrap').insertAdjacentHTML('afterend','<div id="activity-wrap"><p class="sample-title" style="padding-top:22px">Your activity</p><div class="list" id="activity"></div></div>');
+  function renderActivity(){
+    const l=ATHAR.ledger().slice().reverse().slice(0,30);
+    $('#activity').innerHTML=l.length?l.map(e=>{const label=e.type==='checkin'?`Checked in at ${esc(e.placeName)}${e.drop?' · Golden Drop':''}`:e.type==='redeem'?`${esc(e.reward)} at ${esc(e.placeName)}`:esc(e.note||e.type);
+      const ic=e.type==='checkin'?'i-pin':e.type==='redeem'?'i-gift':'i-helmet';
+      return `<div class="row"><div class="thumb" style="display:grid;place-items:center;background:var(--gold-soft);color:#7a5513"><svg class="i"><use href="#${ic}"/></svg></div><div class="t"><b>${label}</b><span>${new Date(e.t).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span></div><span class="score" style="color:${e.pts>=0?'var(--palm)':'var(--clay)'}">${e.pts>=0?'+':''}${e.pts}</span></div>`}).join('')
+      :`<div class="empty-note" style="margin:8px 0">No activity yet. Your check-ins, rewards and safe rides show here.</div>`;
+  }
+  const _renderPts=renderPts;renderPts=function(){_renderPts();renderActivity()};
+  $$('.seg button').forEach((b,i)=>b.addEventListener('click',()=>{
+    $$('.seg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#seg').classList.toggle('right',i===1);
+    $('#spend-wrap').hidden=i!==0;$('#activity-wrap').hidden=i!==0;$('#league').hidden=i!==1}));
+  renderActivity();
+
+  // ================= FIRST-RUN INTRO =================
+  const STEPS=[
+    {icon:'logo',title:'Welcome to Athar',ar:'أهلاً بك في أثر',text:'The social app for Al Dhafra. Every visit leaves a trace that pays the people who live here.'},
+    {icon:'i-scan',title:'Post where you really are',ar:'انشر من المكان نفسه',text:'Tap Post and scan the Athar Seal at a local place. You earn points and your moment gets the Seal.'},
+    {icon:'i-gift',title:'Spend only in Al Dhafra',ar:'اصرف نقاطك في الظفرة',text:'Karak, fresh dates, a falconry session. Your points go to local farms, cafes and young hosts.'},
+    {icon:'i-shield',title:'Never ride alone',ar:'لا تطلع الطعوس بروحك',text:'Before the dunes, tell your group your route and return time. Helmets earn points. Speed never does.'}
+  ];
+  function showIntro(){
+    let i=0;const box=document.createElement('div');box.className='intro';$('.app').appendChild(box);
+    const draw=()=>{const s=STEPS[i];
+      box.innerHTML=`<div class="intro-in"><div class="intro-art goo">${s.icon==='logo'?'':'<i></i><i></i><i></i>'}<div class="intro-ic">${s.icon==='logo'?'<img src="assets/brand/athar-app-icon.svg" alt="" style="width:96px;height:96px">':`<svg class="i"><use href="#${s.icon}"/></svg>`}</div></div>
+        <p class="intro-ar" dir="rtl">${s.ar}</p><h3>${s.title}</h3><p class="intro-text">${s.text}</p>
+        <div class="intro-dots">${STEPS.map((_,k)=>`<span class="${k===i?'on':''}"></span>`).join('')}</div>
+        <div class="row2"><button class="btn" style="background:#fff;color:var(--ink)" id="in-skip">Skip</button><button class="btn" style="background:var(--clay)" id="in-next">${i<STEPS.length-1?'Next':'Start exploring'}</button></div></div>`;
+      $('#in-skip').onclick=done;$('#in-next').onclick=()=>{if(i<STEPS.length-1){i++;draw()}else done()}};
+    const done=()=>{localStorage.setItem('athar.onboarded','1');box.classList.add('out');setTimeout(()=>box.remove(),450)};
+    draw();
+  }
+  if(!localStorage.getItem('athar.onboarded')&&!location.hash)showIntro();
+
+  // ================= OFFLINE / INSTALL =================
+  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+  addEventListener('offline',()=>toast('You are offline. Saved posts and your Seal check-ins still work.'));
+</script>
+<script>
+  // ================= ARABIC / ENGLISH (Arabic drafted by the team, needs native review) =================
+  const AR={
+    'For you':'لك','Following':'متابَعون','Nearby':'قريب منك','Home':'الرئيسية','Explore':'استكشف','Post':'انشر','Wallet':'المحفظة','Ride':'الطلعة','Me':'أنا',
+    'Moreeb':'مريب','Liwa Fort':'حصن ليوا','Camels':'الإبل','Falconry':'الصقارة','Farms':'المزارع','Sunsets':'الغروب',
+    'Your posts appear here.':'منشوراتك تطلع هنا.','Meet the Athar team':'تعرّف على فريق أثر',
+    'Amr, Mohammad and Mousa · Team SDG. Find us at Liwa this week.':'عمرو ومحمد وموسى · فريق SDG. تلقونا في ليوا هالأسبوع.',
+    'Golden Drop: Tal Moreeb':'الهبّة الذهبية: تل مريب','First 50 posts here earn 500 points':'أول 50 منشور هنا ياخذون 500 نقطة',
+    'Follow':'تابع','Save':'حفظ','Saved':'محفوظ','Share':'مشاركة','Local business':'مشروع محلي','Local host':'مضيف محلي','Athar team':'فريق أثر','Athar Seal':'ختم أثر',
+    'Examples from the community':'أمثلة من المجتمع','Squad streak':'سلسلة الربع','12 days':'12 يوم','Camel race day':'يوم سباق الهجن','Fort at sunrise':'الحصن وقت الشروق',
+    'Comments':'التعليقات','Send':'إرسال','Add a comment, عربي or English':'اكتب تعليق، عربي أو English','You':'أنت',
+    'Places, farms, cafes in Al Dhafra':'أماكن، مزارع، مقاهي في الظفرة','All':'الكل','Desert':'صحراء','Heritage':'تراث','Coast':'ساحل','Food':'أكل','Events':'فعاليات',
+    'Tal Moreeb':'تل مريب','Family date farms':'مزارع الرطب العائلية','Liwa Oasis':'واحة ليوا','Falconry, Madinat Zayed':'الصقارة، مدينة زايد','Empty Quarter':'الربع الخالي',
+    'Liwa sunsets':'غروب ليوا','Liwa International Festival':'مهرجان ليوا الدولي','Mirfa beach':'شاطئ المرفأ','Karak corners of Liwa':'زوايا الكرك في ليوا',
+    'Directions':'الاتجاهات',"I'm here: scan":'أنا هنا: امسح','Moments here':'لحظات من هنا','+30 points with the Athar Seal':'+30 نقطة مع ختم أثر',
+    'Scan the live code at a local place here, then post your moment.':'امسح الرمز الحي في مكان محلي هنا، وبعدين انشر لحظتك.',
+    'Double points now':'نقاط مضاعفة الحين','Golden Drop nearby':'هبّة ذهبية قريبة','No places match. Try another word.':'ما في أماكن مطابقة. جرّب كلمة ثانية.',
+    'Your points':'نقاطك','Spend locally':'اصرف محلياً','League':'الدوري','Your activity':'نشاطك','Season 1 · Squad Rimal is 2nd':'الموسم 1 · ربع رمال في المركز الثاني',
+    'Liwa Festival':'مهرجان ليوا','Al Dhafra Festival':'مهرجان الظفرة','Final, Liwa':'النهائي، ليوا','Example partners, to show the idea':'شركاء كمثال، لتوضيح الفكرة','Example':'مثال',
+    '1 kg fresh dates':'كيلو رطب طازج','Family farm, Liwa':'مزرعة عائلية، ليوا','Camel farm visit':'زيارة عزبة الإبل','Falconry session':'جلسة صقارة',
+    'Young host, Madinat Zayed':'مضيف شاب، مدينة زايد','Sunset desert walk':'مشي في الصحراء وقت الغروب','Local guide, Liwa':'مرشد محلي، ليوا',
+    'Real rewards appear at the top once you check in at a place. Examples are sample data.':'المكافآت الحقيقية تطلع فوق لما تسجّل حضور في مكان. الأمثلة بيانات تجريبية.',
+    'No real rewards yet. Check in at an Athar place and its rewards appear here.':'ما في مكافآت حقيقية للحين. سجّل حضور في مكان على أثر وتطلع مكافآته هنا.',
+    'No activity yet. Your check-ins, rewards and safe rides show here.':'ما في نشاط للحين. حضورك ومكافآتك وطلعاتك الآمنة تطلع هنا.',
+    'Most places visited':'أكثر أماكن زارها','Safest riders this week':'أأمن ربع هالأسبوع','Most spent locally':'أكثر صرف محلي','Longest streak, 21 days':'أطول سلسلة، 21 يوم',
+    'Tal Moreeb, approved zone':'تل مريب، المنطقة المعتمدة','Open 12 PM to 1 AM during the festival':'مفتوح من 12 الظهر لين 1 الفجر وقت المهرجان',
+    'Who is riding':'مين طالع','Route':'المسار','Back by':'الرجعة الساعة','e.g. Squad Rimal, 3 riders':'مثلاً: ربع رمال، 3 أشخاص','e.g. Moreeb hill, east side':'مثلاً: تل مريب، الجهة الشرقية',
+    'Tap: helmets on?':'اضغط: لابسين الخوذ؟','Approved zone':'منطقة معتمدة','Start ride, tell my group':'ابدأ الطلعة وبلّغ ربعي',"I'm back safe":'رجعت بالسلامة',
+    'Message my group with my location':'أرسل موقعي لربعي','Ride in progress':'الطلعة شغّالة','You are past your return time':'تأخرت عن وقت الرجعة',
+    'Post from a place':'انشر من مكان',"Scan the Athar Seal on the place's screen. Posts are only possible where you really are.":'امسح ختم أثر على شاشة المكان. النشر يصير بس من المكان اللي أنت فيه فعلاً.',
+    'Cancel':'إلغاء','Close':'إغلاق','Done':'تم','Skip':'تخطي','Next':'التالي','Start exploring':'يلا نستكشف','Checking the Seal…':'جاري التحقق من الختم…',
+    'Verified place':'مكان موثّق','Unverified place':'مكان غير موثّق','Post a moment':'انشر لحظة','Photo':'صورة','Caption, Arabic or English':'التعليق، عربي أو English',
+    'Say something about this place':'قل شي عن هذا المكان','Posted with the Athar Seal':'تم النشر مع ختم أثر','Scan their receipt':'امسح الإيصال','Enjoy':'بالعافية',
+    'Location confirmed nearby.':'تم التأكد إنك قريب.','Confirmed by the live signed code.':'تم التأكيد بالرمز الحي الموقّع.',
+    'Welcome to Athar':'أهلاً بك في أثر','Post where you really are':'انشر من المكان نفسه','Spend only in Al Dhafra':'اصرف نقاطك في الظفرة','Never ride alone':'لا تطلع الطعوس بروحك',
+    'The social app for Al Dhafra. Every visit leaves a trace that pays the people who live here.':'التطبيق الاجتماعي للظفرة. كل زيارة تترك أثر يفيد أهل المكان.',
+    'Tap Post and scan the Athar Seal at a local place. You earn points and your moment gets the Seal.':'اضغط انشر وامسح ختم أثر في مكان محلي. تاخذ نقاط ولحظتك تطلع عليها شارة الختم.',
+    'Karak, fresh dates, a falconry session. Your points go to local farms, cafes and young hosts.':'كرك، رطب طازج، جلسة صقارة. نقاطك تروح للمزارع والمقاهي والشباب من أهل المنطقة.',
+    'Before the dunes, tell your group your route and return time. Helmets earn points. Speed never does.':'قبل الطعوس، بلّغ ربعك بالمسار ووقت الرجعة. الخوذة تعطيك نقاط، والسرعة أبداً.',
+    'Tap Post, scan the Athar Seal at a local place, and share your moment. The feed below shows examples.':'اضغط انشر، امسح ختم أثر في مكان محلي، وشارك لحظتك. المنشورات تحت أمثلة.',
+    'Your group is told through your phone share sheet. Athar does not replace emergency services: in an emergency call 999. Safe-riding points never reward speed. Photo: Slywire, CC BY-SA 4.0.':'ربعك يوصلهم الخبر من خيار المشاركة في جوالك. أثر ما يغني عن خدمات الطوارئ: في الطوارئ اتصل 999. نقاط الطلعة الآمنة ما تكافئ السرعة أبداً. الصورة: Slywire، CC BY-SA 4.0.',
+    'Rewards':'المكافآت','Golden Drop':'الهبّة الذهبية',
+    'posts':'منشور','followers':'متابِع','following':'يتابع','Nobody followed yet.':'ما تابعت أحد للحين.',
+    'Tap Follow on a post or a profile, and their posts show here.':'اضغط تابع على منشور أو صفحة، ومنشوراتهم تطلع هنا.',
+    'You are offline. Saved posts and your Seal check-ins still work.':'أنت بدون إنترنت. المنشورات المحفوظة وتسجيل الحضور بالختم لا زالت تشتغل.',
+    'Welcome back. Tell your group you are safe.':'حمد لله على السلامة. بلّغ ربعك إنك بخير.','Copied to share':'تم النسخ للمشاركة',
+    'Saved to your trip':'انحفظ في رحلتك','Removed from saved':'انشال من المحفوظات','Real team member.':'عضو حقيقي في الفريق.',
+    'Sample account for the prototype. Avatar is an illustration.':'حساب تجريبي للنموذج. الصورة رسمة.','Local business on Athar':'مشروع محلي على أثر'
+  };
+  const EN_OF=new Map(Object.entries(AR).map(([e,a])=>[a,e]));
+  let LANG=localStorage.getItem('athar.lang')||'en';
+  function trNode(n){
+    const raw=n.nodeValue,t=raw.trim();if(!t)return;
+    const out=LANG==='ar'?AR[t]:EN_OF.get(t);if(out)n.nodeValue=raw.replace(t,out);
+  }
+  function trAttr(el){['placeholder','aria-label'].forEach(a=>{const v=el.getAttribute&&el.getAttribute(a);if(!v)return;const o=LANG==='ar'?AR[v]:EN_OF.get(v);if(o)el.setAttribute(a,o)})}
+  function translate(root){
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest('.caption,.cm p,.sp-cap,.tip-body p,script,style,svg')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+    let n;while(n=w.nextNode())trNode(n);
+    if(root.querySelectorAll)root.querySelectorAll('[placeholder],[aria-label]').forEach(trAttr);
+  }
+  function setLang(l,persist=true){LANG=l;if(persist)localStorage.setItem('athar.lang',l);document.documentElement.lang=l;$('.app').dir=l==='ar'?'rtl':'ltr';
+    $('#langbtn').textContent=l==='ar'?'EN':'عربي';translate(document.body);requestAnimationFrame(()=>move($('.tab.on')))}
+  $('.feed-top').insertAdjacentHTML('beforeend','<button class="langbtn" id="langbtn" aria-label="Language">عربي</button>');
+  $('#langbtn').onclick=()=>setLang(LANG==='ar'?'en':'ar');
+  new MutationObserver(ms=>{if(LANG!=='ar')return;ms.forEach(m=>m.addedNodes.forEach(n=>n.nodeType===1?translate(n):n.nodeType===3&&trNode(n)))})
+    .observe(document.body,{childList:true,subtree:true});
+  const qLang=new URLSearchParams(location.search).get('lang');if(qLang==='ar'||qLang==='en')LANG=qLang;
+  if(LANG==='ar')setLang('ar',!qLang);
+</script>
+</body>
+</html>
