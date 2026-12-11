@@ -10,7 +10,14 @@ Three studies were built and rendered side by side ([screenshot](../screenshots/
 
 The production identity keeps: **from A** the giant cropped Arabic statements, colour blocks and word-based navigation; **from B** woven identities for places, people and squads, season multipliers as colour blocks, weave rules; **from C** arch and ticket masks, duotone/halftone/riso photography, traces as taped prints, collectible stamps.
 
-## Social first (12 Dec 2026)
+## Features first (12 Dec 2026)
+Team feedback: calling Athar a social app makes it look like every other app. The idea is unchanged, but the app now leads with what only Athar does:
+- Opening: **زُر. اختم. اكسب. Visit. Seal. Earn.** "Every real visit to Al Dhafra, proven and rewarded."
+- A rail of five live posters, one per feature, each opening that feature: the Seal (a real 30-second countdown), Golden Drop (live timer), Place Cup (season multipliers and the current leader), palm adoption, safe rides.
+- "Sealed visits today" and "Live from the places" replace social labels; posts keep the "Sealed at …" proof line.
+- Navigation: Today, Places, **Seal a visit**, Oasis, My Athar. No "feed", "post" or "profile".
+
+## Social layer (12 Dec 2026, superseded by Features first)
 Testing showed two problems: the opening screen (a giant place name, season blocks, a map tab) read like a tourism app, and nothing said "social". The long-scroll publication is kept, with a social layer on top:
 - The first intro slide and the opening of the feed say what Athar is: **"شو صاير؟ What's happening in Al Dhafra, posted only by people who are really there."**
 - A post box ("Share what's around you… Post") and an **Out today** row of the people who posted, like any social app.

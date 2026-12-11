@@ -1,17 +1,18 @@
 # Athar (أثر)
 
-[![Athar: the social app of Al Dhafra](screenshots/banner.png)](https://loliamro.github.io/athar/)
+[![Athar: Visit. Seal. Earn.](screenshots/banner.png)](https://loliamro.github.io/athar/)
 
-**[Open the live app →](https://loliamro.github.io/athar/)** · [Business app](https://loliamro.github.io/athar/app/business.html) · [Screenshots](SCREENSHOTS.md) · [Design system](docs/DESIGN.md) · [All screens (PDF)](docs/Athar-all-screens.pdf)
+**[Open the live app →](https://loliamro.github.io/athar/)** · [Business app](https://loliamro.github.io/athar/app/business.html) · [Screenshots](SCREENSHOTS.md) · [Design system](docs/DESIGN.md)
 
-**The social app of Al Dhafra.** Post photos and moments, like and share, like any social app, with one rule: **you can only post from where you really are.** Each place has an Athar Seal, a code that changes every 30 seconds and is signed by the place, so every post is *sealed* at a real place. The feed is real people at real places.
+**Visit. Seal. Earn. (زُر. اختم. اكسب.)** Athar turns every real visit to Al Dhafra into proof, rewards and points for the place. Each place has an **Athar Seal**: a signed code on its screen that changes every 30 seconds, so a screenshot or a forwarded code does not work. Only people who are really there can earn grains, leave a 24-hour trace, enter the Shot of the week or move their place up the year-round **Place Cup**.
 
 Tatweer Hackathon Edition 2, Track 2: Community. Team SDG.
 
 | What you do | How it works |
 |---|---|
-| **Post a trace** | Scan the place's live Seal, add a photo and a few words. Traces fade after 24 hours. |
+| **Seal a visit** | Scan the place's live Seal. Add a photo and a few words as a trace; traces fade after 24 hours. |
 | **Earn grains** | Every sealed visit earns grains, spent only at Al Dhafra businesses. |
+| **Golden Drop** | A business switches on bonus hours (for example +200 from 4 to 5 PM) to bring visitors when it is quiet. |
 | **Shot of the week** | Each place runs a photo contest, voted by people who really visited. |
 | **Place Cup** | Places compete all year; summer visits count ×3, so quiet seasons get visitors. |
 | **Oasis** | Adopt a real palm in Liwa, collect 20 stamps, build a family oasis. |
@@ -21,9 +22,9 @@ Status: Check-in 2 submitted 10 December 2026. Working core due 15 December 2026
 
 ---
 
-## Social first (12 December 2026)
+## Features first (12 December 2026)
 
-Testing showed the earlier opening (a giant place name, season blocks, a map tab) read like a tourism app. The feed now opens with **شو صاير؟ "What's happening in Al Dhafra, posted only by people who are really there"**, a post box, and the people out today. Every post starts with its author and a proof line, **"Sealed at Tal Moreeb · 2 h ago"**. Navigation: Feed, Places, Post, Oasis, Profile. Details in [docs/DESIGN.md](docs/DESIGN.md).
+The app opens with **زُر. اختم. اكسب. Visit. Seal. Earn.** and five live posters, one per feature: the Seal (with its real 30-second countdown), today's Golden Drop, the Place Cup with its season multipliers, palm adoption and safe rides. Below them: the visits sealed today, then traces from the places, each marked **"Sealed at Tal Moreeb · 2 h ago"**. Navigation: Today, Places, Seal a visit, Oasis, My Athar. Details in [docs/DESIGN.md](docs/DESIGN.md).
 
 ## Design (11 December 2026): experimental Arabic editorial
 

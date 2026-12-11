@@ -326,6 +326,35 @@
   .post .ptxt{padding:10px 18px 0;font-size:17px;line-height:1.4;font-weight:600}
   .post .ptxt[dir=rtl],.post .ptxt:lang(ar){font-family:var(--arui)}
   .post.textonly .ptxt{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.15;padding-top:2px}
+
+  /* ===== FEATURES FIRST: Visit. Seal. Earn. ===== */
+  [dir=rtl] .en-only{display:none}
+  .hello .giant.vse{font-size:64px;line-height:1.05;white-space:normal}
+  .rail{display:flex;gap:10px;overflow-x:auto;padding:16px 18px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .poster{flex:none;width:238px;height:318px;scroll-snap-align:start;display:flex;flex-direction:column;padding:14px;text-align:start;position:relative;overflow:hidden;color:var(--i)}
+  .poster .k{font-family:var(--mono);font-size:10px;display:flex;justify-content:space-between;gap:6px;white-space:nowrap}
+  .poster .w{font-family:var(--ar);font-weight:700;font-size:40px;white-space:nowrap;line-height:1.05;text-align:right;margin-top:10px}
+  .poster .e{font-weight:800;font-size:16px;line-height:1.15;letter-spacing:-.01em;margin-top:auto}
+  .poster .go{font-family:var(--mono);font-size:12px;margin-top:10px;display:flex;justify-content:space-between;border-top:2px solid currentColor;padding-top:8px}
+  .poster.seal{background:var(--k)}
+  .poster.seal .ring{position:absolute;left:14px;top:44px;width:86px;height:86px}
+  .poster.seal .ring circle{fill:none;stroke-width:8}
+  .poster.seal .ring .bg{stroke:rgb(245 239 227/.18)}.poster.seal .ring .fg{stroke:var(--v);stroke-dasharray:226.2;transform:rotate(-90deg);transform-origin:50% 50%}
+  .poster.seal .secs{position:absolute;left:14px;top:44px;width:86px;height:86px;display:grid;place-items:center;font-family:var(--mono);font-size:22px}
+  .poster.drop{background:var(--s);color:var(--k)}
+  .poster.drop .big,.poster.ride .clock{direction:ltr;unicode-bidi:isolate;text-align:start}
+  .poster .go span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .poster.drop .big{font-family:var(--mono);font-size:64px;line-height:1;letter-spacing:-.04em;margin-top:6px}
+  .poster.cup{background:var(--v)}
+  .poster.cup .mult{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:10px}
+  .poster.cup .mult span{border:2px solid var(--i);font-family:var(--mono);font-size:12px;padding:4px 0;text-align:center}
+  .poster.cup .mult .now{background:var(--i);color:var(--v)}
+  .poster.palm{background:var(--d)}
+  .poster.palm img{position:absolute;right:-30px;bottom:-20px;width:170px;height:200px;object-fit:cover;border-radius:999px 999px 0 0;opacity:.55}
+  .poster.palm>*:not(img){position:relative}
+  .poster.ride{background:var(--u)}
+  .poster.ride .clock{font-family:var(--mono);font-size:26px;margin-top:8px;white-space:nowrap}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -344,7 +373,7 @@
 
 <aside class="side">
   <h1>athar<span>أثر</span></h1>
-  <p><b>The social app of Al Dhafra.</b> Post photos and moments, like and share, like any social app, with one rule: you can only post from where you really are. Each post is sealed by the place itself, so the feed is real people at real places.</p>
+  <p><b>Visit. Seal. Earn.</b> Athar turns every real visit to Al Dhafra into proof, rewards and points for the place. Each place has a live, signed Seal that changes every 30 seconds, so only people who are really there can leave a trace, earn grains, enter the Shot of the week or move their place up the year-round Place Cup.</p>
   <small>Tatweer Hackathon Edition 2 · Track 2 · Sample people and numbers are prototype data; the Athar team is real · Photos: Wikimedia Commons, treated · Ornaments: Naqsh (CC0), recoloured · <a href="dev/gallery.html">asset gallery</a> · <a href="dune.html">dune version</a> · <a href="classic.html">classic</a></small>
 </aside>
 
@@ -354,11 +383,11 @@
   <!-- WALK: the feed as a bilingual publication -->
   <section class="view on" id="v-walk" aria-label="Feed">
     <header class="mast"><div class="logo"><b>athar</b><span>أثر</span></div><div class="mast-r" id="mast-r"><button class="chip-btn ink" id="grains" aria-label="Your pouch"><span class="mono" id="pts">0</span> grains</button></div></header>
-    <div class="hello"><div class="giant" lang="ar">شو صاير؟</div>
-      <p class="hello-en">What's happening in Al Dhafra, <span>posted only by people who are really there.</span></p>
+    <div class="hello"><div class="giant vse" lang="ar">زُر. اختم. اكسب.</div>
+      <p class="hello-en"><b class="en-only">Visit. Seal. Earn. </b><span>Every real visit to Al Dhafra, proven and rewarded.</span></p>
       <span class="mono" id="issue-line"></span></div>
-    <button class="composer" data-go="trace"><span class="me-av" id="composer-av"></span><span class="q">Share what's around you…</span><b>Post</b></button>
-    <div class="people-h"><span>OUT TODAY</span><span id="people-n"></span></div>
+    <div class="rail" id="rail" aria-label="What Athar does"></div>
+    <div class="people-h"><span>SEALED VISITS TODAY</span><span id="people-n"></span></div>
     <div class="people" id="people"></div>
     <div class="seasonbar slim" id="seasonbar" role="button" aria-label="Season and Place Cup"></div>
     <div id="feed"></div>
@@ -376,7 +405,7 @@
   <!-- ME: a personal publication -->
   <section class="view" id="v-me" aria-label="Me">
     <div class="cover" id="me-cover"></div>
-    <div class="me-name"><div><span class="mono" style="font-size:11px">@VISITOR · AL DHAFRA</span><p class="en" style="font-weight:800;font-size:26px;letter-spacing:-.02em">Your profile</p></div><span class="ar" lang="ar" style="font-size:40px;font-weight:700">أثري</span></div>
+    <div class="me-name"><div><span class="mono" style="font-size:11px">@VISITOR · AL DHAFRA</span><p class="en" style="font-weight:800;font-size:26px;letter-spacing:-.02em">Your visits</p></div><span class="ar" lang="ar" style="font-size:40px;font-weight:700">أثري</span></div>
     <div class="stats" id="me-stats"></div>
     <div class="section-h"><span class="ar">الطوابع</span><span class="mono">COLLECTIBLES</span></div>
     <div class="stampwall" id="me-stamps"></div>
@@ -390,11 +419,11 @@
   </section>
 
   <nav class="nav" aria-label="Main">
-    <button class="on" data-view="walk"><b lang="ar">الرئيسية</b>Feed</button>
+    <button class="on" data-view="walk"><b lang="ar">اليوم</b>Today</button>
     <button data-view="atlas"><b lang="ar">الأماكن</b>Places</button>
-    <button class="trace" data-go="trace"><b lang="ar">انشر أثر</b>Post</button>
+    <button class="trace" data-go="trace"><b lang="ar">اختم</b>Seal a visit</button>
     <button data-go="oasis"><b lang="ar">الواحة</b>Oasis</button>
-    <button data-view="me"><b lang="ar">ملفي</b>Profile</button>
+    <button data-view="me"><b lang="ar">أثري</b>My Athar</button>
   </nav>
 
   <div class="sheet" id="sheet"><div class="in" id="sheet-in"></div></div>
@@ -525,7 +554,28 @@ function renderPeople(){const seen=new Map();[...TRACES].sort((a,b)=>b.t-a.t).fo
   const list=[...seen.values()],cols=['var(--v)','var(--u)','var(--s)','var(--d)'];
   $('#people').innerHTML=list.map((t,i)=>{const p=PLACES.find(x=>x.id===t.place)||{name:''};return `<button data-place-go="${t.place}" aria-label="${esc((ACC[t.by]||{}).name)} at ${esc(p.name)}"><span class="face" style="--pc:${cols[i%4]}">${avatar(t.by,34)}</span><small>${esc((ACC[t.by]||{}).name)}</small><i>${esc(p.name.split(' ').pop())}</i></button>`}).join('');
   $('#people-n').textContent=list.length+' PEOPLE · '+TRACES.length+' TRACES';
-  $('#composer-av').style.backgroundImage=`url(${weaveOf('me:'+(localStorage.getItem('athar.me')||'visitor'))})`}
+  renderRail()}
+// five live posters: the features, shown working
+function dropState(){const d=new Date(),s=new Date(d).setHours(16,0,0,0),e=new Date(d).setHours(17,0,0,0),now=Date.now(),mm=ms=>{const m=Math.floor(ms/6e4);return m>=60?`${Math.floor(m/60)} H ${m%60} MIN`:`${m}:${String(Math.floor(ms/1e3)%60).padStart(2,'0')}`};
+  return now<s?`IN ${mm(s-now)}`:now<e?`LIVE · ${mm(e-now)}`:'TOMORROW 4 PM'}
+function renderRail(){const lead=[...PLACES].sort((a,b)=>score(b)-score(a))[0];
+  $('#rail').innerHTML=`
+  <button class="poster seal" data-go="trace"><div class="k"><span>THE ATHAR SEAL</span><span>SIGNED</span></div>
+    <svg class="ring" viewBox="0 0 86 86" aria-hidden="true"><circle class="bg" cx="43" cy="43" r="36"/><circle class="fg" id="rail-ring" cx="43" cy="43" r="36"/></svg><span class="secs" id="rail-secs"></span>
+    <p class="w" lang="ar" style="margin-top:96px">اختم</p><p class="e">A code that changes every 30 seconds. Screenshots expire.</p><div class="go"><span>Scan a Seal</span><span>→</span></div></button>
+  <button class="poster drop" data-place-go="farm"><div class="k"><span>GOLDEN DROP</span><span id="rail-drop">${dropState()}</span></div>
+    <p class="w" lang="ar">الهبّة الذهبية</p><div class="big">+200</div><p class="e">Bonus hours that bring visitors when it is quiet.</p><div class="go"><span>Liwa date farms, 4–5 PM</span><span>→</span></div></button>
+  <button class="poster cup" data-go="cup"><div class="k"><span>THE PLACE CUP</span><span>ALL YEAR</span></div>
+    <p class="w" lang="ar">كأس الأماكن</p><div class="mult">${ORDER.map(k=>`<span class="${k===NOWS?'now':''}">×${SEASONS[k].mult}</span>`).join('')}</div>
+    <p class="e">Summer visits count ×3. Leading: ${esc(lead.name)}.</p><div class="go"><span>See the ranking</span><span>→</span></div></button>
+  <button class="poster palm" data-go="oasis"><img src="${PH}dates-festival-duotone-vermilion.webp" alt=""><div class="k"><span>OASIS</span><span>${PALMS.length} PALMS</span></div>
+    <p class="w" lang="ar">تبنَّ نخلة</p><p class="e">A real palm in Liwa. Come back for the harvest.</p><div class="go"><span>Choose a palm</span><span>→</span></div></button>
+  <button class="poster ride" data-go="ride"><div class="k"><span>SAFE RIDES</span><span>DUNES</span></div>
+    <p class="w" lang="ar">طلعة آمنة</p><div class="clock">BACK BY 7:00</div><p class="e">Late back? Your group gets your last location.</p><div class="go"><span>Check in a ride</span><span>→</span></div></button>`;
+  tickRail()}
+function tickRail(){const r=$('#rail-ring');if(!r)return;const left=ATHAR.WINDOW_MS-(Date.now()%ATHAR.WINDOW_MS);
+  r.style.strokeDashoffset=(226.2*(1-left/ATHAR.WINDOW_MS)).toFixed(1);$('#rail-secs').textContent=Math.ceil(left/1000);const d=$('#rail-drop');if(d)d.textContent=dropState()}
+setInterval(tickRail,1000);
 function renderFeed(){
   const d=new Date(),doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);
   $('#issue-line').innerHTML=`NO. ${String(doy).padStart(3,'0')}<br>${d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'}).toUpperCase()} · ${SEASONS[NOWS].name.toUpperCase()}`;
@@ -534,7 +584,7 @@ function renderFeed(){
   const all=[...mine,...TRACES].sort((a,b)=>b.t-a.t);
   const t1=T('t1'),t3=T('t3'),t5=T('t5'),fort=P('fort'),farm=P('farm');
   $('#feed').innerHTML=`
-    <div class="issue"><span>FOR YOU</span><span lang="ar">لك</span></div>
+    <div class="issue"><span>LIVE FROM THE PLACES</span><span lang="ar">من الأماكن</span></div>
     <article class="story full">
       ${byline(t1.by,'Tal Moreeb',t1.t).replace('class="byline"','class="byline top"')}
       <img class="ph" src="${t1.img}" alt="Dunes at Tal Moreeb, vermilion duotone">
@@ -852,6 +902,30 @@ $('#grains').onclick=openPouch;
 <script>
 // ===== ARABIC / ENGLISH (Arabic drafted by the team, needs a native check). Posts people write stay in their own language. =====
 const AR={
+ "BACK BY 7:00":"الرجعة 7:00",
+ "Visit. Seal. Earn.":"زُر. اختم. اكسب.",
+ "Every real visit to Al Dhafra, proven and rewarded.":"كل زيارة حقيقية للظفرة، مثبتة ولها مكافأة.",
+ "SEALED VISITS TODAY":"زيارات مختومة اليوم",
+ "LIVE FROM THE PLACES":"مباشر من الأماكن",
+ "Your visits":"زياراتي",
+ "THE ATHAR SEAL":"ختم أثر",
+ "SIGNED":"موقّع",
+ "A code that changes every 30 seconds. Screenshots expire.":"رمز يتغيّر كل 30 ثانية. لقطات الشاشة تنتهي.",
+ "Scan a Seal":"امسح الختم",
+ "GOLDEN DROP":"الهبّة الذهبية",
+ "Bonus hours that bring visitors when it is quiet.":"ساعات مكافأة تجيب الزوار وقت الهدوء.",
+ "Liwa date farms, 4–5 PM":"مزارع رطب ليوا، 4–5 العصر",
+ "TOMORROW 4 PM":"باكر 4 العصر",
+ "THE PLACE CUP":"كأس الأماكن",
+ "ALL YEAR":"طول السنة",
+ "See the ranking":"شوف الترتيب",
+ "OASIS":"الواحة",
+ "A real palm in Liwa. Come back for the harvest.":"نخلة حقيقية في ليوا. ارجع وقت الحصاد.",
+ "Choose a palm":"اختر نخلة",
+ "SAFE RIDES":"طلعات آمنة",
+ "DUNES":"الكثبان",
+ "Late back? Your group gets your last location.":"تأخرت؟ ربعك يوصلهم آخر موقع لك.",
+ "Check in a ride":"سجّل طلعة",
  "Visitor":"زائرة",
  "Athar team":"فريق أثر",
  "Keeper of Liwa Fort, local guide":"حارس حصن ليوا، مرشد محلي",
@@ -961,6 +1035,10 @@ const AR={
  'Khalas palm #17':'نخلة خلاص رقم 17','Fard palm #4':'نخلة فرض رقم 4','Barhi palm #9':'نخلة برحي رقم 9'
 };
 const RULES=[
+ [/^Summer visits count ×3\. Leading: (.+)\.$/,(m,p)=>`زيارات الصيف ×3. المتصدر: ${(PLACES.find(x=>x.name===p)||{}).ar||p}.`],
+ [/^(\d+) PALMS$/,(m,n)=>`${n} نخلات`],
+ [/^IN (\d+ H \d+ MIN|\d+:\d+)$/,(m,t)=>`بعد ${t.replace(' H ',' س ').replace(' MIN',' د')}`],
+ [/^LIVE · (\d+:\d+)$/,(m,t)=>`مباشر · ${t}`],
  [/^(\d+) PEOPLE · (\d+) TRACES$/,(m,a,b)=>`${a} أشخاص · ${b} آثار`],
  [/^SEALED AT (.+) · (\d+) H AGO$/,(m,p,n)=>`مختوم في ${(PLACES.find(x=>x.name.toUpperCase()===p)||{}).ar||p} · قبل ${n} س`],
  [/^(Winter|Spring|Summer|Autumn) · Place Cup$/,(m,s)=>AR[s]+' · كأس الأماكن'],
@@ -1001,7 +1079,7 @@ if(LANG==='ar')setLang('ar',!qLang);
 
 // ===== FIRST-RUN INTRO: typographic =====
 const INTRO=[
- {g:'أثر',w:'festival',en:'The social app of Al Dhafra',ar:'التطبيق الاجتماعي للظفرة',t:'Post photos and moments, like and share, follow what is happening. One rule: you can only post from where you really are. Every post is sealed at a real place.',ta:'انشر صورك ولحظاتك، وتفاعل وشارك، وتابع اللي صاير. قاعدة وحدة: ما تنشر إلا من المكان اللي أنت فيه فعلاً. كل منشور مختوم في مكان حقيقي.'},
+ {g:'أثر',w:'festival',en:'Every visit leaves a mark',ar:'كل زيارة لها أثر',t:'Scan a place\'s live Seal to prove you were really there. Your visit earns grains for local rewards, points for the place in the year-round Place Cup, and a trace others can see for 24 hours.',ta:'امسح ختم المكان المباشر عشان تثبت إنك كنت هناك فعلاً. زيارتك تكسبك حبات لمكافآت محلية، وتعطي المكان نقاط في كأس الأماكن طول السنة، وتترك أثر يشوفه غيرك 24 ساعة.'},
  {g:'اترك',w:'horse-teeth',en:'Leave a trace',ar:'اترك أثرك',t:'At a local place, scan its Athar Seal and leave an instant moment. The wind takes it after 24 hours.',ta:'في أي مكان محلي، امسح ختم أثر واترك لحظة سريعة. الريح تاخذها بعد 24 ساعة.'},
  {g:'الصيف',w:'summer-x3',en:'Summer counts three times',ar:'الصيف ×٣',t:'Places compete all year in the Place Cup. Off-season visits count more, so come back every season.',ta:'الأماكن تتنافس طول السنة في كأس الأماكن. زيارات خارج الموسم تنحسب أكثر، فارجع كل موسم.'},
  {g:'الواحة',w:'date-season',en:'Grow your oasis',ar:'واحتك في ليوا',t:'Adopt a real palm in Liwa, collect the stamps of Al Dhafra, and build an oasis with your family.',ta:'تبنَّ نخلة حقيقية في ليوا، واجمع طوابع الظفرة، وابنِ واحة مع عائلتك.'}];
