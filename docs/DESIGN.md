@@ -10,6 +10,15 @@ Three studies were built and rendered side by side ([screenshot](../screenshots/
 
 The production identity keeps: **from A** the giant cropped Arabic statements, colour blocks and word-based navigation; **from B** woven identities for places, people and squads, season multipliers as colour blocks, weave rules; **from C** arch and ticket masks, duotone/halftone/riso photography, traces as taped prints, collectible stamps.
 
+## Structure: a daily edition, not a feed (12 Dec 2026)
+The first production layout read like an ordinary media app: a long scroll of mixed posts, five tabs and a busy header. The structure now follows a printed edition:
+- **Today is a finite edition of 8 full-screen pages**, one story each, turned sideways. The cover carries the season blocks, the giant الظفرة and a contents list; the last page says the edition is over and sends you outside ("The rest is outside"). There is no infinite scroll.
+- **The thread** at the bottom is a woven line, one segment per page in that story's weave. It shows where you are, what you have read and where the edition ends, and tapping a segment turns to that page.
+- **Four destinations instead of five:** Today, Atlas, Leave a trace, Me. The Oasis lives inside Me, because palm, family and stamps are personal.
+- **Atlas:** the satellite map fills the screen; places are a row of woven spines ranked by the Place Cup.
+- **Me:** eight stamps (what you have, then what comes next), then one list of tools.
+The earlier long-scroll layout is kept as `publication.html`.
+
 ## Palette
 Vermilion `#ED432B` · Ultramarine `#2538D9` · Saffron `#F3C43D` · Ivory `#F5EFE3` (ground) · Ink `#191919` · Date green `#425D43`. Light ground; never every colour on one screen.
 

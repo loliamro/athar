@@ -4,7 +4,7 @@ Live app: https://loliamro.github.io/athar/ · Design system: [docs/DESIGN.md](d
 
 Sample accounts and numbers are prototype data; the Athar team accounts are real. Photos: Wikimedia Commons, treated.
 
-| Intro | Walk (the publication) | Atlas |
+| Intro | Today (a finite daily edition) | Atlas |
 |---|---|---|
 | ![Intro](screenshots/01-intro.png) | ![Walk](screenshots/02-walk.png) | ![Atlas](screenshots/03-atlas.png) |
 

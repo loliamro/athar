@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Athar · أثر (publication version)</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f6dcae">
+<link rel="icon" href="assets/brand/athar-app-icon.svg">
+<link rel="apple-touch-icon" href="assets/icons-app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Athar">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script>window.ATHAR_REGISTRY = 'app/places.json';</script>
+<script src="app/core.js"></script>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/dune/motion.css">
+<style>
+  /* ================= ATHAR · production identity =================
+     Experimental Arabic editorial × modern Emirati identity.
+     Inks: vermilion, ultramarine, saffron, ivory, ink, date green. Light ground.
+     Type: Reem Kufi (Arabic display), IBM Plex Sans Arabic (Arabic UI), Bricolage Grotesque (Latin display/UI), IBM Plex Mono (data). */
+  :root{--v:#ED432B;--u:#2538D9;--s:#F3C43D;--i:#F5EFE3;--k:#191919;--d:#425D43;--k2:#4a4540;--line:#191919;
+    --ar:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;--arui:"IBM Plex Sans Arabic","Bricolage Grotesque",sans-serif;--en:"Bricolage Grotesque","IBM Plex Sans Arabic",sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
+    --out:cubic-bezier(.16,1,.3,1);--whip:cubic-bezier(.68,-0.55,.27,1.55);
+    --gulf:var(--u);--clay:var(--v);--gold:var(--s);--palm:var(--d);--oasis:var(--d);--ink:var(--k);--ink-2:var(--k2);--ink-3:var(--k2);--sand-0:var(--i);--sand-1:#ebe3d3;--sand-2:#e0d5c0;--sand-3:var(--k);--sand-4:var(--v);--sand-5:var(--d);--sand-6:var(--k)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+  ::selection{background:var(--s);color:var(--k)}
+  body{font-family:var(--en);color:var(--k);background:#e4dccd;min-height:100dvh;display:flex;align-items:center;justify-content:center;gap:56px;padding:28px 20px;flex-wrap:wrap}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--u);outline-offset:2px}
+  img{display:block;max-width:100%}
+  .ar,[lang=ar]{font-family:var(--ar)}
+  .mono{font-family:var(--mono);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+  svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+  .side{max-width:330px}
+  .side h1{font-weight:800;font-size:44px;letter-spacing:-.04em;line-height:.9}.side h1 span{font-family:var(--ar);color:var(--v);margin-inline-start:8px}
+  .side p{margin-top:16px;line-height:1.6;color:var(--k2)}.side small{display:block;margin-top:14px;font-family:var(--mono);font-size:11px;line-height:1.5;color:var(--k2)}
+  .device{width:392px;height:844px;border-radius:52px;padding:10px;background:#111;box-shadow:0 40px 80px rgb(30 20 10/.35)}
+  .app{position:relative;width:100%;height:100%;border-radius:43px;overflow:hidden;background:var(--i)}
+  @media (max-width:520px){body{padding:0;gap:0;background:var(--i)}.side{display:none}.device{width:100vw;height:100dvh;border-radius:0;padding:0;box-shadow:none}.app{border-radius:0}}
+
+  /* ---------- views ---------- */
+  .view{position:absolute;inset:0 0 74px;overflow-y:auto;overflow-x:hidden;display:none;scrollbar-width:none}
+  .view::-webkit-scrollbar{display:none}
+  .view.on{display:block;animation:vin .5s var(--out)}
+  @keyframes vin{from{opacity:0;transform:translateY(10px)}}
+
+  /* masthead */
+  .mast{display:flex;align-items:center;justify-content:space-between;padding:22px 18px 10px;gap:10px}
+  .logo{display:flex;align-items:baseline;gap:6px}
+  .logo b{font-weight:800;font-size:22px;letter-spacing:-.04em}.logo span{font-family:var(--ar);color:var(--v);font-size:22px;font-weight:700}
+  .mast-r{display:flex;gap:6px;align-items:center}
+  .chip-btn{height:34px;padding:0 12px;border:2px solid var(--k);font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px;background:var(--i);transition:transform .4s var(--whip)}
+  .chip-btn:active{transform:scale(.94)}
+  .chip-btn.ink{background:var(--k);color:var(--i)}
+  .chip-btn .mono{font-size:12.5px}
+
+  /* season bar: the year as colour blocks */
+  .seasonbar{display:grid;grid-template-columns:1fr 2fr 3fr 2fr;gap:3px;margin:4px 18px 0;height:46px;cursor:pointer}
+  .seasonbar div{display:flex;align-items:flex-end;justify-content:space-between;padding:5px 7px;color:var(--i);font-family:var(--mono);font-size:10.5px}
+  .seasonbar .now{outline:3px solid var(--k);outline-offset:-3px}
+  .seasonbar b{font-size:13px}
+
+  /* giant typographic statement */
+  .statement{position:relative;margin:18px 0 0;padding:0 18px;overflow:hidden}
+  .giant{font-family:var(--ar);font-weight:700;font-size:118px;line-height:.92;color:var(--v);direction:rtl;white-space:nowrap;margin-inline-end:-46px;text-align:right}
+  .statement .st-sub{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-top:8px}
+  .statement .st-sub p{font-weight:800;font-size:27px;line-height:1;letter-spacing:-.03em;max-width:210px}
+  .statement .st-sub .mono{font-size:10.5px;text-align:end}
+
+  .weave-rule{height:14px;margin:18px 0;background-size:auto 100%;background-repeat:repeat-x}
+
+  /* ---------- the feed as a bilingual publication ---------- */
+  .issue{display:flex;justify-content:space-between;padding:0 18px;font-family:var(--mono);font-size:11px;border-top:2px solid var(--k);padding-top:8px;margin:0 18px;padding-left:0;padding-right:0}
+  .story{position:relative;margin:22px 0}
+  .story.full .ph{width:100%;height:360px;object-fit:cover}
+  .story .kicker{display:flex;gap:8px;align-items:center;font-family:var(--mono);font-size:11px;padding:0 18px;margin-bottom:8px}
+  .story .kicker i{width:10px;height:10px;display:inline-block}
+  .story .head{padding:10px 18px 0}
+  .story .head .ar{font-weight:700;font-size:34px;line-height:1.15;text-align:right}
+  .story .head .en{font-weight:700;font-size:18px;line-height:1.2;margin-top:4px;letter-spacing:-.01em}
+  .story .body{padding:6px 18px 0;font-size:15px;line-height:1.55}
+  .story .body[dir=rtl]{font-family:var(--arui);font-size:16px}
+  .byline{display:flex;align-items:center;gap:10px;padding:10px 18px 0}
+  .byline b{font-weight:700;font-size:13.5px}.byline span{font-family:var(--mono);font-size:11px;color:var(--k2)}
+  .acts{display:flex;gap:4px;padding:10px 12px 0}
+  .act{height:38px;padding:0 10px;display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12.5px;transition:transform .4s var(--whip)}
+  .act svg{width:20px;height:20px}
+  .act.on{color:var(--v)}.act.on svg{fill:var(--v)}
+  .act.pop svg{animation:press .55s var(--out)}
+  @keyframes press{0%{transform:scale(1)}30%{transform:scale(1.35,.75)}60%{transform:scale(.9,1.12)}100%{transform:none}}
+  .story.split{display:grid;grid-template-columns:1fr 1fr;margin:22px 18px;gap:0;background:var(--u);color:var(--i)}
+  .story.split .ph{width:100%;height:100%;min-height:240px;object-fit:cover}
+  .story.split .txt{padding:14px;display:flex;flex-direction:column;justify-content:space-between}
+  .story.split .ar{font-size:30px;font-weight:700;line-height:1.1;text-align:right}
+  .story.split .en{font-weight:700;font-size:15px}
+  .story.split .acts{padding:8px 0 0}.story.split .act{color:var(--i);padding:0 6px}
+  .story.strip{margin:22px 0;display:grid;grid-template-columns:64px 1fr;min-height:150px;border-block:2px solid var(--k)}
+  .story.strip .wv{background-size:100% auto;background-repeat:repeat-y}
+  .story.strip .txt{padding:14px 18px}
+  .story.strip .q{font-family:var(--ar);font-size:26px;line-height:1.3;text-align:right}
+  .story.arch .cut{width:calc(100% - 36px);margin:0 18px;height:380px;object-fit:cover;clip-path:path("M0,380V150C0,67 77,0 177,0S354,67 354,150V380Z")}
+  .story.ticket{margin:22px 18px;background:var(--s);padding:16px;clip-path:polygon(0 0,40% 0,43% 10px,46% 0,100% 0,100% 100%,46% 100%,43% calc(100% - 10px),40% 100%,0 100%)}
+  .story.ticket .ar{font-size:40px;font-weight:700;text-align:right;line-height:1}
+  .story.ticket .row{display:flex;justify-content:space-between;align-items:end;margin-top:10px;gap:10px}
+  .prints{display:flex;gap:12px;overflow-x:auto;padding:6px 18px 16px;scrollbar-width:none}
+  .print{flex:none;width:150px;background:#fff;padding:6px 6px 10px;transform:rotate(var(--r,-2deg));box-shadow:0 8px 14px -8px rgb(0 0 0/.45);position:relative}
+  .print:nth-child(even){--r:2.5deg}
+  .print img{width:100%;height:120px;object-fit:cover}
+  .print p{font-size:12.5px;line-height:1.35;margin-top:6px}
+  .print .tape{position:absolute;left:50%;top:-7px;width:44px;height:14px;margin-left:-22px;background:rgb(243 196 61/.85);transform:rotate(-4deg)}
+  .print .m-wind-erase{animation-duration:9s}
+  .section-h{display:flex;justify-content:space-between;align-items:baseline;padding:26px 18px 6px;border-top:2px solid var(--k);margin:0 18px;padding-left:0;padding-right:0}
+  .section-h .ar{font-size:26px;font-weight:700}.section-h .mono{font-size:11px}
+
+  /* ---------- atlas ---------- */
+  .map{position:relative;margin:12px 18px 0;height:330px;overflow:hidden;background:var(--i)}
+  .map img{width:100%;height:100%;object-fit:cover;filter:contrast(1.05)}
+  .map .pin{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:3px}
+  .map .pin .id{width:34px;height:34px;background-size:cover;border:2px solid var(--k)}
+  .map .pin b{font-family:var(--ar);font-size:13px;background:var(--i);padding:1px 6px;border:2px solid var(--k);white-space:nowrap}
+  .map .pin i{width:2px;height:12px;background:var(--k)}
+  .map .legend{position:absolute;left:8px;bottom:8px;background:var(--i);padding:5px 8px;font-family:var(--mono);font-size:10px;border:2px solid var(--k)}
+  .loc{display:grid;grid-template-columns:86px 1fr;min-height:120px;border-bottom:2px solid var(--k);margin:0 18px;cursor:pointer}
+  .loc:first-of-type{border-top:2px solid var(--k)}
+  .loc .id{background-size:100% auto;background-repeat:repeat-y;border-inline-end:2px solid var(--k)}
+  .loc .t{padding-block:12px;padding-inline:14px 0;display:flex;flex-direction:column;gap:4px}
+  .loc .t .ar{font-size:27px;font-weight:700;line-height:1.1;text-align:right}
+  .loc .t .en{font-weight:700;font-size:15px}
+  .loc .t .mono{font-size:10.5px;color:var(--k2)}
+  .loc .t .offer{font-size:13px;line-height:1.4}
+  .loc:active{background:#fff}
+
+  /* ---------- me: a personal publication ---------- */
+  .cover{height:190px;background-size:auto 100%;background-repeat:repeat-x;border-bottom:2px solid var(--k)}
+  .me-name{padding:14px 18px 0;display:flex;justify-content:space-between;align-items:end;gap:10px}
+  .me-name .ar{font-size:46px;font-weight:700;line-height:1}
+  .me-name .en{font-weight:800;font-size:22px;letter-spacing:-.02em}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 18px 0;border:2px solid var(--k)}
+  .stats div{padding:10px;border-inline-end:2px solid var(--k)}.stats div:last-child{border:0}
+  .stats b{display:block;font-family:var(--mono);font-size:24px}.stats span{font-size:12px}
+  .stampwall{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px 18px}
+  .stampwall .st{transition:transform .5s var(--whip)}.stampwall .st:nth-child(odd){transform:rotate(-2deg)}.stampwall .st:nth-child(even){transform:rotate(2deg)}
+  .stampwall .st.locked{filter:grayscale(1);opacity:.28}
+  .stampwall .st svg{width:100%;height:auto;display:block}
+  .stampwall .st small{display:block;font-family:var(--mono);font-size:9.5px;text-align:center;margin-top:4px;line-height:1.3}
+  .menu-list{margin:8px 18px 0}
+  .menu-list button{width:100%;display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:2px solid var(--k);font-weight:700;font-size:16px}
+  .menu-list button .ar{font-size:18px}
+
+  /* ---------- navigation: words, not icons ---------- */
+  .nav{position:absolute;left:0;right:0;bottom:0;height:74px;display:grid;grid-template-columns:1fr 1fr 1.25fr 1fr 1fr;border-top:2px solid var(--k);background:var(--i);z-index:20}
+  .nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:11px;font-weight:600;border-inline-end:1px solid rgb(25 25 25/.25);position:relative}
+  .nav button b{font-family:var(--ar);font-size:16px;font-weight:700;line-height:1.2}
+  .nav button.on{background:var(--k);color:var(--i)}
+  .nav button.on::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--v)}
+  .nav .trace{background:var(--v);color:var(--i);border:0}
+  .nav .trace b{font-size:19px}
+  .nav .trace:active{transform:scale(.97)}
+
+  /* ---------- sheets ---------- */
+  .sheet{position:absolute;inset:0;z-index:40;display:none;align-items:flex-end;background:rgb(25 25 25/.45)}
+  .sheet.on{display:flex}
+  .sheet .in{position:relative;width:100%;max-height:92%;overflow:auto;background:var(--i);padding:22px 18px 30px;animation:sheetup .55s var(--out);border-top:6px solid var(--k)}
+  @keyframes sheetup{from{transform:translateY(100%)}}
+  .sheet .grab{display:none}
+  .sheet h3{font-weight:800;font-size:26px;letter-spacing:-.02em;line-height:1.05}
+  .sheet h3 .ar{display:block;font-size:30px;color:var(--v);text-align:right}
+  .sheet h4{font-weight:700;margin:20px 0 8px;font-size:15px;display:flex;justify-content:space-between;border-top:2px solid var(--k);padding-top:8px}
+  .sub{font-family:var(--mono);font-size:11.5px;color:var(--k2);margin:6px 0 14px}
+  .lead{line-height:1.55;margin-bottom:14px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 20px;background:var(--k);color:var(--i);font-weight:700;font-size:15px;text-decoration:none;transition:transform .4s var(--whip)}
+  .btn:active{transform:scale(.96)}
+  .btn.clay{background:var(--v)}.btn.gold{background:var(--s);color:var(--k)}.btn.soft{background:transparent;color:var(--k);border:2px solid var(--k)}.btn.green{background:var(--d)}
+  .btn:disabled{opacity:.35}
+  .row2{display:flex;gap:8px}.row2>*{flex:1}
+  .fine{font-family:var(--mono);font-size:11px;color:var(--k2);line-height:1.55;margin-top:12px}
+  .badge{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:11px;padding:3px 8px;background:var(--d);color:var(--i)}
+  .badge.warn{background:var(--s);color:var(--k)}
+  .hero{position:relative;height:230px;margin:-22px -18px 14px;overflow:hidden}
+  .hero img,.hero .fill{width:100%;height:100%;object-fit:cover}
+  .hero .t{position:absolute;left:0;right:0;bottom:0;padding:12px 18px;background:var(--i);display:flex;justify-content:space-between;align-items:end;gap:8px;clip-path:polygon(0 18px,30% 18px,32% 0,100% 0,100% 100%,0 100%)}
+  .hero .t b{font-family:var(--ar);font-size:40px;font-weight:700;line-height:1;color:var(--k)}
+  .hero .t span{font-family:var(--mono);font-size:11px;max-width:150px}
+  .sandtabs{display:flex;margin:0 0 16px;border:2px solid var(--k);overflow-x:auto;scrollbar-width:none}
+  .sandtabs button{flex:1 0 auto;padding:10px 12px;font-weight:700;font-size:13.5px;border-inline-end:2px solid var(--k);white-space:nowrap}
+  .sandtabs button:last-child{border:0}
+  .sandtabs button.on{background:var(--k);color:var(--i)}
+  .postcards{display:flex;gap:14px;overflow-x:auto;padding:6px 4px 16px;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .pc{flex:none;width:210px;scroll-snap-align:start;background:#fff;padding:7px 7px 12px;transform:rotate(var(--r,-2deg));box-shadow:0 10px 18px -10px rgb(0 0 0/.5)}
+  .pc:nth-child(even){--r:2deg}
+  .pc .img{position:relative;aspect-ratio:1;overflow:hidden;background:var(--s)}
+  .pc .img img{width:100%;height:100%;object-fit:cover}
+  .pc .wind-fade{position:absolute;inset:0;background:linear-gradient(110deg,transparent,rgb(245 239 227/var(--fade,0)) 65%)}
+  .pc .who{display:flex;align-items:center;gap:8px;margin-top:8px}.pc .who b{font-size:13px}
+  .pc p{font-size:14px;line-height:1.4;margin-top:4px}
+  .pc .left{font-family:var(--mono);font-size:10.5px;margin-top:6px;display:flex;align-items:center;gap:6px}
+  .pc .left i{display:block;height:4px;background:rgb(25 25 25/.12);flex:1}.pc .left i b{display:block;height:100%;background:var(--v)}
+  .heartbtn{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:12px;margin-top:6px}
+  .heartbtn.on{color:var(--v)}.heartbtn.on svg{fill:var(--v)}
+  .theme{display:flex;gap:12px;align-items:center;padding:14px;background:var(--s);margin-bottom:14px}
+  .theme b{display:block;font-size:16px}.theme span{font-size:12.5px}
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .shot{position:relative;overflow:hidden;aspect-ratio:3/4;background:var(--s)}
+  .shot:nth-child(1){grid-column:span 2;aspect-ratio:16/10}
+  .shot img{width:100%;height:100%;object-fit:cover}
+  .shot .rank{position:absolute;left:0;top:0;width:40px;height:40px;background:var(--k);color:var(--s);font-family:var(--mono);font-size:16px;display:grid;place-items:center}
+  .shot .vote{position:absolute;right:8px;bottom:8px;display:flex;align-items:center;gap:4px;padding:6px 10px;background:var(--i);font-family:var(--mono);font-size:12px}
+  .shot .vote.on{background:var(--v);color:var(--i)}.shot .vote.on svg{fill:var(--i)}
+  .shot .by{position:absolute;left:8px;bottom:8px;display:flex;align-items:center;gap:5px;color:#fff;font-size:12px;font-weight:700;text-shadow:0 1px 4px rgb(0 0 0/.6)}
+  .jarbox{display:flex;gap:16px;align-items:flex-end}.jar{width:120px;flex:none}
+  .legend{display:flex;flex-direction:column;gap:8px;flex:1}
+  .legend div{display:flex;align-items:center;gap:8px;font-size:13.5px}.legend i{width:16px;height:16px;flex:none}.legend b{margin-inline-start:auto;font-family:var(--mono)}
+  .seals{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}
+  .seals span{height:54px;display:grid;place-items:center;font-size:12px;font-weight:700;border:2px dashed var(--k)}
+  .seals span.got{border-style:solid;color:var(--i)}
+  .keeper{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:2px solid var(--k)}
+  .keeper:last-child{border:0}.keeper b{font-weight:700}.keeper p{font-size:14px;line-height:1.45}
+  .cup-row{display:grid;grid-template-columns:30px 56px 1fr auto;align-items:center;gap:12px;padding:12px 0;border-bottom:2px solid var(--k);cursor:pointer}
+  .cup-row .pos{font-family:var(--mono);font-size:20px}
+  .cup-row .ph{width:56px;height:56px;background-size:100% auto}
+  .cup-row .t b{font-weight:700}.cup-row .t span{display:block;font-size:12px;color:var(--k2)}
+  .cup-row .bar{height:8px;margin-top:6px;display:flex}
+  .cup-row .score{font-family:var(--mono);font-size:18px}
+  .mult{display:grid;grid-template-columns:1fr 2fr 3fr 2fr;gap:3px;margin:6px 0 14px}
+  .mult div{padding:10px 7px;color:var(--i);font-size:12px;font-weight:700}.mult div b{display:block;font-family:var(--mono);font-size:22px}.mult div.now{outline:3px solid var(--k);outline-offset:-3px}
+  .av{flex:none;display:inline-block;background-size:100% auto;background-repeat:repeat-y;border:2px solid var(--k)}
+  .av-photo{position:relative;overflow:hidden;display:block;border:2px solid var(--k)}.av-photo img{position:absolute;max-width:none}
+  /* oasis */
+  .palmprint{position:relative;height:250px;overflow:hidden;background:var(--d)}
+  .palmprint img{width:100%;height:100%;object-fit:cover}
+  .palmprint .stage-badge{position:absolute;left:0;top:0;background:var(--s);color:var(--k);padding:8px 12px;font-weight:700;font-size:13px}
+  .palmprint .big{position:absolute;right:14px;bottom:6px;font-family:var(--ar);font-size:64px;font-weight:700;color:var(--i);line-height:1}
+  .stages{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin:10px 0 4px}
+  .stages span{height:10px;background:rgb(25 25 25/.12)}.stages span.done{background:var(--d)}.stages span.now{background:var(--v)}
+  .stage-names{display:grid;grid-template-columns:repeat(6,1fr);font-family:var(--mono);font-size:9.5px}
+  .update{display:flex;gap:12px;padding:12px 0;border-bottom:2px solid var(--k)}
+  .update:last-child{border:0}.update img{width:80px;height:80px;object-fit:cover;flex:none}
+  .update b{font-weight:700;font-size:13.5px}.update p{font-size:14px;line-height:1.45}.update small{font-family:var(--mono);font-size:10.5px}
+  .adopt-card{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:2px solid var(--k)}
+  .adopt-card .pimg img{width:72px;height:72px;object-fit:cover}
+  .adopt-card b{font-weight:700}.adopt-card span{display:block;font-size:12.5px;color:var(--k2)}
+  .collection{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .item{text-align:center;font-family:var(--mono);font-size:10px;line-height:1.3}
+  .item .orbi{transition:transform .5s var(--whip)}.item .orbi svg{width:100%;height:auto;display:block}
+  .item.locked .orbi{filter:grayscale(1);opacity:.25}
+  .item.new .orbi{animation:stamp-press .9s var(--out)}
+  .oasis-scene{position:relative;min-height:260px;background:var(--i);border:2px solid var(--k);overflow:hidden;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px;align-content:start}
+  .oasis-scene .ostamp svg{width:100%;height:auto}
+  .members{display:flex;gap:6px;align-items:center;margin:12px 0}
+  .members .m{width:40px;height:40px;display:grid;place-items:center;color:var(--i);font-weight:700;font-size:14px}
+  /* forms, scanner, results */
+  .scan{position:relative;overflow:hidden;background:var(--k);aspect-ratio:3/4}
+  .scan video{width:100%;height:100%;object-fit:cover}
+  .scan-frame{position:absolute;inset:18% 14%;border:4px solid var(--s);box-shadow:0 0 0 999px rgb(0 0 0/.35)}
+  .scan-hint{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#fff;font-size:14px}
+  .paste{margin-top:12px}.paste summary{font-size:13.5px;cursor:pointer}
+  .paste textarea{width:100%;margin:10px 0;border:2px solid var(--k);padding:12px;font:12px var(--mono);background:#fff}
+  .field{display:block;margin-bottom:12px}.field span{display:block;font-family:var(--mono);font-size:11px;margin-bottom:5px}
+  .field input{width:100%;border:2px solid var(--k);background:#fff;padding:13px 12px;font:inherit;font-size:16px;color:var(--k)}
+  .res{text-align:center}.res .big{font-family:var(--mono);font-size:64px;color:var(--d);line-height:1.1}
+  .res.bad .big{font-family:var(--en);font-size:21px;color:var(--v);font-weight:700;line-height:1.4}
+  .burst{position:relative;height:90px}
+  .burst i{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;background:var(--s);animation:pop .9s var(--whip) both}
+  .burst i:nth-child(odd){background:var(--v)}.burst i:nth-child(3){background:var(--u)}
+  .burst i:nth-child(1){--x:-60px;--y:-10px}.burst i:nth-child(2){--x:60px;--y:-12px}.burst i:nth-child(3){--x:0;--y:-34px}.burst i:nth-child(4){--x:-30px;--y:22px}.burst i:nth-child(5){--x:32px;--y:20px}
+  @keyframes pop{0%{transform:scale(.2) rotate(0)}45%{transform:translate(var(--x),var(--y)) rotate(45deg)}100%{transform:translate(calc(var(--x)*.5),calc(var(--y)*.5)) rotate(45deg) scale(.8)}}
+  .qrbox{display:flex;justify-content:center;margin:6px 0 14px}.qrbox svg{background:#fff;padding:10px;width:min(70%,260px);height:auto;border:2px solid var(--k)}
+  .list-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:2px solid var(--k)}
+  .list-row:last-child{border:0}.list-row .t{flex:1}.list-row .t b{font-weight:700}.list-row .t span{display:block;font-size:12.5px;color:var(--k2)}
+  .ico{width:42px;height:42px;display:grid;place-items:center;background:var(--s);flex:none}
+  .empty{padding:16px;background:#fff;border:2px dashed var(--k);font-size:14px;line-height:1.5}
+  /* safety-critical: plain, large, high contrast */
+  .ride-live{padding:22px 18px;color:#fff;background:var(--u);margin-bottom:12px}
+  .ride-live.late{background:#B3261E}
+  .ride-live .clk{font-family:var(--mono);font-size:44px}
+  .toggle{display:flex;align-items:center;gap:10px;padding:14px;border:2px solid var(--k);margin-bottom:12px;font-weight:700;width:100%}
+  .toggle.on{background:var(--d);color:var(--i)}
+  .toast{position:absolute;left:12px;right:12px;top:12px;z-index:60;transform:translateY(-140px);background:var(--k);color:var(--i);padding:13px 16px;font-weight:600;font-size:14px;transition:transform .5s var(--out);border-inline-start:8px solid var(--s)}
+  .toast.on{transform:none}
+  /* intro */
+  .intro{position:absolute;inset:0;z-index:70;background:var(--i);display:flex;flex-direction:column;justify-content:space-between;padding:26px 20px 24px;overflow:hidden;animation:vin .5s var(--out)}
+  .intro.out{opacity:0;transform:translateY(-20px);transition:.4s var(--out)}
+  .intro .giant{font-size:150px;margin-inline-end:-60px}
+  .intro .wv{height:16px;background-size:auto 100%;margin:0 -20px}
+  .intro h3{font-weight:800;font-size:32px;letter-spacing:-.03em;line-height:1}
+  .intro .ar-t{font-family:var(--ar);font-size:30px;font-weight:700;text-align:right;color:var(--u)}
+  .intro p.t{line-height:1.55;font-size:15.5px;margin-top:10px}
+  .intro .dots{display:flex;gap:4px;margin:16px 0}.intro .dots span{flex:1;height:5px;background:rgb(25 25 25/.15)}.intro .dots span.on{background:var(--v)}
+  .intro .lang{font-family:var(--mono);font-size:12px;text-decoration:underline;text-underline-offset:4px;margin-top:12px;align-self:center}
+  [dir=rtl] .story .body,[dir=rtl] .sheet .in{text-align:right}
+  [dir=rtl] p,[dir=rtl] .lead,[dir=rtl] .fine,[dir=rtl] .mono,[dir=rtl] .en,[dir=rtl] b,[dir=rtl] span{unicode-bidi:plaintext}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M20 4 3 11l7 2.5L12.5 20z"/><path d="m10 13.5 4-4"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M6.5 4h11v16L12 16l-5.5 4z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 18.5v-12A1.5 1.5 0 0 1 6.5 5h11A1.5 1.5 0 0 1 19 6.5v8a1.5 1.5 0 0 1-1.5 1.5H8z"/></symbol>
+  <symbol id="i-trace" viewBox="0 0 24 24"><ellipse cx="8" cy="15" rx="2.6" ry="4" transform="rotate(-18 8 15)"/><ellipse cx="16" cy="8.5" rx="2.6" ry="4" transform="rotate(-18 16 8.5)"/></symbol>
+  <symbol id="i-shot" viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.5-2h6l1.5 2h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4"/><path d="M5 12v8h14v-8M12 8v12M12 8c-1.5-3-5-3.5-5-1.2C7 8 9 8 12 8zm0 0c1.5-3 5-3.5 5-1.2C17 8 15 8 12 8z"/></symbol>
+  <symbol id="i-helmet" viewBox="0 0 24 24"><path d="M4 15a8 8 0 0 1 16 0v2H4z"/><path d="M12 7v4h8"/></symbol>
+  <symbol id="i-palm" viewBox="0 0 24 24"><path d="M12 21V11"/><path d="M12 11C9 8 5 8 3 10c3-1 6 0 9 1zM12 11c3-3 7-3 9-1-3-1-6 0-9 1zM12 11c-1-4-4-6-7-6 3 1 5 3 7 6zM12 11c1-4 4-6 7-6-3 1-5 3-7 6z"/></symbol>
+</defs></svg>
+
+<aside class="side">
+  <h1>athar<span>أثر</span></h1>
+  <p>A bilingual social publication for Al Dhafra. Leave traces where you really are, enter each place's weekly shot, collect stamps, adopt a palm in Liwa, and help places win the Place Cup all year: summer visits count three times.</p>
+  <small>Tatweer Hackathon Edition 2 · Track 2 · Sample people and numbers are prototype data; the Athar team is real · Photos: Wikimedia Commons, treated · Ornaments: Naqsh (CC0), recoloured · <a href="dev/gallery.html">asset gallery</a> · <a href="dune.html">dune version</a> · <a href="classic.html">classic</a></small>
+</aside>
+
+<div class="device"><div class="app" id="app">
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- WALK: the feed as a bilingual publication -->
+  <section class="view on" id="v-walk" aria-label="Walk">
+    <header class="mast"><div class="logo"><b>athar</b><span>أثر</span></div><div class="mast-r" id="mast-r"><button class="chip-btn ink" id="grains" aria-label="Your pouch"><span class="mono" id="pts">0</span> grains</button></div></header>
+    <div class="seasonbar" id="seasonbar" role="button" aria-label="Season and Place Cup"></div>
+    <div class="statement"><div class="giant" lang="ar">الظفرة</div>
+      <div class="st-sub"><p>Leave a trace where you really are.</p><span class="mono" id="issue-line"></span></div></div>
+    <div id="feed"></div>
+  </section>
+
+  <!-- ATLAS: a living region -->
+  <section class="view" id="v-atlas" aria-label="Atlas">
+    <header class="mast"><div class="logo"><b>Atlas</b><span>الأطلس</span></div><span class="mono" style="font-size:11px">AL DHAFRA · 5 PLACES</span></header>
+    <div class="map" id="map"></div>
+    <div class="section-h"><span class="ar">الأماكن</span><span class="mono">RANKED BY THE PLACE CUP</span></div>
+    <div id="locs"></div>
+    <p class="fine" style="margin:12px 18px 24px">Map: satellite view of Liwa and the Rub' al Khali (NASA MODIS, public domain), halftone. Pin positions are schematic.</p>
+  </section>
+
+  <!-- ME: a personal publication -->
+  <section class="view" id="v-me" aria-label="Me">
+    <div class="cover" id="me-cover"></div>
+    <div class="me-name"><div><span class="mono" style="font-size:11px">VISITOR · AL DHAFRA</span><p class="en" style="font-weight:800;font-size:26px;letter-spacing:-.02em">Your publication</p></div><span class="ar" lang="ar" style="font-size:40px;font-weight:700">أثري</span></div>
+    <div class="stats" id="me-stats"></div>
+    <div class="section-h"><span class="ar">الطوابع</span><span class="mono">COLLECTIBLES</span></div>
+    <div class="stampwall" id="me-stamps"></div>
+    <div class="menu-list">
+      <button data-go="ride"><span>Ride check-in</span><span class="ar" lang="ar">تسجيل الطلعة</span></button>
+      <button data-go="pouch"><span>Pouch and rewards</span><span class="ar" lang="ar">الصرّة</span></button>
+      <button data-go="cup"><span>Place Cup</span><span class="ar" lang="ar">كأس الأماكن</span></button>
+      <button data-go="shots"><span>Shots of the week</span><span class="ar" lang="ar">لقطات الأسبوع</span></button>
+    </div>
+    <p class="fine" style="margin:14px 18px 28px">Everything here is kept on this phone. Athar never asks for your name, number or email.</p>
+  </section>
+
+  <nav class="nav" aria-label="Main">
+    <button class="on" data-view="walk"><b lang="ar">الدرب</b>Walk</button>
+    <button data-view="atlas"><b lang="ar">الأطلس</b>Atlas</button>
+    <button class="trace" data-go="trace"><b lang="ar">اترك أثر</b>Leave a trace</button>
+    <button data-go="oasis"><b lang="ar">الواحة</b>Oasis</button>
+    <button data-view="me"><b lang="ar">أنا</b>Me</button>
+  </nav>
+
+  <div class="sheet" id="sheet"><div class="in" id="sheet-in"></div></div>
+</div></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>Number(n).toLocaleString('en');
+function replay(el,c){if(!el)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c)}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('on');void t.offsetWidth;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2800)}
+const W='https://upload.wikimedia.org/wikipedia/commons/thumb/',H=3600e3,NOW=Date.now();
+const store=k=>JSON.parse(localStorage.getItem('athar.d.'+k)||'{}'),save=(k,v)=>localStorage.setItem('athar.d.'+k,JSON.stringify(v));
+
+// ===== SEASONS: the core of year-round competition =====
+const SEASONS={
+  winter:{name:'Winter',months:[11,0,1],mult:1,hex:'#7fb6c9'},
+  spring:{name:'Spring',months:[2,3,4],mult:2,hex:'#9bc46a'},
+  summer:{name:'Summer',months:[5,6,7],mult:3,hex:'#ff8a3d'},
+  autumn:{name:'Autumn',months:[8,9,10],mult:2,hex:'#c9873a'}
+};
+const ORDER=['winter','spring','summer','autumn'];
+const seasonOf=d=>ORDER.find(k=>SEASONS[k].months.includes(new Date(d).getMonth()));
+const NOWS=seasonOf(NOW);
+
+// ===== PEOPLE: team is real; others are fictional samples with illustrated avatars =====
+const ACC={
+  'amr.sdg':{name:'Amr',role:'Athar team',photo:'team/amr.png',focus:{w:106,h:119,x:.5,y:.38,z:1.35}},
+  'mohammad.sdg':{name:'Mohammad',role:'Athar team',photo:'team/mohammad.jpg',focus:{w:480,h:640,x:.5,y:.47,z:2.1}},
+  'mousa.sdg':{name:'Mousa',role:'Athar team',photo:'team/mousa.png',focus:{w:82,h:140,x:.48,y:.25,z:1.5}},
+  'mariam.k':{name:'Mariam',role:'Visitor',av:['shayla','#ff6a3d','#c98a5a']},
+  'hamad.liwa':{name:'Hamad',role:'Keeper of Liwa Fort, local guide',av:['ghutra','#119fc7','#a86b45']},
+  'saeed.farm':{name:'Saeed',role:'Keeper of the date farms, farmer',av:['ghutra','#18a06a','#b97a4e']},
+  'falcon.majlis':{name:'Majlis Al Saqar',role:'Keeper of Madinat Zayed, falconry host',av:['ghutra','#6b4a2c','#a86b45']},
+  'hassan.mirfa':{name:'Hassan',role:'Keeper of Mirfa coast',av:['ghutra','#0d6f8c','#a86b45']},
+  'joy.ph':{name:'Joy',role:'Visitor from the Philippines',av:['long','#119fc7','#c99a6e','#1d140c','#ffb21e']},
+  'arjun.trips':{name:'Arjun',role:'Visitor from India',av:['beard','#18a06a','#8d5a3b','#1d140c','#fff7e8']},
+  'amina.sd':{name:'Amina',role:'Teacher in Madinat Zayed, school trips',av:['hijab','#ffb21e','#6b4026','#2e5a3e']},
+  'lena.travels':{name:'Lena',role:'Visitor from Germany',av:['bun','#ff6a3d','#f1c9a5','#d9a65a','#fff7e8']},
+  'kofi.d':{name:'Kofi',role:'Engineer in Ruwais',av:['curly','#0d6f8c','#4a2c1a','#1d140c','#ffb21e']},
+  'rania.jo':{name:'Rania',role:'Photographer',av:['hijab','#18a06a','#d8a27a','#c2436b']},
+  'bilal.pk':{name:'Bilal',role:'Keeper of Tal Moreeb, Liwa Run driver',av:['beard','#ffb21e','#a8724a','#2a1708','#119fc7']}
+};
+function avatar(h,size=34){
+  const a=ACC[h];if(!a)return `<span class="av" style="width:${size}px;height:${size}px;background:var(--v)"></span>`;
+  if(a.photo){const f=a.focus,s=size/Math.min(f.w,f.h)*f.z,Wd=f.w*s,Ht=f.h*s,l=Math.min(0,Math.max(size-Wd,size/2-f.x*Wd)),t=Math.min(0,Math.max(size-Ht,size/2-f.y*Ht));
+    return `<span class="av-photo" style="width:${size}px;height:${size}px"><img src="${a.photo}" alt="" style="width:${Wd}px;height:${Ht}px;left:${l}px;top:${t}px"></span>`}
+  return `<span class="av" role="img" aria-label="${esc(a.name)}" style="width:${size}px;height:${size}px;background-image:url(${weaveOf(h)})"></span>`;
+}
+
+// ===== PLACES on the dune walk =====
+const PLACES=[
+  {id:'fort',ar:'حصن ليوا',name:'Liwa Fort',x:.09,y:.36,img:W+'3/36/Liwa_Fort.jpg/330px-Liwa_Fort.jpg',hero:W+'3/36/Liwa_Fort.jpg/960px-Liwa_Fort.jpg',jar:{winter:46,spring:22,summer:9,autumn:18},keepers:['hamad.liwa'],
+   offers:{winter:'Sunrise fort walk, 7 am',spring:'Heritage stories for school groups',summer:'Night lantern tour, 8 pm, cool inside the walls',autumn:'Camel season talks at the gate'},
+   shot:{theme:'Golden hour at the fort',prize:'Free karak for a week from the gate cafe',ends:'Thursday'}},
+  {id:'moreeb',ar:'تل مريب',name:'Tal Moreeb',x:.29,y:.27,img:W+'7/75/Moreeb_dunes.jpg/330px-Moreeb_dunes.jpg',hero:W+'7/75/Moreeb_dunes.jpg/960px-Moreeb_dunes.jpg',jar:{winter:88,spring:12,summer:4,autumn:20},keepers:['bilal.pk'],
+   offers:{winter:'Festival hill climbs, safe zone only',spring:'Sunset dune walk',summer:'Star nights after 9 pm, never at midday',autumn:'Quiet dune picnics'},
+   shot:{theme:'The dune at blue hour',prize:'Liwa Run delivery of 1 kg dates',ends:'Friday'}},
+  {id:'farm',ar:'مزارع الرطب',name:'Date farms',x:.47,y:.34,img:W+'f/f3/Palm_Grove_in_Abu_Dhabi.jpg/330px-Palm_Grove_in_Abu_Dhabi.jpg',hero:W+'f/f3/Palm_Grove_in_Abu_Dhabi.jpg/960px-Palm_Grove_in_Abu_Dhabi.jpg',jar:{winter:30,spring:28,summer:41,autumn:26},keepers:['saeed.farm'],
+   offers:{winter:'Farm breakfast under the palms',spring:'Pollination season, visit your adopted palm',summer:'Rutab picking at dawn, Liwa Date Festival',autumn:'Camel milk and farm stays'},
+   shot:{theme:'Hands that grow dates',prize:'A day with the farm family',ends:'Saturday'}},
+  {id:'falcon',ar:'مدينة زايد',name:'Madinat Zayed',x:.65,y:.31,img:W+'c/c3/Falcon_uae.jpg/330px-Falcon_uae.jpg',hero:W+'c/c3/Falcon_uae.jpg/960px-Falcon_uae.jpg',jar:{winter:34,spring:15,summer:14,autumn:38},keepers:['falcon.majlis','amina.sd'],
+   offers:{winter:'Falconry sessions for families',spring:'Majlis evenings',summer:'Indoor falconry talks, air-conditioned',autumn:'Al Dhafra Festival camel days'},
+   shot:{theme:'Eye of the falcon',prize:'Private falconry session',ends:'Thursday'}},
+  {id:'mirfa',ar:'ساحل المرفأ',name:'Mirfa coast',x:.84,y:.4,img:null,hero:null,fill:'linear-gradient(160deg,#9fdcef,#119fc7 55%,#f3d6a2 56%,#e8b878)',jar:{winter:20,spring:36,summer:24,autumn:16},keepers:['hassan.mirfa'],
+   offers:{winter:'Maritime festival days',spring:'Watersports and calm sea',summer:'Evening beach, luqaimat by the corniche',autumn:'Fishing boats at sunrise'},
+   shot:{theme:'Where the desert meets the sea',prize:'Boat trip with a local fisherman',ends:'Sunday'}}
+];
+const PICTO={
+  fort:'<path d="M5 21V9h2V6h2v3h2V6h2v3h2V6h2v3h2v12h-5v-5a2 2 0 0 0-4 0v5z"/>',
+  moreeb:'<circle cx="17" cy="7" r="2.6"/><path d="M2 20c3-6 7-9 11-9s7 3 9 9z"/>',
+  farm:'<path d="M11.2 21V12h1.6v9z"/><path d="M12 12C9 8.5 5 8.5 3 10.5c3-.8 6 .2 9 1.5zm0 0c3-3.5 7-3.5 9-1.5-3-.8-6 .2-9 1.5zm0 0c-1-4.5-4-6.5-7-6.5 3 1 5.2 3.5 7 6.5zm0 0c1-4.5 4-6.5 7-6.5-3 1-5.2 3.5-7 6.5z"/>',
+  falcon:'<path d="M8 21c0-5 1-8 4-10-3 0-5-2-5-5 2 1 4 1 6 0 3 0 5 2 5 5 0 2-1 3-2 4l2 6z"/><path d="M15 6.5l3 .5-2.2 1.2z"/>',
+  mirfa:'<path d="M5 15h14l-2 3H7z"/><path d="M12 4v10h-1V5zM12.6 5l5 8h-5z"/><path d="M2 20.5c2-1.2 4-1.2 5 0s4 1.2 5 0 4-1.2 5 0 3 1.2 5 0v1.5H2z"/>'
+};
+const score=p=>ORDER.reduce((s,k)=>s+p.jar[k]*SEASONS[k].mult,0);
+
+// ===== TRACES (24 h instants) and SHOTS (weekly competitions): sample data =====
+const TRACES=[
+  {id:'t1',place:'moreeb',by:'mariam.k',img:W+'7/75/Moreeb_dunes.jpg/330px-Moreeb_dunes.jpg',text:'غروب مريب ما له حل',t:NOW-2*H,likes:84},
+  {id:'t2',place:'moreeb',by:'arjun.trips',img:W+'5/57/Moreeb001.jpg/330px-Moreeb001.jpg',text:'Ride checked in, back by 7',t:NOW-9*H,likes:31},
+  {id:'t3',place:'fort',by:'lena.travels',img:W+'3/36/Liwa_Fort.jpg/330px-Liwa_Fort.jpg',text:'7 am and nobody here. Magical.',t:NOW-4*H,likes:57},
+  {id:'t4',place:'farm',by:'joy.ph',img:W+'3/38/Liwa_Oasis_-_panoramio_%281%29.jpg/330px-Liwa_Oasis_-_panoramio_%281%29.jpg',text:'Ang ganda! Visited my adopted palm',t:NOW-1*H,likes:120},
+  {id:'t5',place:'farm',by:'mohammad.sdg',img:W+'4/48/Liwa_Oasis_-_panoramio.jpg/330px-Liwa_Oasis_-_panoramio.jpg',text:'Golden Drop here at 4 pm, +200',t:NOW-6*H,likes:66},
+  {id:'t6',place:'falcon',by:'kofi.d',img:W+'c/c3/Falcon_uae.jpg/330px-Falcon_uae.jpg',text:'First falconry session, unreal',t:NOW-14*H,likes:40},
+  {id:'t7',place:'mirfa',by:'hassan.mirfa',img:null,text:'Quiet sea today, double points till 6',t:NOW-3*H,likes:22},
+  {id:'t8',place:'moreeb',by:'mousa.sdg',img:W+'8/89/The_desert_in_qasr_al_sarab.jpg/330px-The_desert_in_qasr_al_sarab.jpg',text:'Tested the ride check-in with the squad',t:NOW-18*H,likes:48},
+  {id:'t9',place:'fort',by:'amr.sdg',img:W+'9/92/Liwa_International_Festival.jpg/330px-Liwa_International_Festival.jpg',text:'Testing Athar at Liwa this week. Find Team SDG!',t:NOW-5*H,likes:73}
+];
+const SHOTS={
+  fort:[{by:'rania.jo',img:W+'3/36/Liwa_Fort.jpg/330px-Liwa_Fort.jpg',v:142},{by:'hamad.liwa',img:W+'4/48/Liwa_Oasis_-_panoramio.jpg/330px-Liwa_Oasis_-_panoramio.jpg',v:98},{by:'lena.travels',img:W+'4/43/Liwa_Sunsets.jpg/330px-Liwa_Sunsets.jpg',v:61}],
+  moreeb:[{by:'arjun.trips',img:W+'5/57/Moreeb001.jpg/330px-Moreeb001.jpg',v:205},{by:'mariam.k',img:W+'7/75/Moreeb_dunes.jpg/330px-Moreeb_dunes.jpg',v:188},{by:'joy.ph',img:W+'2/2a/Empty_Quarter.jpg/330px-Empty_Quarter.jpg',v:77}],
+  farm:[{by:'saeed.farm',img:W+'f/f3/Palm_Grove_in_Abu_Dhabi.jpg/330px-Palm_Grove_in_Abu_Dhabi.jpg',v:110},{by:'joy.ph',img:W+'3/38/Liwa_Oasis_-_panoramio_%281%29.jpg/330px-Liwa_Oasis_-_panoramio_%281%29.jpg',v:96}],
+  falcon:[{by:'kofi.d',img:W+'c/c3/Falcon_uae.jpg/330px-Falcon_uae.jpg',v:176},{by:'amina.sd',img:W+'2/29/Liwa_oasis_camels.jpg/330px-Liwa_oasis_camels.jpg',v:83}],
+  mirfa:[]
+};
+
+const myTraces=id=>store('mytraces')[id]||[];
+// ===== IDENTITY: every person and place gets a deterministic woven identity =====
+const WEAVES=['majlis','liwa-noon','moreeb-dusk','harvest','gathering','caravan','horse-teeth','grain-road','ring-chain','date-season','coast','night-loom','festival','keepers','family','summer-x3','spring-x2','autumn-x2','winter-x1','dhafrawi'];
+const hashS=s=>[...String(s)].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
+const weaveOf=s=>`assets/dune/weave/weave-${WEAVES[hashS(s)%WEAVES.length]}.svg`;
+const PH='assets/dune/photo/';
+const PLACE_LOOK={fort:{photo:'liwa-fort-duotone-ultramarine',weave:'gathering',xy:[40,63]},moreeb:{photo:'empty-quarter-duotone-vermilion',weave:'moreeb-dusk',xy:[55,84]},
+  farm:{photo:'oasis-palms-duotone-date',weave:'date-season',xy:[27,52]},falcon:{photo:'camel-race-liwa-halftone-ink',weave:'keepers',xy:[63,30]},mirfa:{photo:'road-to-moreeb-threshold-ultramarine',weave:'coast',xy:[80,12]}};
+PLACES.forEach(p=>{const L=PLACE_LOOK[p.id];p.img=PH+L.photo+'.webp';p.hero=p.img;p.idw=`assets/dune/weave/weave-${L.weave}.svg`});
+const TRACE_PHOTO={t1:'empty-quarter-duotone-vermilion',t2:'road-to-moreeb-threshold-ultramarine',t3:'liwa-fort-halftone-ink',t4:'oasis-palms-threshold-date',t5:'palm-grove-b-halftone-date',t6:'camel-race-liwa-riso-ultramarine',t7:null,t8:'sand-race-duotone-ink',t9:'camel-race-liwa-halftone-ink'};
+TRACES.forEach(t=>{t.img=TRACE_PHOTO[t.id]?PH+TRACE_PHOTO[t.id]+'.webp':null});
+Object.values(SHOTS).flat().forEach((s,i)=>{const pool=['liwa-fort-duotone-ultramarine','liwa-sunset-riso-vermilion','dates-festival-halftone-vermilion','empty-quarter-duotone-vermilion','palm-grove-a-duotone-date','sadu-majlis-duotone-vermilion','camel-race-liwa-riso-ultramarine','liwa-fort-night-duotone-ink','oasis-road-halftone-ultramarine','life-in-desert-riso-date'];s.img=PH+pool[i%pool.length]+'.webp'});
+SEASONS.winter.hex='#2538D9';SEASONS.spring.hex='#425D43';SEASONS.summer.hex='#ED432B';SEASONS.autumn.hex='#B07A1F';
+let REG={places:[],drops:[]};
+const stampCache={};
+async function stampSVG(id){if(!stampCache[id])stampCache[id]=fetch(`assets/dune/stamps/stamp-${id}.svg`).then(r=>r.text()).catch(()=>'');return stampCache[id]}
+function fillStamps(root=document){root.querySelectorAll('[data-stamp]').forEach(async el=>{if(!el.dataset.done){el.dataset.done=1;el.insertAdjacentHTML('afterbegin',await stampSVG(el.dataset.stamp))}})}
+
+function renderSeasonBar(){$('#seasonbar').innerHTML=ORDER.map(k=>`<div class="${k===NOWS?'now':''}" style="background:${SEASONS[k].hex}"><span>${SEASONS[k].name.toUpperCase()}</span><b>×${SEASONS[k].mult}</b></div>`).join('')}
+function renderPts(){$('#pts').textContent=fmt(ATHAR.balance());replay($('#grains'),'m-stamp-press');if($('#v-me').classList.contains('on'))renderMe()}
+
+// ----- WALK: a bilingual publication, not a feed of identical cards -----
+function likeBtn(id,n){const on=!!store('tlikes')[id];return `<button class="act ${on?'on':''}" data-tlike="${id}" aria-label="Like"><svg class="i"><use href="#i-heart"/></svg>${n+(on?1:0)}</button>`}
+const shareBtn=t=>`<button class="act" data-share="${esc(t)}" aria-label="Share"><svg class="i"><use href="#i-share"/></svg></button>`;
+function byline(h,place,t){const a=ACC[h]||{name:'You'};return `<div class="byline">${avatar(h,30)}<div><b>${esc(a.name)}</b> <span>${place} · ${Math.max(1,Math.round((Date.now()-t)/H))} H AGO</span></div></div>`}
+function renderFeed(){
+  const d=new Date(),doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);
+  $('#issue-line').innerHTML=`NO. ${String(doy).padStart(3,'0')}<br>${d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'}).toUpperCase()} · ${SEASONS[NOWS].name.toUpperCase()}`;
+  const T=id=>TRACES.find(t=>t.id===id),P=id=>PLACES.find(p=>p.id===id);
+  const mine=Object.entries(store('mytraces')).flatMap(([pid,l])=>l.filter(t=>Date.now()-t.t<24*H).map(t=>({...t,place:pid,by:'me'})));
+  const all=[...mine,...TRACES].sort((a,b)=>b.t-a.t);
+  const t1=T('t1'),t3=T('t3'),t5=T('t5'),fort=P('fort'),farm=P('farm');
+  $('#feed').innerHTML=`
+    <div class="issue"><span>TODAY IN AL DHAFRA</span><span>اليوم في الظفرة</span></div>
+    <article class="story full">
+      <div class="kicker" style="margin-top:14px"><i style="background:var(--v)"></i>TRACE · TAL MOREEB · 23.12°N 53.78°E</div>
+      <img class="ph" src="${t1.img}" alt="Dunes at Tal Moreeb, vermilion duotone">
+      <div class="head"><p class="ar" lang="ar">${esc(t1.text)}</p><p class="en">“No answer for a Moreeb sunset.” Everyone checked in safe.</p></div>
+      ${byline(t1.by,'Tal Moreeb',t1.t)}<div class="acts">${likeBtn('t1',t1.likes)}${shareBtn(t1.text)}<button class="act" data-place-go="moreeb">Open place →</button></div>
+    </article>
+    <article class="story ticket">
+      <div class="kicker" style="padding:0">GOLDEN DROP · TODAY 4–5 PM</div>
+      <p class="ar" lang="ar">الهبّة الذهبية</p>
+      <div class="row"><p style="font-weight:700;font-size:17px;line-height:1.25;max-width:200px">+200 grains for every trace at a Liwa date farm.</p><span class="mono" style="font-size:30px">+200</span></div>
+      ${byline(t5.by,'Date farms',t5.t)}
+    </article>
+    <article class="story strip">
+      <div class="wv" style="background-image:url(${fort.idw})"></div>
+      <div class="txt"><div class="kicker" style="padding:0">TRACE · LIWA FORT</div><p class="en" style="font-weight:800;font-size:24px;line-height:1.1;letter-spacing:-.02em;margin-top:6px">${esc(t3.text)}</p>
+        <p class="q" lang="ar">الحصن الساعة سبعة الصبح</p>${byline(t3.by,'Liwa Fort',t3.t).replace('class="byline"','class="byline" style="padding:8px 0 0"')}<div class="acts" style="padding:6px 0 0">${likeBtn('t3',t3.likes)}${shareBtn(t3.text)}</div></div>
+    </article>
+    <article class="story split">
+      <img class="ph" src="${PH}liwa-fort-halftone-ink.webp" alt="Liwa Fort, halftone">
+      <div class="txt"><span class="mono" style="font-size:10.5px">SHOT OF THE WEEK</span><p class="ar" lang="ar">الساعة الذهبية في الحصن</p><p class="en">Golden hour at the fort. Prize: karak for a week.</p><div class="acts"><button class="act" data-shots="fort">Enter →</button></div></div>
+    </article>
+    <div class="section-h"><span class="ar" lang="ar">آثار اليوم</span><span class="mono">GONE WITH THE WIND IN 24 H</span></div>
+    <div class="prints">${all.slice(0,9).map(t=>{const p=P(t.place)||{};const age=Math.min(1,(Date.now()-t.t)/(24*H));
+      return `<button class="print" data-place-go="${t.place}" style="opacity:${(1-age*.55).toFixed(2)}"><i class="tape"></i>${t.img?`<img src="${t.img}" alt="">`:t.photo?`<img data-blob="${t.id}" alt="">`:`<div style="height:120px;background:url(${weaveOf(t.by)}) 0 0/100% auto"></div>`}<p dir="auto">${esc(t.text||'')}</p><span class="mono" style="font-size:10px">${t.by==='me'?'YOU':esc((ACC[t.by]||{}).name||'').toUpperCase()} · ${esc(p.name||'')}</span></button>`}).join('')}</div>
+    <article class="story arch">
+      <div class="kicker">OASIS · LIWA DATE FARMS</div>
+      <img class="cut" src="${PH}dates-festival-duotone-vermilion.webp" alt="Date bunches at the Liwa Date Festival">
+      <div class="head"><p class="ar" lang="ar">تبنَّ نخلة في ليوا</p><p class="en">Adopt a real palm. The farmer sends updates; you come back to harvest.</p></div>
+      <div class="acts"><button class="act" data-go="oasis">See the palms →</button></div>
+    </article>
+    <article class="story" style="margin:22px 18px;border:2px solid var(--k);padding:14px">
+      <div class="kicker" style="padding:0">THE ATHAR TEAM · TEAM SDG</div>
+      <div style="display:flex;gap:6px;margin:10px 0">${['amr.sdg','mohammad.sdg','mousa.sdg'].map(h=>avatar(h,64)).join('')}</div>
+      <p class="ar" lang="ar" style="font-size:28px;font-weight:700;text-align:right">نجرّب أثر في ليوا هالأسبوع</p>
+      <p style="margin-top:4px;line-height:1.5">If you run a stall, cafe or farm, we set up your Athar Seal in two minutes. Find Team SDG at the festival.</p>
+    </article>
+    <div class="weave-rule" style="background-image:url(assets/dune/editorial/rule-teeth.svg);margin:26px 0 30px"></div>`;
+  $$('#feed img[data-blob]').forEach(async img=>{const b=await ATHAR.kvGet('photo.'+img.dataset.blob);if(b)img.src=URL.createObjectURL(b)});
+}
+document.addEventListener('click',e=>{
+  const l=e.target.closest('[data-tlike]');if(l&&!e.target.closest('.sheet')){const s=store('tlikes'),id=l.dataset.tlike;s[id]?delete s[id]:s[id]=1;save('tlikes',s);const t=TRACES.find(x=>x.id===id);l.classList.toggle('on',!!s[id]);l.lastChild.textContent=t.likes+(s[id]?1:0);replay(l,'pop');return}
+  const sh=e.target.closest('[data-share]');if(sh){const text=sh.dataset.share+' · Athar';navigator.share?navigator.share({text}).catch(()=>{}):navigator.clipboard.writeText(text).then(()=>toast('Copied to share'));return}
+  const pg=e.target.closest('[data-place-go]');if(pg){openPlace(pg.dataset.placeGo);return}
+  const so=e.target.closest('[data-shots]');if(so){openPlace(so.dataset.shots,'shots');return}
+});
+
+// ----- ATLAS: a living region -----
+function renderAtlas(){
+  const ranks=[...PLACES].sort((a,b)=>score(b)-score(a));
+  $('#map').innerHTML=`<img src="${PH}liwa-modis-halftone-ink.webp" alt="Satellite view of Liwa and the Rub' al Khali, halftone">`+PLACES.map(p=>{const [x,y]=PLACE_LOOK[p.id].xy;
+    return `<button class="pin" data-place-go="${p.id}" style="left:${x}%;top:${y}%"><b lang="ar">${p.ar}</b><span class="id" style="background-image:url(${p.idw})"></span><i></i></button>`}).join('')+`<span class="legend">LIWA · RUB' AL KHALI</span>`;
+  $('#locs').innerHTML=ranks.map((p,i)=>{const live=TRACES.filter(t=>t.place===p.id).length+myTraces(p.id).filter(t=>Date.now()-t.t<24*H).length;
+    return `<div class="loc" data-place-go="${p.id}" role="button" tabindex="0"><div class="id" style="background-image:url(${p.idw})"></div><div class="t">
+      <span class="mono">CUP NO. ${i+1} · ${fmt(score(p))} · ${live} TRACES TODAY</span><p class="ar" lang="ar">${p.ar}</p><p class="en">${p.name}</p>
+      <p class="offer"><b>${SEASONS[NOWS].name} now:</b> ${esc(p.offers[NOWS])}</p></div></div>`}).join('');
+}
+
+// ----- ME: a personal publication -----
+function earnedStamps(){const s=stats(),un=unlocked(),mt=store('mytraces'),out=new Set(un);
+  const placeMap={fort:'fort',moreeb:'moreeb',farm:'farms',falcon:'madinat',mirfa:'mirfa'};Object.keys(mt).forEach(k=>mt[k].length&&out.add(placeMap[k]));
+  s.seasons.forEach(se=>out.add(se));if(s.seasons.size===4)out.add('dhafrawi');if(s.safeRides>=5)out.add('safe');return out}
+const STAMP_ORDER=[['ghaf','First trace'],['oryx','Trace at Tal Moreeb'],['falcon','Trace at Madinat Zayed'],['dallah','Three traces'],['sadu','Enter a Shot'],['camel','Back on time from a ride'],['gazelle','Summer trace'],['dhow','Trace at Mirfa'],
+  ['fort','Liwa Fort'],['moreeb','Tal Moreeb'],['farms','Date farms'],['madinat','Madinat Zayed'],['mirfa','Mirfa coast'],['winter','Winter trace'],['spring','Spring trace'],['summer','Summer trace'],['autumn','Autumn trace'],['dhafrawi','All four seasons'],['keeper','Become a keeper'],['safe','Five safe rides']];
+function renderMe(){
+  const s=stats(),got=earnedStamps();
+  $('#me-cover').style.backgroundImage=`url(${weaveOf('me:'+(localStorage.getItem('athar.me')||'visitor'))})`;
+  $('#me-stats').innerHTML=`<div><b>${s.traces}</b><span>traces</span></div><div><b>${fmt(ATHAR.balance())}</b><span>grains</span></div><div><b>${got.size}/20</b><span>stamps</span></div>`;
+  $('#me-stamps').innerHTML=STAMP_ORDER.map(([id,how])=>`<div class="st ${got.has(id)?'':'locked'}" data-stamp="${id}"><small>${got.has(id)?'COLLECTED':esc(how).toUpperCase()}</small></div>`).join('');
+  fillStamps($('#me-stamps'));
+}
+
+// ----- NAVIGATION: words, not icons -----
+function show(v){$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('.nav [data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
+  if(v==='atlas')renderAtlas();if(v==='me')renderMe();if(v==='walk')renderFeed()}
+$$('[data-view]').forEach(b=>b.onclick=()=>show(b.dataset.view));
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g||e.target.closest('.sheet'))return;({trace:()=>openScan(),oasis:()=>openOasis('palm'),ride:openRide,pouch:openPouch,cup:openCup,shots:openShotPicker})[g.dataset.go]()});
+$('#seasonbar').onclick=openCup;
+
+// ===== SHEETS =====
+function openSheet(html){$('#sheet-in').innerHTML='<div class="grab"></div>'+html;$('#sheet').classList.add('on');$('#sheet-in').scrollTop=0}
+function closeSheet(){$('#sheet').classList.remove('on');$('#sheet-in').innerHTML=''}
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+function bad(m){$('#sheet-in').innerHTML=`<div class="grab"></div><div class="res bad"><div class="big">${esc(m)}</div><button class="btn" style="margin-top:18px" onclick="closeSheet()">Close</button></div>`}
+
+// ----- PLACE: Traces | Shot of the week | Sand jar | Keepers -----
+let cur=null,curTab='traces';
+document.addEventListener('click',e=>{const p=e.target.closest('[data-place]');if(p&&!e.target.closest('.sheet'))openPlace(p.dataset.place)});
+function openPlace(id,tab='traces'){cur=PLACES.find(p=>p.id===id);curTab=tab;const p=cur;
+  openSheet(`<div class="hero">${p.hero?`<img src="${p.hero}" alt="${esc(p.name)}">`:`<div class="fill" style="background:${p.fill}"></div>`}<div class="t"><b lang="ar">${p.ar}</b><span>${p.name.toUpperCase()} · ${SEASONS[NOWS].name.toUpperCase()}: ${esc(p.offers[NOWS])}</span></div></div>
+    <div class="sandtabs">${['traces','shots','jar','keepers'].map(t=>`<button data-tab="${t}" class="${t===tab?'on':''}">${{traces:'Traces',shots:'Shot of the week',jar:'Sand jar',keepers:'Keepers'}[t]}</button>`).join('')}</div><div id="ptab"></div>`);
+  $$('[data-tab]').forEach(b=>b.onclick=()=>{$$('[data-tab]').forEach(x=>x.classList.remove('on'));b.classList.add('on');curTab=b.dataset.tab;renderTab()});renderTab()}
+function renderTab(){const p=cur,el=$('#ptab');if(!el)return;
+  if(curTab==='traces'){
+    const list=[...myTraces(p.id).filter(t=>Date.now()-t.t<24*H).map(m=>({...m,by:'me'})),...TRACES.filter(t=>t.place===p.id)].sort((a,b)=>b.t-a.t),liked=store('tlikes');
+    el.innerHTML=`<p class="lead">Traces are instant moments left here. The wind takes them after 24 hours.</p>
+      ${list.length?`<div class="postcards">${list.map(t=>{const age=Math.min(1,(Date.now()-t.t)/(24*H)),left=Math.max(0,24-Math.floor((Date.now()-t.t)/H));
+        return `<div class="pc"><div class="img">${t.img?`<img src="${t.img}" alt="">`:t.photo?`<img data-blob="${t.id}" alt="">`:`<div style="width:100%;height:100%;background:linear-gradient(135deg,var(--sand-3),var(--sand-5))"></div>`}<div class="wind-fade" style="--fade:${(age*.85).toFixed(2)}"></div></div>
+          <div class="who">${t.by==='me'?'<span class="av" style="width:26px;height:26px;background:var(--clay);color:#fff;font-size:10px;font-weight:700">Me</span>':avatar(t.by,26)}<b>${t.by==='me'?'You':ACC[t.by].name}</b></div>
+          ${t.text?`<p dir="auto">${esc(t.text)}</p>`:''}<button class="heartbtn ${liked[t.id]?'on':''}" data-tlike="${t.id}"><svg class="i" style="width:18px;height:18px"><use href="#i-heart"/></svg>${(t.likes||0)+(liked[t.id]?1:0)}</button>
+          <div class="left">${left} h left <i><b style="width:${(1-age)*100}%"></b></i></div></div>`}).join('')}</div>`:`<div class="empty">No traces here right now. The wind is calm: be the first.</div>`}
+      <button class="btn clay" style="width:100%;margin-top:6px" onclick="openScan()"><svg class="i"><use href="#i-trace"/></svg>Leave a trace here</button>
+      <p class="fine">Traces can only be left by scanning the Athar Seal at the place, so every trace is real.</p>`;
+    el.querySelectorAll('img[data-blob]').forEach(async img=>{const b=await ATHAR.kvGet('photo.'+img.dataset.blob);if(b)img.src=URL.createObjectURL(b)});
+    el.querySelectorAll('[data-tlike]').forEach(b=>b.onclick=()=>{const l=store('tlikes'),id=b.dataset.tlike;l[id]?delete l[id]:l[id]=1;save('tlikes',l);renderTab()});}
+  if(curTab==='shots'){
+    const s=p.shot,votes=store('votes'),canVote=myTraces(p.id).length>0,mine=store('myshots')[p.id];
+    const all=[...(SHOTS[p.id]||[]).map((e,i)=>({...e,key:p.id+':'+i})),...(mine?[{by:'me',v:0,key:p.id+':me'}]:[])].map(e=>({...e,total:e.v+(votes[e.key]?1:0)})).sort((a,b)=>b.total-a.total);
+    el.innerHTML=`<div class="theme"><svg class="i" style="width:30px;height:30px"><use href="#i-shot"/></svg><div><b>${esc(s.theme)}</b><span>Ends ${s.ends} · Prize from the keeper: ${esc(s.prize)}</span></div></div>
+      <div class="shots">${all.map((e,i)=>`<div class="shot">${e.img?`<img src="${e.img}" alt="">`:`<img data-myshot="${p.id}" alt="">`}<span class="rank">${i+1}</span>
+        <span class="by">${e.by==='me'?'You':avatar(e.by,22)+ACC[e.by].name}</span>${e.by==='me'?'':`<button class="vote ${votes[e.key]?'on':''}" data-vote="${e.key}"><svg class="i" style="width:15px;height:15px"><use href="#i-heart"/></svg>${e.total}</button>`}</div>`).join('')||'<div class="empty" style="grid-column:1/-1">No entries yet this week. Yours could be first.</div>'}</div>
+      <button class="btn gold" style="width:100%;margin-top:14px" onclick="enterShot('${p.id}')"><svg class="i"><use href="#i-shot"/></svg>${mine?'Replace my entry':'Enter my shot'}</button>
+      <p class="fine">${canVote?'You left a trace here, so your vote counts.':'Only people who left a trace here can vote and enter. That keeps it fair and local.'}</p>`;
+    el.querySelectorAll('[data-vote]').forEach(b=>b.onclick=()=>{if(!canVote)return toast('Leave a trace here first to vote');const v=store('votes');v[b.dataset.vote]?delete v[b.dataset.vote]:v[b.dataset.vote]=1;save('votes',v);renderTab()});
+    el.querySelectorAll('img[data-myshot]').forEach(async img=>{const b=await ATHAR.kvGet('shot.'+p.id);if(b)img.src=URL.createObjectURL(b)});}
+  if(curTab==='jar'){
+    const tot=ORDER.reduce((s,k)=>s+p.jar[k],0),mySeasons=new Set(myTraces(p.id).map(t=>seasonOf(t.t)));let y=150;
+    el.innerHTML=`<p class="lead">Every trace adds a layer of that season's sand. A place alive all year has a striped jar.</p>
+      <div class="jarbox"><svg class="jar" viewBox="0 0 120 170"><clipPath id="jc"><path d="M19 48c0-12 4-20 13-25h56c9 5 13 13 13 25v99a8 8 0 0 1-8 8H27a8 8 0 0 1-8-8z"/></clipPath>
+        <path d="M30 14v8c-10 6-14 14-14 26v100a10 10 0 0 0 10 10h68a10 10 0 0 0 10-10V48c0-12-4-20-14-26v-8z" fill="#fff" stroke="#2a1708" stroke-width="3" stroke-linejoin="round"/>
+        <g clip-path="url(#jc)">${ORDER.map(k=>{const h=Math.round(p.jar[k]/tot*120);y-=h;return `<rect x="0" y="${y+5}" width="120" height="${h+2}" fill="${SEASONS[k].hex}"/><path d="M0 ${y+6}q15 -5 30 0t30 0 30 0 30 0v2H0z" fill="${SEASONS[k].hex}"/>`}).join('')}</g><rect x="24" y="8" width="72" height="8" rx="4" fill="#8f5527"/></svg>
+        <div class="legend">${ORDER.map(k=>`<div><i style="background:${SEASONS[k].hex}"></i>${SEASONS[k].name} <small style="color:var(--ink-3)">×${SEASONS[k].mult}</small><b>${p.jar[k]}</b></div>`).join('')}
+          <div style="border-top:1px dashed var(--sand-3);padding-top:8px"><i style="background:var(--ink)"></i>Cup score<b>${fmt(score(p))}</b></div></div></div>
+      <h4>Your Four Seasons Seal here</h4><div class="seals">${ORDER.map(k=>`<span class="${mySeasons.has(k)?'got':''}" style="${mySeasons.has(k)?'background:'+SEASONS[k].hex:''}">${SEASONS[k].name}</span>`).join('')}</div>
+      <p class="fine">Leave a trace here in all four seasons to become a Dhafrawi of ${p.name}. ${mySeasons.size} of 4 so far. Jar numbers are sample data.</p>`;}
+  if(curTab==='keepers'){
+    el.innerHTML=`<p class="lead">Keepers are local people who look after this place. When it climbs the Place Cup, they share the season prize.</p>
+      ${p.keepers.map(k=>`<div class="keeper">${avatar(k,46)}<div><b>${ACC[k].name}</b><p>${esc(ACC[k].role)}</p></div></div>`).join('')}
+      <h4>What's on, all year</h4>
+      ${ORDER.map(k=>`<div class="keeper"><span class="badge" style="background:${SEASONS[k].hex};color:#fff;min-width:70px;justify-content:center">${SEASONS[k].name}</span><p>${esc(p.offers[k])}${k===NOWS?' <b>· now</b>':''}</p></div>`).join('')}
+      <p class="fine">Summer offers avoid the midday heat (11 am to 4 pm), following UAE health advice.</p>`;}
+}
+
+// ----- PLACE CUP -----
+
+function openCup(){const list=[...PLACES].sort((a,b)=>score(b)-score(a)),top=score(list[0]);
+  openSheet(`<h3>Place Cup</h3><p class="sub">Places compete all year. Off-season visits count more, so locals create something for every season.</p>
+    <div class="mult">${ORDER.map(k=>`<div class="${k===NOWS?'now':''}" style="background:${SEASONS[k].hex}"><b>×${SEASONS[k].mult}</b>${SEASONS[k].name}</div>`).join('')}</div>
+    ${list.map((p,i)=>`<div class="cup-row" data-cup="${p.id}"><span class="pos">${i+1}</span><div class="ph" style="background-image:url(${p.idw})"></div>
+      <div class="t"><b>${p.name}</b><span>Keepers: ${p.keepers.map(k=>ACC[k].name).join(', ')}</span><div class="bar">${ORDER.map(k=>`<i style="width:${p.jar[k]*SEASONS[k].mult/top*100}%;background:${SEASONS[k].hex}"></i>`).join('')}</div></div>
+      <span class="score">${fmt(score(p))}</span></div>`).join('')}
+    <p class="fine">Score = traces in each season × that season's multiplier. The season's winning place is crowned at the Grand Final in Liwa, and its keepers share the sponsor prize. Sample numbers.</p>`);
+  $$('[data-cup]').forEach(r=>r.onclick=()=>openPlace(r.dataset.cup,'jar'))}
+
+// ----- TRACE: scan the Seal, then leave a moment -----
+function openScan(lead){openSheet(`<h3>Leave a trace</h3><p class="lead">${lead||'Scan the Athar Seal on the place\'s screen. Traces can only be left where you really are.'}</p><div id="sc"></div><button class="btn soft" style="margin-top:12px;width:100%" onclick="closeSheet()">Cancel</button>`);ATHAR.scanner($('#sc'),handleCode)}
+function nearestPlace(name){const n=(name||'').toLowerCase();return PLACES.find(p=>n.includes(p.name.toLowerCase().split(' ')[0]))||PLACES.find(p=>p.id==='farm')}
+async function handleCode(text){
+  const c=ATHAR.parse(text);if(!c)return bad('This is not an Athar code.');
+  if(c.kind==='card'){ATHAR.addLocalPlace(c);REG=await ATHAR.registry();return bad(`${c.name} was added (unverified). Now scan their live Seal.`)}
+  if(c.kind==='receipt')return finishRedeem(c);
+  if(c.kind!=='seal')return bad('Scan the Seal on the place\'s screen.');
+  $('#sheet-in').innerHTML='<div class="grab"></div><div class="res"><p class="lead">Reading the Seal…</p></div>';
+  const r=await ATHAR.checkIn(text);if(!r.ok)return bad(r.why);renderPts();
+  $('#sheet-in').innerHTML=`<div class="grab"></div><div class="res"><div class="burst"><i></i><i></i><i></i><i></i><i></i></div><div class="big">+${r.pts}</div><p style="font-weight:600;font-size:18px">${esc(r.place.name)}</p>
+    <p style="margin:8px 0 4px">${r.place.verified?'<span class="badge">Verified place</span>':'<span class="badge warn">Unverified place</span>'} ${r.drop?`<span class="badge warn">Golden Drop +${r.drop.bonus}</span>`:''} <span class="badge" style="background:${SEASONS[NOWS].hex};color:#fff">×${SEASONS[NOWS].mult} for the Place Cup</span></p>
+    <label class="field" style="margin-top:16px;text-align:start"><span>Add a photo to your trace</span><input type="file" accept="image/*" capture="environment" id="tr-photo"></label>
+    <label class="field" style="text-align:start"><span>A few words, Arabic or English</span><input id="tr-text" maxlength="90" dir="auto" placeholder="What's it like here right now?"></label>
+    <div class="row2"><button class="btn soft" onclick="closeSheet()">Skip</button><button class="btn clay" id="tr-save">Leave the trace</button></div></div>`;
+  $('#tr-save').onclick=()=>saveTrace(r.place)}
+function shrink(file){return new Promise(ok=>{const img=new Image();img.onload=()=>{const s=Math.min(1,1080/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>ok(b),'image/jpeg',.82);URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(file)})}
+async function saveTrace(place){
+  const target=nearestPlace(place.name),f=$('#tr-photo').files[0],id='m'+Date.now(),before=unlocked();
+  if(f)await ATHAR.kvSet('photo.'+id,await shrink(f));
+  const mt=store('mytraces');(mt[target.id]=mt[target.id]||[]).unshift({id,t:Date.now(),text:$('#tr-text').value.trim(),photo:!!f,likes:0,realPlace:place.name});save('mytraces',mt);
+  target.jar[NOWS]++;closeSheet();renderFeed();if($('#v-atlas').classList.contains('on'))renderAtlas();
+  const fresh=unlocked().filter(x=>!before.includes(x));
+  toast(fresh.length?`New in your oasis: ${ITEMS.find(i=>i.id===fresh[0]).name}`:`Trace left. ${target.name} +${SEASONS[NOWS].mult} in the Place Cup`);
+  if(fresh.length)setTimeout(()=>openOasis('collection',fresh),900)}
+
+// ----- SHOT: weekly photo competition per place -----
+function openShotPicker(){openSheet(`<h3>Shot of the week</h3><p class="lead">Every place runs its own photo competition, with a prize from its keeper.</p>
+  ${PLACES.map(p=>`<div class="list-row" data-sp="${p.id}" style="cursor:pointer"><div class="ico"><svg class="i"><use href="#i-shot"/></svg></div><div class="t"><b>${esc(p.shot.theme)}</b><span>${p.name} · ends ${p.shot.ends}</span></div><span class="badge warn">${(SHOTS[p.id]||[]).length} in</span></div>`).join('')}`);
+  $$('[data-sp]').forEach(r=>r.onclick=()=>openPlace(r.dataset.sp,'shots'))}
+function enterShot(pid){if(!myTraces(pid).length)return toast('Leave a trace at this place first, then enter');
+  openSheet(`<h3>Enter your shot</h3><p class="lead">${esc(PLACES.find(p=>p.id===pid).shot.theme)}</p><label class="field"><span>Your photo</span><input type="file" accept="image/*" id="sh-photo"></label>
+    <div class="row2"><button class="btn soft" onclick="openPlace('${pid}','shots')">Back</button><button class="btn gold" id="sh-go">Enter</button></div>`);
+  $('#sh-go').onclick=async()=>{const f=$('#sh-photo').files[0];if(!f)return toast('Choose a photo first');const before=unlocked();await ATHAR.kvSet('shot.'+pid,await shrink(f));const s=store('myshots');s[pid]=1;save('myshots',s);
+    const fresh=unlocked().filter(x=>!before.includes(x));toast(fresh.length?`Your shot is in. New in your oasis: ${ITEMS.find(i=>i.id===fresh[0]).name}`:'Your shot is in. Good luck!');openPlace(pid,'shots')}}
+
+// ===== OASIS: adopt a real palm, collect, build a family oasis =====
+// Palm stages follow the real date calendar in the UAE.
+const STAGES=[
+  {name:'Rest',months:[10,11,0],text:'The palm rests through the cool months. The farmer cleans the crown.'},
+  {name:'Pollination',months:[1,2],text:'Hand pollination: the farmer climbs and ties male strands into the flowers.'},
+  {name:'Green (kimri)',months:[3,4],text:'Small green dates form and grow fast.'},
+  {name:'Yellow (khalal)',months:[5],text:'Dates turn yellow or red and crunchy. Bunches are tied and covered.'},
+  {name:'Rutab',months:[6,7],text:'Soft, sweet rutab season. Harvest by hand at dawn. Liwa Date Festival time.'},
+  {name:'Tamr',months:[8,9],text:'Dates dry on the palm into tamr, ready to store and share.'}];
+const stageNow=()=>STAGES.findIndex(s=>s.months.includes(new Date().getMonth()));
+const PALMS=[
+  {id:'k17',name:'Khalas palm #17',farm:"Saeed's family farm, Liwa",keeper:'saeed.farm',img:W+'f/f3/Palm_Grove_in_Abu_Dhabi.jpg/330px-Palm_Grove_in_Abu_Dhabi.jpg',age:'About 18 years',share:'A share of this season\'s harvest'},
+  {id:'f04',name:'Fard palm #4',farm:"Saeed's family farm, Liwa",keeper:'saeed.farm',img:W+'3/38/Liwa_Oasis_-_panoramio_%281%29.jpg/330px-Liwa_Oasis_-_panoramio_%281%29.jpg',age:'About 25 years',share:'A share of this season\'s harvest'},
+  {id:'b09',name:'Barhi palm #9',farm:'Oasis farm, Liwa',keeper:'saeed.farm',img:W+'4/48/Liwa_Oasis_-_panoramio.jpg/330px-Liwa_Oasis_-_panoramio.jpg',age:'About 12 years',share:'Yellow khalal dates in early summer'}];
+const UPDATES=[
+  {t:NOW-3*24*H,img:W+'f/f3/Palm_Grove_in_Abu_Dhabi.jpg/330px-Palm_Grove_in_Abu_Dhabi.jpg',text:'Cleaned the crown and checked the trunk. Your palm is healthy and resting.'},
+  {t:NOW-12*24*H,img:W+'3/38/Liwa_Oasis_-_panoramio_%281%29.jpg/330px-Liwa_Oasis_-_panoramio_%281%29.jpg',text:'Watered at dawn. The new fronds came in strong this month.'},
+  {t:NOW-30*24*H,img:W+'4/48/Liwa_Oasis_-_panoramio.jpg/330px-Liwa_Oasis_-_panoramio.jpg',text:'Welcome to the farm! Come visit any time, the gate is open after Asr.'}];
+// Collectibles unlocked by playing: traces, shots, rides, seasons
+const ITEMS=[
+  {id:'ghaf',name:'Ghaf tree',hint:'Leave your first trace',test:s=>s.traces>=1,svg:'<path d="M32 58V34" stroke="#6b4a2c" stroke-width="4"/><ellipse cx="32" cy="26" rx="20" ry="14" fill="#6f9a4a"/><ellipse cx="22" cy="30" rx="10" ry="8" fill="#5c8a3c"/><ellipse cx="42" cy="30" rx="10" ry="8" fill="#5c8a3c"/>'},
+  {id:'oryx',name:'Arabian oryx',hint:'Trace at Tal Moreeb',test:s=>s.places.has('moreeb'),svg:'<ellipse cx="32" cy="38" rx="16" ry="8" fill="#f4efe6"/><circle cx="48" cy="30" r="5" fill="#f4efe6"/><path d="M47 26 40 8M50 26 46 8" stroke="#2a1708" stroke-width="2"/><path d="M20 44v12M26 44v12M38 44v12M44 44v12" stroke="#f4efe6" stroke-width="3"/><path d="M45 31h6" stroke="#2a1708" stroke-width="2"/>'},
+  {id:'falcon',name:'Falcon',hint:'Trace at Madinat Zayed',test:s=>s.places.has('falcon'),svg:'<path d="M32 14c8 0 12 8 12 16 0 10-6 20-12 24-6-4-12-14-12-24 0-8 4-16 12-16z" fill="#8f5527"/><circle cx="28" cy="22" r="2.5" fill="#2a1708"/><path d="M24 24l-5 2 5 1" fill="#ffb21e"/><path d="M26 34c4 2 8 2 12 0M26 40c4 2 8 2 12 0" stroke="#f1d3a0" stroke-width="2" fill="none"/>'},
+  {id:'dallah',name:'Dallah',hint:'Leave 3 traces',test:s=>s.traces>=3,svg:'<path d="M22 54h22l-3-20H25z" fill="#ffb21e"/><path d="M25 34c0-8 3-14 8-14s8 6 8 14" fill="#ffb21e"/><path d="M41 38l12-10-2 4" stroke="#ffb21e" stroke-width="3" fill="none"/><circle cx="33" cy="16" r="3" fill="#ffb21e"/><path d="M22 54h22" stroke="#8f5527" stroke-width="2"/>'},
+  {id:'sadu',name:'Sadu weave',hint:'Enter a Shot of the week',test:s=>s.shots>=1,svg:'<rect x="12" y="16" width="40" height="32" rx="4" fill="#b0532a"/><path d="M12 24h40M12 40h40" stroke="#f4efe6" stroke-width="3"/><path d="M16 32l6-5 6 5 6-5 6 5 6-5 6 5" stroke="#1d140c" stroke-width="3" fill="none"/>'},
+  {id:'camel',name:'Camel',hint:'Come back on time from a ride',test:s=>s.safeRides>=1,svg:'<path d="M14 40c2-10 8-14 14-10 3-8 9-8 12 0 4-2 8 0 9 4l6-10 4 2-6 12c0 4-2 6-6 6H18z" fill="#c9873a"/><path d="M20 46v10M28 46v10M40 46v10M46 46v10" stroke="#c9873a" stroke-width="3"/>'},
+  {id:'gazelle',name:'Sand gazelle',hint:'Leave a trace in summer',test:s=>s.seasons.has('summer'),svg:'<ellipse cx="30" cy="38" rx="13" ry="7" fill="#e0b27a"/><circle cx="44" cy="28" r="4.5" fill="#e0b27a"/><path d="M43 24c-1-6 1-10 3-12M46 24c0-6 2-9 4-10" stroke="#6b4a2c" stroke-width="1.8" fill="none"/><path d="M22 43v12M27 43v12M34 43v12M38 43v12" stroke="#e0b27a" stroke-width="2.5"/>'},
+  {id:'dhow',name:'Dhow',hint:'Trace at Mirfa coast',test:s=>s.places.has('mirfa'),svg:'<path d="M10 42h44l-8 10H18z" fill="#8f5527"/><path d="M32 12v30" stroke="#6b4a2c" stroke-width="2.5"/><path d="M32 14 50 38H32z" fill="#f4efe6"/><path d="M6 54q6-3 12 0t12 0 12 0 12 0 6 0" stroke="#119fc7" stroke-width="3" fill="none"/>'}];
+function stats(){const mt=store('mytraces'),all=Object.values(mt).flat();
+  return {traces:all.length,places:new Set(Object.keys(mt).filter(k=>mt[k].length)),shots:Object.keys(store('myshots')).length,
+    safeRides:ATHAR.ledger().filter(e=>e.note==='Back on time').length,seasons:new Set(all.map(t=>seasonOf(t.t)))}}
+const unlocked=()=>{const s=stats();return ITEMS.filter(i=>i.test(s)).map(i=>i.id)};
+function palmSVG(stage){
+  // a palm drawn for the current stage: fronds always; flowers, green, yellow, rutab, tamr bunches by stage
+  const bunch=['','#f4efe6','#7fae4a','#f2c230','#b06a2a','#6b3a1a'][stage]||'';
+  return `<svg viewBox="0 0 360 280" preserveAspectRatio="xMidYMax slice"><path d="M0 230q90-30 180-10t180-10v70H0z" fill="#e8b878"/><path d="M0 250q120-20 240 0t120-6v36H0z" fill="#d39a55"/>
+    <path d="M180 250c-4-50 2-110 0-150" stroke="#7a5230" stroke-width="16" fill="none" stroke-linecap="round"/>
+    ${Array.from({length:9},(_,i)=>`<path d="M${172} ${112+i*15}h16" stroke="#5e3d22" stroke-width="2"/>`).join('')}
+    <g fill="#3f8a54">${[[-80,-30],[-60,-60],[-20,-78],[20,-78],[60,-60],[80,-30],[-70,10],[70,10]].map(([dx,dy])=>`<path d="M180 100Q${180+dx*.5} ${100+dy-10} ${180+dx} ${100+dy}Q${180+dx*.55} ${100+dy*.6+8} 180 104z"/>`).join('')}</g>
+    ${bunch?`<g fill="${bunch}">${[[-18,22],[18,22],[0,30]].map(([dx,dy])=>Array.from({length:9},(_,k)=>`<circle cx="${180+dx+(k%3-1)*6}" cy="${100+dy+Math.floor(k/3)*6}" r="${stage===1?2.5:4}"/>`).join('')).join('')}</g>`:''}
+    <circle cx="300" cy="50" r="20" fill="#ffd479" opacity=".9"/></svg>`}
+let oTab='palm';
+const STAGE_AR=['راحة','تلقيح','كمري','خلال','رطب','تمر'];
+function openOasis(tab,fresh=[]){oTab=tab||oTab;
+  openSheet(`<h3>Your oasis<span class="ar" lang="ar">واحتك</span></h3><p class="sub">A REAL PALM IN LIWA · YOUR STAMPS · YOUR FAMILY'S OASIS</p>
+    <div class="sandtabs">${['palm','collection','family'].map(t=>`<button data-ot="${t}" class="${t===oTab?'on':''}">${{palm:'My palm',collection:'Collection',family:'Family oasis'}[t]}</button>`).join('')}</div><div id="otab"></div>`);
+  $$('[data-ot]').forEach(b=>b.onclick=()=>{$$('[data-ot]').forEach(x=>x.classList.remove('on'));b.classList.add('on');oTab=b.dataset.ot;renderOasis()});renderOasis(fresh)}
+function renderOasis(fresh=[]){const el=$('#otab'),adopted=store('palm').id?PALMS.find(p=>p.id===store('palm').id):null;
+  if(oTab==='palm'){
+    if(!adopted){el.innerHTML=`<p class="lead">Adopt a real date palm on a family farm in Liwa. The farmer sends you photos and updates through the year, and you come back to harvest.</p>
+      ${PALMS.map((p,i)=>`<div class="adopt-card"><div class="pimg"><img src="${PH}${['palm-grove-a-duotone-date','oasis-palms-threshold-date','palm-grove-b-halftone-date'][i]}.webp" alt=""></div><div><b>${p.name}</b><span>${p.farm} · ${p.age}</span><span>${p.share}</span></div><button class="btn green" style="height:42px;padding:0 14px" data-adopt="${p.id}">Adopt</button></div>`).join('')}
+      <p class="fine">In this prototype adoption is a reservation, not a payment. With a partner farm, adoption becomes a yearly fee that goes straight to the farmer.</p>`;
+      el.querySelectorAll('[data-adopt]').forEach(b=>b.onclick=()=>{save('palm',{id:b.dataset.adopt,t:Date.now()});toast('You adopted '+PALMS.find(p=>p.id===b.dataset.adopt).name);renderOasis()});return}
+    const si=stageNow(),since=Math.max(1,Math.round((Date.now()-store('palm').t)/(24*H)));
+    el.innerHTML=`<div class="palmprint"><img src="${PH}palm-grove-a-duotone-date.webp" alt="Date palms in Liwa"><span class="stage-badge">${STAGES[si].name} · your palm now</span><span class="big" lang="ar">${STAGE_AR[si]}</span></div>
+      <div class="stages">${STAGES.map((s,i)=>`<span class="${i<si?'done':i===si?'now':''}"></span>`).join('')}</div><div class="stage-names"><span>REST</span><span>POLLIN.</span><span>GREEN</span><span>YELLOW</span><span>RUTAB</span><span>TAMR</span></div>
+      <p class="lead" style="margin-top:12px"><b>${adopted.name}</b> at ${adopted.farm}. ${STAGES[si].text}</p>
+      <h4><span>From the farmer</span><span class="ar" lang="ar">من المزارع</span></h4>${UPDATES.map((u,i)=>`<div class="update"><img src="${PH}${['oasis-palms-duotone-date','palm-grove-b-halftone-date','oasis-road-halftone-ultramarine'][i]}.webp" alt=""><div>${avatar(adopted.keeper,22)} <b>${ACC[adopted.keeper].name}</b> <small>${new Date(u.t).toLocaleDateString('en-GB',{day:'numeric',month:'short'}).toUpperCase()}</small><p>${esc(u.text)}</p></div></div>`).join('')}
+      <div class="row2" style="margin-top:12px"><button class="btn soft" onclick="openPlace('farm','traces')">Visit the farm</button><button class="btn green" id="ask">Ask for an update</button></div>
+      <p class="fine">Adopted ${since} day${since>1?'s':''} ago. Stages follow the real date calendar. Farmer updates are sample data until a partner farm joins.</p>`;
+    $('#ask').onclick=()=>toast('Request sent to '+ACC[adopted.keeper].name+'. Farmers usually reply after the morning work.');}
+  if(oTab==='collection'){const got=earnedStamps();
+    el.innerHTML=`<p class="lead">Collect the stamps of Al Dhafra by visiting, sharing and riding safely. Each stamp has its own composition.</p>
+      <div class="collection">${STAMP_ORDER.slice(0,8).map(([id,how])=>`<div class="item ${got.has(id)?'':'locked'} ${fresh.includes(id)?'new':''}"><div class="orbi" data-stamp="${id}"></div>${got.has(id)?'COLLECTED':esc(how).toUpperCase()}</div>`).join('')}</div>
+      <p class="fine">${STAMP_ORDER.slice(0,8).filter(([id])=>got.has(id)).length} of 8 nature and heritage stamps. All 20 stamps are on your Me page.</p>`;fillStamps(el)}
+  if(oTab==='family'){const fam=store('family').members||[],got=[...earnedStamps()];
+    el.innerHTML=`<div class="oasis-scene">${adopted?`<div style="grid-column:span 3;height:120px;background:url(${PH}palm-grove-a-duotone-date.webp) center/cover"></div>`:''}${got.length?got.map(id=>`<div class="ostamp" data-stamp="${id}"></div>`).join(''):`<p style="grid-column:span 3;padding:20px;line-height:1.5">Your family oasis fills with every stamp anyone in the family collects.</p>`}</div>
+      <div class="members"><span class="m" style="background:var(--v)">ME</span>${fam.map((m,i)=>`<span class="m" style="background:${['#2538D9','#425D43','#191919','#B07A1F'][i%4]}">${esc(m[0]||'?')}</span>`).join('')}</div>
+      <p class="lead">Everyone in the family adds what they collect. Plant the palm together, then fill the oasis visit by visit, all year.</p>
+      <label class="field"><span>ADD A FAMILY MEMBER</span><input id="fam-n" maxlength="20" dir="auto" placeholder="Name"></label>
+      <div class="row2"><button class="btn soft" id="fam-add">Add</button><button class="btn green" id="fam-inv">Invite</button></div>
+      <p class="fine">Sharing the oasis across phones needs the shared Athar server, which is the next build step. For now, family members are kept on this phone.</p>`;fillStamps(el);
+    $('#fam-add').onclick=()=>{const n=$('#fam-n').value.trim();if(!n)return;const f=store('family');f.members=[...(f.members||[]),n];save('family',f);renderOasis()};
+    $('#fam-inv').onclick=()=>{const t='Join our family oasis on Athar: we adopt a palm in Liwa and collect stamps every time we visit Al Dhafra. '+location.href.split('#')[0];navigator.share?navigator.share({text:t}).catch(()=>{}):navigator.clipboard.writeText(t).then(()=>toast('Invite copied'))};}
+}
+
+// ----- POUCH: grains and real rewards -----
+function openPouch(){const bal=ATHAR.balance(),places=REG.places.filter(p=>(p.rewards||[]).length),l=ATHAR.ledger().slice().reverse().slice(0,15);
+  openSheet(`<h3>Pouch</h3><p class="sub">${fmt(bal)} grains · spend them only in Al Dhafra</p>
+    ${places.length?places.map(p=>p.rewards.map(r=>`<div class="list-row"><div class="ico"><svg class="i"><use href="#i-gift"/></svg></div><div class="t"><b>${esc(r.name)}</b><span>${esc(p.name)}${p.verified?'':' · unverified'}</span></div><button class="btn ${bal>=r.cost?'gold':'soft'}" ${bal>=r.cost?'':'disabled'} onclick="requestReward('${p.id}','${r.id}')">${fmt(r.cost)}</button></div>`).join('')).join('')
+      :'<div class="empty">No rewards yet. Leave a trace at an Athar place and its rewards appear here.</div>'}
+    <h4>Your trail</h4>${l.length?l.map(e=>`<div class="list-row"><div class="ico"><svg class="i"><use href="#${e.type==='checkin'?'i-trace':e.type==='redeem'?'i-gift':'i-helmet'}"/></svg></div><div class="t"><b>${e.type==='checkin'?'Trace at '+esc(e.placeName):e.type==='redeem'?esc(e.reward)+' at '+esc(e.placeName):esc(e.note||e.type)}</b><span>${new Date(e.t).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span></div><b style="color:${e.pts>=0?'var(--palm)':'var(--clay)'}">${e.pts>=0?'+':''}${e.pts}</b></div>`).join(''):'<div class="empty">Your trail is empty. Walk to a place and leave your first trace.</div>'}`)}
+function requestReward(placeId,rewardId){const p=REG.places.find(x=>x.id===placeId),r=p.rewards.find(x=>x.id===rewardId),nonce=ATHAR.rid(10);
+  const pend=JSON.parse(localStorage.getItem('athar.pending')||'{}');pend[nonce]={placeId,rewardId,cost:r.cost,name:r.name,place:p.name};localStorage.setItem('athar.pending',JSON.stringify(pend));
+  openSheet(`<h3>${esc(r.name)}</h3><p class="lead">Show this to ${esc(p.name)}. After they confirm, scan the receipt on their screen.</p><div class="qrbox">${ATHAR.qrSvg(['ATHARR',placeId,rewardId,nonce].join('|'),300)}</div>
+    <div class="row2"><button class="btn soft" onclick="openPouch()">Back</button><button class="btn gold" onclick="openScan('Scan the receipt on the place\\'s screen.')">Scan their receipt</button></div>`)}
+async function finishRedeem(c){const pend=JSON.parse(localStorage.getItem('athar.pending')||'{}'),req=pend[c.nonce];
+  if(!req||req.placeId!==c.placeId||req.rewardId!==c.rewardId)return bad('This receipt does not match a reward you asked for.');
+  const p=REG.places.find(x=>x.id===c.placeId);if(!p||!(await ATHAR.verify(p.pub,c.body,c.sig)))return bad('The receipt signature is not valid.');
+  if(ATHAR.balance()<req.cost)return bad('Not enough grains.');
+  ATHAR.addEntry({type:'redeem',place:c.placeId,placeName:req.place,pts:-req.cost,reward:req.name});delete pend[c.nonce];localStorage.setItem('athar.pending',JSON.stringify(pend));renderPts();
+  $('#sheet-in').innerHTML=`<div class="grab"></div><div class="res"><div class="burst"><i></i><i></i><i></i><i></i><i></i></div><div class="big" style="color:var(--clay)">Enjoy</div><p style="font-weight:600;font-size:18px">${esc(req.name)}</p><p class="fine">−${fmt(req.cost)} grains at ${esc(req.place)}</p><button class="btn" style="margin-top:14px" onclick="closeSheet()">Done</button></div>`}
+
+// ----- RIDE: never ride alone -----
+const getRide=()=>JSON.parse(localStorage.getItem('athar.ride')||'null'),setRide=r=>r?localStorage.setItem('athar.ride',JSON.stringify(r)):localStorage.removeItem('athar.ride');
+let helmet=false;
+function openRide(){const r=getRide();
+  if(!r){const d=new Date(Date.now()+2*H),v=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+    openSheet(`<h3>Ride check-in</h3><p class="lead">Before the dunes, tell your group where you're going and when you'll be back.</p>
+      <label class="field"><span>Who is riding</span><input id="r-g" placeholder="e.g. 3 friends" maxlength="60"></label>
+      <label class="field"><span>Route</span><input id="r-r" placeholder="e.g. Tal Moreeb, approved zone" maxlength="80"></label>
+      <label class="field"><span>Back by</span><input id="r-b" type="time" value="${v}"></label>
+      <button class="toggle ${helmet?'on':''}" id="r-h"><svg class="i"><use href="#i-helmet"/></svg>${helmet?'Helmets on: +40 grains':'Tap if everyone wears a helmet'}</button>
+      <div class="row2"><a class="btn soft" href="tel:999">999</a><button class="btn" style="background:var(--gulf);flex:2" id="r-go">Start, tell my group</button></div>
+      <p class="fine">Athar doesn't replace emergency services. Safe riding earns grains; speed never does.</p>`);
+    $('#r-h').onclick=()=>{helmet=!helmet;openRide()};$('#r-go').onclick=startRide;return}
+  const late=Date.now()>r.backBy;
+  openSheet(`<div class="ride-live ${late?'late':''}"><div style="font-size:13px;opacity:.9">${late?'You are past your return time':'Ride in progress'}</div><div class="clk" id="rclk"></div><div>${esc(r.group)} · ${esc(r.route)}</div></div>
+    <div class="row2"><button class="btn gold" id="r-back">I'm back safe</button><a class="btn clay" href="tel:999">999</a></div><button class="btn soft" style="width:100%;margin-top:10px" id="r-alert">Message my group with my location</button>`);
+  $('#r-back').onclick=endRide;$('#r-alert').onclick=()=>shareRide(true);tickRide()}
+function startRide(){const g=$('#r-g').value.trim()||'My group',rt=$('#r-r').value.trim()||'Desert ride',[h,m]=$('#r-b').value.split(':').map(Number),b=new Date();b.setHours(h,m,0,0);if(b<new Date())b.setDate(b.getDate()+1);
+  setRide({group:g,route:rt,backBy:+b,warned:false});if(helmet){ATHAR.addEntry({type:'ride',note:'Helmet check-in',pts:ATHAR.PTS.helmet});renderPts();helmet=false}
+  if('Notification' in window&&Notification.permission==='default')Notification.requestPermission();openRide();shareRide(false)}
+async function shareRide(alert){const r=getRide();if(!r)return;const me=await ATHAR.myLocation(6000),where=me?`\nLocation: https://maps.google.com/?q=${me.lat.toFixed(5)},${me.lon.toFixed(5)}`:'',back=new Date(r.backBy).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  const text=alert?`Athar ride alert: ${r.group} on ${r.route} was due back at ${back} and has not checked in safe. Please call. If no answer, call 999.${where}`:`Athar ride check-in: ${r.group}, ${r.route}, back by ${back}. If I'm not back and don't answer, call 999.${where}`;
+  if(navigator.share)navigator.share({text}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank')}
+function endRide(){const r=getRide();if(!r)return;const before=unlocked();
+  if(Date.now()<=r.backBy){ATHAR.addEntry({type:'ride',note:'Back on time',pts:ATHAR.PTS.rideOnTime});const fresh=unlocked().filter(x=>!before.includes(x));toast(fresh.length?'Welcome back. New in your oasis: '+ITEMS.find(i=>i.id===fresh[0]).name:'Welcome back. +'+ATHAR.PTS.rideOnTime+' grains')}
+  else toast('Welcome back. Tell your group you are safe.');setRide(null);renderPts();closeSheet()}
+function tickRide(){const r=getRide();if(!r)return;const left=r.backBy-Date.now(),a=Math.abs(left),el=$('#rclk');
+  if(el)el.textContent=(left<0?'+':'')+Math.floor(a/H)+':'+String(Math.floor(a/60000)%60).padStart(2,'0')+':'+String(Math.floor(a/1000)%60).padStart(2,'0');
+  if(left<0&&!r.warned){r.warned=true;setRide(r);if('Notification' in window&&Notification.permission==='granted')new Notification('Athar: you are past your return time');if(navigator.vibrate)navigator.vibrate([300,150,300]);if($('#rclk'))openRide()}}
+setInterval(tickRide,1000);
+
+// ===== BOOT =====
+$('#grains').onclick=openPouch;
+(async()=>{renderSeasonBar();renderFeed();renderPts();
+  REG=await ATHAR.registry();if(getRide())openRide();
+  const deep={'#cup':openCup,'#oasis':()=>openOasis('palm'),'#collection':()=>openOasis('collection'),'#family':()=>openOasis('family'),'#place':()=>openPlace('fort'),'#shots':()=>openPlace('moreeb','shots'),'#jar':()=>openPlace('farm','jar'),'#atlas':()=>show('atlas'),'#me':()=>show('me'),'#ride':openRide}[location.hash];if(deep)deep();
+  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})})();
+</script>
+<script>
+// ===== ARABIC / ENGLISH (Arabic drafted by the team, needs a native check). Posts people write stay in their own language. =====
+const AR={
+ "Leave a trace where you really are.":"اترك أثرك من المكان اللي أنت فيه.",
+ "TODAY IN AL DHAFRA":"اليوم في الظفرة",
+ "“No answer for a Moreeb sunset.” Everyone checked in safe.":"غروب مريب ما له حل، والكل رجع بالسلامة.",
+ "+200 grains for every trace at a Liwa date farm.":"+200 حبة لكل أثر في مزرعة رطب في ليوا.",
+ "7 am and nobody here. Magical.":"السابعة الصبح وما في أحد. سحر.",
+ "Golden hour at the fort. Prize: karak for a week.":"الساعة الذهبية في الحصن. الجائزة: كرك أسبوع كامل.",
+ "Adopt a real palm. The farmer sends updates; you come back to harvest.":"تبنَّ نخلة حقيقية. المزارع يرسل لك أخباره، وترجع وقت الحصاد.",
+ "If you run a stall, cafe or farm, we set up your Athar Seal in two minutes. Find Team SDG at the festival.":"إذا عندك بسطة أو مقهى أو مزرعة، نجهّز لك ختم أثر في دقيقتين. تلقون فريق SDG في المهرجان.",
+ "Your publication":"منشورتك",
+ "Everything here is kept on this phone. Athar never asks for your name, number or email.":"كل شي هنا محفوظ في جوالك. أثر ما يطلب اسمك ولا رقمك ولا إيميلك.",
+ "Collect the stamps of Al Dhafra by visiting, sharing and riding safely. Each stamp has its own composition.":"اجمع طوابع الظفرة بالزيارة والمشاركة والطلعات الآمنة. كل طابع له تصميمه الخاص.",
+ "Your family oasis fills with every stamp anyone in the family collects.":"واحة عائلتك تمتلي بكل طابع يجمعه أي واحد في العائلة.",
+ "Everyone in the family adds what they collect. Plant the palm together, then fill the oasis visit by visit, all year.":"كل واحد في العائلة يضيف اللي يجمعه. ازرعوا النخلة مع بعض، وعبّوا الواحة زيارة بعد زيارة طول السنة.",
+ "traces":"آثار",
+ "grains":"حبات",
+ "stamps":"طوابع",
+ "Open place →":"افتح المكان ←",
+ "Enter →":"شارك ←",
+ "See the palms →":"شوف النخل ←",
+ "Map: satellite view of Liwa and the Rub' al Khali (NASA MODIS, public domain), halftone. Pin positions are schematic.":"الخريطة: صورة فضائية لليوا والربع الخالي (ناسا، ملكية عامة) بالتنقيط. مواقع الأماكن تقريبية.",
+ "My palm":"نخلتي",
+ "Collection":"المجموعة",
+ "Family oasis":"واحة العائلة",
+ "Visit the farm":"زور المزرعة",
+ "Add":"أضف",
+ "Invite":"ادعُ",
+ "Start":"ابدأ",
+ 'Swipe across the dunes. Tap a place.':'اسحب على الطعوس واضغط على أي مكان.','Liwa Fort':'حصن ليوا','Tal Moreeb':'تل مريب','Date farms':'مزارع الرطب','Madinat Zayed':'مدينة زايد','Mirfa coast':'ساحل المرفأ',
+ 'Trace':'أثر','Shot':'لقطة','Oasis':'الواحة','Ride':'الطلعة','Pouch':'الصرّة','Open actions':'افتح الخيارات','Your pouch':'صرّتك','Season and Place Cup':'الموسم وكأس الأماكن',
+ 'Winter':'الشتاء','Spring':'الربيع','Summer':'الصيف','Autumn':'الخريف','Traces':'الآثار','Shot of the week':'لقطة الأسبوع','Sand jar':'جرّة الرمل','Keepers':'الحرّاس',
+ 'Traces are instant moments left here. The wind takes them after 24 hours.':'الآثار لحظات سريعة تنترك هنا، والريح تاخذها بعد 24 ساعة.',
+ 'No traces here right now. The wind is calm: be the first.':'ما في آثار هنا الحين. الريح هادية: كن أول واحد.','Leave a trace here':'اترك أثرك هنا',
+ 'Traces can only be left by scanning the Athar Seal at the place, so every trace is real.':'ما تقدر تترك أثر إلا إذا مسحت ختم أثر في المكان، فكل أثر حقيقي.',
+ 'No entries yet this week. Yours could be first.':'ما في مشاركات هالأسبوع. يمكن تكون الأولى لك.','Enter my shot':'شارك بلقطتي','Replace my entry':'استبدل مشاركتي',
+ 'You left a trace here, so your vote counts.':'تركت أثر هنا، فصوتك محسوب.','Only people who left a trace here can vote and enter. That keeps it fair and local.':'بس اللي تركوا أثر هنا يقدرون يصوتون ويشاركون. كذا تبقى عادلة ومحلية.',
+ 'Every trace adds a layer of that season\'s sand. A place alive all year has a striped jar.':'كل أثر يضيف طبقة من رمل ذاك الموسم. المكان الحي طول السنة جرّته مخططة.',
+ 'Cup score':'نقاط الكأس','Your Four Seasons Seal here':'ختم الفصول الأربعة هنا',
+ 'Keepers are local people who look after this place. When it climbs the Place Cup, they share the season prize.':'الحرّاس ناس من أهل المنطقة يهتمون بهذا المكان. لما يتقدم في كأس الأماكن، يتقاسمون جائزة الموسم.',
+ 'What\'s on, all year':'شو في طول السنة','Summer offers avoid the midday heat (11 am to 4 pm), following UAE health advice.':'عروض الصيف تتجنب حر الظهر (من 11 الصبح لين 4 العصر)، حسب النصائح الصحية في الإمارات.',
+ 'Place Cup':'كأس الأماكن','Places compete all year. Off-season visits count more, so locals create something for every season.':'الأماكن تتنافس طول السنة. زيارات خارج الموسم تُحسب أكثر، فأهل المنطقة يسوون شي لكل موسم.',
+ 'Leave a trace':'اترك أثر','Scan the Athar Seal on the place\'s screen. Traces can only be left where you really are.':'امسح ختم أثر على شاشة المكان. الأثر ينترك بس من المكان اللي أنت فيه فعلاً.',
+ 'Cancel':'إلغاء','Close':'إغلاق','Done':'تم','Skip':'تخطي','Back':'رجوع','Enter':'شارك','Add':'أضف','Invite':'ادعُ','Next':'التالي',
+ 'Reading the Seal…':'جاري قراءة الختم…','Verified place':'مكان موثّق','Unverified place':'مكان غير موثّق','Add a photo to your trace':'أضف صورة لأثرك',
+ 'A few words, Arabic or English':'كلمتين، عربي أو English','What\'s it like here right now?':'كيف المكان الحين؟','Leave the trace':'اترك الأثر',
+ 'This is not an Athar code.':'هذا مو رمز من أثر.','Every place runs its own photo competition, with a prize from its keeper.':'كل مكان عنده مسابقة صور خاصة، وجائزتها من حارس المكان.',
+ 'Enter your shot':'شارك بلقطتك','Your photo':'صورتك','Choose a photo first':'اختر صورة أول','Leave a trace at this place first, then enter':'اترك أثر في هذا المكان أول، وبعدين شارك','Leave a trace here first to vote':'اترك أثر هنا أول عشان تصوّت',
+ 'Your oasis':'واحتك','A real palm in Liwa, the things you\'ve discovered, and your family\'s oasis.':'نخلة حقيقية في ليوا، والأشياء اللي اكتشفتها، وواحة عائلتك.',
+ 'My palm':'نخلتي','Collection':'المجموعة','Family oasis':'واحة العائلة','Adopt':'تبنَّ',
+ 'Adopt a real date palm on a family farm in Liwa. The farmer sends you photos and updates through the year, and you come back to harvest.':'تبنَّ نخلة حقيقية في مزرعة عائلية في ليوا. المزارع يرسل لك صور وأخبار طول السنة، وترجع وقت الحصاد.',
+ 'In this prototype adoption is a reservation, not a payment. With a partner farm, adoption becomes a yearly fee that goes straight to the farmer.':'في هذا النموذج التبني حجز مو دفع. مع مزرعة شريكة، يصير التبني رسوم سنوية تروح للمزارع مباشرة.',
+ 'From the farmer':'من المزارع','Visit the farm':'زور المزرعة','Ask for an update':'اطلب أخبار جديدة',
+ 'Rest':'راحة','Pollination':'تلقيح','Green':'خضراء','Yellow':'صفراء','Rutab':'رطب','Tamr':'تمر','Green (kimri)':'خضراء (كمري)','Yellow (khalal)':'صفراء (خلال)',
+ 'The palm rests through the cool months. The farmer cleans the crown.':'النخلة ترتاح في الشهور الباردة، والمزارع ينظف رأسها.',
+ 'Hand pollination: the farmer climbs and ties male strands into the flowers.':'التلقيح باليد: المزارع يطلع ويربط شماريخ الفحل في الطلع.',
+ 'Small green dates form and grow fast.':'تتكون حبات خضراء صغيرة وتكبر بسرعة.','Dates turn yellow or red and crunchy. Bunches are tied and covered.':'التمر يصير أصفر أو أحمر ومقرمش. العذوق تنربط وتتغطى.',
+ 'Soft, sweet rutab season. Harvest by hand at dawn. Liwa Date Festival time.':'موسم الرطب الطري الحلو. الحصاد باليد وقت الفجر. وقت مهرجان ليوا للرطب.',
+ 'Dates dry on the palm into tamr, ready to store and share.':'الرطب ينشف على النخلة ويصير تمر، جاهز للتخزين والتوزيع.',
+ 'Cleaned the crown and checked the trunk. Your palm is healthy and resting.':'نظفت رأس النخلة وشيكت الجذع. نخلتك بخير وترتاح.','Watered at dawn. The new fronds came in strong this month.':'سقيتها الفجر. السعف الجديد طلع قوي هالشهر.',
+ 'Welcome to the farm! Come visit any time, the gate is open after Asr.':'حياك في المزرعة! تعال أي وقت، الباب مفتوح بعد العصر.',
+ 'Discover the plants, animals and objects of Al Dhafra by visiting, sharing and riding safely. Each one grows into your oasis.':'اكتشف نباتات وحيوانات وأشياء الظفرة بالزيارة والمشاركة والطلعات الآمنة. كل واحد منها ينضاف لواحتك.',
+ 'Ghaf tree':'شجرة الغاف','Arabian oryx':'المها العربي','Falcon':'الصقر','Dallah':'الدلّة','Sadu weave':'نسيج السدو','Camel':'الناقة','Sand gazelle':'غزال الرمل','Dhow':'السفينة الشراعية',
+ 'Leave your first trace':'اترك أول أثر','Trace at Tal Moreeb':'أثر في تل مريب','Trace at Madinat Zayed':'أثر في مدينة زايد','Leave 3 traces':'اترك 3 آثار','Enter a Shot of the week':'شارك في لقطة الأسبوع',
+ 'Come back on time from a ride':'ارجع من الطلعة في الوقت','Leave a trace in summer':'اترك أثر في الصيف','Trace at Mirfa coast':'أثر في ساحل المرفأ',
+ 'Everyone in the family adds what they discover. Plant the palm together, then fill the oasis visit by visit, all year.':'كل واحد في العائلة يضيف اللي يكتشفه. ازرعوا النخلة مع بعض، وعبّوا الواحة زيارة بعد زيارة طول السنة.',
+ 'Add a family member':'أضف فرد من العائلة','Name':'الاسم','Adopt a palm to plant it here':'تبنَّ نخلة عشان تزرعها هنا','Invite copied':'تم نسخ الدعوة',
+ 'Sharing the oasis across phones needs the shared Athar server, which is the next build step. For now, family members are kept on this phone.':'مشاركة الواحة بين الجوالات تحتاج خادم أثر المشترك، وهو الخطوة الجاية. للحين أفراد العائلة محفوظين في هذا الجوال.',
+ 'No rewards yet. Leave a trace at an Athar place and its rewards appear here.':'ما في مكافآت للحين. اترك أثر في مكان على أثر وتطلع مكافآته هنا.','Your trail':'دربك',
+ 'Your trail is empty. Walk to a place and leave your first trace.':'دربك فاضي. امشِ لمكان واترك أول أثر.','Scan their receipt':'امسح الإيصال','Enjoy':'بالعافية','Not enough grains.':'الحبات ما تكفي.',
+ 'The receipt signature is not valid.':'توقيع الإيصال غير صحيح.','This receipt does not match a reward you asked for.':'هذا الإيصال ما يطابق مكافأة طلبتها.',
+ 'Ride check-in':'تسجيل الطلعة','Before the dunes, tell your group where you\'re going and when you\'ll be back.':'قبل الطعوس، بلّغ ربعك وين رايح ومتى راجع.',
+ 'Who is riding':'مين طالع','Route':'المسار','Back by':'الرجعة الساعة','e.g. 3 friends':'مثلاً: 3 ربع','e.g. Tal Moreeb, approved zone':'مثلاً: تل مريب، المنطقة المعتمدة',
+ 'Tap if everyone wears a helmet':'اضغط إذا الكل لابس خوذة','Helmets on: +40 grains':'الخوذ ملبوسة: +40 حبة','Start, tell my group':'ابدأ وبلّغ ربعي',
+ 'Athar doesn\'t replace emergency services. Safe riding earns grains; speed never does.':'أثر ما يغني عن خدمات الطوارئ. الطلعة الآمنة تعطيك حبات، والسرعة أبداً.',
+ 'Ride in progress':'الطلعة شغّالة','You are past your return time':'تأخرت عن وقت الرجعة',"I'm back safe":'رجعت بالسلامة','Message my group with my location':'أرسل موقعي لربعي',
+ 'Welcome back. Tell your group you are safe.':'حمد لله على السلامة. بلّغ ربعك إنك بخير.','Photo: Nepenthes, CC BY-SA 3.0':'الصورة: Nepenthes، CC BY-SA 3.0',
+ 'Sunrise fort walk, 7 am':'مشي في الحصن وقت الشروق، 7 الصبح','Heritage stories for school groups':'حكايات التراث لطلاب المدارس','Night lantern tour, 8 pm, cool inside the walls':'جولة الفوانيس الليلية، 8 المسا، الجو بارد داخل الأسوار','Camel season talks at the gate':'سوالف موسم الإبل عند البوابة',
+ 'Festival hill climbs, safe zone only':'تحدي التل في المهرجان، من المنطقة الآمنة بس','Sunset dune walk':'مشي في الطعوس وقت الغروب','Star nights after 9 pm, never at midday':'ليالي النجوم بعد 9 المسا، أبداً وقت الظهر','Quiet dune picnics':'كشتات هادية في الطعوس',
+ 'Farm breakfast under the palms':'ريوق في المزرعة تحت النخل','Pollination season, visit your adopted palm':'موسم التلقيح، زور نخلتك','Rutab picking at dawn, Liwa Date Festival':'خراف الرطب الفجر، مهرجان ليوا للرطب','Camel milk and farm stays':'حليب النوق والمبيت في المزرعة',
+ 'Falconry sessions for families':'جلسات صقارة للعائلات','Majlis evenings':'أمسيات المجلس','Indoor falconry talks, air-conditioned':'سوالف الصقارة داخل مكان مكيّف','Al Dhafra Festival camel days':'أيام الإبل في مهرجان الظفرة',
+ 'Maritime festival days':'أيام المهرجان البحري','Watersports and calm sea':'رياضات مائية وبحر هادي','Evening beach, luqaimat by the corniche':'البحر وقت المغرب، ولقيمات عند الكورنيش','Fishing boats at sunrise':'قوارب الصيد وقت الشروق',
+ 'Golden hour at the fort':'الساعة الذهبية في الحصن','The dune at blue hour':'الطعس في الساعة الزرقاء','Hands that grow dates':'أيادي تزرع الرطب','Eye of the falcon':'عين الصقر','Where the desert meets the sea':'وين الصحراء تلاقي البحر',
+ 'Free karak for a week from the gate cafe':'كرك ببلاش أسبوع من قهوة البوابة','Liwa Run delivery of 1 kg dates':'توصيل كيلو رطب مع مشوار ليوا','A day with the farm family':'يوم مع عائلة المزرعة','Private falconry session':'جلسة صقارة خاصة','Boat trip with a local fisherman':'رحلة بحرية مع صياد من المنطقة',
+ 'Keeper of Liwa Fort, local guide':'حارس حصن ليوا، مرشد محلي','Keeper of the date farms, farmer':'حارس مزارع الرطب، مزارع','Keeper of Madinat Zayed, falconry host':'حارس مدينة زايد، مضيف صقارة','Keeper of Mirfa coast':'حارس ساحل المرفأ',
+ 'Keeper of Tal Moreeb, Liwa Run driver':'حارس تل مريب، سائق مشوار ليوا','Teacher in Madinat Zayed, school trips':'معلمة في مدينة زايد، رحلات مدرسية','Athar team':'فريق أثر','Me':'أنا','You':'أنت','· now':'· الحين',
+ 'Khalas palm #17':'نخلة خلاص رقم 17','Fard palm #4':'نخلة فرض رقم 4','Barhi palm #9':'نخلة برحي رقم 9'
+};
+const RULES=[
+ [/^(Winter|Spring|Summer|Autumn) · Place Cup$/,(m,s)=>AR[s]+' · كأس الأماكن'],
+ [/^Visits ×(\d) now · summer ×3$/,(m,n)=>`×${n} الحين · الصيف ×3`],
+ [/^Place Cup$/,()=>'كأس الأماكن'],[/^(Winter|Spring|Summer|Autumn) ×(\d) · Summer ×3$/,(m,s,n)=>`${AR[s]} ×${n} · الصيف ×3`],
+ [/^Cup No\. (\d)$/,(m,n)=>`الكأس رقم ${n}`],[/^(\d+) traces? today$/,(m,n)=>`${n} أثر اليوم`],
+ [/^#(\d) Cup$/,(m,n)=>`#${n} بالكأس`],[/^(\d+) traces?$/,(m,n)=>`${n} أثر`],
+ [/^(Winter|Spring|Summer|Autumn) now: (.+)$/,(m,s,o)=>`${AR[s]} الحين: ${AR[o]||o}`],
+ [/^Ends (\w+) · Prize from the keeper: (.+)$/,(m,d,p)=>`تنتهي ${{Thursday:'الخميس',Friday:'الجمعة',Saturday:'السبت',Sunday:'الأحد'}[d]||d} · الجائزة من الحارس: ${AR[p]||p}`],
+ [/^(\d+) h left$/,(m,n)=>`باقي ${n} ساعة`],[/^(\d+) of 8 discovered\.$/,(m,n)=>`اكتشفت ${n} من 8.`],
+ [/^(\d+) grains · spend them only in Al Dhafra$/,(m,n)=>`${n} حبة · اصرفها بس في الظفرة`],
+ [/^Keepers: (.+)$/,(m,k)=>'الحرّاس: '+k],[/^Trace at (.+)$/,(m,p)=>'أثر في '+(AR[p]||p)],
+ [/^(.+) · ends (\w+)$/,(m,p,d)=>`${AR[p]||p} · تنتهي ${{Thursday:'الخميس',Friday:'الجمعة',Saturday:'السبت',Sunday:'الأحد'}[d]||d}`],
+ [/^(\d+) in$/,(m,n)=>`${n} مشاركة`],[/^(\d+) live view of your palm$/,(m)=>m],
+ [/^(Rest|Pollination|Green \(kimri\)|Yellow \(khalal\)|Rutab|Tamr) · live view of your palm$/,(m,s)=>`${AR[s]} · بث حي لنخلتك`],
+ [/^Leave a trace here in all four seasons to become a Dhafrawi of (.+)\. (\d) of 4 so far\. Jar numbers are sample data\.$/,(m,p,n)=>`اترك أثر هنا في الفصول الأربعة عشان تصير ظفراوي في ${AR[p]||p}. ${n} من 4 للحين. أرقام الجرّة تجريبية.`],
+ [/^Score = .+$/,()=>'النقاط = الآثار في كل موسم × معامل ذاك الموسم. المكان الفائز بالموسم يتتوّج في النهائي الكبير في ليوا، وحرّاسه يتقاسمون جائزة الراعي. أرقام تجريبية.'],
+ [/^×(\d) for the Place Cup$/,(m,n)=>`×${n} لكأس الأماكن`],[/^Golden Drop \+(\d+)$/,(m,n)=>`الهبّة الذهبية +${n}`]
+];
+const EN_OF=new Map(Object.entries(AR).map(([e,a])=>[a,e]));
+let LANG=localStorage.getItem('athar.lang')||'en';
+const ORIG=new WeakMap();
+function trText(t){if(AR[t])return AR[t];for(const [re,fn] of RULES){const m=t.match(re);if(m)return fn(...m)}return null}
+function trNode(n){const raw=n.nodeValue,t=raw.trim();if(!t)return;
+  if(LANG==='ar'){const o=trText(t);if(o&&o!==t){ORIG.set(n,raw);n.nodeValue=raw.replace(t,o)}}
+  else if(ORIG.has(n)){n.nodeValue=ORIG.get(n);ORIG.delete(n)}else{const e=EN_OF.get(t);if(e)n.nodeValue=raw.replace(t,e)}}
+function trAttr(el){['placeholder','aria-label'].forEach(a=>{const v=el.getAttribute(a);if(!v)return;const k='data-en-'+a;
+  if(LANG==='ar'){const o=trText(v);if(o){el.setAttribute(k,v);el.setAttribute(a,o)}}else if(el.hasAttribute(k)){el.setAttribute(a,el.getAttribute(k));el.removeAttribute(k)}})}
+function translate(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest('.pc p,.print p,script,style,svg,.byline b,.side,.app [lang=ar],.nav,.menu-list,.giant')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  let n;while(n=w.nextNode())trNode(n);if(root.querySelectorAll)root.querySelectorAll('[placeholder],[aria-label]').forEach(trAttr)}
+function setLang(l,persist=true){LANG=l;if(persist)localStorage.setItem('athar.lang',l);document.documentElement.lang=l;$('#app').dir=l==='ar'?'rtl':'ltr';$('#langbtn').textContent=l==='ar'?'EN':'عربي';translate($('#app'))}
+$('#grains').insertAdjacentHTML('beforebegin','<button class="chip-btn" id="langbtn" aria-label="Language">عربي</button>');
+$('#langbtn').onclick=()=>setLang(LANG==='ar'?'en':'ar');
+new MutationObserver(ms=>{if(LANG!=='ar')return;ms.forEach(m=>{m.addedNodes.forEach(n=>n.nodeType===1?translate(n):n.nodeType===3&&trNode(n));if(m.type==='characterData')trNode(m.target)})})
+  .observe($('#app'),{childList:true,subtree:true,characterData:true});
+const qLang=new URLSearchParams(location.search).get('lang');if(qLang==='ar'||qLang==='en')LANG=qLang;
+if(LANG==='ar')setLang('ar',!qLang);
+
+// ===== FIRST-RUN INTRO: typographic =====
+const INTRO=[
+ {g:'أثر',w:'festival',en:'Welcome to Athar',ar:'أهلاً بك في أثر',t:'A publication about Al Dhafra written by the people who visit and live here. Every visit leaves a trace.',ta:'منشورة عن الظفرة يكتبها اللي يزورونها واللي يعيشون فيها. كل زيارة تترك أثر.'},
+ {g:'اترك',w:'horse-teeth',en:'Leave a trace',ar:'اترك أثرك',t:'At a local place, scan its Athar Seal and leave an instant moment. The wind takes it after 24 hours.',ta:'في أي مكان محلي، امسح ختم أثر واترك لحظة سريعة. الريح تاخذها بعد 24 ساعة.'},
+ {g:'الصيف',w:'summer-x3',en:'Summer counts three times',ar:'الصيف ×٣',t:'Places compete all year in the Place Cup. Off-season visits count more, so come back every season.',ta:'الأماكن تتنافس طول السنة في كأس الأماكن. زيارات خارج الموسم تنحسب أكثر، فارجع كل موسم.'},
+ {g:'الواحة',w:'date-season',en:'Grow your oasis',ar:'واحتك في ليوا',t:'Adopt a real palm in Liwa, collect the stamps of Al Dhafra, and build an oasis with your family.',ta:'تبنَّ نخلة حقيقية في ليوا، واجمع طوابع الظفرة، وابنِ واحة مع عائلتك.'}];
+function showIntro(){let i=0;const box=document.createElement('div');box.className='intro';$('#app').appendChild(box);
+  const draw=()=>{const s=INTRO[i],ar=LANG==='ar';
+    box.innerHTML=`<div><div class="logo"><b>athar</b><span>أثر</span></div><div class="giant" lang="ar" style="margin-top:26px">${s.g}</div><div class="wv" style="background-image:url(assets/dune/weave/weave-${s.w}.svg)"></div></div>
+      <div><p class="ar-t" lang="ar">${s.ar}</p><h3>${s.en}</h3><p class="t" ${ar?'dir="rtl" lang="ar" style="font-family:var(--arui)"':''}>${ar?s.ta:s.t}</p>
+      <div class="dots">${INTRO.map((_,k)=>`<span class="${k<=i?'on':''}"></span>`).join('')}</div>
+      <div class="row2"><button class="btn soft" id="in-skip">${ar?'تخطي':'Skip'}</button><button class="btn clay" id="in-next">${i<INTRO.length-1?(ar?'التالي':'Next'):(ar?'ابدأ':'Start')}</button></div>
+      <button class="lang" id="in-lang">${ar?'English':'عربي'}</button></div>`;
+    box.style.display='flex';
+    $('#in-skip').onclick=done;$('#in-next').onclick=()=>{i<INTRO.length-1?(i++,draw()):done()};$('#in-lang').onclick=()=>{setLang(LANG==='ar'?'en':'ar');draw()}};
+  const done=()=>{localStorage.setItem('athar.onboarded','1');box.classList.add('out');setTimeout(()=>box.remove(),420)};draw()}
+if(!localStorage.getItem('athar.onboarded')&&!location.hash)showIntro();
+</script>
+</body>
+</html>
