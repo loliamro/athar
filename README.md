@@ -107,6 +107,7 @@ Businesses pay a small fee per redeemed reward and per Golden Drop (paid marketi
 | [Liwa Oasis (1)](https://commons.wikimedia.org/wiki/File:Liwa_Oasis_-_panoramio_(1).jpg) | Xiaotong Gao | CC BY-SA 3.0 |
 | [The desert in Qasr Al Sarab](https://commons.wikimedia.org/wiki/File:The_desert_in_qasr_al_sarab.jpg) | Kunfang98927 | CC BY-SA 4.0 |
 | [Empty Quarter](https://commons.wikimedia.org/wiki/File:Empty_Quarter.jpg) | Almzo7e | CC BY-SA 4.0 |
+| [Rub al Khali 002](https://commons.wikimedia.org/wiki/File:Rub_al_Khali_002.JPG) | Nepenthes | CC BY-SA 3.0 |
 | [Moreeb001](https://commons.wikimedia.org/wiki/File:Moreeb001.jpg) | Nepenthes | CC BY-SA 3.0 |
 | [Qasr al Sarab](https://commons.wikimedia.org/wiki/File:Qasr_al_sarab.jpg) | Darthjipsu | CC BY-SA 4.0 |
 

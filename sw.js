@@ -1,6 +1,6 @@
 // Athar service worker: keeps the app working on weak desert signal.
 // App files: network first, fall back to the saved copy. Photos, fonts and libraries: saved copy first.
-const CACHE = 'athar-v3';
+const CACHE = 'athar-v4';
 const CORE = [
   './', 'index.html', 'classic.html', 'manifest.webmanifest',
   'app/core.js', 'app/places.json', 'app/business.html', 'app/app.css',

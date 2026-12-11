@@ -230,6 +230,24 @@
   .toggle.on{background:#d9f2e4;color:var(--palm)}
   .toast{position:absolute;left:50%;top:16px;z-index:60;transform:translate(-50%,-140px);background:var(--ink);color:var(--sand-0);padding:11px 18px;border-radius:16px;font-weight:500;font-size:14px;width:max-content;max-width:88%;text-align:center;transition:transform .5s var(--settle)}
   .toast.on{transform:translate(-50%,0)}
+
+  /* ===== real photo landscape ===== */
+  .photo{position:absolute;inset:0;background:#d9a368 url("https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Rub_al_Khali_002.JPG/1920px-Rub_al_Khali_002.JPG") 30% 100%/cover no-repeat;filter:saturate(1.08) contrast(1.03)}
+  .tint{position:absolute;inset:0;transition:background 1s;pointer-events:none}
+  .tint.dawn{background:linear-gradient(180deg,rgb(255 150 110/.35),rgb(255 190 140/.12) 45%,transparent 70%)}
+  .tint.day{background:linear-gradient(180deg,rgb(120 190 230/.18),transparent 40%)}
+  .tint.dusk{background:linear-gradient(180deg,rgb(90 50 120/.45),rgb(240 110 70/.35) 40%,rgb(255 160 80/.18) 65%,transparent 85%);mix-blend-mode:multiply}
+  .tint.night{background:linear-gradient(180deg,rgb(8 12 40/.88),rgb(20 24 60/.72) 45%,rgb(30 30 70/.55) 75%,rgb(30 25 50/.5));}
+  .tint .stars{inset:0 0 55% 0}.tint.night .stars{opacity:.95}
+  .tint .orb{display:none}.tint.night .orb{display:block;width:46px;height:46px;top:9%}
+  .ground{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,transparent,rgb(120 70 30/.28) 60%,rgb(70 40 15/.55));pointer-events:none}
+  .place .pin::after{content:"";position:absolute;left:50%;bottom:-8px;width:70px;height:14px;margin-left:-35px;border-radius:50%;background:radial-gradient(rgb(60 30 10/.45),transparent 70%);z-index:-1}
+  .place .stem{display:none}
+  .place .nm{box-shadow:0 6px 16px rgb(40 20 5/.35)}
+  .photo-credit{position:absolute;left:14px;bottom:8px;z-index:19;font-size:9.5px;color:rgb(255 248 236/.8);text-decoration:none;text-shadow:0 1px 3px rgb(0 0 0/.6)}
+  .hint{background:rgb(42 23 8/.55);color:var(--sand-0);backdrop-filter:blur(6px)}
+  .whereami span{background:rgb(255 248 236/.5)}.whereami span.on{background:var(--sand-0)}
+  .trail .fp{fill:#5a3416}
   @keyframes squish{0%{transform:scale(1)}18%{transform:scale(1.3,.74)}38%{transform:scale(.84,1.2)}58%{transform:scale(1.08,.94)}100%{transform:scale(1)}}
   @keyframes breathe{50%{transform:scale(1.06,.95)}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -261,16 +279,16 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="world" id="world" aria-label="Al Dhafra dunes">
     <div class="land" id="land">
-      <div class="sky" id="sky"><div class="stars"></div><div class="orb" id="orb"></div></div>
-      <div class="layer l-far" data-depth=".35"><svg viewBox="0 0 1360 300" preserveAspectRatio="none"><path d="M0 160C120 90 220 120 330 140S520 60 650 110 880 150 1000 100 1220 70 1360 120V300H0Z" fill="#e9c58c"/></svg></div>
-      <div class="layer l-mid" data-depth=".6"><svg viewBox="0 0 1360 300" preserveAspectRatio="none"><path d="M0 170C90 120 180 140 260 160S430 90 560 130 760 190 880 140 1100 90 1220 140 1320 150 1360 140V300H0Z" fill="#dfae6c"/><path d="M560 130C600 160 640 190 700 205" stroke="#f3d59f" stroke-width="3" fill="none" opacity=".6"/></svg></div>
-      <div class="layer l-near" data-depth="1"><svg viewBox="0 0 1360 300" preserveAspectRatio="none"><path d="M0 120C80 80 170 90 250 110S420 70 520 100 700 150 820 110 1020 60 1140 100 1300 120 1360 100V300H0Z" fill="#cf9550"/><path d="M0 190C160 160 320 200 480 180S820 150 1000 185 1260 170 1360 180V300H0Z" fill="#bb7d3e"/></svg></div>
+      <div class="photo" id="photo" role="img" aria-label="Dunes of the Empty Quarter near Liwa"></div>
+      <div class="tint" id="sky"><div class="stars"></div><div class="orb" id="orb"></div></div>
+      <div class="ground"></div>
       <svg class="trail" id="trail" viewBox="0 0 1360 300" preserveAspectRatio="none"></svg>
       <div id="places"></div>
       <div class="grain"></div>
       <div class="wind" id="wind"></div>
     </div>
   </div>
+  <a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:Rub_al_Khali_002.JPG" target="_blank" rel="noopener">Photo: Nepenthes, CC BY-SA 3.0</a>
 
   <div class="hud">
     <button class="season-btn" id="seasonbtn" aria-label="Season and Place Cup"><svg class="ring" id="ring" viewBox="0 0 40 40"></svg><div><b id="season-name"></b><span id="season-sub"></span></div></button>
@@ -388,7 +406,7 @@ const SHOTS={
 let REG={places:[],drops:[]};
 const mood=()=>{const h=new Date().getHours();return h<6||h>=20?'night':h<8?'dawn':h<17?'day':'dusk'};
 function drawSky(){const m=mood(),orb=$('#orb'),h=new Date().getHours()+new Date().getMinutes()/60,p=m==='night'?((h+4)%24)/10:(h-6)/14;
-  $('#sky').className='sky '+m;orb.style.left=(8+Math.max(0,Math.min(1,p))*80)+'%';orb.style.top=m==='day'?'10%':'18%';
+  $('#sky').className='tint '+m;orb.style.left=(8+Math.max(0,Math.min(1,p))*80)+'%';orb.style.top=m==='day'?'10%':'18%';
   orb.style.background=m==='night'?'radial-gradient(circle at 35% 35%,#fffaf0,#e9e2cf)':'radial-gradient(circle at 35% 35%,#fff7e0,#ffd479)'}
 function drawWind(){$('#wind').innerHTML=Array.from({length:9},()=>`<i style="top:${30+Math.random()*55}%;width:${60+Math.random()*120}px;animation-duration:${5+Math.random()*7}s;animation-delay:${-Math.random()*8}s;opacity:${.35+Math.random()*.5}"></i>`).join('')}
 function jarMini(p){const tot=ORDER.reduce((s,k)=>s+p.jar[k],0);let y=19;return `<svg class="mini-jar" viewBox="0 0 16 22"><path d="M3 4h10v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="#fff8ec" stroke="#2a1708" stroke-width="1.2"/>${ORDER.map(k=>{const h=Math.max(1,Math.round(p.jar[k]/tot*14));y-=h;return `<rect x="4" y="${y+1}" width="8" height="${h}" fill="${SEASONS[k].hex}"/>`}).join('')}</svg>`}
