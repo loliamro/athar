@@ -1,5 +1,9 @@
 # Athar (أثر)
 
+[![Athar: a bilingual social publication for Al Dhafra](screenshots/banner.png)](https://loliamro.github.io/athar/)
+
+**[Open the live app →](https://loliamro.github.io/athar/)** · [Screenshots](SCREENSHOTS.md) · [Design system](docs/DESIGN.md)
+
 **Share Al Dhafra, earn rewards at local businesses, ride safely.**
 Tatweer Hackathon Edition 2, Track 2: Community. Team SDG.
 
