@@ -1,23 +1,33 @@
 # Athar (أثر)
 
-[![Athar: a bilingual social publication for Al Dhafra](screenshots/banner.png)](https://loliamro.github.io/athar/)
+[![Athar: the social app of Al Dhafra](screenshots/banner.png)](https://loliamro.github.io/athar/)
 
-**[Open the live app →](https://loliamro.github.io/athar/)** · [Screenshots](SCREENSHOTS.md) · [Design system](docs/DESIGN.md)
+**[Open the live app →](https://loliamro.github.io/athar/)** · [Business app](https://loliamro.github.io/athar/app/business.html) · [Screenshots](SCREENSHOTS.md) · [Design system](docs/DESIGN.md) · [All screens (PDF)](docs/Athar-all-screens.pdf)
 
-**Share Al Dhafra, earn rewards at local businesses, ride safely.**
+**The social app of Al Dhafra.** Post photos and moments, like and share, like any social app, with one rule: **you can only post from where you really are.** Each place has an Athar Seal, a code that changes every 30 seconds and is signed by the place, so every post is *sealed* at a real place. The feed is real people at real places.
+
 Tatweer Hackathon Edition 2, Track 2: Community. Team SDG.
 
-**Clickable prototype:** [`index.html`](index.html) · **Brand and asset pack:** [`brand.html`](brand.html) · logos, icons and tokens in [`assets/`](assets/) · **[Screenshots](SCREENSHOTS.md)** · **[Innovation roadmap](docs/INNOVATION.md)**
+| What you do | How it works |
+|---|---|
+| **Post a trace** | Scan the place's live Seal, add a photo and a few words. Traces fade after 24 hours. |
+| **Earn grains** | Every sealed visit earns grains, spent only at Al Dhafra businesses. |
+| **Shot of the week** | Each place runs a photo contest, voted by people who really visited. |
+| **Place Cup** | Places compete all year; summer visits count ×3, so quiet seasons get visitors. |
+| **Oasis** | Adopt a real palm in Liwa, collect 20 stamps, build a family oasis. |
+| **Ride check-in** | Before the dunes, tell your group where you are going and when you will be back. |
 
-![Athar overview](screenshots/09-desktop-overview.png)
-
-Status: Check-in 2 (10 December 2026): plan and first prototype. Working core due 15 December 2026.
+Status: Check-in 2 submitted 10 December 2026. Working core due 15 December 2026 (Milestone 3).
 
 ---
 
+## Social first (12 December 2026)
+
+Testing showed the earlier opening (a giant place name, season blocks, a map tab) read like a tourism app. The feed now opens with **شو صاير؟ "What's happening in Al Dhafra, posted only by people who are really there"**, a post box, and the people out today. Every post starts with its author and a proof line, **"Sealed at Tal Moreeb · 2 h ago"**. Navigation: Feed, Places, Post, Oasis, Profile. Details in [docs/DESIGN.md](docs/DESIGN.md).
+
 ## Design (11 December 2026): experimental Arabic editorial
 
-The current app is a bilingual publication about Al Dhafra: giant Arabic typography, colour blocks, woven identities built on an original Sadu-informed system, and treated photography. See [docs/DESIGN.md](docs/DESIGN.md), the [asset gallery](dev/gallery.html) and [screenshots](SCREENSHOTS.md). Earlier designs: [dune.html](dune.html), [classic.html](classic.html).
+The current app is a bilingual publication about Al Dhafra: giant Arabic typography, colour blocks, woven identities built on an original Sadu-informed system, and treated photography. See [docs/DESIGN.md](docs/DESIGN.md), the [asset gallery](dev/gallery.html) and [screenshots](SCREENSHOTS.md). Earlier designs: [publication.html](publication.html) (before the social layer), [edition.html](edition.html) (daily edition experiment), [dune.html](dune.html), [classic.html](classic.html).
 
 ## The Dune (earlier design, 11 December 2026)
 
