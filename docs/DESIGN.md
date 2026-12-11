@@ -10,7 +10,17 @@ Three studies were built and rendered side by side ([screenshot](../screenshots/
 
 The production identity keeps: **from A** the giant cropped Arabic statements, colour blocks and word-based navigation; **from B** woven identities for places, people and squads, season multipliers as colour blocks, weave rules; **from C** arch and ticket masks, duotone/halftone/riso photography, traces as taped prints, collectible stamps.
 
-## Features first (12 Dec 2026)
+## Buried in the sand (12 Dec 2026)
+Athar is reshaped around one mechanic: **notes, photos and gifts buried at real places, opened only by someone standing there** (proved by the live Seal).
+- **Home:** الرمل يحفظ. "The sand keeps it." Two counts (notes buried, dug up today), each place as a row of halftone dunes, one per waiting note, with season locks in vermilion, and a short "dug up today" line.
+- **Dig:** after sealing a visit, the place's mounds appear. Press and hold about one second: the dune sinks and the note is revealed. Letting go early lets the sand fall back. Keyboard: hold Space or Enter. Digging is allowed for one hour after sealing.
+- **Bury:** next to "Leave a trace", choose "Bury a note": text and an optional photo; who can dig it up (anyone here, only the next person, my family, future me); and when it opens (right away, or a later season).
+- **Rules:** you cannot dig your own notes (except future-me notes, on a later visit); "next person" notes disappear once dug; season-locked notes show their season; gifts add grains once.
+- **Place page:** opens on a Buried tab; without a fresh Seal it shows the mounds locked and a "Seal a visit here to dig" button.
+- **Navigation:** Today, Places, **Dig here** (centre), Oasis, My Athar. My Athar lists your buried notes and their status.
+- **Honest limits:** sample notes are prototype data; your notes stay on your phone until the shared server exists.
+
+## Features first (12 Dec 2026, now the "Also in Athar" rail)
 Team feedback: calling Athar a social app makes it look like every other app. The idea is unchanged, but the app now leads with what only Athar does:
 - Opening: **زُر. اختم. اكسب. Visit. Seal. Earn.** "Every real visit to Al Dhafra, proven and rewarded."
 - A rail of five live posters, one per feature, each opening that feature: the Seal (a real 30-second countdown), Golden Drop (live timer), Place Cup (season multipliers and the current leader), palm adoption, safe rides.

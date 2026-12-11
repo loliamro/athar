@@ -1,10 +1,30 @@
 # Athar (أثر)
 
-[![Athar: Visit. Seal. Earn.](screenshots/banner.png)](https://loliamro.github.io/athar/)
+[![Athar: the sand keeps it](screenshots/banner.png)](https://loliamro.github.io/athar/)
 
 **[Open the live app →](https://loliamro.github.io/athar/)** · [Business app](https://loliamro.github.io/athar/app/business.html) · [Screenshots](SCREENSHOTS.md) · [Design system](docs/DESIGN.md)
 
-**Visit. Seal. Earn. (زُر. اختم. اكسب.)** Athar turns every real visit to Al Dhafra into proof, rewards and points for the place. Each place has an **Athar Seal**: a signed code on its screen that changes every 30 seconds, so a screenshot or a forwarded code does not work. Only people who are really there can earn grains, leave a 24-hour trace, enter the Shot of the week or move their place up the year-round **Place Cup**.
+## الرمل يحفظ: the sand keeps it
+
+**Athar lets you bury a note, a photo or a gift at a real place in Al Dhafra. It opens only for someone who stands there.**
+
+Every place has an **Athar Seal**: a code on its screen, signed by the place, that changes every 30 seconds, so a screenshot or a forwarded code does not work. Scanning it proves you are there. Then you can:
+
+1. **Dig.** The place shows mounds of sand, one per buried note. Press and hold to dig one up: a tip from the farmer, a photo from a visitor 11 days ago, a gift of grains from a business.
+2. **Bury.** Leave your own note, and choose who can dig it up: **anyone who stands here**, **only the next person** (then it is gone), **your family**, or **future you** on your next visit. You can also lock it until a season ("opens in summer").
+
+Why people come back: something is always waiting under the sand somewhere, a note can be meant for exactly the next person, and season-locked notes bring visitors back when places are quiet. Location apps use GPS, which can be faked; Athar notes open only with a signed, live Seal at the place itself.
+
+| Also in Athar | |
+|---|---|
+| **Grains** | Every sealed visit earns grains, spent only at Al Dhafra businesses. Businesses can bury gifts of grains for the next visitor. |
+| **Golden Drop** | A business switches on bonus hours (for example +200 from 4 to 5 PM) to bring visitors when it is quiet. |
+| **Place Cup** | Places compete all year; summer visits count ×3. |
+| **Traces and Shot of the week** | A public 24-hour trace, and a weekly photo contest per place, voted by people who really visited. |
+| **Oasis** | Adopt a real palm in Liwa, collect 20 stamps, build a family oasis. |
+| **Ride check-in** | Before the dunes, tell your group when you will be back. |
+
+**Prototype note:** sample notes come from the sample accounts. Your own notes are stored on your phone; opening them on other phones needs the shared Athar server, the next build step.
 
 Tatweer Hackathon Edition 2, Track 2: Community. Team SDG.
 
@@ -22,9 +42,9 @@ Status: Check-in 2 submitted 10 December 2026. Working core due 15 December 2026
 
 ---
 
-## Features first (12 December 2026)
+## Reshaped around buried notes (12 December 2026)
 
-The app opens with **زُر. اختم. اكسب. Visit. Seal. Earn.** and five live posters, one per feature: the Seal (with its real 30-second countdown), today's Golden Drop, the Place Cup with its season multipliers, palm adoption and safe rides. Below them: the visits sealed today, then traces from the places, each marked **"Sealed at Tal Moreeb · 2 h ago"**. Navigation: Today, Places, Seal a visit, Oasis, My Athar. Details in [docs/DESIGN.md](docs/DESIGN.md).
+Many hackathon teams will build a social feed. Athar is now built around one mechanic no feed has: notes that can only be opened by standing at the place. The opening screen says **الرمل يحفظ. The sand keeps it.**, counts the notes buried across Al Dhafra, lists each place with its mounds and season locks, and shows what was dug up today. Every place page opens on its **Buried** tab. Navigation: Today, Places, **Dig here**, Oasis, My Athar. Details in [docs/DESIGN.md](docs/DESIGN.md).
 
 ## Design (11 December 2026): experimental Arabic editorial
 

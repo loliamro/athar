@@ -355,6 +355,59 @@
   .poster.palm>*:not(img){position:relative}
   .poster.ride{background:var(--u)}
   .poster.ride .clock{font-family:var(--mono);font-size:26px;margin-top:8px;white-space:nowrap}
+
+  /* ===== BURIED IN THE SAND ===== */
+  .sandcount{display:grid;grid-template-columns:1fr 1fr;margin:16px 18px 0;border:2px solid var(--k)}
+  .sandcount div{padding:10px 12px}.sandcount div+div{border-inline-start:2px solid var(--k)}
+  .sandcount b{display:block;font-family:var(--mono);font-size:34px;line-height:1}
+  .sandcount span{font-family:var(--mono);font-size:10.5px}
+  .burials{margin:0 18px}
+  .burial{width:100%;display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 10px;padding:12px 0;border-bottom:2px solid var(--k);text-align:start}
+  .burial .a{font-family:var(--ar);font-weight:700;font-size:24px;line-height:1.1}
+  .burial .e{font-weight:700;font-size:13px}
+  .burial .n{font-family:var(--mono);font-size:11px;text-align:end}
+  .burial .lock{font-family:var(--mono);font-size:10px;color:var(--v)}
+  .burial .dunes{grid-column:1/-1;display:flex;gap:4px;height:26px;align-items:end}
+  .dune-ico{width:46px;height:22px;display:block}
+  .dune-ico.mine{opacity:.45}
+  .dugfeed{margin:10px 18px 0;font-size:13.5px;line-height:1.5}
+  .dugfeed p{padding:6px 0;border-bottom:1px solid rgb(25 25 25/.2)}
+  .dugfeed p::before{content:"";display:inline-block;width:8px;height:8px;background:var(--s);border:1px solid var(--k);margin-inline-end:8px}
+  /* mounds you can dig, and notes you dug up */
+  .digbox{margin:16px 0 4px;text-align:start}
+  .digbox h4{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 8px}
+  .mounds{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .mound{position:relative;height:118px;border:2px solid var(--k);background:var(--i);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:8px;text-align:start;touch-action:none;user-select:none;-webkit-user-select:none}
+  .mound svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:64px;transform:translateY(calc(var(--p,0)*64px));transition:transform .25s}
+  .mound.holding svg{transition:none}
+  .mound .tag{position:relative;font-family:var(--mono);font-size:10px;line-height:1.35;z-index:1}
+  .mound .act-l{position:relative;z-index:1;font-weight:800;font-size:13px;background:var(--i);padding:2px 6px;border:2px solid var(--k)}
+  .mound .bar{position:absolute;left:0;bottom:0;height:5px;width:calc(var(--p,0)*100%);background:var(--v);z-index:2}
+  .mound.locked{background:repeating-linear-gradient(135deg,var(--i) 0 8px,#ebe3d3 8px 10px)}
+  .mound.locked .act-l{font-weight:700;font-size:12px}
+  .dugnote{border:2px solid var(--k);background:#fff;padding:12px;margin-bottom:10px;text-align:start;transform:rotate(-.6deg)}
+  .dugnote:nth-child(even){transform:rotate(.6deg)}
+  .dugnote .who{display:flex;align-items:center;gap:8px;font-size:13px}
+  .dugnote .who .mono{font-size:10px;color:var(--k2);display:block}
+  .dugnote p{font-size:17px;line-height:1.45;font-weight:600;margin-top:8px}
+  .dugnote img{width:100%;height:160px;object-fit:cover;margin-top:8px;display:block}
+  .dugnote .gift{display:inline-block;margin-top:8px;background:var(--s);font-family:var(--mono);font-size:12px;padding:3px 8px;border:2px solid var(--k)}
+  .leave-tabs{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--k);margin:18px 0 12px}
+  .leave-tabs button{padding:12px 6px;font-weight:800;font-size:14px}
+  .leave-tabs button+button{border-inline-start:2px solid var(--k)}
+  .leave-tabs button.on{background:var(--k);color:var(--i)}
+  .leave-tabs small{display:block;font-family:var(--mono);font-size:10px;font-weight:400;margin-top:2px}
+  .field textarea,.field select{width:100%;border:2px solid var(--k);background:#fff;padding:12px;font:inherit;font-size:16px;color:var(--k)}
+  .field textarea{min-height:92px;resize:vertical}
+  .chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+  .chips button{border:2px solid var(--k);padding:10px 8px;font-weight:700;font-size:13px;text-align:start;line-height:1.25}
+  .chips button.on{background:var(--v);color:var(--i);border-color:var(--v)}
+  .chips small{display:block;font-family:var(--mono);font-size:9.5px;font-weight:400;margin-top:2px}
+  [dir=rtl] .burial .e{display:none!important}
+  [dir=rtl] .dugfeed p,[dir=rtl] .print .mono{unicode-bidi:isolate}
+  .res .big{direction:ltr;unicode-bidi:isolate}
+  .mybury{display:grid;grid-template-columns:46px 1fr;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid rgb(25 25 25/.25)}
+  .mybury b{display:block;font-size:14px}.mybury span span{font-family:var(--mono);font-size:10.5px;color:var(--k2)}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -373,7 +426,7 @@
 
 <aside class="side">
   <h1>athar<span>أثر</span></h1>
-  <p><b>Visit. Seal. Earn.</b> Athar turns every real visit to Al Dhafra into proof, rewards and points for the place. Each place has a live, signed Seal that changes every 30 seconds, so only people who are really there can leave a trace, earn grains, enter the Shot of the week or move their place up the year-round Place Cup.</p>
+  <p><b>The sand keeps it.</b> Athar lets you bury a note, a photo or a gift at a real place in Al Dhafra. It opens only for someone who stands there: each place shows a live, signed Seal that changes every 30 seconds, so only a real visit can dig. Every visit also earns grains for local rewards and points for the place in the year-round Place Cup.</p>
   <small>Tatweer Hackathon Edition 2 · Track 2 · Sample people and numbers are prototype data; the Athar team is real · Photos: Wikimedia Commons, treated · Ornaments: Naqsh (CC0), recoloured · <a href="dev/gallery.html">asset gallery</a> · <a href="dune.html">dune version</a> · <a href="classic.html">classic</a></small>
 </aside>
 
@@ -383,9 +436,14 @@
   <!-- WALK: the feed as a bilingual publication -->
   <section class="view on" id="v-walk" aria-label="Feed">
     <header class="mast"><div class="logo"><b>athar</b><span>أثر</span></div><div class="mast-r" id="mast-r"><button class="chip-btn ink" id="grains" aria-label="Your pouch"><span class="mono" id="pts">0</span> grains</button></div></header>
-    <div class="hello"><div class="giant vse" lang="ar">زُر. اختم. اكسب.</div>
-      <p class="hello-en"><b class="en-only">Visit. Seal. Earn. </b><span>Every real visit to Al Dhafra, proven and rewarded.</span></p>
+    <div class="hello"><div class="giant vse" lang="ar">الرمل يحفظ.</div>
+      <p class="hello-en"><b class="en-only">The sand keeps it. </b><span>Bury a note where you stand. Only someone standing there can dig it up.</span></p>
       <span class="mono" id="issue-line"></span></div>
+    <div class="sandcount" id="sandcount"></div>
+    <div class="section-h"><span class="ar" lang="ar">مدفون في الظفرة</span><span class="mono">TAP A PLACE</span></div>
+    <div class="burials" id="burials"></div>
+    <div class="dugfeed" id="dugfeed"></div>
+    <div class="section-h" style="margin-top:18px"><span class="ar" lang="ar">في أثر أيضًا</span><span class="mono">ALSO IN ATHAR</span></div>
     <div class="rail" id="rail" aria-label="What Athar does"></div>
     <div class="people-h"><span>SEALED VISITS TODAY</span><span id="people-n"></span></div>
     <div class="people" id="people"></div>
@@ -407,6 +465,8 @@
     <div class="cover" id="me-cover"></div>
     <div class="me-name"><div><span class="mono" style="font-size:11px">@VISITOR · AL DHAFRA</span><p class="en" style="font-weight:800;font-size:26px;letter-spacing:-.02em">Your visits</p></div><span class="ar" lang="ar" style="font-size:40px;font-weight:700">أثري</span></div>
     <div class="stats" id="me-stats"></div>
+    <div class="section-h"><span class="ar" lang="ar">مدفوناتي</span><span class="mono">YOUR BURIED NOTES</span></div>
+    <div id="me-buried" style="margin:0 18px"></div>
     <div class="section-h"><span class="ar">الطوابع</span><span class="mono">COLLECTIBLES</span></div>
     <div class="stampwall" id="me-stamps"></div>
     <div class="menu-list">
@@ -421,7 +481,7 @@
   <nav class="nav" aria-label="Main">
     <button class="on" data-view="walk"><b lang="ar">اليوم</b>Today</button>
     <button data-view="atlas"><b lang="ar">الأماكن</b>Places</button>
-    <button class="trace" data-go="trace"><b lang="ar">اختم</b>Seal a visit</button>
+    <button class="trace" data-go="trace"><b lang="ar">احفر هنا</b>Dig here</button>
     <button data-go="oasis"><b lang="ar">الواحة</b>Oasis</button>
     <button data-view="me"><b lang="ar">أثري</b>My Athar</button>
   </nav>
@@ -522,6 +582,94 @@ const SHOTS={
 };
 
 const myTraces=id=>store('mytraces')[id]||[];
+
+// ===== BURIED IN THE SAND: notes that open only for someone standing at the place =====
+// to: 'all' (anyone who stands here), 'next' (only the next person, then it is gone), 'family', 'me' (future me).
+// opens: a season the note stays locked until. The notes below are prototype data from the sample accounts.
+const SAND=[
+ {id:'s1',place:'fort',by:'hamad.liwa',to:'all',t:NOW-19*24*H,text:'Sit by the east tower at 4 pm. The wall stays cool even in summer.'},
+ {id:'s2',place:'fort',by:'lena.travels',to:'all',t:NOW-6*24*H,text:'Whoever finds this: the karak at the gate cafe was the best I had in the UAE.'},
+ {id:'s3',place:'fort',by:'amr.sdg',to:'all',opens:'summer',t:NOW-2*24*H,text:'You came back in summer. Take the night lantern tour at 8 pm.'},
+ {id:'s4',place:'moreeb',by:'mariam.k',to:'all',t:NOW-11*24*H,img:'assets/dune/photo/empty-quarter-duotone-vermilion.webp',text:'غروب مريب: اطلع الساعة خمس وثلث، مب قبل.'},
+ {id:'s5',place:'moreeb',by:'bilal.pk',to:'all',t:NOW-30*24*H,text:'Stay inside the flags on the left side. The hill is steeper than it looks.'},
+ {id:'s6',place:'farm',by:'saeed.farm',to:'all',t:NOW-8*24*H,text:'Taste the khalas from the third row. Tell me which palm you liked best.'},
+ {id:'s7',place:'farm',by:'mohammad.sdg',to:'next',gift:50,t:NOW-1*24*H,text:'A gift from the farm: 50 grains for the next person who digs here.'},
+ {id:'s8',place:'falcon',by:'falcon.majlis',to:'all',t:NOW-15*24*H,text:'Ask for Saqr at the majlis and say you dug this up. He will let you hold the falcon.'},
+ {id:'s9',place:'falcon',by:'amina.sd',to:'all',opens:'spring',t:NOW-40*24*H,text:'Grade 5 was here. Bury one back for the next class.'},
+ {id:'s10',place:'mirfa',by:'hassan.mirfa',to:'all',t:NOW-5*24*H,text:'The fishing boats come in at 6:30 am. Bring tea for the fishermen.'},
+ {id:'s11',place:'mirfa',by:'kofi.d',to:'next',t:NOW-3*24*H,text:'First time I saw the desert meet the sea. Your turn: bury one for the next person.'},
+ {id:'s12',place:'moreeb',by:'rania.jo',to:'next',t:NOW-12*24*H,claimed:{by:'joy.ph',t:NOW-3*H},text:''},
+ {id:'s13',place:'fort',by:'arjun.trips',to:'next',t:NOW-9*24*H,claimed:{by:'kofi.d',t:NOW-5*H},text:''},
+ {id:'s14',place:'farm',by:'lena.travels',to:'next',t:NOW-20*24*H,claimed:{by:'amina.sd',t:NOW-8*H},text:''}];
+const SEAL_FRESH=60*60e3;                                   // after sealing a place you can dig there for an hour
+const myBuried=()=>store('buried').list||[];
+const dugMap=()=>store('dug');
+const sealedAt=pid=>store('sealed')[pid]||0;
+const sealedHere=pid=>Date.now()-sealedAt(pid)<SEAL_FRESH;
+const allNotes=()=>[...SAND,...myBuried().map(n=>({...n,by:'me'}))];
+const placeName=id=>(PLACES.find(p=>p.id===id)||{name:id}).name;
+const daysAgo=t=>Math.floor((Date.now()-t)/(24*H));
+const buriedAgo=t=>{const d=daysAgo(t);return d<1?'BURIED TODAY':d===1?'BURIED 1 DAY AGO':`BURIED ${d} DAYS AGO`};
+// what stops this note being dug up right now (null means you can dig it)
+function digBlock(n){
+  if(dugMap()[n.id])return 'dug';
+  if(n.claimed)return 'gone';
+  if(n.by==='me'&&n.to==='family')return 'For your family';
+  if(n.by==='me'&&n.to!=='me')return 'Yours, waiting for a visitor';
+  if(n.opens&&n.opens!==NOWS)return 'Opens in '+SEASONS[n.opens].name;
+  if(!sealedHere(n.place))return 'Seal a visit here to dig';
+  if(n.by==='me'&&n.to==='me'&&sealedAt(n.place)<n.t+30*60e3)return 'Opens on your next visit';
+  return null}
+const waiting=pid=>allNotes().filter(n=>n.place===pid&&!n.claimed&&!dugMap()[n.id]);
+const dugHere=pid=>allNotes().filter(n=>n.place===pid&&dugMap()[n.id]);
+function duneSVG(cls='dune-ico'){return `<svg class="${cls}" viewBox="0 0 120 50" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="hd" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#F3C43D"/><circle cx="3" cy="3" r="1.3" fill="#191919"/></pattern></defs><path d="M0 50C26 50 34 6 62 6S96 50 120 50Z" fill="url(#hd)" stroke="#191919" stroke-width="3"/></svg>`}
+function noteHTML(n){const who=n.by==='me'?'You':(ACC[n.by]||{}).name||'';
+  return `<div class="dugnote">${'<div class="who">'+(n.by==='me'?'<span style="width:30px;height:30px;background:var(--v);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center">ME</span>':avatar(n.by,30))}<div><b>${esc(who)}</b><span class="mono">${buriedAgo(n.t)}</span></div></div>
+    ${n.img?`<img src="${n.img}" alt="">`:n.photo?`<img data-bury="${n.id}" alt="">`:''}${n.text?`<p dir="auto">${esc(n.text)}</p>`:''}${n.gift?`<span class="gift">+${n.gift} GRAINS GIFT</span>`:''}</div>`}
+function moundHTML(n){const b=digBlock(n),lockTo={next:'ONLY THE NEXT PERSON',all:'FOR ANYONE HERE',family:'FOR A FAMILY',me:'FOR FUTURE ME'}[n.to];
+  const by=n.by==='me'?'you':((ACC[n.by]||{}).name||'');
+  return b?`<div class="mound locked"><span class="tag">${lockTo}<br>${buriedAgo(n.t)}</span><span class="act-l">${b}</span>${duneSVG('')}</div>`
+    :`<button class="mound" data-dig="${n.id}" aria-label="Press and hold to dig up the note from ${esc(by)}"><span class="tag">${lockTo}${n.gift?' · GIFT':''}<br>${buriedAgo(n.t)}</span><span class="act-l">Hold to dig</span>${duneSVG('')}<i class="bar"></i></button>`}
+// the dig area for one place: mounds still waiting, then what you dug up
+let digRerender=null;
+function renderDig(el,pid){if(!el)return;digRerender=()=>renderDig(el,pid);
+  const open=dugHere(pid),wait=waiting(pid);
+  el.innerHTML=`<h4><span>${wait.length?'Buried here':'Nothing left buried here'}</span><span class="mono" style="font-size:11px">${wait.length} WAITING</span></h4>
+    ${wait.length?`<div class="mounds">${wait.map(moundHTML).join('')}</div>`:`<div class="empty">Be the first: bury a note for the next person who stands here.</div>`}
+    ${open.length?`<h4 style="margin-top:16px"><span>You dug up</span><span class="ar" lang="ar">حفرتها</span></h4>${open.map(noteHTML).join('')}`:''}`;
+  el.querySelectorAll('img[data-bury]').forEach(async img=>{const b=await ATHAR.kvGet('bury.'+img.dataset.bury);if(b)img.src=URL.createObjectURL(b)})}
+function digNote(id){const n=allNotes().find(x=>x.id===id);if(!n||digBlock(n))return false;
+  const d=dugMap();d[id]=Date.now();save('dug',d);
+  if(n.gift){ATHAR.addEntry({type:'gift',note:'Gift dug up at '+placeName(n.place),pts:n.gift});renderPts()}
+  toast(n.gift?`+${n.gift} grains: a gift from the sand`:'You dug it up');
+  if(digRerender)digRerender();renderBurials();return true}
+// press and hold to dig (about one second); letting go early lets the sand fall back
+// the timer decides when the dig completes; animation frames only draw the sand sinking
+(()=>{let raf=0,timer=0,start=0,el=null;const HOLD=1100;
+  const stop=()=>{cancelAnimationFrame(raf);clearTimeout(timer);if(el){el.classList.remove('holding');el.style.setProperty('--p',0)}el=null};
+  const begin=m=>{stop();el=m;start=performance.now();el.classList.add('holding');
+    timer=setTimeout(()=>{if(!el)return;const id=el.dataset.dig;cancelAnimationFrame(raf);el=null;digNote(id)},HOLD);
+    const step=now=>{if(!el)return;el.style.setProperty('--p',Math.min(1,(now-start)/HOLD).toFixed(3));raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)};
+  document.addEventListener('pointerdown',e=>{const m=e.target.closest('[data-dig]');if(!m)return;e.preventDefault();begin(m)});
+  document.addEventListener('pointerup',stop,true);document.addEventListener('pointercancel',stop,true);
+  document.addEventListener('pointerout',e=>{if(el&&e.target.closest('[data-dig]')===el&&!el.contains(e.relatedTarget))stop()},true);
+  document.addEventListener('keydown',e=>{const m=e.target.closest&&e.target.closest('[data-dig]');if(m&&(e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();begin(m)}});
+  document.addEventListener('keyup',e=>{if(el&&(e.key===' '||e.key==='Enter'))stop()});})();
+// home: how much is buried, where, and what was dug up today
+function renderBurials(){if(!$('#burials'))return;const live=allNotes().filter(n=>!n.claimed&&!dugMap()[n.id]),today=SAND.filter(n=>n.claimed&&Date.now()-n.claimed.t<24*H);
+  $('#sandcount').innerHTML=`<div><b>${live.length}</b><span>NOTES BURIED</span></div><div><b>${today.length+Object.values(dugMap()).filter(t=>Date.now()-t<24*H).length}</b><span>DUG UP TODAY</span></div>`;
+  $('#burials').innerHTML=PLACES.map(p=>{const w=waiting(p.id),locks=[...new Set(w.filter(n=>n.opens&&n.opens!==NOWS).map(n=>n.opens))];
+    return `<button class="burial" data-place-go="${p.id}"><span class="dunes">${w.map(n=>duneSVG(n.by==='me'?'dune-ico mine':'dune-ico')).join('')}</span>
+      <span><span class="a" lang="ar" style="display:block">${p.ar}</span><span class="e" style="display:block">${p.name}</span>${locks.map(k=>`<span class="lock" style="display:block">OPENS IN ${SEASONS[k].name.toUpperCase()}</span>`).join('')}</span><span class="n">${w.length} BURIED</span></button>`}).join('');
+  $('#dugfeed').innerHTML=today.map(n=>`<p>${esc(ACC[n.claimed.by].name)} dug up a note at ${esc(placeName(n.place))}</p>`).join('')}
+// bury: only after a sealed visit, so a note can only be left where you really are
+async function buryNote(target){const text=$('#bu-text').value.trim(),f=$('#bu-photo').files[0];
+  if(!text&&!f)return toast('Write a few words or add a photo first');
+  if(!sealedHere(target.id))return toast('Seal a visit here first');
+  const id='b'+Date.now(),to=$('#bu-chips .on').dataset.to,opens=$('#bu-opens').value||null;
+  if(f)await ATHAR.kvSet('bury.'+id,await shrink(f));
+  const s=store('buried');s.list=[...(s.list||[]),{id,place:target.id,to,opens,t:Date.now(),text,photo:!!f}];save('buried',s);
+  closeSheet();renderFeed();toast(`Buried at ${target.name}. Only someone standing here can dig it up.`)}
 // ===== IDENTITY: every person and place gets a deterministic woven identity =====
 const WEAVES=['majlis','liwa-noon','moreeb-dusk','harvest','gathering','caravan','horse-teeth','grain-road','ring-chain','date-season','coast','night-loom','festival','keepers','family','summer-x3','spring-x2','autumn-x2','winter-x1','dhafrawi'];
 const hashS=s=>[...String(s)].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
@@ -625,7 +773,7 @@ function renderFeed(){
       <p style="margin-top:4px;line-height:1.5">If you run a stall, cafe or farm, we set up your Athar Seal in two minutes. Find Team SDG at the festival.</p>
     </article>
     <div class="weave-rule" style="background-image:url(assets/dune/editorial/rule-teeth.svg);margin:26px 0 30px"></div>`;
-  renderPeople();
+  renderPeople();renderBurials();
   $$('#feed img[data-blob]').forEach(async img=>{const b=await ATHAR.kvGet('photo.'+img.dataset.blob);if(b)img.src=URL.createObjectURL(b)});
 }
 document.addEventListener('click',e=>{
@@ -652,7 +800,10 @@ function earnedStamps(){const s=stats(),un=unlocked(),mt=store('mytraces'),out=n
   s.seasons.forEach(se=>out.add(se));if(s.seasons.size===4)out.add('dhafrawi');if(s.safeRides>=5)out.add('safe');return out}
 const STAMP_ORDER=[['ghaf','First trace'],['oryx','Trace at Tal Moreeb'],['falcon','Trace at Madinat Zayed'],['dallah','Three traces'],['sadu','Enter a Shot'],['camel','Back on time from a ride'],['gazelle','Summer trace'],['dhow','Trace at Mirfa'],
   ['fort','Liwa Fort'],['moreeb','Tal Moreeb'],['farms','Date farms'],['madinat','Madinat Zayed'],['mirfa','Mirfa coast'],['winter','Winter trace'],['spring','Spring trace'],['summer','Summer trace'],['autumn','Autumn trace'],['dhafrawi','All four seasons'],['keeper','Become a keeper'],['safe','Five safe rides']];
-function renderMe(){
+function renderMyBuried(){const l=myBuried().slice().reverse(),dug=dugMap();
+  $('#me-buried').innerHTML=l.length?l.map(n=>`<button class="mybury" data-place-go="${n.place}" style="width:100%;text-align:start">${duneSVG()}<span><b dir="auto">${esc(n.text||'Photo note')}</b><span>${dug[n.id]?'DUG UP':n.to==='me'?'FOR FUTURE ME':n.to==='family'?'FOR YOUR FAMILY':n.to==='next'?'FOR THE NEXT PERSON':'FOR ANYONE HERE'}</span> <span>${esc(placeName(n.place)).toUpperCase()}</span>${n.opens?` <span>OPENS IN ${SEASONS[n.opens].name.toUpperCase()}</span>`:''}</span></button>`).join('')
+    :'<div class="empty">Nothing buried yet. Seal a visit at a place, then choose Bury a note.</div>'}
+function renderMe(){renderMyBuried();
   const s=stats(),got=earnedStamps();
   $('#me-cover').style.backgroundImage=`url(${weaveOf('me:'+(localStorage.getItem('athar.me')||'visitor'))})`;
   $('#me-stats').innerHTML=`<div><b>${s.traces}</b><span>traces</span></div><div><b>${fmt(ATHAR.balance())}</b><span>grains</span></div><div><b>${got.size}/20</b><span>stamps</span></div>`;
@@ -676,11 +827,16 @@ function bad(m){$('#sheet-in').innerHTML=`<div class="grab"></div><div class="re
 // ----- PLACE: Traces | Shot of the week | Sand jar | Keepers -----
 let cur=null,curTab='traces';
 document.addEventListener('click',e=>{const p=e.target.closest('[data-place]');if(p&&!e.target.closest('.sheet'))openPlace(p.dataset.place)});
-function openPlace(id,tab='traces'){cur=PLACES.find(p=>p.id===id);curTab=tab;const p=cur;
+function openPlace(id,tab='buried'){cur=PLACES.find(p=>p.id===id);curTab=tab;const p=cur;
   openSheet(`<div class="hero">${p.hero?`<img src="${p.hero}" alt="${esc(p.name)}">`:`<div class="fill" style="background:${p.fill}"></div>`}<div class="t"><b lang="ar">${p.ar}</b><span>${p.name.toUpperCase()} · ${SEASONS[NOWS].name.toUpperCase()}: ${esc(p.offers[NOWS])}</span></div></div>
-    <div class="sandtabs">${['traces','shots','jar','keepers'].map(t=>`<button data-tab="${t}" class="${t===tab?'on':''}">${{traces:'Traces',shots:'Shot of the week',jar:'Sand jar',keepers:'Keepers'}[t]}</button>`).join('')}</div><div id="ptab"></div>`);
+    <div class="sandtabs">${['buried','traces','shots','jar','keepers'].map(t=>`<button data-tab="${t}" class="${t===tab?'on':''}">${{buried:'Buried',traces:'Traces',shots:'Shot of the week',jar:'Sand jar',keepers:'Keepers'}[t]}</button>`).join('')}</div><div id="ptab"></div>`);
   $$('[data-tab]').forEach(b=>b.onclick=()=>{$$('[data-tab]').forEach(x=>x.classList.remove('on'));b.classList.add('on');curTab=b.dataset.tab;renderTab()});renderTab()}
 function renderTab(){const p=cur,el=$('#ptab');if(!el)return;
+  if(curTab==='buried'){
+    el.innerHTML=`<p class="lead">Notes buried at ${esc(p.name)} open only for someone standing here. Seal your visit, then press and hold a mound to dig.</p><div id="pdig"></div>
+      ${sealedHere(p.id)?'':`<button class="btn clay" style="width:100%;margin-top:12px" onclick="openScan()">Seal a visit here to dig</button>`}
+      <p class="fine">Sample notes from the sample accounts. Your own notes stay on this phone until the shared Athar server is built.</p>`;
+    renderDig($('#pdig'),p.id);return}
   if(curTab==='traces'){
     const list=[...myTraces(p.id).filter(t=>Date.now()-t.t<24*H).map(m=>({...m,by:'me'})),...TRACES.filter(t=>t.place===p.id)].sort((a,b)=>b.t-a.t),liked=store('tlikes');
     el.innerHTML=`<p class="lead">Traces are instant moments left here. The wind takes them after 24 hours.</p>
@@ -733,8 +889,10 @@ function openCup(){const list=[...PLACES].sort((a,b)=>score(b)-score(a)),top=sco
   $$('[data-cup]').forEach(r=>r.onclick=()=>openPlace(r.dataset.cup,'jar'))}
 
 // ----- TRACE: scan the Seal, then leave a moment -----
-function openScan(lead){openSheet(`<h3>Leave a trace</h3><p class="lead">${lead||'Scan the Athar Seal on the place\'s screen. Traces can only be left where you really are.'}</p><div id="sc"></div><button class="btn soft" style="margin-top:12px;width:100%" onclick="closeSheet()">Cancel</button>`);ATHAR.scanner($('#sc'),handleCode)}
-function nearestPlace(name){const n=(name||'').toLowerCase();return PLACES.find(p=>n.includes(p.name.toLowerCase().split(' ')[0]))||PLACES.find(p=>p.id==='farm')}
+function openScan(lead){openSheet(`<h3>Seal your visit</h3><p class="lead">${lead||'Scan the Athar Seal on the place\'s screen. Then dig up what is buried here, or leave something of your own.'}</p><div id="sc"></div><button class="btn soft" style="margin-top:12px;width:100%" onclick="closeSheet()">Cancel</button>`);ATHAR.scanner($('#sc'),handleCode)}
+// match a business to a place by its full name, else by whole words (so 'Date farm stall' is not read as 'Tal')
+function nearestPlace(name){const n=(name||'').toLowerCase(),words=n.split(/[^a-z0-9\u0600-\u06ff]+/).filter(Boolean);
+  return PLACES.find(p=>n.includes(p.name.toLowerCase()))||PLACES.find(p=>words.includes(p.name.toLowerCase().split(' ')[0]))||PLACES.find(p=>p.id==='farm')}
 async function handleCode(text){
   const c=ATHAR.parse(text);if(!c)return bad('This is not an Athar code.');
   if(c.kind==='card'){ATHAR.addLocalPlace(c);REG=await ATHAR.registry();return bad(`${c.name} was added (unverified). Now scan their live Seal.`)}
@@ -742,12 +900,27 @@ async function handleCode(text){
   if(c.kind!=='seal')return bad('Scan the Seal on the place\'s screen.');
   $('#sheet-in').innerHTML='<div class="grab"></div><div class="res"><p class="lead">Reading the Seal…</p></div>';
   const r=await ATHAR.checkIn(text);if(!r.ok)return bad(r.why);renderPts();
+  const target=nearestPlace(r.place.name),sd=store('sealed');sd[target.id]=Date.now();save('sealed',sd);
   $('#sheet-in').innerHTML=`<div class="grab"></div><div class="res"><div class="burst"><i></i><i></i><i></i><i></i><i></i></div><div class="big">+${r.pts}</div><p style="font-weight:600;font-size:18px">${esc(r.place.name)}</p>
     <p style="margin:8px 0 4px">${r.place.verified?'<span class="badge">Verified place</span>':'<span class="badge warn">Unverified place</span>'} ${r.drop?`<span class="badge warn">Golden Drop +${r.drop.bonus}</span>`:''} <span class="badge" style="background:${SEASONS[NOWS].hex};color:#fff">×${SEASONS[NOWS].mult} for the Place Cup</span></p>
-    <label class="field" style="margin-top:16px;text-align:start"><span>Add a photo to your trace</span><input type="file" accept="image/*" capture="environment" id="tr-photo"></label>
-    <label class="field" style="text-align:start"><span>A few words, Arabic or English</span><input id="tr-text" maxlength="90" dir="auto" placeholder="What's it like here right now?"></label>
-    <div class="row2"><button class="btn soft" onclick="closeSheet()">Skip</button><button class="btn clay" id="tr-save">Leave the trace</button></div></div>`;
-  $('#tr-save').onclick=()=>saveTrace(r.place)}
+    <div class="digbox" id="dig-here"></div>
+    <div class="leave-tabs"><button data-leave="trace" class="on">Leave a trace<small>EVERYONE SEES IT · 24 H</small></button><button data-leave="bury">Bury a note<small>HIDDEN · OPENS ONLY HERE</small></button></div>
+    <div id="leave-pane" style="text-align:start"></div></div>`;
+  renderDig($('#dig-here'),target.id);
+  const pane=kind=>{$$('[data-leave]').forEach(b=>b.classList.toggle('on',b.dataset.leave===kind));
+    if(kind==='trace'){$('#leave-pane').innerHTML=`<label class="field"><span>Add a photo to your trace</span><input type="file" accept="image/*" capture="environment" id="tr-photo"></label>
+      <label class="field"><span>A few words, Arabic or English</span><input id="tr-text" maxlength="90" dir="auto" placeholder="What's it like here right now?"></label>
+      <div class="row2"><button class="btn soft" onclick="closeSheet()">Skip</button><button class="btn clay" id="tr-save">Leave the trace</button></div>`;$('#tr-save').onclick=()=>saveTrace(r.place);return}
+    $('#leave-pane').innerHTML=`<label class="field"><span>Your note, Arabic or English</span><textarea id="bu-text" maxlength="280" dir="auto" placeholder="Something only the next person here should know"></textarea></label>
+      <label class="field"><span>Add a photo (optional)</span><input type="file" accept="image/*" capture="environment" id="bu-photo"></label>
+      <span class="mono" style="font-size:11px;display:block;margin-bottom:6px">WHO CAN DIG IT UP</span>
+      <div class="chips" id="bu-chips">${[['all','Anyone who stands here','STAYS FOR EVERYONE'],['next','Only the next person','THEN IT IS GONE'],['family','My family','WHEN THEY COME HERE'],['me','Future me','MY NEXT VISIT']].map(([v,a,b],i)=>`<button data-to="${v}" class="${i?'':'on'}">${a}<small>${b}</small></button>`).join('')}</div>
+      <label class="field"><span>Opens</span><select id="bu-opens"><option value="">Right away</option>${ORDER.filter(k=>k!==NOWS).map(k=>`<option value="${k}">In ${SEASONS[k].name}</option>`).join('')}</select></label>
+      <div class="row2"><button class="btn soft" onclick="closeSheet()">Skip</button><button class="btn clay" id="bu-save">Bury it here</button></div>
+      <p class="fine">In this prototype notes stay on this phone. Opening them on other phones needs the shared Athar server, the next build step.</p>`;
+    $$('#bu-chips [data-to]').forEach(b=>b.onclick=()=>{$$('#bu-chips [data-to]').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+    $('#bu-save').onclick=()=>buryNote(target)};
+  $$('[data-leave]').forEach(b=>b.onclick=()=>pane(b.dataset.leave));pane('trace')}
 function shrink(file){return new Promise(ok=>{const img=new Image();img.onload=()=>{const s=Math.min(1,1080/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>ok(b),'image/jpeg',.82);URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(file)})}
 async function saveTrace(place){
   const target=nearestPlace(place.name),f=$('#tr-photo').files[0],id='m'+Date.now(),before=unlocked();
@@ -849,7 +1022,7 @@ function openPouch(){const bal=ATHAR.balance(),places=REG.places.filter(p=>(p.re
   openSheet(`<h3>Pouch</h3><p class="sub">${fmt(bal)} grains · spend them only in Al Dhafra</p>
     ${places.length?places.map(p=>p.rewards.map(r=>`<div class="list-row"><div class="ico"><svg class="i"><use href="#i-gift"/></svg></div><div class="t"><b>${esc(r.name)}</b><span>${esc(p.name)}${p.verified?'':' · unverified'}</span></div><button class="btn ${bal>=r.cost?'gold':'soft'}" ${bal>=r.cost?'':'disabled'} onclick="requestReward('${p.id}','${r.id}')">${fmt(r.cost)}</button></div>`).join('')).join('')
       :'<div class="empty">No rewards yet. Leave a trace at an Athar place and its rewards appear here.</div>'}
-    <h4>Your trail</h4>${l.length?l.map(e=>`<div class="list-row"><div class="ico"><svg class="i"><use href="#${e.type==='checkin'?'i-trace':e.type==='redeem'?'i-gift':'i-helmet'}"/></svg></div><div class="t"><b>${e.type==='checkin'?'Trace at '+esc(e.placeName):e.type==='redeem'?esc(e.reward)+' at '+esc(e.placeName):esc(e.note||e.type)}</b><span>${new Date(e.t).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span></div><b style="color:${e.pts>=0?'var(--palm)':'var(--clay)'}">${e.pts>=0?'+':''}${e.pts}</b></div>`).join(''):'<div class="empty">Your trail is empty. Walk to a place and leave your first trace.</div>'}`)}
+    <h4>Your trail</h4>${l.length?l.map(e=>`<div class="list-row"><div class="ico"><svg class="i"><use href="#${e.type==='checkin'?'i-trace':e.type==='redeem'||e.type==='gift'?'i-gift':'i-helmet'}"/></svg></div><div class="t"><b>${e.type==='checkin'?'Trace at '+esc(e.placeName):e.type==='redeem'?esc(e.reward)+' at '+esc(e.placeName):esc(e.note||e.type)}</b><span>${new Date(e.t).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span></div><b style="color:${e.pts>=0?'var(--palm)':'var(--clay)'}">${e.pts>=0?'+':''}${e.pts}</b></div>`).join(''):'<div class="empty">Your trail is empty. Walk to a place and leave your first trace.</div>'}`)}
 function requestReward(placeId,rewardId){const p=REG.places.find(x=>x.id===placeId),r=p.rewards.find(x=>x.id===rewardId),nonce=ATHAR.rid(10);
   const pend=JSON.parse(localStorage.getItem('athar.pending')||'{}');pend[nonce]={placeId,rewardId,cost:r.cost,name:r.name,place:p.name};localStorage.setItem('athar.pending',JSON.stringify(pend));
   openSheet(`<h3>${esc(r.name)}</h3><p class="lead">Show this to ${esc(p.name)}. After they confirm, scan the receipt on their screen.</p><div class="qrbox">${ATHAR.qrSvg(['ATHARR',placeId,rewardId,nonce].join('|'),300)}</div>
@@ -902,6 +1075,73 @@ $('#grains').onclick=openPouch;
 <script>
 // ===== ARABIC / ENGLISH (Arabic drafted by the team, needs a native check). Posts people write stay in their own language. =====
 const AR={
+ "WINTER":"الشتاء",
+ "SPRING":"الربيع",
+ "SUMMER":"الصيف",
+ "AUTUMN":"الخريف",
+ "GOLDEN DROP · TODAY 4–5 PM":"الهبّة الذهبية · اليوم 4–5 العصر",
+ "SHOT OF THE WEEK":"لقطة الأسبوع",
+ "OASIS · LIWA DATE FARMS":"الواحة · مزارع رطب ليوا",
+ "THE ATHAR TEAM · TEAM SDG":"فريق أثر · فريق SDG",
+ "farms":"المزارع",
+ "Moreeb":"مريب",
+ "coast":"المرفأ",
+ "Fort":"الحصن",
+ "Zayed":"زايد",
+ "Bury a note where you stand. Only someone standing there can dig it up.":"ادفن رسالة في المكان اللي أنت فيه. ما يحفرها إلا اللي يوقف هناك.",
+ "TAP A PLACE":"اختر مكانًا",
+ "ALSO IN ATHAR":"أيضًا في أثر",
+ "NOTES BURIED":"رسائل مدفونة",
+ "DUG UP TODAY":"حُفرت اليوم",
+ "Buried here":"مدفون هنا",
+ "Nothing left buried here":"ما بقى شي مدفون هنا",
+ "You dug up":"حفرت",
+ "Be the first: bury a note for the next person who stands here.":"كن الأول: ادفن رسالة لأول واحد يوقف هنا.",
+ "Hold to dig":"اضغط مطولًا واحفر",
+ "ONLY THE NEXT PERSON":"لأول واحد بس",
+ "FOR ANYONE HERE":"لكل من يوقف هنا",
+ "FOR A FAMILY":"لعائلة",
+ "FOR FUTURE ME":"لي أنا لاحقًا",
+ "For your family":"لعائلتك",
+ "Yours, waiting for a visitor":"مدفونتك، تنتظر زائر",
+ "Seal a visit here to dig":"اختم زيارتك هنا عشان تحفر",
+ "Opens on your next visit":"تنفتح في زيارتك الجاية",
+ "BURIED TODAY":"دُفنت اليوم",
+ "BURIED 1 DAY AGO":"دُفنت قبل يوم",
+ "You dug it up":"حفرتها!",
+ "Leave a trace":"اترك أثر",
+ "EVERYONE SEES IT · 24 H":"يشوفه الكل · 24 ساعة",
+ "Bury a note":"ادفن رسالة",
+ "HIDDEN · OPENS ONLY HERE":"مخفية · تنفتح هنا بس",
+ "Your note, Arabic or English":"رسالتك، عربي أو إنجليزي",
+ "Something only the next person here should know":"شي لازم يعرفه اللي بيجي بعدك",
+ "Add a photo (optional)":"أضف صورة (اختياري)",
+ "WHO CAN DIG IT UP":"منو يقدر يحفرها",
+ "Anyone who stands here":"أي أحد يوقف هنا",
+ "STAYS FOR EVERYONE":"تظل للكل",
+ "Only the next person":"أول واحد بس",
+ "THEN IT IS GONE":"بعدها تختفي",
+ "My family":"عائلتي",
+ "WHEN THEY COME HERE":"لما يوصلون هنا",
+ "Future me":"أنا لاحقًا",
+ "MY NEXT VISIT":"زيارتي الجاية",
+ "Opens":"تنفتح",
+ "Right away":"على طول",
+ "Bury it here":"ادفنها هنا",
+ "In this prototype notes stay on this phone. Opening them on other phones needs the shared Athar server, the next build step.":"في هذا النموذج تظل الرسائل في هذا الجوال. فتحها من جوالات ثانية يحتاج خادم أثر المشترك، وهو خطوة البناء الجاية.",
+ "Write a few words or add a photo first":"اكتب كلمتين أو أضف صورة أول",
+ "Seal a visit here first":"اختم زيارتك هنا أول",
+ "Seal your visit":"اختم زيارتك",
+ "Scan the Athar Seal on the place's screen. Then dig up what is buried here, or leave something of your own.":"امسح ختم أثر على شاشة المكان. بعدها احفر اللي مدفون هنا، أو اترك شي منك.",
+ "Buried":"المدفون",
+ "Sample notes from the sample accounts. Your own notes stay on this phone until the shared Athar server is built.":"رسائل تجريبية من الحسابات التجريبية. رسائلك تظل في هذا الجوال لين يجهز خادم أثر المشترك.",
+ "YOUR BURIED NOTES":"رسائلي المدفونة",
+ "Nothing buried yet. Seal a visit at a place, then choose Bury a note.":"ما دفنت شي للحين. اختم زيارة في مكان، بعدين اختر ادفن رسالة.",
+ "Photo note":"رسالة بصورة",
+ "DUG UP":"انحفرت",
+ "FOR YOUR FAMILY":"لعائلتك",
+ "FOR THE NEXT PERSON":"لأول واحد",
+ "ME":"أنا",
  "BACK BY 7:00":"الرجعة 7:00",
  "Visit. Seal. Earn.":"زُر. اختم. اكسب.",
  "Every real visit to Al Dhafra, proven and rewarded.":"كل زيارة حقيقية للظفرة، مثبتة ولها مكافأة.",
@@ -1035,6 +1275,24 @@ const AR={
  'Khalas palm #17':'نخلة خلاص رقم 17','Fard palm #4':'نخلة فرض رقم 4','Barhi palm #9':'نخلة برحي رقم 9'
 };
 const RULES=[
+ [/^(\d+) (JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC) · (WINTER|SPRING|SUMMER|AUTUMN)$/,(m,d,mo,s)=>`${d} ${['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'].indexOf(mo)]} · ${AR[s]}`],
+ [/^TRACE · (LIWA FORT|TAL MOREEB|DATE FARMS|MADINAT ZAYED|MIRFA COAST)$/,(m,p)=>`أثر · ${(PLACES.find(x=>x.name.toUpperCase()===p.toUpperCase())||{}).ar||p}`],
+ [/^(Liwa Fort|Tal Moreeb|Date farms|Madinat Zayed|Mirfa coast) →$/,(m,p)=>`${(PLACES.find(x=>x.name.toUpperCase()===p.toUpperCase())||{}).ar||p} ←`],
+ [/^([A-Z]+) · (Liwa Fort|Tal Moreeb|Date farms|Madinat Zayed|Mirfa coast)$/,(m,n,p)=>`${n==='YOU'?'أنت':n[0]+n.slice(1).toLowerCase()} · ${(PLACES.find(x=>x.name.toUpperCase()===p.toUpperCase())||{}).ar||p}`],
+ [/^(LIWA FORT|TAL MOREEB|DATE FARMS|MADINAT ZAYED|MIRFA COAST) · (WINTER|SPRING|SUMMER|AUTUMN): (.+)$/,(m,p,s,o)=>`${(PLACES.find(x=>x.name.toUpperCase()===p.toUpperCase())||{}).ar||p} · ${AR[s]}: ${AR[o]||o}`],
+ [/^BURIED (\d+) DAYS AGO$/,(m,n)=>`دُفنت قبل ${n} يوم`],
+ [/^(\d+) WAITING$/,(m,n)=>`${n} تنتظر`],
+ [/^(\d+) BURIED$/,(m,n)=>`${n} مدفونة`],
+ [/^OPENS IN (WINTER|SPRING|SUMMER|AUTUMN)$/,(m,s)=>`تنفتح في ${AR[s[0]+s.slice(1).toLowerCase()]}`],
+ [/^Opens in (Winter|Spring|Summer|Autumn)$/,(m,s)=>`تنفتح في ${AR[s]}`],
+ [/^In (Winter|Spring|Summer|Autumn)$/,(m,s)=>`في ${AR[s]}`],
+ [/^(.+) dug up a note at (.+)$/,(m,a,p)=>`${a} حفر رسالة في ${(PLACES.find(x=>x.name===p)||{}).ar||p}`],
+ [/^\+(\d+) GRAINS GIFT$/,(m,n)=>`هدية +${n} حبة`],
+ [/^\+(\d+) grains: a gift from the sand$/,(m,n)=>`+${n} حبة: هدية من الرمل`],
+ [/^Gift dug up at (.+)$/,(m,p)=>`هدية من الرمل في ${(PLACES.find(x=>x.name===p)||{}).ar||p}`],
+ [/^Buried at (.+)\. Only someone standing here can dig it up\.$/,(m,p)=>`دُفنت في ${(PLACES.find(x=>x.name===p)||{}).ar||p}. ما يحفرها إلا اللي يوقف هنا.`],
+ [/^Notes buried at (.+) open only for someone standing here\. Seal your visit, then press and hold a mound to dig\.$/,(m,p)=>`الرسائل المدفونة في ${(PLACES.find(x=>x.name===p)||{}).ar||p} تنفتح بس لمن يوقف هنا. اختم زيارتك، بعدين اضغط مطولًا على الكومة واحفر.`],
+ [/^(LIWA FORT|TAL MOREEB|DATE FARMS|MADINAT ZAYED|MIRFA COAST)$/,(m,p)=>(PLACES.find(x=>x.name.toUpperCase()===p)||{}).ar||p],
  [/^Summer visits count ×3\. Leading: (.+)\.$/,(m,p)=>`زيارات الصيف ×3. المتصدر: ${(PLACES.find(x=>x.name===p)||{}).ar||p}.`],
  [/^(\d+) PALMS$/,(m,n)=>`${n} نخلات`],
  [/^IN (\d+ H \d+ MIN|\d+:\d+)$/,(m,t)=>`بعد ${t.replace(' H ',' س ').replace(' MIN',' د')}`],
@@ -1079,8 +1337,8 @@ if(LANG==='ar')setLang('ar',!qLang);
 
 // ===== FIRST-RUN INTRO: typographic =====
 const INTRO=[
- {g:'أثر',w:'festival',en:'Every visit leaves a mark',ar:'كل زيارة لها أثر',t:'Scan a place\'s live Seal to prove you were really there. Your visit earns grains for local rewards, points for the place in the year-round Place Cup, and a trace others can see for 24 hours.',ta:'امسح ختم المكان المباشر عشان تثبت إنك كنت هناك فعلاً. زيارتك تكسبك حبات لمكافآت محلية، وتعطي المكان نقاط في كأس الأماكن طول السنة، وتترك أثر يشوفه غيرك 24 ساعة.'},
- {g:'اترك',w:'horse-teeth',en:'Leave a trace',ar:'اترك أثرك',t:'At a local place, scan its Athar Seal and leave an instant moment. The wind takes it after 24 hours.',ta:'في أي مكان محلي، امسح ختم أثر واترك لحظة سريعة. الريح تاخذها بعد 24 ساعة.'},
+ {g:'أثر',w:'festival',en:'Notes buried in real places',ar:'رسائل مدفونة في أماكن حقيقية',t:'Bury a message, a photo or a gift where you stand in Al Dhafra. It stays hidden until someone stands in the same spot and digs it up.',ta:'ادفن رسالة أو صورة أو هدية في المكان اللي أنت فيه في الظفرة. تظل مخفية لين يوقف أحد في نفس المكان ويحفرها.'},
+ {g:'احفر',w:'horse-teeth',en:'Dig where you stand',ar:'احفر مكانك',t:'Each place shows a live Seal that changes every 30 seconds. Scan it to prove you are there, then dig up what others buried and earn grains.',ta:'كل مكان يعرض ختم مباشر يتغيّر كل 30 ثانية. امسحه عشان تثبت إنك هناك، بعدين احفر اللي دفنه غيرك واكسب حبات.'},
  {g:'الصيف',w:'summer-x3',en:'Summer counts three times',ar:'الصيف ×٣',t:'Places compete all year in the Place Cup. Off-season visits count more, so come back every season.',ta:'الأماكن تتنافس طول السنة في كأس الأماكن. زيارات خارج الموسم تنحسب أكثر، فارجع كل موسم.'},
  {g:'الواحة',w:'date-season',en:'Grow your oasis',ar:'واحتك في ليوا',t:'Adopt a real palm in Liwa, collect the stamps of Al Dhafra, and build an oasis with your family.',ta:'تبنَّ نخلة حقيقية في ليوا، واجمع طوابع الظفرة، وابنِ واحة مع عائلتك.'}];
 function showIntro(){let i=0;const box=document.createElement('div');box.className='intro';$('#app').appendChild(box);

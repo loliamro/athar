@@ -717,7 +717,8 @@ function openCup(){const list=[...PLACES].sort((a,b)=>score(b)-score(a)),top=sco
 
 // ----- TRACE: scan the Seal, then leave a moment -----
 function openScan(lead){openSheet(`<h3>Leave a trace</h3><p class="lead">${lead||'Scan the Athar Seal on the place\'s screen. Traces can only be left where you really are.'}</p><div id="sc"></div><button class="btn soft" style="margin-top:12px;width:100%" onclick="closeSheet()">Cancel</button>`);ATHAR.scanner($('#sc'),handleCode)}
-function nearestPlace(name){const n=(name||'').toLowerCase();return PLACES.find(p=>n.includes(p.name.toLowerCase().split(' ')[0]))||PLACES.find(p=>p.id==='farm')}
+function nearestPlace(name){const n=(name||'').toLowerCase(),words=n.split(/[^a-z0-9\u0600-\u06ff]+/).filter(Boolean);
+  return PLACES.find(p=>n.includes(p.name.toLowerCase()))||PLACES.find(p=>words.includes(p.name.toLowerCase().split(' ')[0]))||PLACES.find(p=>p.id==='farm')}
 async function handleCode(text){
   const c=ATHAR.parse(text);if(!c)return bad('This is not an Athar code.');
   if(c.kind==='card'){ATHAR.addLocalPlace(c);REG=await ATHAR.registry();return bad(`${c.name} was added (unverified). Now scan their live Seal.`)}
