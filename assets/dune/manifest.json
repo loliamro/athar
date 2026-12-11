@@ -1,0 +1,1226 @@
+[
+ {
+  "path": "assets/dune/photo/liwa-fort-duotone-ultramarine.webp",
+  "kind": "photo-treatment",
+  "use": "duotone of \"Liwa Fort.jpg\" for editorial layouts",
+  "source": "https://commons.wikimedia.org/wiki/File:Liwa_Fort.jpg",
+  "author": "Riaksharma",
+  "license": "CC BY-SA 4.0 (treated: adaptation)"
+ },
+ {
+  "path": "assets/dune/photo/liwa-fort-halftone-ink.webp",
+  "kind": "photo-treatment",
+  "use": "halftone of \"Liwa Fort.jpg\" for editorial layouts",
+  "source": "https://commons.wikimedia.org/wiki/File:Liwa_Fort.jpg",
+  "author": "Riaksharma",
+  "license": "CC BY-SA 4.0 (treated: adaptation)"
+ },
+ {
+  "path": "assets/dune/photo/liwa-fort-night-duotone-ink.webp",
+  "kind": "photo-treatment",
+  "use": "duotone of \"Liwa Oasis - L1030724-Enhanced-NR.jpg\" for editorial layouts",
+  "source": "https://commons.wikimedia.org/wiki/File:Liwa_Oasis_-_L1030724-Enhanced-NR.jpg",
+  "author": "Ointerone",
+  "license": "CC BY-SA 4.0 (treated: adaptation)"
+ },
+ {
+  "path": "assets/dune/photo/empty-quarter-duotone-vermilion.webp",
+  "kind": "photo-treatment",
+  "use": "duotone of \"Empty Quarter.jpg\" for editorial layouts",
+  "source": "https://commons.wikimedia.org/wiki/File:Empty_Quarter.jpg",
+  "author": "Almzo7e",
+  "license": "CC BY-SA 4.0 (treated: adaptation)"
+ },
+ {
+  "path": "assets/dune/photo/empty-quarter-riso-vermilion.webp",
+  "kind": "photo-treatment",
+  "use": "riso of \"Empty Quarter.jpg\" for editorial layouts",
+  "source": "https://commons.wikimedia.org/wiki/File:Empty_Quarter.jpg",
+  "author": "Almzo7e",
+  "license": "CC BY-SA 4.0 (treated: adaptation)"
+ },
+ {
+  "path": "assets/dune/photo/oasis-palms-duotone-date.webp",
+  "kind": "photo-treatment",
+  "use": "duotone of \"Liwa Oasis - panoramio (1).jpg\" for editorial layouts",
+  "source": "https://commons.wikimedia.org/wiki/File:Liwa_Oasis_-_panoramio_(1).jpg",
+  "author": "Xiaotong Gao",
+  "license": "CC BY-SA 3.0 (treated: adaptation)"
+ },
+ {
+  "path": "assets/dune/photo/oasis-palms-threshold-date.webp",
+  "kind": "photo-treatment",
+  "use": "threshold of \"Liwa Oasis - panoramio (1).jpg\" for editorial layouts",
+  "source": "https://commons.wikimedia.org/wiki/File:Liwa_Oasis_-_panoramio_(1).jpg",
+  "author": "Xiaotong Gao",
+  "license": "CC BY-SA 3.0 (treated: adaptation)"
+ },
+ {
+  "path": "assets/dune/photo/oasis-road-halftone-ultramarine.webp",
+  "kind": "photo-treatment",
+  "use": "halftone of \"Liwa Oasis - panoramio.jpg\" for editorial layouts",
+  "source": "https://commons.wikimedia.org/wiki/File:Liwa_Oasis_-_panoramio.jpg",
+  "author": "Xiaotong Gao",
+  "license": "CC BY-SA 3.0 (treated: adaptation)"
+ },
+ {
+  "path": "assets/dune/photo/liwa-sunset-riso-vermilion.webp",
+  "kind": "photo-treatment",
+  "use": "riso of \"Liwa Sunsets.jpg\" for editorial layouts",
+  "source": "https://commons.wikimedia.org/wiki/File:Liwa_Sunsets.jpg",
+  "author": "Almzo7e",
+  "license": "CC BY-SA 4.0 (treated: adaptation)"
+ },
+ {
+  "path": "assets/dune/photo/liwa-sunset-duotone-ink.webp",
+  "kind": "photo-treatment",
+  "use": "duotone of \"Liwa Sunsets.jpg\" for editorial layouts",
+  "source": "https://commons.wikimedia.org/wiki/File:Liwa_Sunsets.jpg",
+  "author": "Almzo7e",
+  "license": "CC BY-SA 4.0 (treated: adaptation)"
+ },
+ {
+  "path": "assets/dune/photo/palm-grove-a-duotone-date.webp",
+  "kind": "photo-treatment",
+  "use": "duotone of \"Liwa شيا - panoramio.jpg\" for editorial layouts",
+  "source": "https://commons.wikimedia.org/wiki/File:Liwa_%D8%B4%D9%8A%D8%A7_-_panoramio.jpg",
+  "author": "greeeen2008",
+  "license": "CC BY 3.0 (treated: adaptation)"
+ },
+ {
+  "path": "assets/dune/photo/palm-grove-b-halftone-date.webp",
+  "kind": "photo-treatment",
+  "use": "halftone of \"Liwa كيه - panoramio.jpg\" for editorial layouts",
+  "source": "https://commons.wikimedia.org/wiki/File:Liwa_%D9%83%D9%8A%D9%87_-_panoramio.jpg",
+  "author": "greeeen2008",
+  "license": "CC BY 3.0 (treated: adaptation)"
+ },
+ {
+  "path": "assets/dune/photo/sadu-majlis-duotone-vermilion.webp",
+  "kind": "photo-treatment",
+  "use": "duotone of \"Majlis in Sadu style.jpg\" for editorial layouts",
+  "source": "https://commons.wikimedia.org/wiki/File:Majlis_in_Sadu_style.jpg",
+  "author": "Ashley Columbus",
+  "license": "CC0 (treated: adaptation)"
+ },
+ {
+  "path": "assets/dune/photo/sadu-majlis-threshold-ink.webp",
+  "kind": "photo-treatment",
+  "use": "threshold of \"Majlis in Sadu style.jpg\" for editorial layouts",
+  "source": "https://commons.wikimedia.org/wiki/File:Majlis_in_Sadu_style.jpg",
+  "author": "Ashley Columbus",
+  "license": "CC0 (treated: adaptation)"
+ },
+ {
+  "path": "assets/dune/photo/camel-race-liwa-riso-ultramarine.webp",
+  "kind": "photo-treatment",
+  "use": "riso of \"Liwa International Festival.jpg\" for editorial layouts",
+  "source": "https://commons.wikimedia.org/wiki/File:Liwa_International_Festival.jpg",
+  "author": "DMPenAd",
+  "license": "CC BY-SA 4.0 (treated: adaptation)"
+ },
+ {
+  "path": "assets/dune/photo/camel-race-liwa-halftone-ink.webp",
+  "kind": "photo-treatment",
+  "use": "halftone of \"Liwa International Festival.jpg\" for editorial layouts",
+  "source": "https://commons.wikimedia.org/wiki/File:Liwa_International_Festival.jpg",
+  "author": "DMPenAd",
+  "license": "CC BY-SA 4.0 (treated: adaptation)"
+ },
+ {
+  "path": "assets/dune/photo/sand-race-duotone-ink.webp",
+  "kind": "photo-treatment",
+  "use": "duotone of \"Liwa Sports Club Car Sand Race in Liwa International Festival 2022.jpg\" for editorial layouts",
+  "source": "https://commons.wikimedia.org/wiki/File:Liwa_Sports_Club_Car_Sand_Race_in_Liwa_International_Festival_2022.jpg",
+  "author": "DMPenAd",
+  "license": "CC BY-SA 4.0 (treated: adaptation)"
+ },
+ {
+  "path": "assets/dune/photo/dates-festival-duotone-vermilion.webp",
+  "kind": "photo-treatment",
+  "use": "duotone of \"Liwa dates festival 2017.jpg\" for editorial layouts",
+  "source": "https://commons.wikimedia.org/wiki/File:Liwa_dates_festival_2017.jpg",
+  "author": "ShiluGeo1PU",
+  "license": "CC BY-SA 4.0 (treated: adaptation)"
+ },
+ {
+  "path": "assets/dune/photo/dates-festival-halftone-vermilion.webp",
+  "kind": "photo-treatment",
+  "use": "halftone of \"Liwa dates festival 2017.jpg\" for editorial layouts",
+  "source": "https://commons.wikimedia.org/wiki/File:Liwa_dates_festival_2017.jpg",
+  "author": "ShiluGeo1PU",
+  "license": "CC BY-SA 4.0 (treated: adaptation)"
+ },
+ {
+  "path": "assets/dune/photo/road-to-moreeb-threshold-ultramarine.webp",
+  "kind": "photo-treatment",
+  "use": "threshold of \"Road to Tal Moreb (4185679430).jpg\" for editorial layouts",
+  "source": "https://commons.wikimedia.org/wiki/File:Road_to_Tal_Moreb_(4185679430).jpg",
+  "author": "Peter Dowley from Dubai, United Arab Emi",
+  "license": "CC BY 2.0 (treated: adaptation)"
+ },
+ {
+  "path": "assets/dune/photo/liwa-satellite-duotone-date.webp",
+  "kind": "photo-treatment",
+  "use": "duotone of \"Liwa NASA.jpg\" for editorial layouts",
+  "source": "https://commons.wikimedia.org/wiki/File:Liwa_NASA.jpg",
+  "author": "NASA",
+  "license": "Public domain (treated: adaptation)"
+ },
+ {
+  "path": "assets/dune/photo/liwa-modis-halftone-ink.webp",
+  "kind": "photo-treatment",
+  "use": "halftone of \"Liwa Oasis and the Rub' al Khali Desert (MODIS 2022-08-31).jpg\" for editorial layouts",
+  "source": "https://commons.wikimedia.org/wiki/File:Liwa_Oasis_and_the_Rub%27_al_Khali_Desert_(MODIS_2022-08-31).jpg",
+  "author": "MODIS Land Rapid Response Team, NASA GSF",
+  "license": "Public domain (treated: adaptation)"
+ },
+ {
+  "path": "assets/dune/photo/liwa-modis-duotone-ultramarine.webp",
+  "kind": "photo-treatment",
+  "use": "duotone of \"Liwa Oasis and the Rub' al Khali Desert (MODIS 2022-08-31).jpg\" for editorial layouts",
+  "source": "https://commons.wikimedia.org/wiki/File:Liwa_Oasis_and_the_Rub%27_al_Khali_Desert_(MODIS_2022-08-31).jpg",
+  "author": "MODIS Land Rapid Response Team, NASA GSF",
+  "license": "Public domain (treated: adaptation)"
+ },
+ {
+  "path": "assets/dune/photo/life-in-desert-riso-date.webp",
+  "kind": "photo-treatment",
+  "use": "riso of \"Life in desert.jpg\" for editorial layouts",
+  "source": "https://commons.wikimedia.org/wiki/File:Life_in_desert.jpg",
+  "author": "Riaksharma",
+  "license": "CC BY-SA 4.0 (treated: adaptation)"
+ },
+ {
+  "path": "assets/dune/weave/weave-majlis.svg",
+  "kind": "athar-weave",
+  "use": "Band pattern for identities, strips and transitions (Sadu-informed, original)",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/weave/weave-liwa-noon.svg",
+  "kind": "athar-weave",
+  "use": "Band pattern for identities, strips and transitions (Sadu-informed, original)",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/weave/weave-moreeb-dusk.svg",
+  "kind": "athar-weave",
+  "use": "Band pattern for identities, strips and transitions (Sadu-informed, original)",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/weave/weave-harvest.svg",
+  "kind": "athar-weave",
+  "use": "Band pattern for identities, strips and transitions (Sadu-informed, original)",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/weave/weave-gathering.svg",
+  "kind": "athar-weave",
+  "use": "Band pattern for identities, strips and transitions (Sadu-informed, original)",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/weave/weave-caravan.svg",
+  "kind": "athar-weave",
+  "use": "Band pattern for identities, strips and transitions (Sadu-informed, original)",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/weave/weave-horse-teeth.svg",
+  "kind": "athar-weave",
+  "use": "Band pattern for identities, strips and transitions (Sadu-informed, original)",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/weave/weave-grain-road.svg",
+  "kind": "athar-weave",
+  "use": "Band pattern for identities, strips and transitions (Sadu-informed, original)",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/weave/weave-ring-chain.svg",
+  "kind": "athar-weave",
+  "use": "Band pattern for identities, strips and transitions (Sadu-informed, original)",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/weave/weave-date-season.svg",
+  "kind": "athar-weave",
+  "use": "Band pattern for identities, strips and transitions (Sadu-informed, original)",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/weave/weave-coast.svg",
+  "kind": "athar-weave",
+  "use": "Band pattern for identities, strips and transitions (Sadu-informed, original)",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/weave/weave-night-loom.svg",
+  "kind": "athar-weave",
+  "use": "Band pattern for identities, strips and transitions (Sadu-informed, original)",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/weave/weave-festival.svg",
+  "kind": "athar-weave",
+  "use": "Band pattern for identities, strips and transitions (Sadu-informed, original)",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/weave/weave-keepers.svg",
+  "kind": "athar-weave",
+  "use": "Band pattern for identities, strips and transitions (Sadu-informed, original)",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/weave/weave-family.svg",
+  "kind": "athar-weave",
+  "use": "Band pattern for identities, strips and transitions (Sadu-informed, original)",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/weave/weave-summer-x3.svg",
+  "kind": "athar-weave",
+  "use": "Band pattern for identities, strips and transitions (Sadu-informed, original)",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/weave/weave-spring-x2.svg",
+  "kind": "athar-weave",
+  "use": "Band pattern for identities, strips and transitions (Sadu-informed, original)",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/weave/weave-autumn-x2.svg",
+  "kind": "athar-weave",
+  "use": "Band pattern for identities, strips and transitions (Sadu-informed, original)",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/weave/weave-winter-x1.svg",
+  "kind": "athar-weave",
+  "use": "Band pattern for identities, strips and transitions (Sadu-informed, original)",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/weave/weave-dhafrawi.svg",
+  "kind": "athar-weave",
+  "use": "Band pattern for identities, strips and transitions (Sadu-informed, original)",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/geometry/geo-01-islamic.svg",
+  "kind": "geometry",
+  "use": "Recoloured modular geometry for location identities and editorial blocks",
+  "source": "https://github.com/Omaraldeek3/naqsh-svg-studio/blob/main/public/assets/islamic/geometric-weave-1-1.svg",
+  "author": "Naqsh SVG Studio (Omaraldeek3)",
+  "license": "CC0-1.0 (recoloured)"
+ },
+ {
+  "path": "assets/dune/geometry/geo-02-islamic.svg",
+  "kind": "geometry",
+  "use": "Recoloured modular geometry for location identities and editorial blocks",
+  "source": "https://github.com/Omaraldeek3/naqsh-svg-studio/blob/main/public/assets/islamic/geometric-weave-10-3.svg",
+  "author": "Naqsh SVG Studio (Omaraldeek3)",
+  "license": "CC0-1.0 (recoloured)"
+ },
+ {
+  "path": "assets/dune/geometry/geo-03-islamic.svg",
+  "kind": "geometry",
+  "use": "Recoloured modular geometry for location identities and editorial blocks",
+  "source": "https://github.com/Omaraldeek3/naqsh-svg-studio/blob/main/public/assets/islamic/geometric-weave-12-1.svg",
+  "author": "Naqsh SVG Studio (Omaraldeek3)",
+  "license": "CC0-1.0 (recoloured)"
+ },
+ {
+  "path": "assets/dune/geometry/geo-04-islamic.svg",
+  "kind": "geometry",
+  "use": "Recoloured modular geometry for location identities and editorial blocks",
+  "source": "https://github.com/Omaraldeek3/naqsh-svg-studio/blob/main/public/assets/islamic/geometric-weave-2-3.svg",
+  "author": "Naqsh SVG Studio (Omaraldeek3)",
+  "license": "CC0-1.0 (recoloured)"
+ },
+ {
+  "path": "assets/dune/geometry/geo-05-islamic.svg",
+  "kind": "geometry",
+  "use": "Recoloured modular geometry for location identities and editorial blocks",
+  "source": "https://github.com/Omaraldeek3/naqsh-svg-studio/blob/main/public/assets/islamic/geometric-weave-4-1.svg",
+  "author": "Naqsh SVG Studio (Omaraldeek3)",
+  "license": "CC0-1.0 (recoloured)"
+ },
+ {
+  "path": "assets/dune/geometry/geo-06-islamic.svg",
+  "kind": "geometry",
+  "use": "Recoloured modular geometry for location identities and editorial blocks",
+  "source": "https://github.com/Omaraldeek3/naqsh-svg-studio/blob/main/public/assets/islamic/geometric-weave-5-3.svg",
+  "author": "Naqsh SVG Studio (Omaraldeek3)",
+  "license": "CC0-1.0 (recoloured)"
+ },
+ {
+  "path": "assets/dune/geometry/geo-07-islamic.svg",
+  "kind": "geometry",
+  "use": "Recoloured modular geometry for location identities and editorial blocks",
+  "source": "https://github.com/Omaraldeek3/naqsh-svg-studio/blob/main/public/assets/islamic/geometric-weave-7-1.svg",
+  "author": "Naqsh SVG Studio (Omaraldeek3)",
+  "license": "CC0-1.0 (recoloured)"
+ },
+ {
+  "path": "assets/dune/geometry/geo-08-islamic.svg",
+  "kind": "geometry",
+  "use": "Recoloured modular geometry for location identities and editorial blocks",
+  "source": "https://github.com/Omaraldeek3/naqsh-svg-studio/blob/main/public/assets/islamic/geometric-weave-8-3.svg",
+  "author": "Naqsh SVG Studio (Omaraldeek3)",
+  "license": "CC0-1.0 (recoloured)"
+ },
+ {
+  "path": "assets/dune/geometry/geo-09-islamic.svg",
+  "kind": "geometry",
+  "use": "Recoloured modular geometry for location identities and editorial blocks",
+  "source": "https://github.com/Omaraldeek3/naqsh-svg-studio/blob/main/public/assets/islamic/islamic-1-1.svg",
+  "author": "Naqsh SVG Studio (Omaraldeek3)",
+  "license": "CC0-1.0 (recoloured)"
+ },
+ {
+  "path": "assets/dune/geometry/geo-10-islamic.svg",
+  "kind": "geometry",
+  "use": "Recoloured modular geometry for location identities and editorial blocks",
+  "source": "https://github.com/Omaraldeek3/naqsh-svg-studio/blob/main/public/assets/islamic/islamic-2-1.svg",
+  "author": "Naqsh SVG Studio (Omaraldeek3)",
+  "license": "CC0-1.0 (recoloured)"
+ },
+ {
+  "path": "assets/dune/geometry/geo-11-islamic.svg",
+  "kind": "geometry",
+  "use": "Recoloured modular geometry for location identities and editorial blocks",
+  "source": "https://github.com/Omaraldeek3/naqsh-svg-studio/blob/main/public/assets/islamic/islamic-3-1.svg",
+  "author": "Naqsh SVG Studio (Omaraldeek3)",
+  "license": "CC0-1.0 (recoloured)"
+ },
+ {
+  "path": "assets/dune/geometry/geo-12-islamic.svg",
+  "kind": "geometry",
+  "use": "Recoloured modular geometry for location identities and editorial blocks",
+  "source": "https://github.com/Omaraldeek3/naqsh-svg-studio/blob/main/public/assets/islamic/islamic-4-1.svg",
+  "author": "Naqsh SVG Studio (Omaraldeek3)",
+  "license": "CC0-1.0 (recoloured)"
+ },
+ {
+  "path": "assets/dune/geometry/geo-13-islamic.svg",
+  "kind": "geometry",
+  "use": "Recoloured modular geometry for location identities and editorial blocks",
+  "source": "https://github.com/Omaraldeek3/naqsh-svg-studio/blob/main/public/assets/islamic/islamic-5-1.svg",
+  "author": "Naqsh SVG Studio (Omaraldeek3)",
+  "license": "CC0-1.0 (recoloured)"
+ },
+ {
+  "path": "assets/dune/geometry/geo-14-islamic.svg",
+  "kind": "geometry",
+  "use": "Recoloured modular geometry for location identities and editorial blocks",
+  "source": "https://github.com/Omaraldeek3/naqsh-svg-studio/blob/main/public/assets/islamic/islamic-6-1.svg",
+  "author": "Naqsh SVG Studio (Omaraldeek3)",
+  "license": "CC0-1.0 (recoloured)"
+ },
+ {
+  "path": "assets/dune/geometry/geo-15-rosettes.svg",
+  "kind": "geometry",
+  "use": "Recoloured modular geometry for location identities and editorial blocks",
+  "source": "https://github.com/Omaraldeek3/naqsh-svg-studio/blob/main/public/assets/rosettes/rosettes-1-1.svg",
+  "author": "Naqsh SVG Studio (Omaraldeek3)",
+  "license": "CC0-1.0 (recoloured)"
+ },
+ {
+  "path": "assets/dune/geometry/geo-16-rosettes.svg",
+  "kind": "geometry",
+  "use": "Recoloured modular geometry for location identities and editorial blocks",
+  "source": "https://github.com/Omaraldeek3/naqsh-svg-studio/blob/main/public/assets/rosettes/rosettes-2-1.svg",
+  "author": "Naqsh SVG Studio (Omaraldeek3)",
+  "license": "CC0-1.0 (recoloured)"
+ },
+ {
+  "path": "assets/dune/geometry/geo-17-rosettes.svg",
+  "kind": "geometry",
+  "use": "Recoloured modular geometry for location identities and editorial blocks",
+  "source": "https://github.com/Omaraldeek3/naqsh-svg-studio/blob/main/public/assets/rosettes/rosettes-3-1.svg",
+  "author": "Naqsh SVG Studio (Omaraldeek3)",
+  "license": "CC0-1.0 (recoloured)"
+ },
+ {
+  "path": "assets/dune/geometry/geo-18-rosettes.svg",
+  "kind": "geometry",
+  "use": "Recoloured modular geometry for location identities and editorial blocks",
+  "source": "https://github.com/Omaraldeek3/naqsh-svg-studio/blob/main/public/assets/rosettes/rosettes-4-1.svg",
+  "author": "Naqsh SVG Studio (Omaraldeek3)",
+  "license": "CC0-1.0 (recoloured)"
+ },
+ {
+  "path": "assets/dune/geometry/geo-19-rosettes.svg",
+  "kind": "geometry",
+  "use": "Recoloured modular geometry for location identities and editorial blocks",
+  "source": "https://github.com/Omaraldeek3/naqsh-svg-studio/blob/main/public/assets/rosettes/rosettes-5-1.svg",
+  "author": "Naqsh SVG Studio (Omaraldeek3)",
+  "license": "CC0-1.0 (recoloured)"
+ },
+ {
+  "path": "assets/dune/geometry/geo-20-rosettes.svg",
+  "kind": "geometry",
+  "use": "Recoloured modular geometry for location identities and editorial blocks",
+  "source": "https://github.com/Omaraldeek3/naqsh-svg-studio/blob/main/public/assets/rosettes/rosettes-6-1.svg",
+  "author": "Naqsh SVG Studio (Omaraldeek3)",
+  "license": "CC0-1.0 (recoloured)"
+ },
+ {
+  "path": "assets/dune/geometry/geo-21-rosettes.svg",
+  "kind": "geometry",
+  "use": "Recoloured modular geometry for location identities and editorial blocks",
+  "source": "https://github.com/Omaraldeek3/naqsh-svg-studio/blob/main/public/assets/rosettes/rosettes-7-1.svg",
+  "author": "Naqsh SVG Studio (Omaraldeek3)",
+  "license": "CC0-1.0 (recoloured)"
+ },
+ {
+  "path": "assets/dune/geometry/geo-22-rosettes.svg",
+  "kind": "geometry",
+  "use": "Recoloured modular geometry for location identities and editorial blocks",
+  "source": "https://github.com/Omaraldeek3/naqsh-svg-studio/blob/main/public/assets/rosettes/rosettes-8-1.svg",
+  "author": "Naqsh SVG Studio (Omaraldeek3)",
+  "license": "CC0-1.0 (recoloured)"
+ },
+ {
+  "path": "assets/dune/geometry/geo-23-patterns.svg",
+  "kind": "geometry",
+  "use": "Recoloured modular geometry for location identities and editorial blocks",
+  "source": "https://github.com/Omaraldeek3/naqsh-svg-studio/blob/main/public/assets/patterns/patterns-1.svg",
+  "author": "Naqsh SVG Studio (Omaraldeek3)",
+  "license": "CC0-1.0 (recoloured)"
+ },
+ {
+  "path": "assets/dune/geometry/geo-24-patterns.svg",
+  "kind": "geometry",
+  "use": "Recoloured modular geometry for location identities and editorial blocks",
+  "source": "https://github.com/Omaraldeek3/naqsh-svg-studio/blob/main/public/assets/patterns/patterns-3.svg",
+  "author": "Naqsh SVG Studio (Omaraldeek3)",
+  "license": "CC0-1.0 (recoloured)"
+ },
+ {
+  "path": "assets/dune/geometry/geo-25-patterns.svg",
+  "kind": "geometry",
+  "use": "Recoloured modular geometry for location identities and editorial blocks",
+  "source": "https://github.com/Omaraldeek3/naqsh-svg-studio/blob/main/public/assets/patterns/patterns-5.svg",
+  "author": "Naqsh SVG Studio (Omaraldeek3)",
+  "license": "CC0-1.0 (recoloured)"
+ },
+ {
+  "path": "assets/dune/geometry/geo-26-patterns.svg",
+  "kind": "geometry",
+  "use": "Recoloured modular geometry for location identities and editorial blocks",
+  "source": "https://github.com/Omaraldeek3/naqsh-svg-studio/blob/main/public/assets/patterns/patterns-7.svg",
+  "author": "Naqsh SVG Studio (Omaraldeek3)",
+  "license": "CC0-1.0 (recoloured)"
+ },
+ {
+  "path": "assets/dune/geometry/geo-27-dividers.svg",
+  "kind": "geometry",
+  "use": "Recoloured modular geometry for location identities and editorial blocks",
+  "source": "https://github.com/Omaraldeek3/naqsh-svg-studio/blob/main/public/assets/dividers/dividers-1.svg",
+  "author": "Naqsh SVG Studio (Omaraldeek3)",
+  "license": "CC0-1.0 (recoloured)"
+ },
+ {
+  "path": "assets/dune/geometry/geo-28-dividers.svg",
+  "kind": "geometry",
+  "use": "Recoloured modular geometry for location identities and editorial blocks",
+  "source": "https://github.com/Omaraldeek3/naqsh-svg-studio/blob/main/public/assets/dividers/dividers-3.svg",
+  "author": "Naqsh SVG Studio (Omaraldeek3)",
+  "license": "CC0-1.0 (recoloured)"
+ },
+ {
+  "path": "assets/dune/geometry/geo-29-dividers.svg",
+  "kind": "geometry",
+  "use": "Recoloured modular geometry for location identities and editorial blocks",
+  "source": "https://github.com/Omaraldeek3/naqsh-svg-studio/blob/main/public/assets/dividers/dividers-5.svg",
+  "author": "Naqsh SVG Studio (Omaraldeek3)",
+  "license": "CC0-1.0 (recoloured)"
+ },
+ {
+  "path": "assets/dune/geometry/geo-30-dividers.svg",
+  "kind": "geometry",
+  "use": "Recoloured modular geometry for location identities and editorial blocks",
+  "source": "https://github.com/Omaraldeek3/naqsh-svg-studio/blob/main/public/assets/dividers/dividers-7.svg",
+  "author": "Naqsh SVG Studio (Omaraldeek3)",
+  "license": "CC0-1.0 (recoloured)"
+ },
+ {
+  "path": "assets/dune/symbols/athar-mark.svg",
+  "kind": "symbol",
+  "use": "Brand/navigation symbol \"athar-mark\" on an 80-unit grid",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/symbols/trace.svg",
+  "kind": "symbol",
+  "use": "Brand/navigation symbol \"trace\" on an 80-unit grid",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/symbols/shot.svg",
+  "kind": "symbol",
+  "use": "Brand/navigation symbol \"shot\" on an 80-unit grid",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/symbols/oasis.svg",
+  "kind": "symbol",
+  "use": "Brand/navigation symbol \"oasis\" on an 80-unit grid",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/symbols/ride.svg",
+  "kind": "symbol",
+  "use": "Brand/navigation symbol \"ride\" on an 80-unit grid",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/symbols/pouch.svg",
+  "kind": "symbol",
+  "use": "Brand/navigation symbol \"pouch\" on an 80-unit grid",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/symbols/cup.svg",
+  "kind": "symbol",
+  "use": "Brand/navigation symbol \"cup\" on an 80-unit grid",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/symbols/atlas.svg",
+  "kind": "symbol",
+  "use": "Brand/navigation symbol \"atlas\" on an 80-unit grid",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/symbols/profile.svg",
+  "kind": "symbol",
+  "use": "Brand/navigation symbol \"profile\" on an 80-unit grid",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/symbols/fort.svg",
+  "kind": "symbol",
+  "use": "Brand/navigation symbol \"fort\" on an 80-unit grid",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/symbols/dune.svg",
+  "kind": "symbol",
+  "use": "Brand/navigation symbol \"dune\" on an 80-unit grid",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/symbols/palm.svg",
+  "kind": "symbol",
+  "use": "Brand/navigation symbol \"palm\" on an 80-unit grid",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/symbols/falcon.svg",
+  "kind": "symbol",
+  "use": "Brand/navigation symbol \"falcon\" on an 80-unit grid",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/symbols/dhow.svg",
+  "kind": "symbol",
+  "use": "Brand/navigation symbol \"dhow\" on an 80-unit grid",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/symbols/season.svg",
+  "kind": "symbol",
+  "use": "Brand/navigation symbol \"season\" on an 80-unit grid",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/masks/arch.svg",
+  "kind": "mask",
+  "use": "Photo mask \"arch\" (clipPathUnits=objectBoundingBox)",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/masks/teeth-top.svg",
+  "kind": "mask",
+  "use": "Photo mask \"teeth-top\" (clipPathUnits=objectBoundingBox)",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/masks/step.svg",
+  "kind": "mask",
+  "use": "Photo mask \"step\" (clipPathUnits=objectBoundingBox)",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/masks/ticket.svg",
+  "kind": "mask",
+  "use": "Photo mask \"ticket\" (clipPathUnits=objectBoundingBox)",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/masks/sun.svg",
+  "kind": "mask",
+  "use": "Photo mask \"sun\" (clipPathUnits=objectBoundingBox)",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/masks/dune-edge.svg",
+  "kind": "mask",
+  "use": "Photo mask \"dune-edge\" (clipPathUnits=objectBoundingBox)",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/masks/split.svg",
+  "kind": "mask",
+  "use": "Photo mask \"split\" (clipPathUnits=objectBoundingBox)",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/masks/diamond.svg",
+  "kind": "mask",
+  "use": "Photo mask \"diamond\" (clipPathUnits=objectBoundingBox)",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/masks/notch.svg",
+  "kind": "mask",
+  "use": "Photo mask \"notch\" (clipPathUnits=objectBoundingBox)",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/masks/tall-arch.svg",
+  "kind": "mask",
+  "use": "Photo mask \"tall-arch\" (clipPathUnits=objectBoundingBox)",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/stamps/stamp-ghaf.svg",
+  "kind": "stamp",
+  "use": "Collectible stamp \"Ghaf tree\" earned by: First trace",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/stamps/stamp-oryx.svg",
+  "kind": "stamp",
+  "use": "Collectible stamp \"Arabian oryx\" earned by: Trace at Tal Moreeb",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/stamps/stamp-falcon.svg",
+  "kind": "stamp",
+  "use": "Collectible stamp \"Falcon\" earned by: Trace at Madinat Zayed",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/stamps/stamp-dallah.svg",
+  "kind": "stamp",
+  "use": "Collectible stamp \"Dallah\" earned by: Three traces",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/stamps/stamp-sadu.svg",
+  "kind": "stamp",
+  "use": "Collectible stamp \"Sadu\" earned by: Enter a Shot",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/stamps/stamp-camel.svg",
+  "kind": "stamp",
+  "use": "Collectible stamp \"Camel\" earned by: Back on time from a ride",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/stamps/stamp-gazelle.svg",
+  "kind": "stamp",
+  "use": "Collectible stamp \"Sand gazelle\" earned by: Summer trace",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/stamps/stamp-dhow.svg",
+  "kind": "stamp",
+  "use": "Collectible stamp \"Dhow\" earned by: Trace at Mirfa",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/stamps/stamp-fort.svg",
+  "kind": "stamp",
+  "use": "Collectible stamp \"Liwa Fort\" earned by: Place stamp",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/stamps/stamp-moreeb.svg",
+  "kind": "stamp",
+  "use": "Collectible stamp \"Tal Moreeb\" earned by: Place stamp",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/stamps/stamp-farms.svg",
+  "kind": "stamp",
+  "use": "Collectible stamp \"Date farms\" earned by: Place stamp",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/stamps/stamp-madinat.svg",
+  "kind": "stamp",
+  "use": "Collectible stamp \"Madinat Zayed\" earned by: Place stamp",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/stamps/stamp-mirfa.svg",
+  "kind": "stamp",
+  "use": "Collectible stamp \"Mirfa coast\" earned by: Place stamp",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/stamps/stamp-winter.svg",
+  "kind": "stamp",
+  "use": "Collectible stamp \"Winter ×1\" earned by: Season stamp",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/stamps/stamp-spring.svg",
+  "kind": "stamp",
+  "use": "Collectible stamp \"Spring ×2\" earned by: Season stamp",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/stamps/stamp-summer.svg",
+  "kind": "stamp",
+  "use": "Collectible stamp \"Summer ×3\" earned by: Season stamp",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/stamps/stamp-autumn.svg",
+  "kind": "stamp",
+  "use": "Collectible stamp \"Autumn ×2\" earned by: Season stamp",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/stamps/stamp-dhafrawi.svg",
+  "kind": "stamp",
+  "use": "Collectible stamp \"Four Seasons Seal\" earned by: Trace in all four seasons",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/stamps/stamp-keeper.svg",
+  "kind": "stamp",
+  "use": "Collectible stamp \"Keeper\" earned by: Local keeper of a place",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/stamps/stamp-safe.svg",
+  "kind": "stamp",
+  "use": "Collectible stamp \"Safe rider\" earned by: Five safe rides",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/editorial/rule-teeth.svg",
+  "kind": "editorial",
+  "use": "Editorial element \"rule-teeth\"",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/editorial/rule-grain.svg",
+  "kind": "editorial",
+  "use": "Editorial element \"rule-grain\"",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/editorial/rule-rings.svg",
+  "kind": "editorial",
+  "use": "Editorial element \"rule-rings\"",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/editorial/quote-ar.svg",
+  "kind": "editorial",
+  "use": "Editorial element \"quote-ar\"",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/editorial/arrow-both.svg",
+  "kind": "editorial",
+  "use": "Editorial element \"arrow-both\"",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/editorial/folio.svg",
+  "kind": "editorial",
+  "use": "Editorial element \"folio\"",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/editorial/season-ring.svg",
+  "kind": "editorial",
+  "use": "Editorial element \"season-ring\"",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/editorial/coord-tag.svg",
+  "kind": "editorial",
+  "use": "Editorial element \"coord-tag\"",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/editorial/multiplier-x3.svg",
+  "kind": "editorial",
+  "use": "Editorial element \"multiplier-x3\"",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/editorial/hours-bar.svg",
+  "kind": "editorial",
+  "use": "Editorial element \"hours-bar\"",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/editorial/divider-teeth-v.svg",
+  "kind": "editorial",
+  "use": "Editorial element \"divider-teeth-v\"",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/editorial/caption-mark.svg",
+  "kind": "editorial",
+  "use": "Editorial element \"caption-mark\"",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/editorial/numeral-frame.svg",
+  "kind": "editorial",
+  "use": "Editorial element \"numeral-frame\"",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/editorial/bilingual-rule.svg",
+  "kind": "editorial",
+  "use": "Editorial element \"bilingual-rule\"",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/editorial/registration.svg",
+  "kind": "editorial",
+  "use": "Editorial element \"registration\"",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/empty/no-traces.svg",
+  "kind": "empty-state",
+  "use": "Empty state: The wind is calm. Be the first trace here.",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/empty/no-rewards.svg",
+  "kind": "empty-state",
+  "use": "Empty state: Your pouch is empty. Leave a trace to earn grains.",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/empty/no-shots.svg",
+  "kind": "empty-state",
+  "use": "Empty state: No entries this week. Yours could open the round.",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/empty/no-follow.svg",
+  "kind": "empty-state",
+  "use": "Empty state: Follow a keeper and their places show here.",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/empty/offline.svg",
+  "kind": "empty-state",
+  "use": "Empty state: Offline in the dunes. Saved traces still work.",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/empty/no-palm.svg",
+  "kind": "empty-state",
+  "use": "Empty state: Adopt a palm in Liwa to start your oasis.",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/empty/no-family.svg",
+  "kind": "empty-state",
+  "use": "Empty state: Invite family to grow the oasis together.",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/empty/no-ride.svg",
+  "kind": "empty-state",
+  "use": "Empty state: No ride in progress. Check in before the dunes.",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/empty/no-results.svg",
+  "kind": "empty-state",
+  "use": "Empty state: Nothing matches. Try another word.",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/empty/season-end.svg",
+  "kind": "empty-state",
+  "use": "Empty state: The season closed. The Cup moves to Liwa.",
+  "source": "Original, made for Athar",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/motion.css#weave-reveal",
+  "kind": "motion-study",
+  "use": "Bands weave in row by row",
+  "source": "Original",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/motion.css#stamp-press",
+  "kind": "motion-study",
+  "use": "Collectible stamp pressed onto the page",
+  "source": "Original",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/motion.css#kinetic-bilingual",
+  "kind": "motion-study",
+  "use": "Arabic and English headline exchange without breaking joined letters",
+  "source": "Original",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/motion.css#wind-erase",
+  "kind": "motion-study",
+  "use": "A trace fades as the wind passes",
+  "source": "Original",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/dune/motion.css#pattern-unfold",
+  "kind": "motion-study",
+  "use": "Location identity unfolds from its band",
+  "source": "Original",
+  "author": "Athar team (Team SDG)",
+  "license": "CC0-1.0 (Athar original)"
+ },
+ {
+  "path": "assets/fonts/ReemKufi/",
+  "kind": "font",
+  "use": "Self-hosted typeface",
+  "source": "Google Fonts",
+  "author": "see OFL.txt",
+  "license": "OFL-1.1"
+ },
+ {
+  "path": "assets/fonts/IBMPlexSansArabic/",
+  "kind": "font",
+  "use": "Self-hosted typeface",
+  "source": "Google Fonts",
+  "author": "see OFL.txt",
+  "license": "OFL-1.1"
+ },
+ {
+  "path": "assets/fonts/BricolageGrotesque/",
+  "kind": "font",
+  "use": "Self-hosted typeface",
+  "source": "Google Fonts",
+  "author": "see OFL.txt",
+  "license": "OFL-1.1"
+ },
+ {
+  "path": "assets/fonts/IBMPlexMono/",
+  "kind": "font",
+  "use": "Self-hosted typeface",
+  "source": "Google Fonts",
+  "author": "see OFL.txt",
+  "license": "OFL-1.1"
+ }
+]

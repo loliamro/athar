@@ -11,7 +11,11 @@ Status: Check-in 2 (10 December 2026): plan and first prototype. Working core du
 
 ---
 
-## The Dune (new design, 11 December 2026)
+## Design (11 December 2026): experimental Arabic editorial
+
+The current app is a bilingual publication about Al Dhafra: giant Arabic typography, colour blocks, woven identities built on an original Sadu-informed system, and treated photography. See [docs/DESIGN.md](docs/DESIGN.md), the [asset gallery](dev/gallery.html) and [screenshots](SCREENSHOTS.md). Earlier designs: [dune.html](dune.html), [classic.html](classic.html).
+
+## The Dune (earlier design, 11 December 2026)
 
 No tab bar and no post-by-post feed. Athar is a walk across a living dune landscape of Al Dhafra:
 - **Places on the dunes:** Liwa Fort, Tal Moreeb, the date farms, Madinat Zayed and the Mirfa coast, each with its sand jar and Place Cup rank. The sky follows the real time of day.

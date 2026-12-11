@@ -1,0 +1,38 @@
+# Athar design system: experimental Arabic editorial × modern Emirati identity
+
+Athar looks like a contemporary Arabic studio's publication about Al Dhafra, not a desert-themed app. Identity lives in the structure (type, colour blocks, woven identities, print treatments), not in decoration around generic cards.
+
+## How it was made
+Three studies were built and rendered side by side ([screenshot](../screenshots/studies-abc.png), source: [`dev/studies.html`](../dev/studies.html)):
+- **A · Typographic futurism:** oversized Arabic, solid colour blocks, editorial photography.
+- **B · Digital weaving:** a modular, Sadu-informed band system used as structure.
+- **C · Cultural collage:** photographic cut-outs, print textures, stamps.
+
+The production identity keeps: **from A** the giant cropped Arabic statements, colour blocks and word-based navigation; **from B** woven identities for places, people and squads, season multipliers as colour blocks, weave rules; **from C** arch and ticket masks, duotone/halftone/riso photography, traces as taped prints, collectible stamps.
+
+## Palette
+Vermilion `#ED432B` · Ultramarine `#2538D9` · Saffron `#F3C43D` · Ivory `#F5EFE3` (ground) · Ink `#191919` · Date green `#425D43`. Light ground; never every colour on one screen.
+
+## Type (self-hosted, OFL)
+| Role | Face |
+|---|---|
+| Arabic display | Reem Kufi (geometric Kufi sits on the weave grid) |
+| Arabic UI | IBM Plex Sans Arabic |
+| Latin display + UI | Bricolage Grotesque |
+| Data, numbers, coordinates | IBM Plex Mono |
+Arabic is real text with meaning, never decoration; no letter-spacing or per-letter animation on Arabic.
+
+## The Athar weave
+Al Sadu is a warp-faced plain weave with narrow bands of geometric designs in rhythmic repetition and symmetry; its named designs include Asnan Al Khail (horse teeth), grain, the tree and a chain of rings for unity (sources: [UNESCO](https://ich.unesco.org/en/RL/00517), [Abu Dhabi Culture](https://abudhabiculture.ae/en/learn/cultural-resources/al-sadu), [Wikipedia](https://en.wikipedia.org/wiki/Al_Sadu)). The Athar weave rebuilds those structures as an original system: a half sequence of bands mirrored for symmetry, two or three inks on a ground. Every place, person and squad gets a deterministic weave from its id. It does not copy any specific textile.
+
+## Rules
+- No beige desert hero, no cartoon camels or palms as filler, no identical rounded cards, no gooey blobs, no emoji icons.
+- Safety screens (ride check-in, overdue alert, 999) stay plain, large and high-contrast.
+- Every screen works in Arabic (right to left) and English; mixed paragraphs take their direction from their first letter.
+- Motion: five studies in `assets/dune/motion.css`, all off under reduced motion.
+
+## Assets
+153 files in `assets/dune/`, built by `scripts/build_assets.py`, listed with source, author, licence and use in `assets/dune/manifest.json`, viewable in [`dev/gallery.html`](../dev/gallery.html).
+- Naqsh ornaments: CC0 1.0 (original assets only; the bundled Tabler/Material icon sets were not used). Sanitised: no scripts, handlers, external references or foreignObject.
+- Photos: Wikimedia Commons (CC BY, CC BY-SA, CC0, public domain), treated; credits in the README and manifest.
+- Generators considered: evoluteur/islamic-patterns (MIT), vladstudio/patterns (MIT), haruway/tonestamp (MIT), paper-design/shaders (Apache-2.0). Their code was not executed or bundled: equivalent original Python/SVG/CSS was written instead to keep the app dependency-free and fast on phones.

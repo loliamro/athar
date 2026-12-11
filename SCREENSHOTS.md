@@ -1,28 +1,26 @@
 # Athar (أثر): screenshots
 
-Live app: https://loliamro.github.io/athar/ · Business app: https://loliamro.github.io/athar/app/business.html · Brand pack: https://loliamro.github.io/athar/brand.html
+Live app: https://loliamro.github.io/athar/ · Design system: [docs/DESIGN.md](docs/DESIGN.md) · Asset gallery: [dev/gallery.html](dev/gallery.html)
 
-Sample accounts, posts and numbers are prototype data; the Athar team accounts are real. Photos are from Wikimedia Commons, credited in the [README](README.md#photo-credits-wikimedia-commons). Avatars of sample accounts are illustrations, not real people.
+Sample accounts and numbers are prototype data; the Athar team accounts are real. Photos: Wikimedia Commons, treated.
 
-## Overview
-![Athar on desktop](screenshots/09-desktop-overview.png)
-
-## Visitor app
-
-| First-run intro | For you | Squad post and local tip |
+| Intro | Walk (the publication) | Atlas |
 |---|---|---|
-| ![Intro](screenshots/01-intro.png) | ![For you feed](screenshots/02-for-you.png) | ![Squad and tip posts](screenshots/03-squad-and-tips.png) |
-| What Athar is, in 4 steps, English with Arabic | Places row, Athar team, Golden Drop, dune-shaped posts | Different post formats instead of identical cards |
+| ![Intro](screenshots/01-intro.png) | ![Walk](screenshots/02-walk.png) | ![Atlas](screenshots/03-atlas.png) |
 
-| Explore | Wallet | Ride |
+| Me (personal publication) | Place page | Place Cup |
 |---|---|---|
-| ![Explore](screenshots/04-explore.png) | ![Wallet](screenshots/05-wallet.png) | ![Ride check-in](screenshots/06-ride.png) |
-| Filters, search, place pages with directions | Real points, rewards at local businesses, activity, league | Group check-in, helmet bonus, overdue alert, 999 |
+| ![Me](screenshots/04-me.png) | ![Place](screenshots/05-place.png) | ![Cup](screenshots/06-cup.png) |
 
-| Arabic (right to left) | Business app |
-|---|---|
-| ![Arabic](screenshots/07-arabic.png) | ![Business app](screenshots/08-business-app.png) |
-| One tap switches the whole app to Arabic | Sets up the Athar Seal, Golden Drops and rewards (English or Arabic) |
+| Oasis | Ride check-in (safety) | Arabic |
+|---|---|---|
+| ![Oasis](screenshots/07-oasis.png) | ![Ride](screenshots/08-ride.png) | ![Arabic](screenshots/09-arabic.png) |
 
-## Brand and asset pack
-![Brand pack](screenshots/10-brand-pack.png)
+## Desktop
+![Desktop](screenshots/10-desktop.png)
+
+## Visual studies A, B, C
+![Studies](screenshots/studies-abc.png)
+
+## Asset gallery
+![Gallery](screenshots/11-asset-gallery.png)

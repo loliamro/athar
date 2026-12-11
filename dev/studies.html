@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Athar visual studies A, B, C (development)</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+  :root{--v:#ED432B;--u:#2538D9;--s:#F3C43D;--i:#F5EFE3;--k:#191919;--d:#425D43}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#d9d2c3;font-family:"IBM Plex Sans Arabic","Bricolage Grotesque",sans-serif;color:var(--k);display:flex;gap:36px;padding:36px;flex-wrap:wrap;justify-content:center}
+  .col{display:flex;flex-direction:column;gap:12px;align-items:center}
+  .tag{font-family:"IBM Plex Mono";font-size:13px}
+  .phone{width:390px;height:844px;border-radius:44px;overflow:hidden;position:relative;background:var(--i);box-shadow:0 30px 60px rgb(0 0 0/.25);border:10px solid #111}
+  .scr{position:absolute;inset:0;overflow:hidden}
+  .ar{font-family:"Reem Kufi";direction:rtl}
+  .mono{font-family:"IBM Plex Mono";letter-spacing:.02em}
+  .en{font-family:"Bricolage Grotesque"}
+  img{display:block}
+
+  /* ============ A. TYPOGRAPHIC FUTURISM ============ */
+  .A .top{display:flex;justify-content:space-between;align-items:center;padding:20px 20px 0}
+  .A .mast{font-family:"Bricolage Grotesque";font-weight:800;font-size:22px;letter-spacing:-.03em}
+  .A .mast span{font-family:"Reem Kufi";color:var(--v);margin-inline-start:6px}
+  .A .giant{position:absolute;right:-28px;top:52px;font-family:"Reem Kufi";font-weight:700;font-size:168px;line-height:1;color:var(--v);direction:rtl;white-space:nowrap}
+  .A .block{position:absolute;left:0;top:250px;width:230px;height:300px;background:var(--u);color:var(--i);padding:18px}
+  .A .block .en{font-weight:800;font-size:34px;line-height:.95;letter-spacing:-.03em}
+  .A .block .mono{font-size:11px;position:absolute;bottom:16px;left:18px}
+  .A .photo{position:absolute;right:0;top:300px;width:200px;height:300px;object-fit:cover}
+  .A .cap{position:absolute;right:20px;top:610px;width:180px;text-align:right}
+  .A .cap b{font-family:"Reem Kufi";font-size:24px;display:block}
+  .A .cap span{font-size:12px}
+  .A .line{position:absolute;left:20px;right:20px;top:690px;border-top:2px solid var(--k);padding-top:10px;display:flex;justify-content:space-between;font-family:"IBM Plex Mono";font-size:11px}
+  .A .nav{position:absolute;left:0;right:0;bottom:0;height:72px;display:flex;border-top:2px solid var(--k);background:var(--i)}
+  .A .nav div{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:11px;font-weight:600;border-inline-end:1px solid var(--k)}
+  .A .nav div b{font-family:"Reem Kufi";font-size:15px}
+  .A .nav .on{background:var(--k);color:var(--i)}
+
+  /* ============ B. DIGITAL WEAVING ============ */
+  .B{background:var(--i)}
+  .B .warp{position:absolute;left:0;top:0;width:28px;height:100%}
+  .B .warp img{width:28px;height:100%;object-fit:cover}
+  .B .top{position:absolute;left:44px;right:18px;top:22px;display:flex;justify-content:space-between;align-items:baseline}
+  .B .top .ar{font-size:30px;font-weight:700}
+  .B .season{position:absolute;left:44px;right:18px;top:80px;height:56px;display:grid;grid-template-columns:1fr 2fr 3fr 2fr;gap:3px}
+  .B .season div{display:flex;align-items:end;padding:6px;font-family:"IBM Plex Mono";font-size:10.5px;color:var(--i)}
+  .B .rows{position:absolute;left:44px;right:0;top:152px}
+  .B .row{display:grid;grid-template-columns:88px 1fr;height:118px;border-top:2px solid var(--k)}
+  .B .row .id{overflow:hidden}.B .row .id img{width:100%;height:100%;object-fit:cover}
+  .B .row .t{padding:12px 16px;display:flex;flex-direction:column;justify-content:space-between}
+  .B .row .t b.ar{font-size:24px;text-align:right}
+  .B .row .t .en{font-weight:700;font-size:15px}
+  .B .row .t .mono{font-size:10.5px}
+  .B .act{position:absolute;left:44px;right:18px;bottom:22px;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:var(--k);color:var(--i)}
+  .B .act .ar{font-size:22px}
+  .B .act .strip{position:absolute;left:0;right:0;top:-10px;height:10px;overflow:hidden}
+
+  /* ============ C. CULTURAL COLLAGE ============ */
+  .C{background:var(--i)}
+  .C .paper{position:absolute;inset:0;background-image:radial-gradient(rgb(0 0 0/.06) 1px,transparent 1px);background-size:5px 5px}
+  .C .top{position:absolute;left:18px;right:18px;top:20px;display:flex;justify-content:space-between;align-items:center}
+  .C .top .ar{font-size:26px;font-weight:700}
+  .C .cut1{position:absolute;left:18px;top:78px;width:250px;height:300px;object-fit:cover;clip-path:path("M0,300 V126 C0,56 56,0 125,0 S250,56 250,126 V300 Z")}
+  .C .cut2{position:absolute;right:14px;top:250px;width:170px;height:210px;object-fit:cover;transform:rotate(4deg);clip-path:polygon(0 0,42% 0,50% 6%,58% 0,100% 0,100% 100%,58% 100%,50% 94%,42% 100%,0 100%)}
+  .C .stamp{position:absolute;left:150px;top:330px;width:118px;transform:rotate(-8deg);filter:drop-shadow(0 8px 10px rgb(0 0 0/.25))}
+  .C .reg{position:absolute;width:26px}
+  .C .head{position:absolute;left:18px;right:18px;top:486px}
+  .C .head .ar{font-size:52px;font-weight:700;line-height:1.05;text-align:right;color:var(--k)}
+  .C .head .ar em{font-style:normal;color:var(--i);background:var(--v);padding:0 8px}
+  .C .head .en{font-weight:700;font-size:16px;margin-top:6px}
+  .C .tape{position:absolute;width:70px;height:20px;background:rgb(243 196 61/.85);transform:rotate(-10deg)}
+  .C .feedline{position:absolute;left:18px;right:18px;top:650px;display:flex;gap:10px}
+  .C .feedline div{flex:1;background:#fff;padding:6px 6px 10px;font-size:11px;box-shadow:0 6px 10px -4px rgb(0 0 0/.3)}
+  .C .feedline img{width:100%;height:70px;object-fit:cover;margin-bottom:5px}
+  .C .act{position:absolute;left:18px;right:18px;bottom:20px;height:58px;background:var(--u);color:var(--i);display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700}
+</style>
+</head>
+<body>
+
+<div class="col"><p class="tag">A · TYPOGRAPHIC FUTURISM</p>
+<div class="phone"><div class="scr A">
+  <div class="top"><span class="mast">athar<span>أثر</span></span><span class="mono" style="font-size:11px">الشتاء ×1 · SUMMER ×3</span></div>
+  <div class="giant">الظفرة</div>
+  <div class="block"><p class="en">Leave a trace where you really are.</p><p class="ar" style="font-size:22px;margin-top:12px;text-align:right">اترك أثرك من المكان نفسه</p><p class="mono">5 PLACES · 9 TRACES TODAY</p></div>
+  <img class="photo" src="../assets/dune/photo/liwa-fort-duotone-ultramarine.webp" alt="">
+  <div class="cap"><b>حصن ليوا</b><span>Liwa Fort · Cup No. 5 · sunrise walk 7 am</span></div>
+  <div class="line"><span>23.13°N 53.77°E</span><span>NO. 001</span></div>
+  <nav class="nav"><div class="on"><b>الدرب</b>Walk</div><div><b>أثر</b>Trace</div><div><b>الكأس</b>Cup</div><div><b>الواحة</b>Oasis</div></nav>
+</div></div></div>
+
+<div class="col"><p class="tag">B · DIGITAL WEAVING</p>
+<div class="phone"><div class="scr B">
+  <div class="warp"><img src="../assets/dune/weave/weave-ring-chain.svg" alt=""></div>
+  <div class="top"><span class="ar">الظفرة</span><span class="mono" style="font-size:11px">PLACE CUP · WINTER</span></div>
+  <div class="season"><div style="background:#2538D9">WIN ×1</div><div style="background:#425D43">SPR ×2</div><div style="background:#ED432B">SUM ×3</div><div style="background:#b07a20">AUT ×2</div></div>
+  <div class="rows">
+    <div class="row"><div class="id"><img src="../assets/dune/weave/weave-date-season.svg" alt=""></div><div class="t"><b class="ar">مزارع الرطب</b><span class="en">Date farms</span><span class="mono">CUP NO. 1 · 261 · 2 TRACES</span></div></div>
+    <div class="row"><div class="id"><img src="../assets/dune/weave/weave-coast.svg" alt=""></div><div class="t"><b class="ar">ساحل المرفأ</b><span class="en">Mirfa coast</span><span class="mono">CUP NO. 2 · 196 · 1 TRACE</span></div></div>
+    <div class="row"><div class="id"><img src="../assets/dune/weave/weave-keepers.svg" alt=""></div><div class="t"><b class="ar">مدينة زايد</b><span class="en">Madinat Zayed</span><span class="mono">CUP NO. 3 · 182 · 1 TRACE</span></div></div>
+    <div class="row"><div class="id"><img src="../assets/dune/weave/weave-moreeb-dusk.svg" alt=""></div><div class="t"><b class="ar">تل مريب</b><span class="en">Tal Moreeb</span><span class="mono">CUP NO. 4 · 164 · 3 TRACES</span></div></div>
+  </div>
+  <div class="act"><div class="strip"><img src="../assets/dune/editorial/rule-teeth.svg" style="width:100%" alt=""></div><span class="en" style="font-weight:700">Leave a trace</span><span class="ar">اترك أثر</span></div>
+</div></div></div>
+
+<div class="col"><p class="tag">C · CULTURAL COLLAGE</p>
+<div class="phone"><div class="scr C">
+  <div class="paper"></div>
+  <div class="top"><span class="ar">أثر</span><span class="mono" style="font-size:11px">ISSUE 01 · LIWA</span></div>
+  <img class="cut1" src="../assets/dune/photo/dates-festival-duotone-vermilion.webp" alt="">
+  <img class="cut2" src="../assets/dune/photo/sadu-majlis-threshold-ink.webp" alt="">
+  <span class="stamp" data-inline="../assets/dune/stamps/stamp-ghaf.svg"></span>
+  <span class="tape" style="left:200px;top:244px"></span>
+  <img class="reg" src="../assets/dune/editorial/registration.svg" style="left:300px;top:90px" alt="">
+  <div class="head"><p class="ar">الرطب <em>وصل</em></p><p class="en">Rutab season at the Liwa farms. Pick at dawn, pay with grains.</p></div>
+  <div class="feedline"><div><img src="../assets/dune/photo/oasis-palms-duotone-date.webp" alt="">Saeed · farm update</div><div><img src="../assets/dune/photo/liwa-fort-halftone-ink.webp" alt="">Lena · Liwa Fort</div><div><img src="../assets/dune/photo/camel-race-liwa-riso-ultramarine.webp" alt="">Festival · camels</div></div>
+  <div class="act"><span>Leave a trace</span><span class="ar" style="font-size:20px">اترك أثر</span></div>
+</div></div></div>
+
+<script>document.querySelectorAll('[data-inline]').forEach(async el=>{el.innerHTML=await (await fetch(el.dataset.inline)).text()})</script>
+</body>
+</html>

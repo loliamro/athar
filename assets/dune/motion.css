@@ -1,0 +1,26 @@
+/* Athar motion studies. All respect prefers-reduced-motion. */
+:root{--out:cubic-bezier(.16,1,.3,1);--whip:cubic-bezier(.68,-0.55,.27,1.55)}
+
+/* 1. weave-reveal: bands appear row by row, like a loom */
+.m-weave-reveal{clip-path:inset(0 0 100% 0);animation:weave-reveal 1.4s steps(12,end) forwards}
+@keyframes weave-reveal{to{clip-path:inset(0 0 0 0)}}
+
+/* 2. stamp-press: a collectible lands with weight, then settles */
+.m-stamp-press{animation:stamp-press .9s var(--out) both}
+@keyframes stamp-press{0%{transform:scale(1.6) rotate(-14deg);opacity:0;filter:blur(6px)}55%{transform:scale(.94) rotate(3deg);opacity:1;filter:none}100%{transform:scale(1) rotate(-2deg)}}
+
+/* 3. kinetic-bilingual: whole words swap; Arabic is never split into letters */
+.m-kinetic{display:inline-grid}
+.m-kinetic>*{grid-area:1/1;animation:kinetic 6s var(--out) infinite}
+.m-kinetic>:nth-child(2){animation-delay:-3s}
+@keyframes kinetic{0%,40%{clip-path:inset(0 0 0 0);transform:none}50%,90%{clip-path:inset(0 0 100% 0);transform:translateY(-8%)}100%{clip-path:inset(0 0 0 0);transform:none}}
+
+/* 4. wind-erase: a trace thins out as the wind crosses it */
+.m-wind-erase{-webkit-mask:linear-gradient(100deg,#000 40%,transparent 60%) 0 0/300% 100%;mask:linear-gradient(100deg,#000 40%,transparent 60%) 0 0/300% 100%;animation:wind-erase 5s linear infinite alternate}
+@keyframes wind-erase{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:100% 0;mask-position:100% 0}}
+
+/* 5. pattern-unfold: a location identity unfolds from its band */
+.m-pattern-unfold{transform-origin:50% 0;animation:unfold 1.1s var(--whip) both}
+@keyframes unfold{from{transform:scaleY(.08)}to{transform:none}}
+
+@media (prefers-reduced-motion:reduce){[class*="m-"],[class*="m-"]>*{animation:none!important;clip-path:none!important;-webkit-mask:none!important;mask:none!important;opacity:1!important;transform:none!important}}

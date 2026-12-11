@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Athar asset gallery (development)</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/dune/motion.css">
+<!-- candidate faces, previewed only here (not shipped in the app) -->
+<link href="https://fonts.googleapis.com/css2?family=Blaka&family=Blaka+Hollow&family=Reem+Kufi+Ink&family=Qahiri&family=Aref+Ruqaa:wght@700&family=Rakkas&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--v:#ED432B;--u:#2538D9;--s:#F3C43D;--i:#F5EFE3;--k:#191919;--d:#425D43}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--i);color:var(--k);font-family:"IBM Plex Sans Arabic","Bricolage Grotesque",sans-serif;padding:40px 28px 80px}
+  header{display:flex;justify-content:space-between;align-items:end;border-bottom:3px solid var(--k);padding-bottom:16px;margin-bottom:28px;gap:20px;flex-wrap:wrap}
+  h1{font-family:"Bricolage Grotesque";font-weight:800;font-size:clamp(36px,6vw,72px);letter-spacing:-.03em;line-height:.9}
+  h1 span{font-family:"Reem Kufi";color:var(--v);font-weight:700}
+  .meta{font-family:"IBM Plex Mono";font-size:12px;text-align:end}
+  h2{font-family:"Bricolage Grotesque";font-weight:700;font-size:22px;margin:44px 0 6px;display:flex;gap:10px;align-items:baseline}
+  h2 small{font-family:"IBM Plex Mono";font-size:12px;font-weight:400;opacity:.7}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+  .grid.wide{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+  figure{background:#fff;padding:8px;display:flex;flex-direction:column;gap:6px}
+  figure .art{aspect-ratio:1;display:grid;place-items:center;overflow:hidden;background:var(--i)}
+  figure .art img,figure .art svg{width:100%;height:100%;object-fit:contain}
+  .photo figure .art img{object-fit:cover}
+  figcaption{font-family:"IBM Plex Mono";font-size:10.5px;line-height:1.4;word-break:break-word}
+  figcaption b{display:block;font-weight:500}
+  .sym figure .art{color:var(--k)}.sym figure:nth-child(3n+2) .art{background:var(--u);color:var(--i)}.sym figure:nth-child(3n) .art{background:var(--s)}
+  .sym .art svg{width:56%;height:56%}
+  .type{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+  .type div{background:#fff;padding:18px}
+  .type .ar{font-size:44px;line-height:1.3;direction:rtl}
+  .type .note{font-family:"IBM Plex Mono";font-size:11px;margin-top:8px}
+  .chosen{outline:3px solid var(--v)}
+  .sw{display:flex;gap:0;flex-wrap:wrap}.sw div{flex:1;min-width:120px;height:120px;padding:10px;font-family:"IBM Plex Mono";font-size:12px;display:flex;align-items:end}
+  .motion{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+  .motion div{background:#fff;padding:16px;min-height:180px;display:grid;place-items:center;text-align:center;overflow:hidden}
+</style>
+</head>
+<body>
+<header>
+  <h1>Athar asset pack <span>أثر</span></h1>
+  <div class="meta">DEVELOPMENT ONLY · not linked from the app<br><span id="count"></span> · manifest: assets/dune/manifest.json</div>
+</header>
+
+<h2>Palette <small>six inks, light ground</small></h2>
+<div class="sw"><div style="background:var(--i)">Ivory #F5EFE3</div><div style="background:var(--k);color:var(--i)">Ink #191919</div><div style="background:var(--v);color:var(--i)">Vermilion #ED432B</div><div style="background:var(--u);color:var(--i)">Ultramarine #2538D9</div><div style="background:var(--s)">Saffron #F3C43D</div><div style="background:var(--d);color:var(--i)">Date green #425D43</div></div>
+
+<h2>Typography <small>outlined = production system</small></h2>
+<div class="type">
+  <div class="chosen"><p class="ar" style="font-family:'Reem Kufi';font-weight:700">اترك أثرك في الظفرة</p><p class="note">Reem Kufi 700 · Arabic display · CHOSEN: geometric Kufi sits on the weave grid</p></div>
+  <div class="chosen"><p class="ar" style="font-family:'IBM Plex Sans Arabic';font-size:22px;font-weight:500">امسح ختم أثر في المكان، والأثر ينترك بس من المكان اللي أنت فيه فعلاً.</p><p class="note">IBM Plex Sans Arabic · Arabic UI · CHOSEN</p></div>
+  <div class="chosen"><p style="font-family:'Bricolage Grotesque';font-weight:800;font-size:44px;letter-spacing:-.03em;line-height:1">Leave a trace in Al Dhafra</p><p class="note">Bricolage Grotesque 800 · Latin display + UI · CHOSEN</p></div>
+  <div class="chosen"><p style="font-family:'IBM Plex Mono';font-size:18px">23.13°N 53.77°E · No. 05 · ×3</p><p class="note">IBM Plex Mono · accent for data, numbers, coordinates · CHOSEN</p></div>
+  <div><p class="ar" style="font-family:'Blaka'">تل مريب</p><p class="note">Blaka · candidate, too heavy for body of app</p></div>
+  <div><p class="ar" style="font-family:'Blaka Hollow'">الصيف ×٣</p><p class="note">Blaka Hollow · candidate</p></div>
+  <div><p class="ar" style="font-family:'Reem Kufi Ink'">واحة العائلة</p><p class="note">Reem Kufi Ink · colour font candidate</p></div>
+  <div><p class="ar" style="font-family:'Qahiri'">حصن ليوا</p><p class="note">Qahiri · candidate</p></div>
+  <div><p class="ar" style="font-family:'Aref Ruqaa'">مزارع الرطب</p><p class="note">Aref Ruqaa · candidate</p></div>
+  <div><p class="ar" style="font-family:'Rakkas'">كأس الأماكن</p><p class="note">Rakkas · candidate</p></div>
+  <div><p style="font-family:'Space Grotesk';font-weight:700;font-size:40px">Place Cup ×3</p><p class="note">Space Grotesk · candidate</p></div>
+</div>
+
+<div id="sections"></div>
+
+<h2>Motion studies <small>assets/dune/motion.css · reduced motion respected</small></h2>
+<div class="motion">
+  <div><img class="m-weave-reveal" src="../assets/dune/weave/weave-majlis.svg" width="160" height="160" alt=""><p style="font-family:'IBM Plex Mono';font-size:11px">weave-reveal</p></div>
+  <div><span class="m-stamp-press" style="display:inline-block;width:120px" data-inline="../assets/dune/stamps/stamp-falcon.svg"></span><p style="font-family:'IBM Plex Mono';font-size:11px">stamp-press</p></div>
+  <div><span class="m-kinetic" style="font-size:44px;font-weight:800"><span style="font-family:'Reem Kufi';color:var(--v)" lang="ar">اترك أثرك</span><span style="font-family:'Bricolage Grotesque'">Leave a trace</span></span><p style="font-family:'IBM Plex Mono';font-size:11px">kinetic-bilingual (whole words)</p></div>
+  <div><img class="m-wind-erase" src="../assets/dune/photo/liwa-fort-duotone-ultramarine.webp" style="width:100%;max-height:150px;object-fit:cover" alt=""><p style="font-family:'IBM Plex Mono';font-size:11px">wind-erase</p></div>
+  <div><img class="m-pattern-unfold" src="../assets/dune/weave/weave-ring-chain.svg" width="200" alt=""><p style="font-family:'IBM Plex Mono';font-size:11px">pattern-unfold</p></div>
+</div>
+
+<script>
+const LABEL={'photo-treatment':['Photo treatments','duotone, halftone, threshold, riso','photo wide'],'athar-weave':['Athar weave','original Sadu-informed bands','wide'],'geometry':['Geometry','Naqsh CC0, recoloured',''],
+  'stamp':['Collectible stamps','ticket system, each its own composition','wide'],'symbol':['Symbols','brand + navigation, 80-unit grid','sym'],'mask':['Masks','objectBoundingBox clip paths',''],
+  'editorial':['Editorial elements','rules, folios, tags',''],'empty-state':['Empty states','pattern + real Arabic line','wide']};
+fetch('../assets/dune/manifest.json').then(r=>r.json()).then(async M=>{
+  document.getElementById('count').textContent=M.length+' assets';
+  const out=document.getElementById('sections');
+  for(const [kind,[title,sub,cls]] of Object.entries(LABEL)){
+    const list=M.filter(m=>m.kind===kind);
+    out.insertAdjacentHTML('beforeend',`<h2>${title} <small>${list.length} · ${sub}</small></h2><div class="grid ${cls}" id="g-${kind}"></div>`);
+    const g=document.getElementById('g-'+kind);
+    for(const m of list){
+      const p='../'+m.path,inline=/dune\/(stamps|empty|editorial|symbols)\//.test(p);
+      g.insertAdjacentHTML('beforeend',`<figure><div class="art">${inline?'':`<img src="${p}" loading="lazy" alt="">`}</div><figcaption><b>${p.split('/').pop()}</b>${m.use}<br>${m.license} · ${m.author}</figcaption></figure>`);
+      if(inline){const svg=await (await fetch(p)).text();g.lastElementChild.querySelector('.art').innerHTML=svg}
+    }
+  }
+  document.querySelectorAll('[data-inline]').forEach(async el=>{el.innerHTML=await (await fetch(el.dataset.inline)).text()});
+});
+</script>
+</body>
+</html>
