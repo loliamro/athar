@@ -1,6 +1,6 @@
 // Athar service worker: keeps the app working on weak desert signal.
 // App files: network first, fall back to the saved copy. Photos, fonts and libraries: saved copy first.
-const CACHE = 'athar-v7';
+const CACHE = 'athar-v8';
 const CORE = [
   './', 'index.html', 'classic.html', 'dune.html', 'manifest.webmanifest', 'assets/fonts/fonts.css', 'assets/dune/motion.css',
   'app/core.js', 'app/places.json', 'app/business.html', 'app/app.css',
@@ -26,7 +26,8 @@ self.addEventListener('fetch', e => {
 
   if (sameOrigin) {
     // network first, so updates arrive; saved copy when offline
-    e.respondWith(fetch(req).then(res => {
+    // 'no-cache' revalidates with GitHub Pages instead of reusing its 10-minute HTTP cache
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
       return res;
     }).catch(() => caches.match(req).then(r => r || caches.match('index.html'))));
