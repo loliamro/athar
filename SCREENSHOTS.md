@@ -4,11 +4,11 @@ Live app: https://loliamro.github.io/athar/ · Design system: [docs/DESIGN.md](d
 
 Sample accounts and numbers are prototype data; the Athar team accounts are real. Photos: Wikimedia Commons, treated.
 
-| Intro | Today (a finite daily edition) | Atlas |
+| Intro | Feed | Places |
 |---|---|---|
 | ![Intro](screenshots/01-intro.png) | ![Walk](screenshots/02-walk.png) | ![Atlas](screenshots/03-atlas.png) |
 
-| Me (personal publication) | Place page | Place Cup |
+| Profile | Place page | Place Cup |
 |---|---|---|
 | ![Me](screenshots/04-me.png) | ![Place](screenshots/05-place.png) | ![Cup](screenshots/06-cup.png) |
 

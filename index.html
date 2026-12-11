@@ -154,7 +154,7 @@
   .menu-list button .ar{font-size:18px}
 
   /* ---------- navigation: words, not icons ---------- */
-  .nav{position:absolute;left:0;right:0;bottom:0;height:74px;display:grid;grid-template-columns:1fr 1fr 1.5fr 1fr;border-top:2px solid var(--k);background:var(--i);z-index:20}
+  .nav{position:absolute;left:0;right:0;bottom:0;height:74px;display:grid;grid-template-columns:1fr 1fr 1.25fr 1fr 1fr;border-top:2px solid var(--k);background:var(--i);z-index:20}
   .nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:11px;font-weight:600;border-inline-end:1px solid rgb(25 25 25/.25);position:relative}
   .nav button b{font-family:var(--ar);font-size:16px;font-weight:700;line-height:1.2}
   .nav button.on{background:var(--k);color:var(--i)}
@@ -296,79 +296,37 @@
   [dir=rtl] .story .body,[dir=rtl] .sheet .in{text-align:right}
   [dir=rtl] p,[dir=rtl] .lead,[dir=rtl] .fine,[dir=rtl] .mono,[dir=rtl] .en,[dir=rtl] b,[dir=rtl] span{unicode-bidi:plaintext}
 
-  /* ===== THE EDITION: Today is a finite set of full-screen leaves, one story each ===== */
-  .view.edition{display:none;flex-direction:column;overflow:hidden}
-  .view.edition.on{display:flex}
-  .edition .mast{padding-bottom:6px}
-  .leaves{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
-  .leaves::-webkit-scrollbar{display:none}
-  .leaf{flex:0 0 100%;width:100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;scrollbar-width:none;position:relative}
-  .leaf::-webkit-scrollbar{display:none}
-  .leaf .pad{padding:0 18px}
-  .leaf .grow{flex:1;min-height:12px}
-  .leaf .kick{font-family:var(--mono);font-size:11px;display:flex;justify-content:space-between;gap:8px}
-  .leaf h2.ar{font-family:var(--ar);font-weight:700;font-size:44px;line-height:1.08;text-align:right}
-  .leaf .en-l{font-weight:800;font-size:22px;line-height:1.12;letter-spacing:-.02em;margin-top:6px}
-  .leaf .byline{padding:12px 0 0}.leaf .acts{padding:8px 0 14px;margin-inline-start:-10px}
-  /* cover with the edition's contents */
-  .leaf.cover-l .seasonbar{margin:2px 18px 0;height:34px}
-  .leaf.cover-l .giant{padding:0 18px;margin-top:10px;font-size:112px}
-  .leaf.cover-l .big-en{font-weight:800;font-size:25px;line-height:1.02;letter-spacing:-.03em;padding:6px 18px 0;max-width:290px}
-  .toc{margin:16px 18px 0;border-top:2px solid var(--k)}
-  .toc button{width:100%;display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:8px;min-height:44px;border-bottom:1px solid rgb(25 25 25/.25);text-align:start}
-  .toc .n{font-family:var(--mono);font-size:11px;color:var(--v)}
-  .toc .t{font-weight:700;font-size:14.5px}
-  .toc .a{font-family:var(--ar);font-size:18px;font-weight:700}
-  [dir=rtl] .toc .t{display:none}[dir=rtl] .toc button{grid-template-columns:28px 1fr}
-  .turn{font-family:var(--mono);font-size:11px;padding:12px 18px 14px;display:flex;justify-content:space-between}
-  /* photo leaf */
-  .leaf .bleed{width:100%;flex:1;min-height:200px;object-fit:cover;display:block}
-  .leaf .under{padding:14px 18px 0}
-  /* colour leaves */
-  .leaf.saffron{background:var(--s)}
-  .leaf.saffron .huge{font-family:var(--mono);font-size:96px;line-height:1;letter-spacing:-.04em;padding:0 18px}
-  .leaf.ultra{background:var(--u);color:var(--i)}
-  .leaf.ultra .act{color:var(--i)}
-  .leaf.ultra .ph{width:100%;height:46%;object-fit:cover;display:block}
-  .leaf.woven{display:grid;grid-template-columns:72px 1fr}
-  .leaf.woven .wv{background-size:100% auto;background-repeat:repeat-y;border-inline-end:2px solid var(--k)}
-  .leaf.woven .txt{padding:18px 18px 0;display:flex;flex-direction:column;overflow:hidden}
-  .leaf.woven .big{font-weight:800;font-size:34px;line-height:1.02;letter-spacing:-.03em}
-  .leaf .arch{width:calc(100% - 36px);margin:4px 18px 0;flex:1;min-height:220px;object-fit:cover;border-radius:999px 999px 0 0}
-  .leaf .grid4{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;padding:14px 22px 0}
-  .leaf .grid4 .print{width:auto}
-  .leaf .grid4 .print img,.leaf .grid4 .print>div{height:108px}
-  .leaf.end-l{background:var(--k);color:var(--i)}
-  .leaf.end-l .wvband{height:120px;background-size:auto 100%;background-repeat:repeat-x}
-  .leaf.end-l h2.ar{color:var(--s);font-size:52px}
-  .leaf.end-l .btn-l{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;border-top:2px solid var(--i);font-weight:800;font-size:17px}
-  .leaf.end-l .btn-l:last-child{border-bottom:2px solid var(--i)}
-  .leaf.end-l .team{display:flex;gap:6px;align-items:center;margin-top:16px}
-  .leaf.end-l .team p{font-size:12.5px;line-height:1.4;opacity:.8}
-  /* the thread: a woven progress line that is also the page index */
-  .thread{display:flex;align-items:center;gap:4px;padding:4px 18px 8px;border-top:2px solid var(--k)}
-  .thread button{flex:1;height:30px;position:relative;min-width:0}
-  .thread button::before{content:"";position:absolute;left:0;right:0;top:50%;height:6px;transform:translateY(-50%);background:var(--wv) 0 0/auto 100% repeat-x;filter:grayscale(1);opacity:.35;transition:height .35s var(--out),opacity .35s}
-  .thread button.seen::before{opacity:.75}
-  .thread button.on::before{height:22px;filter:none;opacity:1}
-  .thread .folio{font-family:var(--mono);font-size:11px;min-width:46px;text-align:end;flex:none}
-  /* atlas: the map is the screen; places are spines */
-  .view.atlas-v{display:none;flex-direction:column;overflow:hidden}
-  .view.atlas-v.on{display:flex}
-  .atlas-v .map{flex:1;height:auto;min-height:0;margin:4px 18px 0}
-  .spines{display:flex;gap:8px;overflow-x:auto;padding:12px 18px 6px;scrollbar-width:none;flex:none}
-  .spines::-webkit-scrollbar{display:none}
-  .spine{flex:none;width:118px;border:2px solid var(--k);text-align:start;display:flex;flex-direction:column;background:var(--i)}
-  .spine .wv{height:16px;background-size:auto 100%;background-repeat:repeat-x;border-bottom:2px solid var(--k)}
-  .spine .n{font-family:var(--mono);font-size:10px;padding:6px 8px 0}
-  .spine .a{font-family:var(--ar);font-weight:700;font-size:21px;line-height:1.15;padding:0 8px;text-align:right}
-  .spine .e{font-size:12px;font-weight:700;padding:0 8px 8px}
-  .spine.first{background:var(--k);color:var(--i)}
-  .atlas-v .fine{margin:0 18px 8px;font-size:10px;flex:none}
-  /* me: fewer, clearer parts */
-  .stampwall.short{grid-template-columns:repeat(4,1fr);gap:8px}
-  .more-l{display:flex;justify-content:space-between;align-items:center;margin:0 18px;padding:12px 0;font-weight:800;border-bottom:2px solid var(--k);width:calc(100% - 36px)}
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.leaves{scroll-behavior:auto}}
+  /* ===== SOCIAL LAYER: say what Athar is in the first second ===== */
+  .hello{padding:6px 18px 0}
+  .hello .giant{font-size:92px;margin-inline-end:0;line-height:1}
+  .hello-en{font-weight:800;font-size:24px;line-height:1.08;letter-spacing:-.025em;margin-top:6px;max-width:330px}
+  .hello-en span{color:var(--v)}
+  .hello .mono{display:block;font-size:10.5px;margin-top:8px}
+  [dir=rtl] .issue span:first-child{display:none}
+  .composer{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:10px;margin:16px 18px 0;padding:8px;border:2px solid var(--k);width:calc(100% - 36px);text-align:start;background:var(--i)}
+  .composer .me-av{width:40px;height:40px;background-size:cover}
+  .composer .q{font-size:15px;color:var(--k2)}
+  .composer b{background:var(--v);color:var(--i);padding:10px 14px;font-weight:800;font-size:14px}
+  .people-h{display:flex;justify-content:space-between;padding:16px 18px 6px;font-family:var(--mono);font-size:11px}
+  .people{display:flex;gap:12px;overflow-x:auto;padding:0 18px 4px;scrollbar-width:none}
+  .people::-webkit-scrollbar{display:none}
+  .people button{flex:none;width:62px;display:flex;flex-direction:column;align-items:center;gap:4px}
+  .people .face{width:58px;height:58px;border:2px solid var(--k);outline:3px solid var(--pc,var(--v));outline-offset:2px;overflow:hidden;display:grid;place-items:center}
+  .people .face>*{transform:scale(1.72)}
+  .people small{font-size:11.5px;font-weight:700;max-width:62px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .people i{font-style:normal;font-family:var(--mono);font-size:9.5px;color:var(--k2);margin-top:-4px}
+  .seasonbar.slim{height:30px;margin-top:16px}
+  .byline .seal{display:block;font-family:var(--mono);font-size:10px;color:var(--d);margin-top:1px}
+  .byline .seal::before{content:"";display:inline-block;width:7px;height:7px;background:var(--d);margin-inline-end:5px;vertical-align:1px}
+  .byline .role{font-family:var(--body,inherit);font-size:12px;color:var(--k2)}
+  .story .byline.top{padding:0 18px 10px}
+  .post{margin:22px 0 0;border-top:2px solid var(--k);padding-top:12px}
+  .post .byline{padding:0 18px 10px}
+  .post .pimg{width:100%;height:300px;object-fit:cover;display:block}
+  .post .ptxt{padding:10px 18px 0;font-size:17px;line-height:1.4;font-weight:600}
+  .post .ptxt[dir=rtl],.post .ptxt:lang(ar){font-family:var(--arui)}
+  .post.textonly .ptxt{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.15;padding-top:2px}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -386,51 +344,57 @@
 
 <aside class="side">
   <h1>athar<span>أثر</span></h1>
-  <p>A bilingual social publication for Al Dhafra. Leave traces where you really are, enter each place's weekly shot, collect stamps, adopt a palm in Liwa, and help places win the Place Cup all year: summer visits count three times.</p>
+  <p><b>The social app of Al Dhafra.</b> Post photos and moments, like and share, like any social app, with one rule: you can only post from where you really are. Each post is sealed by the place itself, so the feed is real people at real places.</p>
   <small>Tatweer Hackathon Edition 2 · Track 2 · Sample people and numbers are prototype data; the Athar team is real · Photos: Wikimedia Commons, treated · Ornaments: Naqsh (CC0), recoloured · <a href="dev/gallery.html">asset gallery</a> · <a href="dune.html">dune version</a> · <a href="classic.html">classic</a></small>
 </aside>
 
 <div class="device"><div class="app" id="app">
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- TODAY: a finite daily edition, one story per leaf -->
-  <section class="view edition on" id="v-walk" aria-label="Today">
+  <!-- WALK: the feed as a bilingual publication -->
+  <section class="view on" id="v-walk" aria-label="Feed">
     <header class="mast"><div class="logo"><b>athar</b><span>أثر</span></div><div class="mast-r" id="mast-r"><button class="chip-btn ink" id="grains" aria-label="Your pouch"><span class="mono" id="pts">0</span> grains</button></div></header>
-    <div class="leaves" id="feed" aria-roledescription="edition"></div>
-    <div class="thread" id="thread" aria-label="Pages of today's edition"></div>
+    <div class="hello"><div class="giant" lang="ar">شو صاير؟</div>
+      <p class="hello-en">What's happening in Al Dhafra, <span>posted only by people who are really there.</span></p>
+      <span class="mono" id="issue-line"></span></div>
+    <button class="composer" data-go="trace"><span class="me-av" id="composer-av"></span><span class="q">Share what's around you…</span><b>Post</b></button>
+    <div class="people-h"><span>OUT TODAY</span><span id="people-n"></span></div>
+    <div class="people" id="people"></div>
+    <div class="seasonbar slim" id="seasonbar" role="button" aria-label="Season and Place Cup"></div>
+    <div id="feed"></div>
   </section>
 
-  <!-- ATLAS: the map is the screen, places are spines -->
-  <section class="view atlas-v" id="v-atlas" aria-label="Atlas">
-    <header class="mast"><div class="logo"><b>Atlas</b><span>الأطلس</span></div><span class="mono" style="font-size:11px">RANKED BY THE PLACE CUP</span></header>
+  <!-- ATLAS: a living region -->
+  <section class="view" id="v-atlas" aria-label="Atlas">
+    <header class="mast"><div class="logo"><b>Places</b><span>الأماكن</span></div><span class="mono" style="font-size:11px">AL DHAFRA · 5 PLACES</span></header>
     <div class="map" id="map"></div>
-    <div class="spines" id="locs"></div>
-    <p class="fine">Map: NASA MODIS (public domain), halftone. Pin positions are schematic.</p>
+    <div class="section-h"><span class="ar">الأماكن</span><span class="mono">RANKED BY THE PLACE CUP</span></div>
+    <div id="locs"></div>
+    <p class="fine" style="margin:12px 18px 24px">Map: satellite view of Liwa and the Rub' al Khali (NASA MODIS, public domain), halftone. Pin positions are schematic.</p>
   </section>
 
   <!-- ME: a personal publication -->
   <section class="view" id="v-me" aria-label="Me">
-    <div class="cover" id="me-cover" style="height:120px"></div>
-    <div class="me-name"><div><span class="mono" style="font-size:11px">VISITOR · AL DHAFRA</span><p class="en" style="font-weight:800;font-size:26px;letter-spacing:-.02em">Your publication</p></div><span class="ar" lang="ar" style="font-size:40px;font-weight:700">أثري</span></div>
+    <div class="cover" id="me-cover"></div>
+    <div class="me-name"><div><span class="mono" style="font-size:11px">@VISITOR · AL DHAFRA</span><p class="en" style="font-weight:800;font-size:26px;letter-spacing:-.02em">Your profile</p></div><span class="ar" lang="ar" style="font-size:40px;font-weight:700">أثري</span></div>
     <div class="stats" id="me-stats"></div>
-    <div class="section-h"><span class="ar">الطوابع</span><span class="mono" id="me-next"></span></div>
-    <div class="stampwall short" id="me-stamps"></div>
-    <button class="more-l" data-go="collection"><span>All 20 stamps</span><span>→</span></button>
+    <div class="section-h"><span class="ar">الطوابع</span><span class="mono">COLLECTIBLES</span></div>
+    <div class="stampwall" id="me-stamps"></div>
     <div class="menu-list">
-      <button data-go="oasis"><span>My palm in Liwa</span><span class="ar" lang="ar">نخلتي</span></button>
-      <button data-go="family"><span>Family oasis</span><span class="ar" lang="ar">واحة العائلة</span></button>
       <button data-go="ride"><span>Ride check-in</span><span class="ar" lang="ar">تسجيل الطلعة</span></button>
       <button data-go="pouch"><span>Pouch and rewards</span><span class="ar" lang="ar">الصرّة</span></button>
       <button data-go="cup"><span>Place Cup</span><span class="ar" lang="ar">كأس الأماكن</span></button>
+      <button data-go="shots"><span>Shots of the week</span><span class="ar" lang="ar">لقطات الأسبوع</span></button>
     </div>
     <p class="fine" style="margin:14px 18px 28px">Everything here is kept on this phone. Athar never asks for your name, number or email.</p>
   </section>
 
   <nav class="nav" aria-label="Main">
-    <button class="on" data-view="walk"><b lang="ar">اليوم</b>Today</button>
-    <button data-view="atlas"><b lang="ar">الأطلس</b>Atlas</button>
-    <button class="trace" data-go="trace"><b lang="ar">اترك أثر</b>Leave a trace</button>
-    <button data-view="me"><b lang="ar">أنا</b>Me</button>
+    <button class="on" data-view="walk"><b lang="ar">الرئيسية</b>Feed</button>
+    <button data-view="atlas"><b lang="ar">الأماكن</b>Places</button>
+    <button class="trace" data-go="trace"><b lang="ar">انشر أثر</b>Post</button>
+    <button data-go="oasis"><b lang="ar">الواحة</b>Oasis</button>
+    <button data-view="me"><b lang="ar">ملفي</b>Profile</button>
   </nav>
 
   <div class="sheet" id="sheet"><div class="in" id="sheet-in"></div></div>
@@ -546,70 +510,74 @@ const stampCache={};
 async function stampSVG(id){if(!stampCache[id])stampCache[id]=fetch(`assets/dune/stamps/stamp-${id}.svg`).then(r=>r.text()).catch(()=>'');return stampCache[id]}
 function fillStamps(root=document){root.querySelectorAll('[data-stamp]').forEach(async el=>{if(!el.dataset.done){el.dataset.done=1;el.insertAdjacentHTML('afterbegin',await stampSVG(el.dataset.stamp))}})}
 
-function renderSeasonBar(){if(!$('#seasonbar'))return;$('#seasonbar').innerHTML=ORDER.map(k=>`<div class="${k===NOWS?'now':''}" style="background:${SEASONS[k].hex}"><span>${SEASONS[k].name.toUpperCase()}</span><b>×${SEASONS[k].mult}</b></div>`).join('')}
+function renderSeasonBar(){$('#seasonbar').innerHTML=ORDER.map(k=>`<div class="${k===NOWS?'now':''}" style="background:${SEASONS[k].hex}"><span>${SEASONS[k].name.toUpperCase()}</span><b>×${SEASONS[k].mult}</b></div>`).join('')}
 function renderPts(){$('#pts').textContent=fmt(ATHAR.balance());replay($('#grains'),'m-stamp-press');if($('#v-me').classList.contains('on'))renderMe()}
 
 // ----- WALK: a bilingual publication, not a feed of identical cards -----
 function likeBtn(id,n){const on=!!store('tlikes')[id];return `<button class="act ${on?'on':''}" data-tlike="${id}" aria-label="Like"><svg class="i"><use href="#i-heart"/></svg>${n+(on?1:0)}</button>`}
 const shareBtn=t=>`<button class="act" data-share="${esc(t)}" aria-label="Share"><svg class="i"><use href="#i-share"/></svg></button>`;
-function byline(h,place,t){const a=ACC[h]||{name:'You'};return `<div class="byline">${avatar(h,30)}<div><b>${esc(a.name)}</b> <span>${place} · ${Math.max(1,Math.round((Date.now()-t)/H))} H AGO</span></div></div>`}
+function byline(h,place,t){const a=ACC[h]||{name:'You'};return `<div class="byline">${avatar(h,34)}<div><b>${esc(a.name)}</b> <span class="role">${esc(a.role||'')}</span><span class="seal">SEALED AT ${esc(place).toUpperCase()} · ${Math.max(1,Math.round((Date.now()-t)/H))} H AGO</span></div></div>`}
+// a plain post, the everyday unit of the feed
+function postHTML(t){const p=PLACES.find(x=>x.id===t.place)||{name:''};return `<article class="post ${t.img?'':'textonly'}">${byline(t.by,p.name,t.t).replace('class="byline"','class="byline top"')}
+  ${t.img?`<img class="pimg" src="${t.img}" alt="${esc(t.text)}" loading="lazy">`:''}<p class="ptxt" dir="auto">${esc(t.text)}</p>
+  <div class="acts">${likeBtn(t.id,t.likes)}${shareBtn(t.text)}<button class="act" data-place-go="${t.place}">${esc(p.name)} →</button></div></article>`}
+function renderPeople(){const seen=new Map();[...TRACES].sort((a,b)=>b.t-a.t).forEach(t=>{if(!seen.has(t.by))seen.set(t.by,t)});
+  const list=[...seen.values()],cols=['var(--v)','var(--u)','var(--s)','var(--d)'];
+  $('#people').innerHTML=list.map((t,i)=>{const p=PLACES.find(x=>x.id===t.place)||{name:''};return `<button data-place-go="${t.place}" aria-label="${esc((ACC[t.by]||{}).name)} at ${esc(p.name)}"><span class="face" style="--pc:${cols[i%4]}">${avatar(t.by,34)}</span><small>${esc((ACC[t.by]||{}).name)}</small><i>${esc(p.name.split(' ').pop())}</i></button>`}).join('');
+  $('#people-n').textContent=list.length+' PEOPLE · '+TRACES.length+' TRACES';
+  $('#composer-av').style.backgroundImage=`url(${weaveOf('me:'+(localStorage.getItem('athar.me')||'visitor'))})`}
 function renderFeed(){
   const d=new Date(),doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);
+  $('#issue-line').innerHTML=`NO. ${String(doy).padStart(3,'0')}<br>${d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'}).toUpperCase()} · ${SEASONS[NOWS].name.toUpperCase()}`;
   const T=id=>TRACES.find(t=>t.id===id),P=id=>PLACES.find(p=>p.id===id);
   const mine=Object.entries(store('mytraces')).flatMap(([pid,l])=>l.filter(t=>Date.now()-t.t<24*H).map(t=>({...t,place:pid,by:'me'})));
   const all=[...mine,...TRACES].sort((a,b)=>b.t-a.t);
-  const t1=T('t1'),t3=T('t3'),t5=T('t5'),fort=P('fort');
-  const date=`NO. ${String(doy).padStart(3,'0')} · ${d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'}).toUpperCase()}`;
-  // each leaf: [weave for the thread, Arabic contents line, English contents line, html]
-  const L=[
-   ['festival','الغلاف','Cover',''],
-   ['moreeb-dusk','غروب مريب','A Moreeb sunset',`<article class="leaf">
-      <img class="bleed" src="${t1.img}" alt="Dunes at Tal Moreeb, vermilion duotone">
-      <div class="under"><div class="kick"><span>TRACE · TAL MOREEB</span><span>23.12°N 53.78°E</span></div><h2 class="ar" lang="ar" style="margin-top:8px">${esc(t1.text)}</h2><p class="en-l">“No answer for a Moreeb sunset.” Everyone checked in safe.</p>
-      ${byline(t1.by,'Tal Moreeb',t1.t)}<div class="acts">${likeBtn('t1',t1.likes)}${shareBtn(t1.text)}<button class="act" data-place-go="moreeb">Open place →</button></div></div></article>`],
-   ['harvest','الهبّة الذهبية','Golden Drop, 4–5 PM',`<article class="leaf saffron"><div class="pad" style="padding-top:14px"><div class="kick"><span>GOLDEN DROP</span><span>TODAY 4–5 PM</span></div>
-      <h2 class="ar" lang="ar" style="font-size:58px;margin-top:22px">الهبّة الذهبية</h2></div><div class="grow"></div>
-      <div class="huge">+200</div><div class="pad"><p class="en-l" style="font-size:24px">+200 grains for every trace at a Liwa date farm.</p>${byline(t5.by,'Date farms',t5.t)}<div class="acts"><button class="act" data-place-go="farm">Open place →</button></div></div></article>`],
-   ['gathering','الحصن الساعة سبعة','Liwa Fort, 7 am',`<article class="leaf woven"><div class="wv" style="background-image:url(${fort.idw})"></div><div class="txt">
-      <div class="kick"><span>TRACE · LIWA FORT</span></div><p class="big" style="margin-top:14px">${esc(t3.text)}</p><h2 class="ar" lang="ar" style="font-size:34px;margin-top:14px">الحصن الساعة سبعة الصبح</h2>
-      <div class="grow"></div><img src="${PH}liwa-fort-duotone-ultramarine.webp" alt="Liwa Fort, ultramarine duotone" style="width:100%;height:170px;object-fit:cover;border:2px solid var(--k)">
-      ${byline(t3.by,'Liwa Fort',t3.t)}<div class="acts">${likeBtn('t3',t3.likes)}${shareBtn(t3.text)}</div></div></article>`],
-   ['grain-road','آثار اليوم','Today\'s traces',`<article class="leaf"><div class="pad" style="padding-top:10px"><div class="kick"><span>TODAY'S TRACES</span><span>${all.length} · 24 H</span></div>
-      <h2 class="ar" lang="ar" style="margin-top:8px">آثار اليوم</h2><p class="en-l" style="font-size:16px;font-weight:600">The wind takes them in 24 hours.</p></div>
-      <div class="grid4">${all.slice(0,4).map(t=>{const p=P(t.place)||{};const age=Math.min(1,(Date.now()-t.t)/(24*H));
-        return `<button class="print" data-place-go="${t.place}" style="opacity:${(1-age*.55).toFixed(2)}"><i class="tape"></i>${t.img?`<img src="${t.img}" alt="">`:t.photo?`<img data-blob="${t.id}" alt="">`:`<div style="background:url(${weaveOf(t.by)}) 0 0/100% auto"></div>`}<p dir="auto">${esc(t.text||'')}</p><span class="mono" style="font-size:10px">${t.by==='me'?'YOU':esc((ACC[t.by]||{}).name||'').toUpperCase()} · ${esc(p.name||'')}</span></button>`}).join('')}</div>
-      <div class="grow"></div><p class="fine" style="padding:12px 18px 14px">Each place keeps its own traces: open it from the Atlas.</p></article>`],
-   ['caravan','لقطة الأسبوع','Shot of the week',`<article class="leaf ultra"><img class="ph" src="${PH}liwa-fort-halftone-ink.webp" alt="Liwa Fort, halftone">
-      <div class="pad" style="padding-top:14px"><div class="kick"><span>SHOT OF THE WEEK</span><span>5 PLACES</span></div><h2 class="ar" lang="ar" style="margin-top:10px">الساعة الذهبية في الحصن</h2><p class="en-l">Golden hour at the fort. Prize: karak for a week.</p></div>
-      <div class="grow"></div><div class="pad"><div class="acts"><button class="act" data-shots="fort">Enter →</button><button class="act" data-go="shots">All contests →</button></div></div></article>`],
-   ['liwa-noon','تبنَّ نخلة','Adopt a palm',`<article class="leaf"><div class="pad" style="padding-top:10px"><div class="kick"><span>OASIS · LIWA DATE FARMS</span></div></div>
-      <img class="arch" src="${PH}dates-festival-duotone-vermilion.webp" alt="Date bunches at the Liwa Date Festival">
-      <div class="pad"><h2 class="ar" lang="ar" style="margin-top:12px">تبنَّ نخلة في ليوا</h2><p class="en-l" style="font-size:18px">Adopt a real palm. The farmer sends updates; you come back to harvest.</p><div class="acts"><button class="act" data-go="oasis">See the palms →</button></div></div></article>`],
-   ['horse-teeth','نهاية العدد','End of the edition',`<article class="leaf end-l"><div class="wvband" style="background-image:url(${weaveOf('end')})"></div>
-      <div class="pad" style="padding-top:22px"><h2 class="ar" lang="ar">هذا عدد اليوم</h2><p class="en-l" style="font-size:26px">That's today's edition. The rest is outside.</p><p class="mono" style="font-size:11px;margin-top:8px;opacity:.75">A NEW EDITION TOMORROW · TRACES FADE IN 24 H</p></div>
-      <div class="grow"></div><div class="pad"><button class="btn-l" data-go="atlas"><span>Find a place on the Atlas</span><span>→</span></button><button class="btn-l" data-go="trace"><span>Leave a trace</span><span>→</span></button>
-      <div class="team">${['amr.sdg','mohammad.sdg','mousa.sdg'].map(h=>avatar(h,40)).join('')}<p>Team SDG sets up Athar Seals for stalls, cafes and farms in two minutes.</p></div><div style="height:16px"></div></div></article>`],
-  ];
-  L[0][3]=`<article class="leaf cover-l"><div class="seasonbar" id="seasonbar" role="button" aria-label="Season and Place Cup"></div>
-      <div class="giant" lang="ar">الظفرة</div><p class="big-en">Leave a trace where you really are.</p>
-      <div class="toc">${L.slice(1).map((l,i)=>`<button data-leaf="${i+1}"><span class="n">${String(i+2).padStart(2,'0')}</span><span class="t">${l[2]}</span><span class="a" lang="ar">${l[1]}</span></button>`).join('')}</div>
-      <div class="grow"></div><div class="turn"><span>${date}</span><span>TODAY'S EDITION · ${L.length} PAGES →</span></div></article>`;
-  $('#feed').innerHTML=L.map(l=>l[3]).join('');
-  $('#thread').innerHTML=L.map((l,i)=>`<button data-leaf="${i}" style="--wv:url(assets/dune/weave/weave-${l[0]}.svg)" aria-label="Page ${i+1}: ${esc(l[2])}"></button>`).join('')+`<span class="folio" id="folio"></span>`;
-  renderSeasonBar();
+  const t1=T('t1'),t3=T('t3'),t5=T('t5'),fort=P('fort'),farm=P('farm');
+  $('#feed').innerHTML=`
+    <div class="issue"><span>FOR YOU</span><span lang="ar">لك</span></div>
+    <article class="story full">
+      ${byline(t1.by,'Tal Moreeb',t1.t).replace('class="byline"','class="byline top"')}
+      <img class="ph" src="${t1.img}" alt="Dunes at Tal Moreeb, vermilion duotone">
+      <div class="head"><p class="ar" lang="ar">${esc(t1.text)}</p><p class="en">“No answer for a Moreeb sunset.” Everyone checked in safe.</p></div>
+      <div class="acts">${likeBtn('t1',t1.likes)}${shareBtn(t1.text)}<button class="act" data-place-go="moreeb">Open place →</button></div>
+    </article>
+    ${postHTML(T('t4'))}
+    <article class="story ticket">
+      <div class="kicker" style="padding:0">GOLDEN DROP · TODAY 4–5 PM</div>
+      <p class="ar" lang="ar">الهبّة الذهبية</p>
+      <div class="row"><p style="font-weight:700;font-size:17px;line-height:1.25;max-width:200px">+200 grains for every trace at a Liwa date farm.</p><span class="mono" style="font-size:30px">+200</span></div>
+      ${byline(t5.by,'Date farms',t5.t)}
+    </article>
+    <article class="story strip">
+      <div class="wv" style="background-image:url(${fort.idw})"></div>
+      <div class="txt"><div class="kicker" style="padding:0">TRACE · LIWA FORT</div><p class="en" style="font-weight:800;font-size:24px;line-height:1.1;letter-spacing:-.02em;margin-top:6px">${esc(t3.text)}</p>
+        <p class="q" lang="ar">الحصن الساعة سبعة الصبح</p>${byline(t3.by,'Liwa Fort',t3.t).replace('class="byline"','class="byline" style="padding:8px 0 0"')}<div class="acts" style="padding:6px 0 0">${likeBtn('t3',t3.likes)}${shareBtn(t3.text)}</div></div>
+    </article>
+    ${postHTML(T('t2'))}${postHTML(T('t7'))}
+    <article class="story split">
+      <img class="ph" src="${PH}liwa-fort-halftone-ink.webp" alt="Liwa Fort, halftone">
+      <div class="txt"><span class="mono" style="font-size:10.5px">SHOT OF THE WEEK</span><p class="ar" lang="ar">الساعة الذهبية في الحصن</p><p class="en">Golden hour at the fort. Prize: karak for a week.</p><div class="acts"><button class="act" data-shots="fort">Enter →</button></div></div>
+    </article>
+    <div class="section-h"><span class="ar" lang="ar">آثار اليوم</span><span class="mono">MORE TRACES · GONE IN 24 H</span></div>
+    <div class="prints">${all.slice(0,9).map(t=>{const p=P(t.place)||{};const age=Math.min(1,(Date.now()-t.t)/(24*H));
+      return `<button class="print" data-place-go="${t.place}" style="opacity:${(1-age*.55).toFixed(2)}"><i class="tape"></i>${t.img?`<img src="${t.img}" alt="">`:t.photo?`<img data-blob="${t.id}" alt="">`:`<div style="height:120px;background:url(${weaveOf(t.by)}) 0 0/100% auto"></div>`}<p dir="auto">${esc(t.text||'')}</p><span class="mono" style="font-size:10px">${t.by==='me'?'YOU':esc((ACC[t.by]||{}).name||'').toUpperCase()} · ${esc(p.name||'')}</span></button>`}).join('')}</div>
+    ${postHTML(T('t6'))}
+    <article class="story arch">
+      <div class="kicker">OASIS · LIWA DATE FARMS</div>
+      <img class="cut" src="${PH}dates-festival-duotone-vermilion.webp" alt="Date bunches at the Liwa Date Festival">
+      <div class="head"><p class="ar" lang="ar">تبنَّ نخلة في ليوا</p><p class="en">Adopt a real palm. The farmer sends updates; you come back to harvest.</p></div>
+      <div class="acts"><button class="act" data-go="oasis">See the palms →</button></div>
+    </article>
+    <article class="story" style="margin:22px 18px;border:2px solid var(--k);padding:14px">
+      <div class="kicker" style="padding:0">THE ATHAR TEAM · TEAM SDG</div>
+      <div style="display:flex;gap:6px;margin:10px 0">${['amr.sdg','mohammad.sdg','mousa.sdg'].map(h=>avatar(h,64)).join('')}</div>
+      <p class="ar" lang="ar" style="font-size:28px;font-weight:700;text-align:right">نجرّب أثر في ليوا هالأسبوع</p>
+      <p style="margin-top:4px;line-height:1.5">If you run a stall, cafe or farm, we set up your Athar Seal in two minutes. Find Team SDG at the festival.</p>
+    </article>
+    <div class="weave-rule" style="background-image:url(assets/dune/editorial/rule-teeth.svg);margin:26px 0 30px"></div>`;
+  renderPeople();
   $$('#feed img[data-blob]').forEach(async img=>{const b=await ATHAR.kvGet('photo.'+img.dataset.blob);if(b)img.src=URL.createObjectURL(b)});
-  watchLeaves();
 }
-// the thread follows the page you are on, and marks the pages already read
-let leafObs=null,leafNow=0;
-function watchLeaves(){if(leafObs)leafObs.disconnect();const leaves=$$('#feed .leaf'),n=leaves.length;
-  const mark=i=>{leafNow=i;$$('#thread [data-leaf]').forEach((b,k)=>{b.classList.toggle('on',k===i);if(k===i)b.classList.add('seen')});$('#folio').textContent=`${String(i+1).padStart(2,'0')} / ${String(n).padStart(2,'0')}`};
-  leafObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)mark(leaves.indexOf(e.target))}),{root:$('#feed'),threshold:.6});
-  leaves.forEach(l=>leafObs.observe(l));mark(0)}
-function goLeaf(i){const l=$$('#feed .leaf')[i];if(l)l.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',inline:'start',block:'nearest'})}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-leaf]');if(b)goLeaf(+b.dataset.leaf)});
-document.addEventListener('keydown',e=>{if(!$('#v-walk').classList.contains('on')||$('#sheet').classList.contains('on'))return;const rtl=$('#app').dir==='rtl';
-  if(e.key==='ArrowRight')goLeaf(leafNow+(rtl?-1:1));if(e.key==='ArrowLeft')goLeaf(leafNow+(rtl?1:-1))});
 document.addEventListener('click',e=>{
   const l=e.target.closest('[data-tlike]');if(l&&!e.target.closest('.sheet')){const s=store('tlikes'),id=l.dataset.tlike;s[id]?delete s[id]:s[id]=1;save('tlikes',s);const t=TRACES.find(x=>x.id===id);l.classList.toggle('on',!!s[id]);l.lastChild.textContent=t.likes+(s[id]?1:0);replay(l,'pop');return}
   const sh=e.target.closest('[data-share]');if(sh){const text=sh.dataset.share+' · Athar';navigator.share?navigator.share({text}).catch(()=>{}):navigator.clipboard.writeText(text).then(()=>toast('Copied to share'));return}
@@ -623,7 +591,9 @@ function renderAtlas(){
   $('#map').innerHTML=`<img src="${PH}liwa-modis-halftone-ink.webp" alt="Satellite view of Liwa and the Rub' al Khali, halftone">`+PLACES.map(p=>{const [x,y]=PLACE_LOOK[p.id].xy;
     return `<button class="pin" data-place-go="${p.id}" style="left:${x}%;top:${y}%"><b lang="ar">${p.ar}</b><span class="id" style="background-image:url(${p.idw})"></span><i></i></button>`}).join('')+`<span class="legend">LIWA · RUB' AL KHALI</span>`;
   $('#locs').innerHTML=ranks.map((p,i)=>{const live=TRACES.filter(t=>t.place===p.id).length+myTraces(p.id).filter(t=>Date.now()-t.t<24*H).length;
-    return `<button class="spine ${i?'':'first'}" data-place-go="${p.id}"><span class="wv" style="background-image:url(${p.idw})"></span><span class="n">NO. ${i+1} · ${live} TODAY</span><span class="a" lang="ar">${p.ar}</span><span class="e">${p.name}</span></button>`}).join('');
+    return `<div class="loc" data-place-go="${p.id}" role="button" tabindex="0"><div class="id" style="background-image:url(${p.idw})"></div><div class="t">
+      <span class="mono">CUP NO. ${i+1} · ${fmt(score(p))} · ${live} TRACES TODAY</span><p class="ar" lang="ar">${p.ar}</p><p class="en">${p.name}</p>
+      <p class="offer"><b>${SEASONS[NOWS].name} now:</b> ${esc(p.offers[NOWS])}</p></div></div>`}).join('');
 }
 
 // ----- ME: a personal publication -----
@@ -636,19 +606,16 @@ function renderMe(){
   const s=stats(),got=earnedStamps();
   $('#me-cover').style.backgroundImage=`url(${weaveOf('me:'+(localStorage.getItem('athar.me')||'visitor'))})`;
   $('#me-stats').innerHTML=`<div><b>${s.traces}</b><span>traces</span></div><div><b>${fmt(ATHAR.balance())}</b><span>grains</span></div><div><b>${got.size}/20</b><span>stamps</span></div>`;
-  // only eight: what you have, then what is next. The full set lives in the collection.
-  const order=[...STAMP_ORDER.filter(([id])=>got.has(id)),...STAMP_ORDER.filter(([id])=>!got.has(id))].slice(0,8),next=STAMP_ORDER.find(([id])=>!got.has(id));
-  $('#me-next').textContent=next?'NEXT: '+next[1].toUpperCase():'ALL COLLECTED';
-  $('#me-stamps').innerHTML=order.map(([id,how])=>`<div class="st ${got.has(id)?'':'locked'}" data-stamp="${id}"><small>${got.has(id)?'COLLECTED':esc(how).toUpperCase()}</small></div>`).join('');
+  $('#me-stamps').innerHTML=STAMP_ORDER.map(([id,how])=>`<div class="st ${got.has(id)?'':'locked'}" data-stamp="${id}"><small>${got.has(id)?'COLLECTED':esc(how).toUpperCase()}</small></div>`).join('');
   fillStamps($('#me-stamps'));
 }
 
 // ----- NAVIGATION: words, not icons -----
 function show(v){$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('.nav [data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
-  if(v==='atlas')renderAtlas();if(v==='me')renderMe();if(v==='walk'&&!$('#feed').children.length)renderFeed()}
+  if(v==='atlas')renderAtlas();if(v==='me')renderMe();if(v==='walk')renderFeed()}
 $$('[data-view]').forEach(b=>b.onclick=()=>show(b.dataset.view));
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g||e.target.closest('.sheet'))return;({trace:()=>openScan(),oasis:()=>openOasis('palm'),family:()=>openOasis('family'),collection:()=>openOasis('collection'),atlas:()=>show('atlas'),ride:openRide,pouch:openPouch,cup:openCup,shots:openShotPicker})[g.dataset.go]()});
-document.addEventListener('click',e=>{if(e.target.closest('#seasonbar'))openCup()});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g||e.target.closest('.sheet'))return;({trace:()=>openScan(),oasis:()=>openOasis('palm'),ride:openRide,pouch:openPouch,cup:openCup,shots:openShotPicker})[g.dataset.go]()});
+$('#seasonbar').onclick=openCup;
 
 // ===== SHEETS =====
 function openSheet(html){$('#sheet-in').innerHTML='<div class="grab"></div>'+html;$('#sheet').classList.add('on');$('#sheet-in').scrollTop=0}
@@ -885,29 +852,28 @@ $('#grains').onclick=openPouch;
 <script>
 // ===== ARABIC / ENGLISH (Arabic drafted by the team, needs a native check). Posts people write stay in their own language. =====
 const AR={
- "Today":"اليوم",
- "Cover":"الغلاف",
- "A Moreeb sunset":"غروب مريب",
- "Golden Drop, 4–5 PM":"الهبّة الذهبية، ٤–٥ العصر",
- "Liwa Fort, 7 am":"الحصن، السابعة الصبح",
- "Today's traces":"آثار اليوم",
- "Shot of the week":"لقطة الأسبوع",
- "Adopt a palm":"تبنَّ نخلة",
- "End of the edition":"نهاية العدد",
- "The wind takes them in 24 hours.":"الريح تمحيها بعد 24 ساعة.",
- "Each place keeps its own traces: open it from the Atlas.":"كل مكان يحفظ آثاره: افتحه من الأطلس.",
- "All contests →":"كل المسابقات ←",
- "That's today's edition. The rest is outside.":"هذا عدد اليوم. الباقي برّا.",
- "Find a place on the Atlas":"لاقِ مكانًا في الأطلس",
- "Leave a trace":"اترك أثر",
- "Team SDG sets up Athar Seals for stalls, cafes and farms in two minutes.":"فريق SDG يجهّز ختم أثر للبسطات والمقاهي والمزارع في دقيقتين.",
- "All 20 stamps":"كل الطوابع العشرين",
- "My palm in Liwa":"نخلتي في ليوا",
- "Ride check-in":"تسجيل الطلعة",
- "Pouch and rewards":"الصرّة والمكافآت",
- "Place Cup":"كأس الأماكن",
- "Map: NASA MODIS (public domain), halftone. Pin positions are schematic.":"الخريطة: صورة فضائية من ناسا (ملكية عامة) بالتنقيط. المواقع تقريبية.",
- "RANKED BY THE PLACE CUP":"بترتيب كأس الأماكن",
+ "Visitor":"زائرة",
+ "Athar team":"فريق أثر",
+ "Keeper of Liwa Fort, local guide":"حارس حصن ليوا، مرشد محلي",
+ "Keeper of the date farms, farmer":"حارس مزارع الرطب، مزارع",
+ "Keeper of Madinat Zayed, falconry host":"حارس مدينة زايد، مضيف صقارة",
+ "Keeper of Mirfa coast":"حارس ساحل المرفأ",
+ "Visitor from the Philippines":"زائرة من الفلبين",
+ "Visitor from India":"زائر من الهند",
+ "Teacher in Madinat Zayed, school trips":"معلمة في مدينة زايد، رحلات مدرسية",
+ "Visitor from Germany":"زائرة من ألمانيا",
+ "Engineer in Ruwais":"مهندس في الرويس",
+ "Photographer":"مصورة",
+ "Keeper of Tal Moreeb, Liwa Run driver":"حارس تل مريب، سائق في ليوا",
+ "What's happening in Al Dhafra,":"شو صاير في الظفرة،",
+ "posted only by people who are really there.":"ينشره بس اللي موجودين هناك فعلاً.",
+ "Share what's around you…":"شارك اللي حولك…",
+ "Post":"انشر",
+ "OUT TODAY":"طالعين اليوم",
+ "FOR YOU":"لك",
+ "Your profile":"ملفي",
+ "MORE TRACES · GONE IN 24 H":"آثار أكثر · تختفي بعد 24 ساعة",
+ "Places":"الأماكن",
  "Leave a trace where you really are.":"اترك أثرك من المكان اللي أنت فيه.",
  "TODAY IN AL DHAFRA":"اليوم في الظفرة",
  "“No answer for a Moreeb sunset.” Everyone checked in safe.":"غروب مريب ما له حل، والكل رجع بالسلامة.",
@@ -995,6 +961,8 @@ const AR={
  'Khalas palm #17':'نخلة خلاص رقم 17','Fard palm #4':'نخلة فرض رقم 4','Barhi palm #9':'نخلة برحي رقم 9'
 };
 const RULES=[
+ [/^(\d+) PEOPLE · (\d+) TRACES$/,(m,a,b)=>`${a} أشخاص · ${b} آثار`],
+ [/^SEALED AT (.+) · (\d+) H AGO$/,(m,p,n)=>`مختوم في ${(PLACES.find(x=>x.name.toUpperCase()===p)||{}).ar||p} · قبل ${n} س`],
  [/^(Winter|Spring|Summer|Autumn) · Place Cup$/,(m,s)=>AR[s]+' · كأس الأماكن'],
  [/^Visits ×(\d) now · summer ×3$/,(m,n)=>`×${n} الحين · الصيف ×3`],
  [/^Place Cup$/,()=>'كأس الأماكن'],[/^(Winter|Spring|Summer|Autumn) ×(\d) · Summer ×3$/,(m,s,n)=>`${AR[s]} ×${n} · الصيف ×3`],
@@ -1033,7 +1001,7 @@ if(LANG==='ar')setLang('ar',!qLang);
 
 // ===== FIRST-RUN INTRO: typographic =====
 const INTRO=[
- {g:'أثر',w:'festival',en:'Welcome to Athar',ar:'أهلاً بك في أثر',t:'A publication about Al Dhafra written by the people who visit and live here. Every visit leaves a trace.',ta:'منشورة عن الظفرة يكتبها اللي يزورونها واللي يعيشون فيها. كل زيارة تترك أثر.'},
+ {g:'أثر',w:'festival',en:'The social app of Al Dhafra',ar:'التطبيق الاجتماعي للظفرة',t:'Post photos and moments, like and share, follow what is happening. One rule: you can only post from where you really are. Every post is sealed at a real place.',ta:'انشر صورك ولحظاتك، وتفاعل وشارك، وتابع اللي صاير. قاعدة وحدة: ما تنشر إلا من المكان اللي أنت فيه فعلاً. كل منشور مختوم في مكان حقيقي.'},
  {g:'اترك',w:'horse-teeth',en:'Leave a trace',ar:'اترك أثرك',t:'At a local place, scan its Athar Seal and leave an instant moment. The wind takes it after 24 hours.',ta:'في أي مكان محلي، امسح ختم أثر واترك لحظة سريعة. الريح تاخذها بعد 24 ساعة.'},
  {g:'الصيف',w:'summer-x3',en:'Summer counts three times',ar:'الصيف ×٣',t:'Places compete all year in the Place Cup. Off-season visits count more, so come back every season.',ta:'الأماكن تتنافس طول السنة في كأس الأماكن. زيارات خارج الموسم تنحسب أكثر، فارجع كل موسم.'},
  {g:'الواحة',w:'date-season',en:'Grow your oasis',ar:'واحتك في ليوا',t:'Adopt a real palm in Liwa, collect the stamps of Al Dhafra, and build an oasis with your family.',ta:'تبنَّ نخلة حقيقية في ليوا، واجمع طوابع الظفرة، وابنِ واحة مع عائلتك.'}];
