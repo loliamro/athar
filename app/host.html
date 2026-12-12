@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Athar for hosts · أثر</title>
+<meta name="theme-color" content="#F5EFE3">
+<link rel="icon" href="../assets/brand/athar-app-icon.svg">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="thread.css">
+<style>
+  .hostwrap{max-width:720px;margin:0 auto;padding:0 16px 60px}
+  .hostwrap h1{font-size:1.7rem;font-weight:800;letter-spacing:-.02em;margin-top:6px}
+  [dir=rtl] .hostwrap h1{font-family:var(--ar);font-weight:700}
+  .hostwrap .do{margin-top:16px}
+  .hostwrap .do h2{font-size:1.2rem;font-weight:800;margin-bottom:6px}
+  .impact{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .impact div{border:2px solid var(--k);padding:10px}
+  .impact dt{font-size:.85rem}.impact dd{font-family:var(--mono);font-size:1.8rem;line-height:1.1}
+  details summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="mark" aria-label="Athar"><b>athar</b><span lang="ar">أثر</span></div>
+  <nav class="acts" aria-label="Essentials"><button class="tact" id="lang" lang="ar">عربي</button></nav>
+</header>
+<div class="mode" id="mode" role="note"></div>
+<main class="hostwrap"><h1 id="title"></h1><p id="lead" style="margin-top:6px"></p><div id="main" aria-live="polite"></div></main>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js" defer></script>
+<script src="config.js"></script>
+<script src="core.js"></script>
+<script src="seed.js"></script>
+<script src="i18n.js"></script>
+<script src="data.js"></script>
+<script src="host.js"></script>
+</body>
+</html>

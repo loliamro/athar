@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Prototype A · Living Fabric</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+  :root{--v:#ED432B;--u:#2538D9;--s:#F3C43D;--i:#F5EFE3;--k:#191919;--d:#425D43}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--i);color:var(--k);font-family:"Bricolage Grotesque";min-height:100vh;overflow:hidden}
+  header{display:flex;justify-content:space-between;align-items:baseline;padding:18px 16px 8px}
+  header b{font-weight:800;font-size:22px}header span{font-family:"Reem Kufi";color:var(--v);font-size:22px}
+  .since{font-family:"IBM Plex Mono";font-size:12px;padding:0 16px 10px}
+  .loom{display:flex;gap:10px;padding:0 16px;height:70vh}
+  .warp{flex:1;display:flex;flex-direction:column;cursor:grab;touch-action:none;position:relative}
+  .warp .lbl{font-family:"Reem Kufi";font-size:15px;text-align:center;height:40px}
+  .woven{flex:none;border:2px solid var(--k)}
+  .fringe{flex:1;display:flex;justify-content:space-evenly;padding-top:0}
+  .fringe i{width:2px;background:var(--k);transform-origin:top;transition:transform .2s}
+  .warp.new .woven{outline:4px solid var(--v);outline-offset:2px}
+  .panel{position:fixed;left:0;right:0;bottom:0;height:0;background:var(--k);color:var(--i);overflow:hidden;transition:height .45s cubic-bezier(.16,1,.3,1);padding:0 18px}
+  .panel.on{height:62vh;padding-top:18px}
+  .panel h2{font-weight:800;font-size:28px}.panel p{margin-top:10px;line-height:1.5}
+  .hint{font-family:"IBM Plex Mono";font-size:11px;text-align:center;padding:10px}
+</style>
+</head>
+<body>
+<header><b>athar</b><span>أثر</span></header>
+<p class="since">SINCE YOUR LAST VISIT: 1 THREAD MOVED</p>
+<div class="loom" id="loom"></div>
+<p class="hint">Pull a loose thread down to open it.</p>
+<div class="panel" id="panel"><h2 id="pt"></h2><p id="pp"></p><p style="font-family:'IBM Plex Mono';font-size:12px;margin-top:20px">Prototype A. Pull is mirrored by Enter on a focused thread.</p></div>
+<script>
+const T=[['نخلة سعيد','Saeed\'s palm',3,5,1],['خبز الرقاق','Regag bread',2,3,0],['حكاية الحصن','Fort story',4,6,0],['شبك الصيد','Fishing net',1,4,0]];
+const C=['#ED432B','#2538D9','#F3C43D','#425D43','#191919'];
+const loom=document.getElementById('loom');
+T.forEach((t,i)=>{const w=document.createElement('div');w.className='warp'+(t[4]?' new':'');w.tabIndex=0;w.setAttribute('role','button');w.setAttribute('aria-label',`${t[1]}: ${t[2]} of ${t[3]} stages woven. Pull to open.`);
+  const bands=Array.from({length:t[2]},(_,k)=>`<div style="height:${38+((i*7+k*5)%22)}px;background:${C[(i+k)%5]};border-bottom:2px solid var(--k)"></div>`).join('');
+  w.innerHTML=`<div class="lbl" lang="ar" dir="rtl">${t[0]}</div><div class="woven">${bands}</div><div class="fringe">${'<i style="height:60%"></i>'.repeat(5)}</div>`;
+  let y0=null;w.onpointerdown=e=>{y0=e.clientY;w.setPointerCapture(e.pointerId)};
+  w.onpointermove=e=>{if(y0==null)return;const d=Math.max(0,e.clientY-y0);w.querySelectorAll('.fringe i').forEach(f=>f.style.transform=`scaleY(${1+d/120})`);if(d>110){open(t);y0=null}};
+  w.onpointerup=()=>{y0=null;w.querySelectorAll('.fringe i').forEach(f=>f.style.transform='')};
+  w.onkeydown=e=>{if(e.key==='Enter')open(t)};loom.appendChild(w)});
+function open(t){document.getElementById('pt').textContent=t[1];document.getElementById('pp').textContent=`${t[2]} of ${t[3]} stages woven by different visitors. The next stage is waiting for someone at the place.`;document.getElementById('panel').classList.add('on')}
+document.getElementById('panel').onclick=()=>document.getElementById('panel').classList.remove('on');
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Prototype B · Living Letter</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+  :root{--v:#ED432B;--u:#2538D9;--s:#F3C43D;--i:#F5EFE3;--k:#191919;--d:#425D43}
+  *{box-sizing:border-box;margin:0}
+  body{background:#e9e1d1;font-family:"Bricolage Grotesque";color:var(--k)}
+  .paper{max-width:520px;margin:18px auto;background:var(--i);padding:28px 24px;border:2px solid var(--k);min-height:90vh}
+  .to{font-family:"IBM Plex Mono";font-size:12px}
+  h1{font-family:"Reem Kufi";color:var(--v);font-size:44px;text-align:right;margin:8px 0 14px}
+  p{font-size:19px;line-height:1.6;margin-bottom:14px}
+  .fold{border-top:2px dashed var(--k);border-bottom:2px dashed var(--k);padding:10px 0;margin:16px 0;cursor:pointer;font-family:"IBM Plex Mono";font-size:13px}
+  .fold .in{display:none;font-family:"Bricolage Grotesque";font-size:18px;margin-top:8px}
+  .fold.open .in{display:block}
+  s{color:#8a8173}ins{text-decoration:none;color:var(--u);font-family:"Reem Kufi"}
+  button{margin-top:12px;border:2px solid var(--k);background:var(--k);color:var(--i);padding:12px 16px;font:inherit;font-weight:700}
+</style>
+</head>
+<body>
+<div class="paper">
+  <p class="to">TO: YOU · FROM: AL DHAFRA · STILL BEING WRITTEN</p>
+  <h1 lang="ar" dir="rtl">رسالة من الظفرة</h1>
+  <p>Dear visitor, in Liwa a palm is waiting for its second pollination. Saeed began it in winter with a stranger who has <span id="who">not yet come back</span>.</p>
+  <div class="fold" tabindex="0" role="button" aria-expanded="false" onclick="this.classList.toggle('open');this.setAttribute('aria-expanded',this.classList.contains('open'))">▸ UNFOLD: SAEED'S PALM, STAGE 2 OF 4
+    <div class="in">The pollen is cut in March. Whoever stands at the farm that week ties the next strand.</div></div>
+  <p>At the fort, a story about the 1950s market is <span id="fort">half told</span>.</p>
+  <button onclick="visit()">Simulate: I scanned the Seal at Liwa Fort</button>
+  <p style="font-family:'IBM Plex Mono';font-size:12px;margin-top:18px">Prototype B. Physical visits rewrite the letter itself.</p>
+</div>
+<script>
+function visit(){document.getElementById('fort').innerHTML='<s>half told</s> <ins>now told by two of you</ins>'}
+</script>
+</body>
+</html>

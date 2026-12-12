@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Prototype C · Living Imprint</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+  :root{--v:#ED432B;--u:#2538D9;--s:#F3C43D;--i:#F5EFE3;--k:#191919;--d:#425D43}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--k);color:var(--i);font-family:"Bricolage Grotesque";padding:18px}
+  h1{font-family:"Reem Kufi";color:var(--v);font-size:40px;text-align:right}
+  .block{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:18px auto;max-width:420px;aspect-ratio:1}
+  .t{background:#2a2a2a;border:2px solid #3a3a3a;display:grid;place-items:center;font-family:"Reem Kufi";font-size:22px;color:#555;cursor:pointer;user-select:none}
+  .t.inked{background:var(--i);color:var(--k)}
+  .t.inked.c1{background:var(--s)}.t.inked.c2{background:var(--v);color:var(--i)}.t.inked.c3{background:var(--u);color:var(--i)}
+  p{font-family:"IBM Plex Mono";font-size:12px;line-height:1.6;max-width:420px;margin:0 auto}
+  #out{font-family:"Bricolage Grotesque";font-size:18px;margin-top:12px}
+</style>
+</head>
+<body>
+<h1 lang="ar" dir="rtl">بصمة الظفرة</h1>
+<div class="block" id="b"></div>
+<p>Each tile is one real contribution. Press and hold an empty tile to see what printing it needs; inked tiles reveal what someone did.</p>
+<p id="out"></p>
+<p style="margin-top:16px">Prototype C. The block grows as a shared print.</p>
+<script>
+const G='أثرنخلحصنبحررملسدو';const b=document.getElementById('b');
+for(let i=0;i<36;i++){const t=document.createElement('div');t.className='t'+(i%5===0||i%7===0?' inked c'+(i%3+1):'');t.textContent=G[i%G.length];t.tabIndex=0;
+  let h;t.onpointerdown=()=>{h=setTimeout(()=>{document.getElementById('out').textContent=t.classList.contains('inked')?'Printed by a visitor at Liwa Fort, winter.':'Needs: a visit to the date farm during pollination.'},600)};t.onpointerup=()=>clearTimeout(h);b.appendChild(t)}
+</script>
+</body>
+</html>
