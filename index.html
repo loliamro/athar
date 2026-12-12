@@ -475,6 +475,24 @@
   .notif p{margin-top:8px;font-size:15px;line-height:1.4}.notif p b{color:var(--s);display:block}.notif p span{display:block;margin-top:2px}
   .notif .nsrc{display:block;font-size:9.5px;opacity:.65;margin-top:6px}
   @media (prefers-reduced-motion:reduce){.splash *{animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important;max-width:none!important}.splash{animation:sp-out .01s linear .8s forwards!important}}
+
+  /* ===== POST: one tap from the middle of the nav ===== */
+  .composer2 textarea{width:100%;min-height:110px;border:2px solid var(--k);background:#fff;padding:12px;font:inherit;font-size:18px;color:var(--k);resize:vertical}
+  .composer2 .row{display:block;margin-top:10px}
+  .composer2 .row label{display:block;font-family:var(--mono);font-size:11px;margin-bottom:4px;position:static;width:auto;height:auto;overflow:visible;clip:auto}
+  .composer2 select,.composer2 input[type=file]{width:100%;border:2px solid var(--k);background:#fff;padding:10px;font:inherit;font-size:15px;min-height:48px}
+  .sealnote{font-family:var(--mono);font-size:11px;margin:8px 0;padding:6px 8px;border:2px solid var(--k)}
+  .sealnote.ok{background:var(--d);color:var(--i);border-color:var(--d)}
+  .sealnote.no{background:var(--i)}
+  .postbtn{width:100%;min-height:54px;margin-top:6px;background:var(--v);color:var(--i);font-weight:800;font-size:17px;border:2px solid var(--k)}
+  .orline{display:flex;align-items:center;gap:10px;margin:18px 0 10px;font-family:var(--mono);font-size:11px}
+  .orline::before,.orline::after{content:"";flex:1;height:2px;background:var(--k)}
+  .bigopt{width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;text-align:start;padding:14px;border:2px solid var(--k);margin-bottom:8px;background:var(--i)}
+  .bigopt b{font-weight:800;font-size:18px}.bigopt span{font-size:13.5px;color:var(--k2);grid-column:1}
+  .bigopt i{grid-row:1/3;grid-column:2;font-style:normal;font-family:var(--ar);font-size:22px;color:var(--v)}
+  .bigopt.dig{background:var(--k);color:var(--i)}.bigopt.dig span{color:#ddd5c4}
+  .mypost .badge-seal{display:inline-block;font-family:var(--mono);font-size:10px;padding:2px 6px;margin-inline-start:6px}
+  .mypost .badge-seal.ok{background:var(--d);color:var(--i)}.mypost .badge-seal.no{border:1px solid var(--k)}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -557,7 +575,7 @@
   <nav class="nav" aria-label="Main">
     <button class="on" data-view="walk"><b lang="ar">اليوم</b>Today</button>
     <button data-view="atlas"><b lang="ar">الأماكن</b>Places</button>
-    <button class="trace" data-go="trace"><b lang="ar">احفر هنا</b>Dig here</button>
+    <button class="trace" data-go="post" aria-label="Post"><b lang="ar">+ انشر</b>Post</button>
     <button data-go="oasis"><b lang="ar">الواحة</b>Oasis</button>
     <button data-view="me"><b lang="ar">أثري</b>My Athar</button>
   </nav>
@@ -734,6 +752,43 @@ function digNote(id){const n=allNotes().find(x=>x.id===id);if(!n||digBlock(n))re
   document.addEventListener('keydown',e=>{const m=e.target.closest&&e.target.closest('[data-dig]');if(m&&(e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();begin(m)}});
   document.addEventListener('keyup',e=>{if(el&&(e.key===' '||e.key==='Enter'))stop()});})();
 
+
+// ===== POST: write and share in one tap; sealed posts earn, unsealed posts are labelled =====
+function sealedPlaceNow(){return PLACES.find(p=>sealedHere(p.id))||null}
+function openPost(){
+  const sp=sealedPlaceNow();
+  openSheet(`<h3>Post</h3><div class="composer2">
+      <textarea id="po-text" maxlength="280" dir="auto" placeholder="What's happening in Al Dhafra?"></textarea>
+      <div class="row"><label for="po-place">Place</label><select id="po-place">${PLACES.map(p=>`<option value="${p.id}" ${sp&&sp.id===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}<option value="dhafra" ${sp?'':'selected'}>Somewhere in Al Dhafra</option></select></div>
+      <div class="row"><label for="po-photo">Photo</label><input type="file" id="po-photo" accept="image/*"></div>
+      <p class="sealnote ${sp?'ok':'no'}" id="po-seal"></p>
+      <button class="postbtn" id="po-go">Post</button></div>
+    <div class="orline">OR, AT A PLACE</div>
+    <button class="bigopt dig" id="po-dig"><b>Dig here</b><span>Scan the place's Seal and dig up what is buried there.</span><i lang="ar">احفر</i></button>
+    <button class="bigopt" id="po-bury"><b>Bury a note</b><span>Scan the Seal, then leave something only the next person there can open.</span><i lang="ar">ادفن</i></button>`);
+  const sealLine=()=>{const pid=$('#po-place').value,ok=pid!=='dhafra'&&sealedHere(pid);$('#po-seal').className='sealnote '+(ok?'ok':'no');
+    $('#po-seal').textContent=ok?`SEALED AT ${PLACES.find(p=>p.id===pid).name.toUpperCase()} · COUNTS FOR THE PLACE CUP`:'NOT SEALED · EVERYONE SEES IT, BUT IT DOES NOT COUNT FOR A PLACE'};
+  sealLine();$('#po-place').onchange=sealLine;
+  $('#po-dig').onclick=()=>openScan();
+  $('#po-bury').onclick=()=>openScan('Scan the Athar Seal on the place\'s screen, then choose Bury a note.');
+  $('#po-go').onclick=savePost;
+  setTimeout(()=>$('#po-text').focus(),60)}
+async function savePost(){
+  const text=$('#po-text').value.trim(),f=$('#po-photo').files[0],pid=$('#po-place').value;
+  if(!text&&!f){toast('Write something or add a photo');return $('#po-text').focus()}
+  const sealed=pid!=='dhafra'&&sealedHere(pid),id='m'+Date.now(),before=unlocked();
+  if(f)await ATHAR.kvSet('photo.'+id,await shrink(f));
+  const mt=store('mytraces');(mt[pid]=mt[pid]||[]).unshift({id,t:Date.now(),text,photo:!!f,likes:0,sealed});save('mytraces',mt);
+  if(sealed){const pl=PLACES.find(p=>p.id===pid);if(pl)pl.jar[NOWS]++}
+  closeSheet();renderFeed();$('#v-walk').scrollTop=0;if(!$('#v-walk').classList.contains('on'))show('walk');
+  const fresh=unlocked().filter(x=>!before.includes(x));
+  toast(sealed?'Posted, sealed at '+placeName(pid):'Posted');
+  if(fresh.length)setTimeout(()=>openOasis('collection',fresh),900)}
+function myPostHTML(t){const pl=PLACES.find(p=>p.id===t.place),where=pl?pl.name:'Al Dhafra',sealed=t.sealed!==false;
+  return `<article class="post mypost ${t.photo?'':'textonly'}"><div class="byline top"><span style="width:34px;height:34px;background:var(--v);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center">ME</span>
+    <div><b>You</b><span class="badge-seal ${sealed?'ok':'no'}">${sealed?'SEALED':'NOT SEALED'}</span><span class="seal" style="${sealed?'':'color:var(--k2)'}">${sealed?'SEALED AT '+esc(where).toUpperCase():'POSTED FROM '+esc(where).toUpperCase()} · ${Math.max(1,Math.round((Date.now()-t.t)/60000))} MIN AGO</span></div></div>
+    ${t.photo?`<img class="pimg" data-blob="${t.id}" alt="">`:''}<p class="ptxt" dir="auto">${esc(t.text||'')}</p></article>`}
+
 // ===== AR DIG VIEW =====
 // The camera shows the real ground at the place; the notes buried here are placed around you and stay in their
 // direction as you turn (compass and tilt from the phone's motion sensors). Without sensors you drag to look around;
@@ -873,6 +928,7 @@ function renderFeed(){
   const t1=T('t1'),t3=T('t3'),t5=T('t5'),fort=P('fort'),farm=P('farm');
   $('#feed').innerHTML=`
     <div class="issue"><span>LIVE FROM THE PLACES</span><span lang="ar">من الأماكن</span></div>
+    ${[...mine].sort((a,b)=>b.t-a.t).slice(0,3).map(myPostHTML).join('')}
     <article class="story full">
       ${byline(t1.by,'Tal Moreeb',t1.t).replace('class="byline"','class="byline top"')}
       <img class="ph" src="${t1.img}" alt="Dunes at Tal Moreeb, vermilion duotone">
@@ -955,7 +1011,7 @@ function renderMe(){renderMyBuried();
 function show(v){$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('.nav [data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
   if(v==='atlas')renderAtlas();if(v==='me')renderMe();if(v==='walk')renderFeed()}
 $$('[data-view]').forEach(b=>b.onclick=()=>show(b.dataset.view));
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g||e.target.closest('.sheet'))return;({trace:()=>openScan(),oasis:()=>openOasis('palm'),ride:openRide,pouch:openPouch,cup:openCup,shots:openShotPicker})[g.dataset.go]()});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g||e.target.closest('.sheet'))return;({post:openPost,trace:()=>openScan(),oasis:()=>openOasis('palm'),ride:openRide,pouch:openPouch,cup:openCup,shots:openShotPicker})[g.dataset.go]()});
 $('#seasonbar').onclick=openCup;
 
 // ===== SHEETS =====
@@ -1109,7 +1165,7 @@ const ITEMS=[
   {id:'camel',name:'Camel',hint:'Come back on time from a ride',test:s=>s.safeRides>=1,svg:'<path d="M14 40c2-10 8-14 14-10 3-8 9-8 12 0 4-2 8 0 9 4l6-10 4 2-6 12c0 4-2 6-6 6H18z" fill="#c9873a"/><path d="M20 46v10M28 46v10M40 46v10M46 46v10" stroke="#c9873a" stroke-width="3"/>'},
   {id:'gazelle',name:'Sand gazelle',hint:'Leave a trace in summer',test:s=>s.seasons.has('summer'),svg:'<ellipse cx="30" cy="38" rx="13" ry="7" fill="#e0b27a"/><circle cx="44" cy="28" r="4.5" fill="#e0b27a"/><path d="M43 24c-1-6 1-10 3-12M46 24c0-6 2-9 4-10" stroke="#6b4a2c" stroke-width="1.8" fill="none"/><path d="M22 43v12M27 43v12M34 43v12M38 43v12" stroke="#e0b27a" stroke-width="2.5"/>'},
   {id:'dhow',name:'Dhow',hint:'Trace at Mirfa coast',test:s=>s.places.has('mirfa'),svg:'<path d="M10 42h44l-8 10H18z" fill="#8f5527"/><path d="M32 12v30" stroke="#6b4a2c" stroke-width="2.5"/><path d="M32 14 50 38H32z" fill="#f4efe6"/><path d="M6 54q6-3 12 0t12 0 12 0 12 0 6 0" stroke="#119fc7" stroke-width="3" fill="none"/>'}];
-function stats(){const mt=store('mytraces'),all=Object.values(mt).flat();
+function stats(){const mt0=store('mytraces'),mt=Object.fromEntries(Object.entries(mt0).map(([k,l])=>[k,l.filter(t=>t.sealed!==false)])),all=Object.values(mt).flat();
   return {traces:all.length,places:new Set(Object.keys(mt).filter(k=>mt[k].length)),shots:Object.keys(store('myshots')).length,
     safeRides:ATHAR.ledger().filter(e=>e.note==='Back on time').length,seasons:new Set(all.map(t=>seasonOf(t.t)))}}
 const unlocked=()=>{const s=stats();return ITEMS.filter(i=>i.test(s)).map(i=>i.id)};
@@ -1215,6 +1271,21 @@ $('#grains').onclick=openPouch;
 <script>
 // ===== ARABIC / ENGLISH (Arabic drafted by the team, needs a native check). Posts people write stay in their own language. =====
 const AR={
+ "What's happening in Al Dhafra?":"شو صاير في الظفرة؟",
+ "Somewhere in Al Dhafra":"مكان ما في الظفرة",
+ "Place":"المكان",
+ "Photo":"صورة",
+ "OR, AT A PLACE":"أو، في مكان",
+ "Dig here":"احفر هنا",
+ "Scan the place's Seal and dig up what is buried there.":"امسح ختم المكان واحفر اللي مدفون هناك.",
+ "Scan the Seal, then leave something only the next person there can open.":"امسح الختم، بعدين اترك شي ما يفتحه إلا اللي يجي بعدك.",
+ "NOT SEALED · EVERYONE SEES IT, BUT IT DOES NOT COUNT FOR A PLACE":"غير مختوم · يشوفه الكل، بس ما ينحسب لأي مكان",
+ "Write something or add a photo":"اكتب شي أو أضف صورة",
+ "Posted":"انتشر",
+ "You":"أنت",
+ "SEALED":"مختوم",
+ "NOT SEALED":"غير مختوم",
+ "Scan the Athar Seal on the place's screen, then choose Bury a note.":"امسح ختم أثر على شاشة المكان، بعدين اختر ادفن رسالة.",
  "Dismiss":"إخفاء",
  "NOW":"الحين",
  "Over 700,000 people came to Liwa's festival last winter, in 23 days.":"أكثر من 700,000 شخص زاروا مهرجان ليوا الشتاء الماضي، في 23 يوم.",
@@ -1427,6 +1498,10 @@ const AR={
  'Khalas palm #17':'نخلة خلاص رقم 17','Fard palm #4':'نخلة فرض رقم 4','Barhi palm #9':'نخلة برحي رقم 9'
 };
 const RULES=[
+ [/^SEALED AT (.+) · COUNTS FOR THE PLACE CUP$/,(m,p)=>`مختوم في ${(PLACES.find(x=>x.name.toUpperCase()===p)||{}).ar||p} · ينحسب لكأس الأماكن`],
+ [/^SEALED AT (.+) · (\d+) MIN AGO$/,(m,p,n)=>`مختوم في ${(PLACES.find(x=>x.name.toUpperCase()===p)||{}).ar||p} · قبل ${n} د`],
+ [/^POSTED FROM (.+) · (\d+) MIN AGO$/,(m,p,n)=>`من ${(PLACES.find(x=>x.name.toUpperCase()===p)||{}).ar||(p==='AL DHAFRA'?'الظفرة':p)} · قبل ${n} د`],
+ [/^Posted, sealed at (.+)$/,(m,p)=>`انتشر، مختوم في ${(PLACES.find(x=>x.name===p)||{}).ar||p}`],
  [/^CAMERA · (\d+) AROUND YOU$/,(m,n)=>`الكاميرا · ${n} حولك`],
  [/^(\d+) (JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC) · (WINTER|SPRING|SUMMER|AUTUMN)$/,(m,d,mo,s)=>`${d} ${['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'].indexOf(mo)]} · ${AR[s]}`],
  [/^TRACE · (LIWA FORT|TAL MOREEB|DATE FARMS|MADINAT ZAYED|MIRFA COAST)$/,(m,p)=>`أثر · ${(PLACES.find(x=>x.name.toUpperCase()===p.toUpperCase())||{}).ar||p}`],
@@ -1508,15 +1583,17 @@ if(!localStorage.getItem('athar.onboarded')&&!location.hash)showIntro();
 
 // ===== OPENING, then the notification =====
 (()=>{const sp=$('#splash'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const skip=sessionStorage.getItem('athar.splash')||new URLSearchParams(location.search).has('nosplash');
+  const skip=new URLSearchParams(location.search).has('nosplash');
   const showNotif=()=>{if(sessionStorage.getItem('athar.notif'))return;const n=$('#notif');n.hidden=false;
     requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.add('on')));
     const hide=()=>{n.classList.remove('on');sessionStorage.setItem('athar.notif','1');setTimeout(()=>n.hidden=true,600)};
     $('#notif-x').onclick=hide;let y0=null;n.onpointerdown=e=>y0=e.clientY;n.onpointerup=e=>{if(y0!=null&&y0-e.clientY>25)hide();y0=null};
     setTimeout(()=>{if(n.classList.contains('on'))hide()},9000)};
   if(skip){sp.classList.add('done');setTimeout(showNotif,600);return}
-  sessionStorage.setItem('athar.splash','1');
-  setTimeout(()=>{sp.classList.add('done');showNotif()},reduce?850:3150)})();
+  // plays every time the app opens; a tap skips it
+  let ended=false;const end=()=>{if(ended)return;ended=true;sp.classList.add('done');showNotif()};
+  sp.addEventListener('pointerdown',end);
+  setTimeout(end,reduce?850:3150)})();
 
 </script>
 </body>
