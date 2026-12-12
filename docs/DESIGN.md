@@ -1,3 +1,57 @@
+# Athar design system: the Living Thread (12 Dec 2026)
+
+## Principle
+**One object, and experiences that unroll from it.** The fabric is the only persistent thing on screen. There is no tab bar, menu, dashboard, profile hub or feed. Three plain text actions stay at the top (**Safety**, **عربي/EN**, **More**) and one at the bottom (**At a place? Scan its Seal**), because safety, language and permissions must never depend on gestures.
+
+## The fabric
+- **Threads.** Each horizontal thread is one encounter. The head line gives the kind and the place; the title follows.
+- **The strand.** Woven bands are the contributions made so far, one band per person, generated from their seed in one of five Sadu motifs: horse teeth, diamond, stripes, grain and chain. Partly woven stages are lighter. Loose warp ends are the stages still to come; they fray at the tips.
+- **Marks** (plain words, not icons): MOVED (something changed since your last visit), YOU (your band is in it), HERE (you are at its place now).
+- **The voice line** above the fabric says, in one sentence, the single most important thing for this person right now. In order of priority:
+  1. you are here
+  2. you were invited back
+  3. someone continued your part
+  4. first visit
+  5. your part is waiting
+  6. what moved
+- **When you are at a place**, its threads move to the top and the others dim.
+
+## Interaction grammar (every gesture has a consequence, feedback and an alternative)
+| Gesture | Consequence | Feedback | Alternative |
+|---|---|---|---|
+| **Pull** a loose end | Unrolls the encounter's letter from the thread's position | The strands stretch, then the letter opens from that line | Tap the strand, press Enter, or "Open" |
+| **Fold** back | Returns to the fabric, with focus back on the same thread | The letter closes into its line | "Back to the fabric", Esc, or the browser back button |
+| **Stitch** (press and hold 1 s) | Adds your part to the open stage (inside a valid visit) | The bar fills with woven stripes; then 5 s with **Undo**; then your band appears | Hold Space or Enter; or "Stitch it with one tap" |
+| **Peel** a folded slip | Reveals the message left for whoever completes the next stage, if that is you | The slip's cover lifts away | Enter on the slip |
+| **Pass forward** | Your message travels to the next contributor only | Shown as a folded slip on your part | (part of the stitch form) |
+| **Scan** the Seal | Opens a one-hour visit at that place | "You are at …"; the place's threads come forward | Paste the code |
+
+## Letter composition
+1. A woven header made from every contributor's band.
+2. The kind and progress.
+3. The Arabic title (Reem Kufi, vermilion), then the English title.
+4. The place and its verified or unverified badge.
+5. The host's invitation as a quote.
+6. Each stage in order: done (who wove it, their notes, folded slips), now (needs, depends on, places left, the action), later (dimmed).
+7. Host updates woven in at the stage they belong to.
+8. Facilities at the place.
+
+## Palette and type
+Unchanged from the brand: vermilion #ED432B (now / action), ultramarine #2538D9 (invitations, focus ring), saffron #F3C43D (your marks, heat notes), ivory #F5EFE3 (ground), ink #191919 (structure), date green #425D43 (verified). Reem Kufi for Arabic display, IBM Plex Sans Arabic for Arabic UI, Bricolage Grotesque for Latin, IBM Plex Mono for data. No cards with rounded corners, gradients, circles or glass: structure comes from 2 px ink rules and the woven bands.
+
+## Accessibility
+- Every gesture has a button or key equivalent.
+- Touch targets are at least 44 px.
+- A visible ultramarine focus ring.
+- `aria-live` on the voice line and toasts.
+- Dialogs use `aria-modal` and move focus to Close.
+- Escape closes sheets and letters.
+- Reduced motion removes all transitions.
+- Arabic animates whole words or blocks only, never letters.
+- Tested at 320, 390 and 430 px wide, in both directions.
+
+---
+
 # Athar design system: experimental Arabic editorial × modern Emirati identity
 
 Athar looks like a contemporary Arabic studio's publication about Al Dhafra, not a desert-themed app. Identity lives in the structure (type, colour blocks, woven identities, print treatments), not in decoration around generic cards.

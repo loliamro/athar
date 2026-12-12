@@ -4,7 +4,7 @@ const CACHE = 'athar-lt-1';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'assets/fonts/fonts.css',
   'app/thread.css', 'app/config.js', 'app/core.js', 'app/seed.js', 'app/i18n.js', 'app/data.js', 'app/visitor.js',
-  'app/host.html', 'app/host.js', 'assets/brand/athar-app-icon.svg', 'assets/icons-app/icon-192.png'
+  'app/host.html', 'app/host.js', 'app/vendor/jsQR.js', 'app/vendor/qrcode.js', 'assets/brand/athar-app-icon.svg', 'assets/icons-app/icon-192.png'
 ];
 
 self.addEventListener('install', e => {
