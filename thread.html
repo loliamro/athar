@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Athar · أثر (Living Thread experiment)</title>
+<meta name="description" content="Athar: the living thread of Al Dhafra. Encounters that several people complete over time, at real places.">
+<meta name="theme-color" content="#F5EFE3">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/brand/athar-app-icon.svg">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="app/thread.css">
+</head>
+<body>
+<div id="sheet-root">
+  <header class="top">
+    <div class="mark" aria-label="Athar"><b>athar</b><span lang="ar">أثر</span></div>
+    <nav class="acts" aria-label="Essentials">
+      <button class="tact safety" id="safety">Safety</button>
+      <button class="tact" id="lang" lang="ar">عربي</button>
+      <button class="tact" id="more">More</button>
+    </nav>
+  </header>
+  <div class="mode" id="mode" role="note"></div>
+  <main>
+    <p class="voice" id="voice" aria-live="polite"></p>
+    <div class="visit" id="visit" hidden></div>
+    <ul class="fabric" id="fabric" aria-label="The fabric of Al Dhafra: one thread per encounter"></ul>
+  </main>
+  <div class="dock"><button id="scan">At a place? Scan its Seal</button></div>
+  <div class="letter" id="letter" hidden></div>
+  <div class="sheet" id="seal"></div>
+  <div class="sheet" id="safety-sheet"></div>
+  <div class="sheet" id="more-sheet"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="app/vendor/jsQR.js" defer></script>
+<script src="app/vendor/qrcode.js" defer></script>
+<script src="app/config.js"></script>
+<script src="app/core.js"></script>
+<script src="app/seed.js"></script>
+<script src="app/i18n.js"></script>
+<script src="app/data.js"></script>
+<script src="app/visitor.js"></script>
+</body>
+</html>

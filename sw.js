@@ -1,10 +1,11 @@
 // Athar service worker: keeps the app working on weak desert signal.
 // App files: network first, fall back to the saved copy. Photos, fonts and libraries: saved copy first.
-const CACHE = 'athar-lt-1';
+const CACHE = 'athar-v13';
 const CORE = [
-  './', 'index.html', 'manifest.webmanifest', 'assets/fonts/fonts.css',
-  'app/thread.css', 'app/config.js', 'app/core.js', 'app/seed.js', 'app/i18n.js', 'app/data.js', 'app/visitor.js',
-  'app/host.html', 'app/host.js', 'app/vendor/jsQR.js', 'app/vendor/qrcode.js', 'assets/brand/athar-app-icon.svg', 'assets/icons-app/icon-192.png'
+  './', 'index.html', 'classic.html', 'dune.html', 'manifest.webmanifest', 'assets/fonts/fonts.css', 'assets/dune/motion.css',
+  'app/core.js', 'app/places.json', 'app/business.html', 'app/app.css',
+  'assets/brand/athar-app-icon.svg', 'assets/icons-app/icon-192.png',
+  'team/amr.png', 'team/mohammad.jpg', 'team/mousa.png'
 ];
 
 self.addEventListener('install', e => {

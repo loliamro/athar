@@ -336,7 +336,7 @@
         <div class="btnrow" style="margin-top:8px"><button class="btn soft" data-days="30">${t('m_days', {n: 30})}</button><button class="btn soft" data-days="90">${t('m_days', {n: 90})}</button></div>
         <button class="linkbtn" id="d-reset" style="margin-top:8px">${t('m_reset')}</button>` : ''}
       <h3><a href="app/host.html">${t('m_host')}</a></h3>
-      <p style="margin-top:12px"><a href="v1.html">${t('m_older')}</a></p>`);
+      <p style="margin-top:12px"><a href="index.html">${t('m_older')}</a></p>`);
     $$('[data-lang]', s).forEach((b) => (b.onclick = () => {I18N.set(b.dataset.lang); closeSheets(); render();}));
     $$('[data-as]', s).forEach((b) => (b.onclick = async () => {D.switchParticipant(b.dataset.as); lastSeen = D.lastSeen(); closeSheets(); await refresh();}));
     $$('[data-days]', s).forEach((b) => (b.onclick = async () => {D.simulateDays(+b.dataset.days); closeSheets(); await refresh();}));
