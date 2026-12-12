@@ -408,6 +408,33 @@
   .res .big{direction:ltr;unicode-bidi:isolate}
   .mybury{display:grid;grid-template-columns:46px 1fr;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid rgb(25 25 25/.25)}
   .mybury b{display:block;font-size:14px}.mybury span span{font-family:var(--mono);font-size:10.5px;color:var(--k2)}
+
+  /* ===== PURPOSE ===== */
+  .why{margin:16px 18px 0;padding:12px 14px;background:var(--k);color:var(--i)}
+  .why p{font-size:16px;line-height:1.4}.why b{color:var(--s)}
+  .why .mono{display:block;font-size:9.5px;opacity:.7;margin-top:6px}
+  /* ===== AR DIG VIEW ===== */
+  .ar-btn{width:100%;margin:10px 0 2px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:54px;background:var(--k);color:var(--i);font-weight:800;padding:0 16px;border:0}
+  .ar-btn small{font-family:var(--mono);font-size:10px;font-weight:400;opacity:.8}
+  #ar{position:fixed;inset:0;z-index:300;background:#111;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+  #ar video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  #ar .nocam{position:absolute;inset:0;background:url(assets/dune/photo/empty-quarter-duotone-vermilion.webp) center/cover}
+  #ar .top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:14px 14px;background:linear-gradient(rgba(0,0,0,.65),transparent);color:#fff;z-index:3}
+  #ar .top b{font-weight:800;font-size:17px}
+  #ar .top button{min-height:44px;padding:0 14px;background:var(--i);color:var(--k);font-weight:800;border:2px solid var(--k)}
+  #ar .hint{position:absolute;left:14px;right:14px;bottom:16px;z-index:3;background:rgba(25,25,25,.82);color:#fff;padding:10px 12px;font-size:14px;line-height:1.4}
+  #ar .hint .mono{display:block;font-size:10px;opacity:.75;margin-top:4px}
+  #ar .layer{position:absolute;inset:0;z-index:2}
+  #ar .arm{position:absolute;left:0;top:0;width:200px;height:150px;margin:-75px 0 0 -100px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;will-change:transform;touch-action:none}
+  #ar .arm svg{width:100%;height:92px;filter:drop-shadow(0 14px 10px rgba(0,0,0,.45));transform:translateY(calc(var(--p,0)*40px)) scaleY(calc(1 - var(--p,0)*.7));transform-origin:50% 100%}
+  #ar .arm .lbl{background:var(--i);color:var(--k);font-family:var(--mono);font-size:10px;padding:3px 6px;border:2px solid var(--k);margin-bottom:6px;text-align:center;line-height:1.3}
+  #ar .arm .go{background:var(--v);color:#fff;font-weight:800;font-size:13px;padding:4px 10px;border:2px solid var(--k);margin-top:-6px;position:relative;z-index:1}
+  #ar .arm.locked{opacity:.6}#ar .arm.locked .go{background:var(--k)}
+  #ar .edge{position:absolute;top:50%;z-index:3;background:var(--s);color:var(--k);font-weight:800;font-family:var(--mono);font-size:13px;padding:8px 10px;border:2px solid var(--k)}
+  #ar .edge.l{left:8px}#ar .edge.r{right:8px}
+  #ar .burst i{position:absolute;width:8px;height:8px;background:var(--s);border:1px solid var(--k)}
+  #ar .found{position:absolute;left:14px;right:14px;top:50%;transform:translateY(-50%);z-index:4}
+  #ar .found .btn{width:100%;margin-top:8px}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -439,6 +466,7 @@
     <div class="hello"><div class="giant vse" lang="ar">الرمل يحفظ.</div>
       <p class="hello-en"><b class="en-only">The sand keeps it. </b><span>Bury a note where you stand. Only someone standing there can dig it up.</span></p>
       <span class="mono" id="issue-line"></span></div>
+    <div class="why"><p><b>Over 700,000 people came to Liwa's festival last winter, in 23 days.</b> <span>Athar brings them back all year, to the farms, cafés and crafts that are here every day.</span></p><span class="mono">SOURCE: WAM, FEB 2026</span></div>
     <div class="sandcount" id="sandcount"></div>
     <div class="section-h"><span class="ar" lang="ar">مدفون في الظفرة</span><span class="mono">TAP A PLACE</span></div>
     <div class="burials" id="burials"></div>
@@ -634,11 +662,13 @@ function moundHTML(n){const b=digBlock(n),lockTo={next:'ONLY THE NEXT PERSON',al
 let digRerender=null;
 function renderDig(el,pid){if(!el)return;digRerender=()=>renderDig(el,pid);
   const open=dugHere(pid),wait=waiting(pid);
-  el.innerHTML=`<h4><span>${wait.length?'Buried here':'Nothing left buried here'}</span><span class="mono" style="font-size:11px">${wait.length} WAITING</span></h4>
+  const canAR=wait.length&&sealedHere(pid);
+  el.innerHTML=`${canAR?`<button class="ar-btn" data-ar="${pid}"><span>Dig in AR</span><small>CAMERA · ${wait.length} AROUND YOU</small></button>`:''}<h4><span>${wait.length?'Buried here':'Nothing left buried here'}</span><span class="mono" style="font-size:11px">${wait.length} WAITING</span></h4>
     ${wait.length?`<div class="mounds">${wait.map(moundHTML).join('')}</div>`:`<div class="empty">Be the first: bury a note for the next person who stands here.</div>`}
     ${open.length?`<h4 style="margin-top:16px"><span>You dug up</span><span class="ar" lang="ar">حفرتها</span></h4>${open.map(noteHTML).join('')}`:''}`;
   el.querySelectorAll('img[data-bury]').forEach(async img=>{const b=await ATHAR.kvGet('bury.'+img.dataset.bury);if(b)img.src=URL.createObjectURL(b)})}
 function digNote(id){const n=allNotes().find(x=>x.id===id);if(!n||digBlock(n))return false;
+  setTimeout(()=>document.dispatchEvent(new CustomEvent('athar:dug',{detail:id})),0);
   const d=dugMap();d[id]=Date.now();save('dug',d);
   if(n.gift){ATHAR.addEntry({type:'gift',note:'Gift dug up at '+placeName(n.place),pts:n.gift});renderPts()}
   toast(n.gift?`+${n.gift} grains: a gift from the sand`:'You dug it up');
@@ -655,6 +685,68 @@ function digNote(id){const n=allNotes().find(x=>x.id===id);if(!n||digBlock(n))re
   document.addEventListener('pointerout',e=>{if(el&&e.target.closest('[data-dig]')===el&&!el.contains(e.relatedTarget))stop()},true);
   document.addEventListener('keydown',e=>{const m=e.target.closest&&e.target.closest('[data-dig]');if(m&&(e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();begin(m)}});
   document.addEventListener('keyup',e=>{if(el&&(e.key===' '||e.key==='Enter'))stop()});})();
+
+// ===== AR DIG VIEW =====
+// The camera shows the real ground at the place; the notes buried here are placed around you and stay in their
+// direction as you turn (compass and tilt from the phone's motion sensors). Without sensors you drag to look around;
+// without a camera you see a sand view. Notes are tied to the place's Seal, not to exact GPS points, and the view says so.
+const ARV={el:null,stream:null,heading:0,tilt:70,sensor:false,raf:0,items:[],drag:null};
+async function openAR(pid){
+  // iOS asks for motion permission, and only inside the tap itself
+  let motionAsk=null;
+  if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function')motionAsk=DeviceOrientationEvent.requestPermission().catch(()=>'denied');
+  closeAR();
+  const p=PLACES.find(x=>x.id===pid),notes=waiting(pid);
+  const el=document.createElement('div');el.id='ar';el.setAttribute('role','dialog');el.setAttribute('aria-label','Dig in AR');
+  el.innerHTML=`<video playsinline muted autoplay></video><div class="nocam" hidden></div><div class="layer"></div>
+    <div class="top"><b>${esc(p.name)} · <span lang="ar" style="font-family:var(--ar)">${p.ar}</span></b><button data-arclose>Close</button></div>
+    <div class="hint" aria-live="polite"><span class="h1">Turn slowly and look at the ground. Press and hold a mound to dig it up.</span><span class="mono">AR VIEW: THIS PLACE'S NOTES ARE PLACED AROUND YOU FOR THIS VISIT, NOT PINNED TO EXACT GPS POINTS.</span></div>`;
+  document.body.appendChild(el);ARV.el=el;
+  el.querySelector('[data-arclose]').onclick=closeAR;
+  // spread the notes around you: each keeps its own direction for the whole visit
+  ARV.items=notes.map((n,i)=>({n,bearing:(i*(360/Math.max(1,notes.length))+hashS(n.id)%40)%360,dist:.7+(hashS(n.id+'d')%30)/100}));
+  const layer=el.querySelector('.layer');
+  layer.innerHTML=ARV.items.map(it=>{const b=digBlock(it.n),who={next:'ONLY THE NEXT PERSON',all:'FOR ANYONE HERE',family:'FOR A FAMILY',me:'FOR FUTURE ME'}[it.n.to];
+    return `<div class="arm${b?' locked':''}" ${b?'':`data-dig="${it.n.id}" role="button" tabindex="0" aria-label="Press and hold to dig up a note"`} data-arid="${it.n.id}">
+      <span class="lbl">${who}<br>${buriedAgo(it.n.t)}${it.n.gift?' · GIFT':''}</span>${duneSVG('')}<span class="go">${b?esc(b):'Hold to dig'}</span></div>`}).join('')+'<span class="edge l" hidden></span><span class="edge r" hidden></span>';
+  // camera
+  try{ARV.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});const v=el.querySelector('video');v.srcObject=ARV.stream;await v.play().catch(()=>{})}
+  catch{el.querySelector('video').hidden=true;el.querySelector('.nocam').hidden=false;el.querySelector('.h1').textContent='Camera is off, so this is a sand view. Drag to look around, then press and hold a mound to dig it up.'}
+  // motion sensors (compass heading and tilt), or drag to look around
+  if(motionAsk)await motionAsk;
+  ARV.sensor=false;window.addEventListener('deviceorientation',onOrient);
+  setTimeout(()=>{if(ARV.el&&!ARV.sensor&&el.querySelector('.h1').textContent.startsWith('Turn'))el.querySelector('.h1').textContent='Drag left and right to look around, then press and hold a mound to dig it up.'},1200);
+  el.addEventListener('pointerdown',e=>{if(!e.target.closest('[data-dig],button'))ARV.drag={x:e.clientX,h:ARV.heading}});
+  el.addEventListener('pointermove',e=>{if(ARV.drag&&!ARV.sensor)ARV.heading=(ARV.drag.h-(e.clientX-ARV.drag.x)*.25+360)%360});
+  el.addEventListener('pointerup',()=>ARV.drag=null);
+  document.addEventListener('athar:dug',onARDug);
+  // start facing the first note so something is visible at once
+  if(ARV.items[0])ARV.heading=ARV.items[0].bearing;
+  const loop=()=>{if(!ARV.el)return;placeAR();ARV.raf=requestAnimationFrame(loop)};loop();
+}
+function onOrient(e){if(e.alpha==null)return;if(!ARV.sensor&&ARV.el){const h1=ARV.el.querySelector('.h1');if(h1&&h1.textContent.startsWith('Drag left'))h1.textContent='Turn slowly and look at the ground. Press and hold a mound to dig it up.'}ARV.sensor=true;
+  const hd=e.webkitCompassHeading!=null?e.webkitCompassHeading:(360-e.alpha)%360;
+  ARV.heading=hd;ARV.tilt=e.beta==null?70:e.beta}
+function placeAR(){
+  const W=innerWidth,H=innerHeight,FOV=60;let left=0,right=0;
+  ARV.items.forEach(it=>{const m=ARV.el.querySelector(`[data-arid="${it.n.id}"]`);if(!m)return;
+    let d=((it.bearing-ARV.heading+540)%360)-180;
+    if(Math.abs(d)>FOV*.62){m.style.display='none';d<0?left++:right++;return}
+    m.style.display='';
+    const x=W/2+d*(W/FOV),horizon=H*.36+(ARV.tilt-70)*(H/90),y=horizon+H*.38*it.dist,s=.6+it.dist*.55;
+    m.style.transform=`translate(${x}px,${y}px) scale(${s})`;m.style.zIndex=String(Math.round(it.dist*100))});
+  const L=ARV.el.querySelector('.edge.l'),R=ARV.el.querySelector('.edge.r');
+  L.hidden=!left;R.hidden=!right;L.textContent=`← ${left}`;R.textContent=`${right} →`}
+function onARDug(e){if(!ARV.el)return;const n=allNotes().find(x=>x.id===e.detail);if(!n)return;
+  const m=ARV.el.querySelector(`[data-arid="${n.id}"]`);if(m)m.remove();ARV.items=ARV.items.filter(x=>x.n.id!==n.id);
+  const f=document.createElement('div');f.className='found';f.innerHTML=noteHTML(n)+`<button class="btn clay" data-arback>Back to the camera</button>`;
+  ARV.el.appendChild(f);f.querySelector('[data-arback]').onclick=()=>f.remove();
+  f.querySelectorAll('img[data-bury]').forEach(async img=>{const b=await ATHAR.kvGet('bury.'+img.dataset.bury);if(b)img.src=URL.createObjectURL(b)})}
+function closeAR(){if(!ARV.el)return;cancelAnimationFrame(ARV.raf);window.removeEventListener('deviceorientation',onOrient);document.removeEventListener('athar:dug',onARDug);
+  if(ARV.stream)ARV.stream.getTracks().forEach(t=>t.stop());ARV.stream=null;ARV.el.remove();ARV.el=null}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ar]');if(b){e.preventDefault();openAR(b.dataset.ar)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ARV.el)closeAR()});
+
 // home: how much is buried, where, and what was dug up today
 function renderBurials(){if(!$('#burials'))return;const live=allNotes().filter(n=>!n.claimed&&!dugMap()[n.id]),today=SAND.filter(n=>n.claimed&&Date.now()-n.claimed.t<24*H);
   $('#sandcount').innerHTML=`<div><b>${live.length}</b><span>NOTES BURIED</span></div><div><b>${today.length+Object.values(dugMap()).filter(t=>Date.now()-t<24*H).length}</b><span>DUG UP TODAY</span></div>`;
@@ -1075,6 +1167,16 @@ $('#grains').onclick=openPouch;
 <script>
 // ===== ARABIC / ENGLISH (Arabic drafted by the team, needs a native check). Posts people write stay in their own language. =====
 const AR={
+ "Over 700,000 people came to Liwa's festival last winter, in 23 days.":"أكثر من 700,000 شخص زاروا مهرجان ليوا الشتاء الماضي، في 23 يوم.",
+ "Athar brings them back all year, to the farms, cafés and crafts that are here every day.":"أثر يرجّعهم طول السنة، للمزارع والمقاهي والحِرف اللي موجودة هنا كل يوم.",
+ "SOURCE: WAM, FEB 2026":"المصدر: وام، فبراير 2026",
+ "Dig in AR":"احفر بالواقع المعزز",
+ "Close":"إغلاق",
+ "Back to the camera":"رجوع للكاميرا",
+ "Turn slowly and look at the ground. Press and hold a mound to dig it up.":"لف بهدوء وطالع الأرض. اضغط مطولًا على الكومة عشان تحفرها.",
+ "Drag left and right to look around, then press and hold a mound to dig it up.":"اسحب يمين ويسار عشان تشوف حولك، بعدين اضغط مطولًا على الكومة واحفرها.",
+ "Camera is off, so this is a sand view. Drag to look around, then press and hold a mound to dig it up.":"الكاميرا مقفلة، فهذا منظر رمل. اسحب عشان تشوف حولك، بعدين اضغط مطولًا على الكومة واحفرها.",
+ "AR VIEW: THIS PLACE'S NOTES ARE PLACED AROUND YOU FOR THIS VISIT, NOT PINNED TO EXACT GPS POINTS.":"عرض الواقع المعزز: رسائل هالمكان موزّعة حولك لهالزيارة، مب مثبتة على نقاط GPS دقيقة.",
  "WINTER":"الشتاء",
  "SPRING":"الربيع",
  "SUMMER":"الصيف",
@@ -1275,6 +1377,7 @@ const AR={
  'Khalas palm #17':'نخلة خلاص رقم 17','Fard palm #4':'نخلة فرض رقم 4','Barhi palm #9':'نخلة برحي رقم 9'
 };
 const RULES=[
+ [/^CAMERA · (\d+) AROUND YOU$/,(m,n)=>`الكاميرا · ${n} حولك`],
  [/^(\d+) (JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC) · (WINTER|SPRING|SUMMER|AUTUMN)$/,(m,d,mo,s)=>`${d} ${['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'].indexOf(mo)]} · ${AR[s]}`],
  [/^TRACE · (LIWA FORT|TAL MOREEB|DATE FARMS|MADINAT ZAYED|MIRFA COAST)$/,(m,p)=>`أثر · ${(PLACES.find(x=>x.name.toUpperCase()===p.toUpperCase())||{}).ar||p}`],
  [/^(Liwa Fort|Tal Moreeb|Date farms|Madinat Zayed|Mirfa coast) →$/,(m,p)=>`${(PLACES.find(x=>x.name.toUpperCase()===p.toUpperCase())||{}).ar||p} ←`],
@@ -1337,7 +1440,7 @@ if(LANG==='ar')setLang('ar',!qLang);
 
 // ===== FIRST-RUN INTRO: typographic =====
 const INTRO=[
- {g:'أثر',w:'festival',en:'Notes buried in real places',ar:'رسائل مدفونة في أماكن حقيقية',t:'Bury a message, a photo or a gift where you stand in Al Dhafra. It stays hidden until someone stands in the same spot and digs it up.',ta:'ادفن رسالة أو صورة أو هدية في المكان اللي أنت فيه في الظفرة. تظل مخفية لين يوقف أحد في نفس المكان ويحفرها.'},
+ {g:'أثر',w:'festival',en:'Come back to Al Dhafra all year',ar:'ارجع للظفرة طول السنة',t:'Hundreds of thousands of people visit Al Dhafra for a few festival weeks. Athar gives you reasons to come back all year: notes buried at real places, rewards that are spent only at local farms, cafés and crafts.',ta:'مئات الآلاف يزورون الظفرة في أسابيع المهرجانات. أثر يعطيك أسباب ترجع طول السنة: رسائل مدفونة في أماكن حقيقية، ومكافآت ما تنصرف إلا في مزارع ومقاهي وحِرف المنطقة.'},
  {g:'احفر',w:'horse-teeth',en:'Dig where you stand',ar:'احفر مكانك',t:'Each place shows a live Seal that changes every 30 seconds. Scan it to prove you are there, then dig up what others buried and earn grains.',ta:'كل مكان يعرض ختم مباشر يتغيّر كل 30 ثانية. امسحه عشان تثبت إنك هناك، بعدين احفر اللي دفنه غيرك واكسب حبات.'},
  {g:'الصيف',w:'summer-x3',en:'Summer counts three times',ar:'الصيف ×٣',t:'Places compete all year in the Place Cup. Off-season visits count more, so come back every season.',ta:'الأماكن تتنافس طول السنة في كأس الأماكن. زيارات خارج الموسم تنحسب أكثر، فارجع كل موسم.'},
  {g:'الواحة',w:'date-season',en:'Grow your oasis',ar:'واحتك في ليوا',t:'Adopt a real palm in Liwa, collect the stamps of Al Dhafra, and build an oasis with your family.',ta:'تبنَّ نخلة حقيقية في ليوا، واجمع طوابع الظفرة، وابنِ واحة مع عائلتك.'}];

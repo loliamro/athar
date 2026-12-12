@@ -3,7 +3,7 @@ import {test, expect} from '@playwright/test';
 
 test('hero story: host Seal → visitor stitches → host updates, invites, redeems once → visitor is invited back', async ({context}, info) => {
   const vis = await context.newPage(), host = await context.newPage();
-  await vis.goto('/index.html'); await vis.waitForFunction(() => window.AtharUI); await vis.evaluate(() => {AtharData.reset(); localStorage.clear();}); await vis.goto('/index.html'); await vis.waitForFunction(() => window.AtharUI && document.querySelector('.thread'));
+  await vis.goto('/thread.html'); await vis.waitForFunction(() => window.AtharUI); await vis.evaluate(() => {AtharData.reset(); localStorage.clear();}); await vis.goto('/thread.html'); await vis.waitForFunction(() => window.AtharUI && document.querySelector('.thread'));
   await host.goto('/app/host.html');
   await host.click('[data-host="saeed"]');
   await expect(host.locator('#seal svg')).toBeVisible();
@@ -37,7 +37,7 @@ test('hero story: host Seal → visitor stitches → host updates, invites, rede
   await host.screenshot({path: info.outputPath('host.png'), fullPage: true});
 
   await vis.evaluate(() => AtharData.endVisit());
-  await vis.goto('/index.html');
+  await vis.goto('/thread.html');
   await expect(vis.locator('#voice')).toContainText('Saeed invited you back');
   await vis.click('.thread[data-id="palm"] .open');
   await expect(vis.locator('.invite')).toContainText('15 July 2027');
@@ -48,7 +48,7 @@ test('hero story: host Seal → visitor stitches → host updates, invites, rede
 
 test('a new host registers a place, creates an encounter, and it appears on the fabric', async ({context}) => {
   const host = await context.newPage();
-  await host.goto('/index.html'); await host.waitForFunction(() => window.AtharUI); await host.evaluate(() => {AtharData.reset(); localStorage.clear();});
+  await host.goto('/thread.html'); await host.waitForFunction(() => window.AtharUI); await host.evaluate(() => {AtharData.reset(); localStorage.clear();});
   await host.goto('/app/host.html');
   await host.fill('#hn', 'Fatima’s kitchen'); await host.selectOption('#hk', 'kitchen'); await host.click('#hstart');
   await host.fill('#p-id', 'fatimakitchen'); await host.fill('#p-en', "Fatima's kitchen, Ghayathi"); await host.locator('[data-fac="water"]').check();
@@ -60,7 +60,7 @@ test('a new host registers a place, creates an encounter, and it appears on the 
   await host.fill('#stages .stage-row:nth-child(2) [data-s="title_en"]', 'Cook it slowly with the meat');
   await host.locator('#cf button.wide').click();
   await expect(host.locator('#cf-res')).toContainText('on the fabric now');
-  const vis = await context.newPage(); await vis.goto('/index.html');
+  const vis = await context.newPage(); await vis.goto('/thread.html');
   await expect(vis.locator('.thread', {hasText: 'Harees for the neighbours'})).toBeVisible();
   await vis.locator('.thread', {hasText: 'Harees'}).locator('.open').click();
   await expect(vis.locator('#letter .badge.warn')).toContainText('Unverified place'); // new places are visibly unverified

@@ -4,13 +4,17 @@
 
 **[Open the live app →](https://loliamro.github.io/athar/)** · [Business app](https://loliamro.github.io/athar/app/business.html) · [Screenshots](SCREENSHOTS.md) · [Design system](docs/DESIGN.md)
 
+## Why Athar exists
+
+**Over 700,000 people came to Liwa's festival last winter, in 23 days** ([WAM](https://www.wam.ae/en/article/bywhjcw-liwa-international-festival-2026-welcomes-over)). Then the season ends. **Athar brings visitors back all year, to the farms, cafés and crafts that are in Al Dhafra every day.** Every visit is proven by the place's live, signed Seal; rewards are spent only at local businesses; and notes buried at real places, dug up in **AR**, give people a reason to return in another season. The pitch and its sources are in [docs/PITCH.md](docs/PITCH.md).
+
 ## الرمل يحفظ: the sand keeps it
 
 **Athar lets you bury a note, a photo or a gift at a real place in Al Dhafra. It opens only for someone who stands there.**
 
 Every place has an **Athar Seal**: a code on its screen, signed by the place, that changes every 30 seconds, so a screenshot or a forwarded code does not work. Scanning it proves you are there. Then you can:
 
-1. **Dig.** The place shows mounds of sand, one per buried note. Press and hold to dig one up: a tip from the farmer, a photo from a visitor 11 days ago, a gift of grains from a business.
+1. **Dig.** The place shows mounds of sand, one per buried note, in a list or in **AR** (point your camera at the ground; the notes sit around you). Press and hold to dig one up: a tip from the farmer, a photo from a visitor 11 days ago, a gift of grains from a business.
 2. **Bury.** Leave your own note, and choose who can dig it up: **anyone who stands here**, **only the next person** (then it is gone), **your family**, or **future you** on your next visit. You can also lock it until a season ("opens in summer").
 
 Why people come back: something is always waiting under the sand somewhere, a note can be meant for exactly the next person, and season-locked notes bring visitors back when places are quiet. Location apps use GPS, which can be faked; Athar notes open only with a signed, live Seal at the place itself.

@@ -3,9 +3,9 @@ import {test, expect} from '@playwright/test';
 
 const ready = (page) => page.waitForFunction(() => window.AtharData && window.AtharUI && document.querySelectorAll('.thread').length > 0, null, {timeout: 20000});
 const fresh = async (page, q = '') => {
-  await page.goto('/index.html' + q); await ready(page);
+  await page.goto('/thread.html' + q); await ready(page);
   await page.evaluate(() => {AtharData.reset(); localStorage.clear();});
-  await page.goto('/index.html' + q); await ready(page);
+  await page.goto('/thread.html' + q); await ready(page);
 };
 const scanDemo = (page, placeId) => page.evaluate(async (id) => AtharUI.onCode(await AtharData.demoSeal(id)), placeId);
 const noOverflow = async (page) => {
@@ -103,7 +103,7 @@ test('a stage with a real seasonal dependency cannot be stitched early, and open
   await expect(page.locator('#hold')).toHaveCount(0);
   await expect(page.locator('#letter')).toContainText('Opens around 1 March 2027');
   await page.evaluate(() => AtharData.simulateDays(90));
-  await page.goto('/index.html'); await ready(page); await scanDemo(page, 'saeedfarm');
+  await page.goto('/thread.html'); await ready(page); await scanDemo(page, 'saeedfarm');
   await page.click('.thread[data-id="palm"] .open');
   await expect(page.locator('#hold')).toBeVisible();
 });
@@ -115,18 +115,18 @@ test('continuation: Visitor B completes the next stage, reads A’s message, and
   await page.fill('#c-note', 'Fronds tied.'); await page.fill('#c-fwd', 'The north side is stubborn.');
   await page.click('#tapstitch'); await expect(page.locator('#toast')).toContainText('Woven in', {timeout: 15000}); await expect(page.locator('#letter .contrib', {hasText: 'YOU'}).first()).toBeVisible();
   await page.evaluate(() => {AtharData.markSeen(); AtharData.switchParticipant('visitor-b'); AtharData.simulateDays(90);});
-  await page.goto('/index.html'); await ready(page); await scanDemo(page, 'saeedfarm');
+  await page.goto('/thread.html'); await ready(page); await scanDemo(page, 'saeedfarm');
   await page.click('.thread[data-id="palm"] .open');
   await page.locator('[data-slip] .cover').first().press('Enter');
   await expect(page.locator('[data-slip] .msg').first()).toContainText('Only the person who completes the next stage');
   await page.fill('#c-note', 'Pollinated.'); await page.click('#tapstitch');
   await expect(page.locator('#toast')).toContainText('Woven in', {timeout: 15000}); await expect(page.locator('#letter .contrib', {hasText: 'YOU'}).first()).toBeVisible();
-  await page.goto('/index.html'); await ready(page); await page.click('.thread[data-id="palm"] .open');
+  await page.goto('/thread.html'); await ready(page); await page.click('.thread[data-id="palm"] .open');
   await page.locator('[data-slip] .cover').first().press('Enter');
   await expect(page.locator('[data-slip] .msg').first()).toContainText('The north side is stubborn.');
   await shot(page, info, 'b-reads-a');
   await page.evaluate(() => AtharData.switchParticipant('visitor-a'));
-  await page.goto('/index.html'); await ready(page);
+  await page.goto('/thread.html'); await ready(page);
   await expect(page.locator('#voice')).toContainText('Someone continued what you started');
   await expect(page.locator('.thread[data-id="palm"] .moved')).toBeVisible();
 });
@@ -139,7 +139,7 @@ test('the artifact: a finished thread shows every pair of hands', async ({page},
     db.contributions.push({id: 'x1', encounter_id: 'regag', stage_id: 'regag-s1', participant_id: 'joy', note: 'Baked twelve.', created_at: Date.now(), hidden: false});
     AtharData.save();
   });
-  await page.goto('/index.html'); await ready(page); await page.click('.thread[data-id="regag"] .open');
+  await page.goto('/thread.html'); await ready(page); await page.click('.thread[data-id="regag"] .open');
   await expect(page.locator('.artifact')).toContainText('This thread is finished');
   await expect(page.locator('.artifact .names')).toContainText('Noura');
   await shot(page, info, 'artifact');
