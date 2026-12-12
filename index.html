@@ -435,6 +435,46 @@
   #ar .burst i{position:absolute;width:8px;height:8px;background:var(--s);border:1px solid var(--k)}
   #ar .found{position:absolute;left:14px;right:14px;top:50%;transform:translateY(-50%);z-index:4}
   #ar .found .btn{width:100%;margin-top:8px}
+
+  /* ===== OPENING (about 3 s, once per session) ===== */
+  .splash{position:absolute;inset:0;z-index:500;background:var(--k);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    animation:sp-out .6s var(--out) 2.55s forwards}
+  .splash .sp-dune{position:absolute;left:-15%;right:-15%;bottom:-2%;height:30%;
+    background:radial-gradient(circle,var(--s) 0 2.6px,transparent 3px) 0 0/14px 14px;
+    clip-path:ellipse(58% 100% at 42% 100%);
+    -webkit-mask:linear-gradient(transparent,#000 30%);mask:linear-gradient(transparent,#000 30%);
+    transform:translateY(100%);animation:sp-rise 1.1s var(--out) .1s forwards}
+  .splash .sp-weave{position:absolute;left:0;right:0;bottom:calc(30% + 14px);height:26px;
+    background:url(assets/dune/weave/weave-festival.svg) 0 0/auto 100% repeat-x;clip-path:inset(0 100% 0 0);
+    animation:sp-weave 1s cubic-bezier(.65,0,.35,1) .55s forwards,sp-drift 3s linear .55s}
+  .splash .sp-mark{position:relative;display:flex;align-items:baseline;gap:0;color:var(--i)}
+  .splash .sp-ar{font-family:var(--ar);font-weight:700;font-size:118px;line-height:1;color:var(--v);opacity:0;
+    animation:sp-stamp .55s var(--out) .95s forwards}
+  .splash .sp-en{font-weight:800;font-size:64px;letter-spacing:-.04em;max-width:0;overflow:hidden;white-space:nowrap;
+    animation:sp-slide .5s var(--out) 1.45s forwards}
+  .splash .sp-tag{position:relative;margin-top:26px;color:var(--i);font-size:15px;opacity:0;animation:sp-fade .5s ease 1.75s forwards}
+  .splash .sp-tag [lang=ar]{font-family:var(--ar);font-size:19px;color:var(--s)}
+  .splash .sp-line{position:absolute;left:0;bottom:0;height:5px;width:0;background:repeating-linear-gradient(90deg,var(--v) 0 10px,var(--s) 10px 14px);animation:sp-load 2.5s linear forwards}
+  @keyframes sp-rise{to{transform:none}}
+  @keyframes sp-weave{to{clip-path:inset(0 0 0 0)}}
+  @keyframes sp-drift{to{background-position:-90px 0}}
+  @keyframes sp-stamp{0%{opacity:0;transform:scale(1.8) rotate(-14deg);filter:blur(8px)}60%{opacity:1;transform:scale(.94) rotate(2deg);filter:none}100%{opacity:1;transform:none}}
+  @keyframes sp-slide{to{max-width:200px;margin-inline-end:14px}}
+  @keyframes sp-fade{to{opacity:1}}
+  @keyframes sp-load{to{width:100%}}
+  @keyframes sp-out{to{clip-path:inset(0 0 100% 0)}}
+  .splash.done{display:none}
+  /* ===== NOTIFICATION (drops in after the opening) ===== */
+  .notif{position:absolute;left:10px;right:10px;top:10px;z-index:120;background:var(--k);color:var(--i);padding:12px 14px 12px;border:2px solid var(--k);
+    box-shadow:0 18px 30px -10px rgba(0,0,0,.45);transform:translateY(-140%);transition:transform .55s var(--out);touch-action:pan-x}
+  .notif.on{transform:none}
+  .notif .nh{display:flex;align-items:center;gap:8px;font-size:12px}
+  .notif .nico{width:26px;height:26px;display:grid;place-items:center;background:var(--v);font-family:var(--ar);font-weight:700;font-size:13px;color:var(--i)}
+  .notif .nh b{font-weight:800;letter-spacing:.04em}.notif .nh .mono{font-size:10px;opacity:.7}
+  .notif .nx{margin-inline-start:auto;width:44px;height:36px;color:var(--i);font-size:24px;line-height:1}
+  .notif p{margin-top:8px;font-size:15px;line-height:1.4}.notif p b{color:var(--s);display:block}.notif p span{display:block;margin-top:2px}
+  .notif .nsrc{display:block;font-size:9.5px;opacity:.65;margin-top:6px}
+  @media (prefers-reduced-motion:reduce){.splash *{animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important;max-width:none!important}.splash{animation:sp-out .01s linear .8s forwards!important}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -459,24 +499,32 @@
 
 <div class="device"><div class="app" id="app">
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="sp-dune"></div><div class="sp-weave"></div>
+    <div class="sp-mark"><span class="sp-en">athar</span><span class="sp-ar" lang="ar">أثر</span></div>
+    <p class="sp-tag"><span lang="ar">الرمل يحفظ</span> · <span>The sand keeps it</span></p>
+    <i class="sp-line"></i>
+  </div>
+  <div class="notif" id="notif" role="status" aria-live="polite" hidden>
+    <div class="nh"><span class="nico" lang="ar">أثر</span><b>ATHAR</b><span class="mono">NOW</span><button class="nx" id="notif-x" aria-label="Dismiss">×</button></div>
+    <p><b>Over 700,000 people came to Liwa's festival last winter, in 23 days.</b> <span>Athar brings them back all year, to the farms, cafés and crafts that are here every day.</span></p>
+    <span class="mono nsrc">SOURCE: WAM, FEB 2026</span>
+  </div>
 
   <!-- WALK: the feed as a bilingual publication -->
   <section class="view on" id="v-walk" aria-label="Feed">
     <header class="mast"><div class="logo"><b>athar</b><span>أثر</span></div><div class="mast-r" id="mast-r"><button class="chip-btn ink" id="grains" aria-label="Your pouch"><span class="mono" id="pts">0</span> grains</button></div></header>
-    <div class="hello"><div class="giant vse" lang="ar">الرمل يحفظ.</div>
-      <p class="hello-en"><b class="en-only">The sand keeps it. </b><span>Bury a note where you stand. Only someone standing there can dig it up.</span></p>
-      <span class="mono" id="issue-line"></span></div>
-    <div class="why"><p><b>Over 700,000 people came to Liwa's festival last winter, in 23 days.</b> <span>Athar brings them back all year, to the farms, cafés and crafts that are here every day.</span></p><span class="mono">SOURCE: WAM, FEB 2026</span></div>
+    <span class="mono" id="issue-line" hidden></span>
+    <div class="people-h"><span>SEALED VISITS TODAY</span><span id="people-n"></span></div>
+    <div class="people" id="people"></div>
+    <div id="feed"></div>
+    <div class="section-h" style="margin-top:8px"><span class="ar" lang="ar">مدفون في الظفرة</span><span class="mono">TAP A PLACE</span></div>
     <div class="sandcount" id="sandcount"></div>
-    <div class="section-h"><span class="ar" lang="ar">مدفون في الظفرة</span><span class="mono">TAP A PLACE</span></div>
     <div class="burials" id="burials"></div>
     <div class="dugfeed" id="dugfeed"></div>
     <div class="section-h" style="margin-top:18px"><span class="ar" lang="ar">في أثر أيضًا</span><span class="mono">ALSO IN ATHAR</span></div>
     <div class="rail" id="rail" aria-label="What Athar does"></div>
-    <div class="people-h"><span>SEALED VISITS TODAY</span><span id="people-n"></span></div>
-    <div class="people" id="people"></div>
-    <div class="seasonbar slim" id="seasonbar" role="button" aria-label="Season and Place Cup"></div>
-    <div id="feed"></div>
+    <div class="seasonbar slim" id="seasonbar" role="button" aria-label="Season and Place Cup" style="margin-bottom:24px"></div>
   </section>
 
   <!-- ATLAS: a living region -->
@@ -1167,6 +1215,8 @@ $('#grains').onclick=openPouch;
 <script>
 // ===== ARABIC / ENGLISH (Arabic drafted by the team, needs a native check). Posts people write stay in their own language. =====
 const AR={
+ "Dismiss":"إخفاء",
+ "NOW":"الحين",
  "Over 700,000 people came to Liwa's festival last winter, in 23 days.":"أكثر من 700,000 شخص زاروا مهرجان ليوا الشتاء الماضي، في 23 يوم.",
  "Athar brings them back all year, to the farms, cafés and crafts that are here every day.":"أثر يرجّعهم طول السنة، للمزارع والمقاهي والحِرف اللي موجودة هنا كل يوم.",
  "SOURCE: WAM, FEB 2026":"المصدر: وام، فبراير 2026",
@@ -1455,6 +1505,19 @@ function showIntro(){let i=0;const box=document.createElement('div');box.classNa
     $('#in-skip').onclick=done;$('#in-next').onclick=()=>{i<INTRO.length-1?(i++,draw()):done()};$('#in-lang').onclick=()=>{setLang(LANG==='ar'?'en':'ar');draw()}};
   const done=()=>{localStorage.setItem('athar.onboarded','1');box.classList.add('out');setTimeout(()=>box.remove(),420)};draw()}
 if(!localStorage.getItem('athar.onboarded')&&!location.hash)showIntro();
+
+// ===== OPENING, then the notification =====
+(()=>{const sp=$('#splash'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const skip=sessionStorage.getItem('athar.splash')||new URLSearchParams(location.search).has('nosplash');
+  const showNotif=()=>{if(sessionStorage.getItem('athar.notif'))return;const n=$('#notif');n.hidden=false;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.add('on')));
+    const hide=()=>{n.classList.remove('on');sessionStorage.setItem('athar.notif','1');setTimeout(()=>n.hidden=true,600)};
+    $('#notif-x').onclick=hide;let y0=null;n.onpointerdown=e=>y0=e.clientY;n.onpointerup=e=>{if(y0!=null&&y0-e.clientY>25)hide();y0=null};
+    setTimeout(()=>{if(n.classList.contains('on'))hide()},9000)};
+  if(skip){sp.classList.add('done');setTimeout(showNotif,600);return}
+  sessionStorage.setItem('athar.splash','1');
+  setTimeout(()=>{sp.classList.add('done');showNotif()},reduce?850:3150)})();
+
 </script>
 </body>
 </html>

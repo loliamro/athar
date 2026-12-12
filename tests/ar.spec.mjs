@@ -2,14 +2,22 @@
 import {test, expect} from '@playwright/test';
 test.use({permissions: ['camera'], launchOptions: {args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream']}});
 
-test('first screen states the purpose, with its source', async ({page}) => {
-  await page.goto('/index.html'); await page.evaluate(() => {localStorage.clear(); localStorage.setItem('athar.onboarded', '1');}); await page.reload();
-  await expect(page.locator('.why')).toContainText('Over 700,000 people came to Liwa');
-  await expect(page.locator('.why')).toContainText('SOURCE: WAM');
+test('opening plays once, then the purpose arrives as a notification and posts come first', async ({page}) => {
+  await page.goto('/index.html'); await page.evaluate(() => {localStorage.clear(); localStorage.setItem('athar.onboarded', '1'); sessionStorage.clear();}); await page.reload();
+  await expect(page.locator('#splash')).toBeVisible();
+  await expect(page.locator('#splash')).toBeHidden({timeout: 6000});
+  await expect(page.locator('#notif.on')).toContainText('Over 700,000 people came to Liwa');
+  await expect(page.locator('#notif')).toContainText('SOURCE: WAM');
+  const firstPost = await page.evaluate(() => {const f = document.querySelector('#feed'), b = document.querySelector('#burials'); return f.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING;});
+  expect(firstPost).toBeTruthy(); // the feed comes before the buried places
+  await page.click('#notif-x');
+  await expect(page.locator('#notif')).toBeHidden();
+  await page.reload();
+  await expect(page.locator('#splash')).toBeHidden(); // once per session
 });
 
 test('AR: dig a buried note through the camera view, then the camera stops', async ({page}) => {
-  await page.goto('/index.html'); await page.evaluate(() => {localStorage.clear(); localStorage.setItem('athar.onboarded', '1');}); await page.reload();
+  await page.goto('/index.html?nosplash'); await page.evaluate(() => {localStorage.clear(); localStorage.setItem('athar.onboarded', '1');}); await page.reload();
   await page.waitForFunction(() => typeof handleCode === 'function' && typeof ATHAR !== 'undefined');
   await page.evaluate(async () => {
     const kp = await ATHAR.newKeyPair(), place = {id: 'arfort01', name: 'Liwa Fort Cafe', pub: kp.pub, lat: null, lon: null, rewards: []};
