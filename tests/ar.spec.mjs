@@ -3,7 +3,7 @@ import {test, expect} from '@playwright/test';
 test.use({permissions: ['camera'], launchOptions: {args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream']}});
 
 test('opening plays once, then the purpose arrives as a notification and posts come first', async ({page}) => {
-  await page.goto('/feed.html'); await page.evaluate(() => {localStorage.clear(); localStorage.setItem('athar.onboarded', '1'); sessionStorage.clear();}); await page.reload();
+  await page.goto('/index.html'); await page.evaluate(() => {localStorage.clear(); localStorage.setItem('athar.onboarded', '1'); sessionStorage.clear();}); await page.reload();
   await expect(page.locator('#splash')).toBeVisible();
   await expect(page.locator('#splash')).toBeHidden({timeout: 6000});
   await expect(page.locator('#notif.on')).toContainText('Over 700,000 people came to Liwa');
@@ -19,7 +19,7 @@ test('opening plays once, then the purpose arrives as a notification and posts c
 });
 
 test('AR: dig a buried note through the camera view, then the camera stops', async ({page}) => {
-  await page.goto('/feed.html?nosplash'); await page.evaluate(() => {localStorage.clear(); localStorage.setItem('athar.onboarded', '1');}); await page.reload();
+  await page.goto('/index.html?nosplash'); await page.evaluate(() => {localStorage.clear(); localStorage.setItem('athar.onboarded', '1');}); await page.reload();
   await page.waitForFunction(() => typeof handleCode === 'function' && typeof ATHAR !== 'undefined');
   await page.evaluate(async () => {
     const kp = await ATHAR.newKeyPair(), place = {id: 'arfort01', name: 'Liwa Fort Cafe', pub: kp.pub, lat: null, lon: null, rewards: []};
@@ -43,7 +43,7 @@ test('AR: dig a buried note through the camera view, then the camera stops', asy
 });
 
 test('Post from the middle button: unsealed anywhere, sealed at a place', async ({page}) => {
-  await page.goto('/feed.html?nosplash'); await page.evaluate(() => {localStorage.clear(); localStorage.setItem('athar.onboarded', '1'); sessionStorage.setItem('athar.notif', '1');}); await page.reload();
+  await page.goto('/index.html?nosplash'); await page.evaluate(() => {localStorage.clear(); localStorage.setItem('athar.onboarded', '1'); sessionStorage.setItem('athar.notif', '1');}); await page.reload();
   await page.waitForFunction(() => typeof openPost === 'function' && typeof ATHAR !== 'undefined');
   await page.click('.nav [data-go="post"]');
   await expect(page.locator('#po-seal')).toContainText('NOT SEALED');

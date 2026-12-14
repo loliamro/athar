@@ -2,53 +2,11 @@
 
 [![Athar: the sand keeps it](screenshots/banner.png)](https://loliamro.github.io/athar/)
 
-**[Open the live app →](https://loliamro.github.io/athar/)** · [Keeper app](https://loliamro.github.io/athar/app/business.html) · [Screenshots](SCREENSHOTS.md) · [Design system](docs/DESIGN.md)
+**[Open the live app →](https://loliamro.github.io/athar/)** · [Business app](https://loliamro.github.io/athar/app/business.html) · [Screenshots](SCREENSHOTS.md) · [Design system](docs/DESIGN.md)
 
-## الرمل يحفظ أصواتهم: the sand keeps their voices
+## Why Athar exists
 
-**Athar keeps the voices of Al Dhafra's people at the places they talk about:**
-- a grandmother on the dune where her family camped
-- a farmer under the palm his father planted
-- a café owner who remembers the road before it was paved
-
-**From far away you hear them through the sand.** The voice is muffled: you hear its warmth, not its words, and the transcript stays hidden. **Stand there, and every word is clear.** You prove you are there by scanning the keeper's live Seal (a signed code that changes every 30 seconds) or by your location. Then you **answer the person who spoke**, in your voice or in writing, and they can answer you back.
-
-**Why it matters:**
-- Al Dhafra's knowledge lives in people's voices, and most of it has never been recorded.
-- Over 700,000 people passed through the Liwa festival in 23 days ([WAM](https://www.wam.ae/en/article/bywhjcw-liwa-international-festival-2026-welcomes-over)) and heard almost none of it.
-
-**Why people come back:**
-- A voice can open only in a season, for example the date harvest in July.
-- Keepers add new voices.
-- The person you answered answers you.
-
-There are no points, no feed and no likes.
-
-| Who | Athar gives them | They give |
-|---|---|---|
-| **Visitors** | A place told by its own people, heard only by being there | Visits and answers |
-| **Families and schools** | A way to keep an elder's memories where they belong | The voices, with consent |
-| **Farms, cafés, craftspeople** | People travel to hear the voices and are at the door when they do. Their answers are direct, human feedback. | A place to stand, the Seal, their story |
-
-**Links:**
-- [Open Athar](https://loliamro.github.io/athar/)
-- [Athar for keepers](https://loliamro.github.io/athar/app/business.html): set up a place, record voices, show the Seal, answer visitors
-- [Why Athar exists, the feature triage and the requirements](docs/VOICES.md)
-
-**Try it on one phone:**
-1. Open the keeper app and record a voice.
-2. Open Athar.
-3. The place is there, muffled.
-4. In the keeper app, open **Seal**, then **Copy code**.
-5. In Athar, open **I am here**, then **Paste the code**. Every word is now clear.
-
-**Publishing to every phone:** a keeper taps **Send to the Athar team**. The team checks consent, then runs `node scripts/publish-voice.mjs <file>`, and the voice reaches every phone through `voices/voices.json`. Answers between different phones need the shared server ([docs/BACKEND.md](docs/BACKEND.md)).
-
-**Tests:** run `npx playwright test`. This covers the first-time visitor, the keeper recording with consent, a visitor far away and at the place, answering by voice and by writing, the keeper answering back, the Seal refusing expired, forged and mismatched codes, location unlock, Arabic, and publishing.
-
----
-
-## The earlier version (kept at [feed.html](https://loliamro.github.io/athar/feed.html))
+**Over 700,000 people came to Liwa's festival last winter, in 23 days** ([WAM](https://www.wam.ae/en/article/bywhjcw-liwa-international-festival-2026-welcomes-over)). Then the season ends. **Athar brings visitors back all year, to the farms, cafés and crafts that are in Al Dhafra every day.** Every visit is proven by the place's live, signed Seal; rewards are spent only at local businesses; and notes buried at real places, dug up in **AR**, give people a reason to return in another season. The pitch and its sources are in [docs/PITCH.md](docs/PITCH.md).
 
 ## الرمل يحفظ: the sand keeps it
 

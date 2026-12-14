@@ -3,313 +3,294 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#14110f">
-<title>Athar for keepers · أثر</title>
+<meta name="theme-color" content="#fff7e8">
+<title>Athar for businesses · أثر</title>
 <link rel="icon" href="../assets/brand/athar-app-icon.svg">
-<link rel="stylesheet" href="../assets/fonts/fonts.css">
-<script src="vendor/qrcode.js"></script>
-<script src="core.js"></script>
-<script src="voices.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
 <style>
-  :root{--n:#14110f;--n2:#1e1a17;--n3:#2b2520;--iv:#f3ecdf;--dim:#a99d8c;--v:#ED432B;--s:#F3C43D;--line:#3a322b;
-    --ar:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;--arui:"IBM Plex Sans Arabic","Bricolage Grotesque",sans-serif;
-    --en:"Bricolage Grotesque","IBM Plex Sans Arabic",sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-font-smoothing:antialiased;background:var(--n)}
-  body{font-family:var(--en);color:var(--iv);background:var(--n);min-height:100dvh}
-  [dir=rtl] body{font-family:var(--arui)}
-  button,input,textarea,select{font:inherit;color:inherit}
-  button{background:none;border:0;cursor:pointer;text-align:inherit}
-  a{color:inherit}
-  :focus-visible{outline:3px solid var(--s);outline-offset:3px}
-  [lang=ar]{font-family:var(--ar)}
-  .mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;font-variant-numeric:tabular-nums}
-  [dir=rtl] .mono{font-family:var(--arui);letter-spacing:0;text-transform:none;font-size:12.5px}
-  main{max-width:640px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom))}
-  .top{display:flex;align-items:center;gap:8px;min-height:44px}
-  .brand{display:flex;align-items:baseline;gap:8px;text-decoration:none;margin-inline-end:auto}
-  .brand b{font-family:var(--ar);font-size:26px;color:var(--v);line-height:1}
-  .brand span{font-weight:700;font-size:17px}
-  .brand small{color:var(--dim);font-size:14px}
-  .chip{min-height:40px;padding:0 12px;border:1.5px solid var(--line);display:inline-flex;align-items:center;font-size:14px;text-decoration:none;white-space:nowrap}
-  h1{font-size:clamp(30px,8vw,44px);line-height:1.08;letter-spacing:-.02em;margin-top:28px}
-  [dir=rtl] h1{font-family:var(--ar);letter-spacing:0;line-height:1.3;font-weight:600}
-  .lead{color:var(--dim);font-size:16.5px;line-height:1.55;margin-top:12px}
-  .lead b{color:var(--iv);font-weight:600}
-  .field{display:grid;gap:6px;margin-top:16px;font-size:14px;color:var(--dim)}
-  .field input,.field select,.field textarea{background:var(--n2);border:1.5px solid var(--line);padding:12px;font-size:16px;color:var(--iv);width:100%}
-  .field textarea{min-height:110px;resize:vertical;line-height:1.5}
-  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  @media (max-width:380px){.row2{grid-template-columns:1fr}}
-  .check{display:grid;grid-template-columns:24px 1fr;gap:10px;margin-top:18px;padding:14px;border:1.5px solid var(--s);line-height:1.5;font-size:15px}
-  .check input{width:22px;height:22px;accent-color:var(--s);margin-top:2px}
-  .btn{min-height:52px;padding:0 18px;background:var(--iv);color:var(--n);font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:10px}
-  .btn.v{background:var(--v);color:#fff}
-  .btn.ghost{background:none;color:var(--iv);border:1.5px solid var(--line);font-weight:600}
-  .btn.wide{width:100%;margin-top:20px}
-  .btn:disabled{opacity:.4;cursor:default}
-  .small{font-size:13.5px;color:var(--dim);line-height:1.5;margin-top:8px}
-  .msg{margin-top:10px;font-size:14.5px}.msg:empty{display:none}.msg.bad{color:#ff9a87}.msg.ok{color:var(--s)}
-
-  .ph{margin-top:22px}
-  .ph .mono{color:var(--dim)}
-  .ph h1{font-family:var(--ar);font-weight:600;margin-top:6px;font-size:clamp(38px,11vw,60px);line-height:1.15;letter-spacing:0}
-  .tabs{display:flex;gap:0;margin-top:20px;border-bottom:1.5px solid var(--iv)}
-  .tabs button{flex:1;min-height:50px;font-weight:600;text-align:center;border-bottom:4px solid transparent;margin-bottom:-1.5px;color:var(--dim)}
-  .tabs button[aria-selected=true]{color:var(--iv);border-color:var(--v)}
-  .tabs .n{display:inline-block;min-width:20px;padding:0 5px;margin-inline-start:6px;background:var(--v);color:#fff;font-size:12px;line-height:20px}
-  .pane{padding-top:20px}
-
-  .seal{display:grid;justify-items:center;text-align:center}
-  .seal .qr{background:#fff;padding:6px;width:min(320px,82vw)}
-  .seal .qr svg{display:block;width:100%;height:auto}
-  .tick{width:min(320px,82vw);height:6px;background:var(--n3);margin-top:12px;overflow:hidden}
-  .tick i{display:block;height:100%;background:var(--s);transform-origin:left}
-  [dir=rtl] .tick i{transform-origin:right}
-  .seal p{margin-top:12px;line-height:1.5;color:var(--dim);max-width:30em}
-  .seal p b{color:var(--iv)}
-  .seal .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
-
-  .rec{margin-top:16px;padding:16px;background:var(--n2)}
-  .rec .bar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px}
-  .rec .lvl{height:8px;background:var(--n3);overflow:hidden}
-  .rec .lvl i{display:block;height:100%;background:var(--v);transform-origin:left;transform:scaleX(0)}
-  [dir=rtl] .rec .lvl i{transform-origin:right}
-  .rec .tm{color:var(--dim)}
-  .rec .done{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
-  .rec .done:empty{display:none}
-  .rec .done button{min-height:40px;padding:0 12px;border:1.5px solid var(--line)}
-  .seg{display:flex;margin-top:16px;border:1.5px solid var(--line)}
-  .seg button{flex:1;min-height:44px;text-align:center;font-weight:600;color:var(--dim)}
-  .seg button[aria-pressed=true]{background:var(--iv);color:var(--n)}
-
-  .list{list-style:none;margin-top:8px}
-  .list > li{padding:16px 0;border-bottom:1px solid var(--line)}
-  .list .mono{color:var(--dim)}
-  .list h3{font-size:19px;line-height:1.3;margin-top:4px;font-weight:600}
-  .list .wv{width:100%;height:30px;fill:var(--iv);opacity:.5;margin-top:10px;display:block}
-  [dir=rtl] .list .wv{transform:scaleX(-1)}
-  .list .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-  .list .acts button{min-height:40px;padding:0 12px;border:1.5px solid var(--line);font-size:14px}
-  .list .acts button.del{color:#ff9a87}
-  .list p.txt{margin-top:6px;line-height:1.5;white-space:pre-wrap}
-  .flag{display:inline-block;padding:2px 6px;background:var(--s);color:var(--n);font-weight:600}
-  .reply{margin-top:10px;padding:10px 12px;border-inline-start:3px solid var(--v);background:var(--n2)}
-  .reply b{color:var(--v)}
-  .answerbox{margin-top:10px;display:grid;gap:8px}
-  .answerbox textarea{background:var(--n2);border:1.5px solid var(--line);padding:10px;font-size:16px;min-height:70px;color:var(--iv)}
-  .empty{color:var(--dim);line-height:1.55;padding:18px 0}
-  .why{margin-top:28px;border-top:1.5px solid var(--iv);list-style:none}
-  .why li{padding:14px 0;border-bottom:1px solid var(--line);color:var(--dim);line-height:1.5}
-  .why b{color:var(--iv);font-weight:600;display:block}
+  .lang{height:36px;padding:0 14px;border-radius:99px;background:#fff;font-weight:600;box-shadow:0 3px 10px rgb(120 60 10/.1)}
+  .drop-live{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:16px 18px 20px;background:linear-gradient(135deg,var(--gold),#ffcf5c);clip-path:url(#dune)}
+  .drop-live b{display:block}
+  .drop-live .clk{margin-inline-start:auto;font-weight:700;font-variant-numeric:tabular-nums;font-size:20px}
+  .choice{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .choice button{height:42px;padding:0 16px;border-radius:99px;background:#fff;font-weight:500;box-shadow:0 3px 10px rgb(120 60 10/.08);transition:transform .5s var(--whip)}
+  .choice button.on{background:var(--ink);color:#fff}
+  .choice button:active{transform:scale(.92,1.06)}
+  [dir=rtl] h1::after{left:auto;right:0}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="core.js"></script>
 </head>
 <body>
-<main id="app"></main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/><feColorMatrix in="b" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter>
+  <clipPath id="dune" clipPathUnits="objectBoundingBox"><path d="M0,.06C.12,.02 .22,0 .36,.035S.6,.09 .74,.04 .9,0 1,.025V.95C.88,.99 .76,.93 .62,.96S.34,1 .2,.95 .06,.97 0,.99Z"/></clipPath>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2-5.2-1.8 5.2-1.8z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+</defs></svg>
+
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><img src="../assets/brand/athar-app-icon.svg" alt=""><b>athar</b><span data-t="forBiz"></span></div>
+    <button class="lang" id="lang"></button>
+  </div>
+
+  <!-- SETUP -->
+  <section class="view" id="v-setup">
+    <h1 data-t="setupTitle"></h1>
+    <p class="lead" data-t="setupLead"></p>
+    <label class="field"><span data-t="placeName"></span><input id="s-name" maxlength="40" dir="auto"></label>
+    <label class="field"><span data-t="type"></span><select id="s-cat"></select></label>
+    <h2 data-t="rewardsTitle"></h2>
+    <div id="s-rewards"></div>
+    <button class="btn soft" id="s-addr" type="button" data-t="addReward"></button>
+    <h2 data-t="location"></h2>
+    <p class="small" id="s-locnote" data-t="locNote"></p>
+    <button class="btn soft" id="s-loc" type="button" style="margin-top:10px" data-t="useLoc"></button>
+    <div style="margin-top:26px"><button class="btn big clay" id="s-go" data-t="create"></button></div>
+  </section>
+
+  <!-- SEAL -->
+  <section class="view" id="v-seal">
+    <h1 id="p-name"></h1>
+    <div id="drop-banner"></div>
+    <p class="lead" data-t="sealLead"></p>
+    <div class="seal">
+      <div class="qr" id="seal-qr"></div>
+      <div class="row" style="align-items:center;gap:12px;flex:none">
+        <svg class="ring" viewBox="0 0 60 60"><circle class="bg" cx="30" cy="30" r="24"/><circle class="fg" id="ring" cx="30" cy="30" r="24" stroke-dasharray="150.8" stroke-dashoffset="0"/></svg>
+        <div style="text-align:start"><b id="secs-line"></b><div class="small" data-t="shotsExpire"></div></div>
+      </div>
+    </div>
+    <div style="margin-top:22px"><button class="btn big gold" id="b-redeem" data-t="scanReward"></button></div>
+    <div class="row" style="margin-top:10px"><button class="btn clay" id="b-drop" data-t="startDrop"></button></div>
+    <div class="row" style="margin-top:10px"><button class="btn soft" id="b-card" data-t="placeCard"></button><button class="btn soft" id="b-log" data-t="todayLog"></button></div>
+  </section>
+
+  <!-- PLACE CARD -->
+  <section class="view" id="v-card">
+    <h1 data-t="placeCard"></h1>
+    <p class="lead" data-t="cardLead"></p>
+    <div class="seal"><div class="qr" id="card-qr"></div></div>
+    <h2 data-t="sendTeam"></h2>
+    <textarea id="reg-json" class="small" rows="8" style="width:100%;border:0;border-radius:16px;padding:12px;font-family:ui-monospace,monospace" dir="ltr" readonly></textarea>
+    <div class="row" style="margin-top:10px"><button class="btn soft" id="b-copy" data-t="copy"></button><button class="btn" id="b-back1" data-t="backSeal"></button></div>
+  </section>
+
+  <!-- LOG -->
+  <section class="view" id="v-log">
+    <h1 data-t="todayLog"></h1>
+    <div class="list" id="log"></div>
+    <div style="margin-top:18px"><button class="btn" id="b-back2" data-t="backSeal"></button></div>
+  </section>
+</div>
+
+<div class="sheet" id="sheet"><div class="in" id="sheet-in"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const esc = VOX.esc;
-let LANG = localStorage.getItem('athar.lang') || 'en', TAB = 'seal', sealTimer = null;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-// Arabic drafted, needs native review
+// ---------- English / Arabic (Arabic text drafted, needs native review) ----------
 const T = {
-  en: {lang: 'عربي', forK: 'for keepers', open: 'Open Athar',
-    sh1: 'Your place has voices. Keep them here.',
-    slead: 'People will travel to hear the voices of your farm, your café, your family. <b>From far away they hear them muffled, through the sand. To hear every word, they come to you.</b>',
-    pname: 'Place name (English)', pnameAr: 'Place name (Arabic)', kind: 'What kind of place', keeper: 'Your name, as visitors will see it',
-    loc: 'Location (optional)', locNote: 'With a location, visitors standing within about 250 m can open your voices without scanning. Without it, they scan your Seal.',
-    useLoc: 'Use this phone\'s location', locSet: (a, b) => `Set: ${a}, ${b}`, locNo: 'Location is not available.',
-    create: 'Keep this place', need: 'Give the place a name and your name.',
-    whyH: ['Why keep voices on Athar', 'People come for the voice and stay for your coffee.', 'Answers are real people telling you what your place meant to them.', 'A grandparent\'s memory, kept where it belongs, heard by people who travel to it.', 'No ads, no vouchers, no points.'],
-    kinds: {farm: 'Farm', cafe: 'Café', craft: 'Craft', family: 'Family', school: 'School', public: 'Public place'},
-    tSeal: 'Seal', tVoices: 'Voices', tAnswers: 'Answers',
-    sealP: '<b>Put this phone where visitors stand.</b> They scan it to hear your voices clearly and to answer. The code changes every 30 seconds, so a photo of it is useless.',
-    copy: 'Copy code', copied: 'Copied. Paste it in the visitor app to try it on one phone.', full: 'Full screen',
-    newVoice: 'Record a voice', speaker: 'Who is speaking', role: 'Who they are (for example: palm farmer, 74)', title: 'What it is about',
-    consent: s => `${s || 'The speaker'} agreed to be recorded, to have this played at this place, and knows they can ask for it to be removed at any time.`,
-    mAudio: 'Record', mWrite: 'Write instead', start: 'Start recording', stop: 'Stop', again: 'Record again', listen: 'Listen',
-    transcript: 'What they say, in words (shown only at the place; helps people who cannot hear it)', writeIt: 'The memory, in their words',
-    opens: 'When it can be heard', any: 'All year', seasons: {winter: 'Only in winter', spring: 'Only in spring', summer: 'Only in summer', autumn: 'Only in autumn'},
-    save: 'Keep this voice', saved: 'Kept. Visitors can hear it now.', needV: 'Add who is speaking, what it is about, the consent, and a recording or the written memory.',
-    mic: 'The microphone is not available on this phone.', none: 'No voices yet. Record the first one: yours, or someone you love.',
-    del: 'Remove', delQ: 'Remove this voice and its answers from this phone?', exp: 'Send to the Athar team',
-    expN: 'Saved a file. Send it to the Athar team: after checking consent, they publish it so every phone can hear it.',
-    noAns: 'No answers yet. When visitors answer your voices, they appear here.',
-    answerBack: 'Answer back', yourAns: 'Your answer', send: 'Send', sent: 'Sent. They will see it next time they open Athar.',
-    to: t => `to “${t}”`, written: 'written', seasonalTag: s => s, here: n => `${n} visit${n === 1 ? '' : 's'} recorded on this phone`},
-  ar: {lang: 'EN', forK: 'للحافظين', open: 'افتح أثر',
-    sh1: 'مكانك له أصوات. احفظها هنا.',
-    slead: 'الناس بيجون عشان يسمعون أصوات مزرعتك ومقهاك وعائلتك. <b>من بعيد يسمعونها مكتومة، من ورا الرمل. وعشان يسمعون كل كلمة، يجون لك.</b>',
-    pname: 'اسم المكان (إنجليزي)', pnameAr: 'اسم المكان (عربي)', kind: 'نوع المكان', keeper: 'اسمك، مثل ما بيشوفونه الزوار',
-    loc: 'الموقع (اختياري)', locNote: 'مع الموقع، الزائر اللي واقف على بعد ٢٥٠ م تقريباً يقدر يفتح أصواتك بدون مسح. بدونه، يمسحون ختمك.',
-    useLoc: 'استخدم موقع هذا التلفون', locSet: (a, b) => `تم: ${a}, ${b}`, locNo: 'الموقع مب متوفر.',
-    create: 'احفظ هذا المكان', need: 'اكتب اسم المكان واسمك.',
-    whyH: ['ليش تحفظ الأصوات في أثر', 'الناس يجون عشان الصوت ويقعدون عشان قهوتك.', 'الردود ناس حقيقيين يقولون لك شو عنى لهم مكانك.', 'ذكرى جدك أو جدتك، محفوظة في مكانها، يسمعها اللي يسافر لها.', 'بدون إعلانات ولا كوبونات ولا نقاط.'],
-    kinds: {farm: 'مزرعة', cafe: 'مقهى', craft: 'حرفة', family: 'عائلة', school: 'مدرسة', public: 'مكان عام'},
-    tSeal: 'الختم', tVoices: 'الأصوات', tAnswers: 'الردود',
-    sealP: '<b>حط هذا التلفون وين يوقف الزوار.</b> يمسحونه عشان يسمعون أصواتك بوضوح ويردون. الرمز يتغير كل ٣٠ ثانية، فصورته ما تنفع.',
-    copy: 'انسخ الرمز', copied: 'انتسخ. الصقه في تطبيق الزائر عشان تجربه على تلفون واحد.', full: 'ملء الشاشة',
-    newVoice: 'سجل صوت', speaker: 'منو اللي يتكلم', role: 'منو هو (مثلاً: مزارع نخيل، ٧٤)', title: 'عن شو يتكلم',
-    consent: s => `${s || 'المتكلم'} وافق على التسجيل، وعلى تشغيله في هذا المكان، ويعرف إنه يقدر يطلب حذفه أي وقت.`,
-    mAudio: 'سجل', mWrite: 'اكتب بداله', start: 'ابدأ التسجيل', stop: 'وقف', again: 'سجل من جديد', listen: 'اسمع',
-    transcript: 'كلامه مكتوب (يبان بس في المكان؛ يساعد اللي ما يسمع)', writeIt: 'الذكرى، بكلامه',
-    opens: 'متى ينسمع', any: 'طول السنة', seasons: {winter: 'بس في الشتاء', spring: 'بس في الربيع', summer: 'بس في الصيف', autumn: 'بس في الخريف'},
-    save: 'احفظ هذا الصوت', saved: 'انحفظ. الزوار يقدرون يسمعونه الحين.', needV: 'اكتب منو يتكلم وعن شو، والموافقة، وسجل أو اكتب الذكرى.',
-    mic: 'المايك مب متوفر على هذا التلفون.', none: 'ما في أصوات للحين. سجل أول واحد: صوتك، أو صوت حد تحبه.',
-    del: 'احذف', delQ: 'تحذف هذا الصوت وردوده من هذا التلفون؟', exp: 'أرسله لفريق أثر',
-    expN: 'انحفظ ملف. أرسله لفريق أثر: بعد ما يتأكدون من الموافقة، ينشرونه عشان كل تلفون يسمعه.',
-    noAns: 'ما في ردود للحين. لما يرد الزوار على أصواتك، تبان هنا.',
-    answerBack: 'رد عليه', yourAns: 'ردك', send: 'أرسل', sent: 'انرسل. بيشوفه أول ما يفتح أثر.',
-    to: t => `على «${t}»`, written: 'مكتوب', seasonalTag: s => s, here: n => `${n} زيارة مسجلة على هذا التلفون`}
+  en: { forBiz: 'for business', langBtn: 'عربي', setupTitle: 'Set up your place',
+    setupLead: 'This phone becomes your Athar Seal. It creates a secret key that never leaves this phone, and shows a code that changes every 30 seconds. Visitors scan it to prove they really came.',
+    placeName: 'Place name', type: 'Type', rewardsTitle: 'Rewards visitors can get with points', addReward: 'Add a reward', reward: 'Reward', points: 'Points',
+    location: 'Location', locNote: 'Optional but recommended: visitors far away from your saved location cannot check in.', useLoc: "Use this phone's location",
+    gettingLoc: 'Getting location…', locSaved: (a, b, c) => `Saved: ${a}, ${b} (about ${c} m accuracy)`, locFail: 'Could not get location. You can continue without it.',
+    create: 'Create my Athar Seal', nameFirst: 'Add your place name first',
+    cats: ['Cafe or restaurant', 'Farm', 'Craft or artisan', 'Guide or experience', 'Hotel or camp', 'Shop'],
+    defaults: [['Karak and luqaimat', 300], ['1 kg fresh dates', 600]],
+    sealLead: 'Keep this screen open at your counter. Visitors scan it to check in.', newCode: s => `New code in ${s} s`, shotsExpire: 'Screenshots stop working within a minute',
+    scanReward: 'Scan a reward', startDrop: 'Start a Golden Drop', placeCard: 'Place card', todayLog: "Today's log",
+    cardLead: 'Visitors scan this once to add your place, until the Athar team verifies it. It is safe to print: it contains only your public key.',
+    sendTeam: 'Send to the Athar team to get verified', copy: 'Copy', copied: 'Copied. Send it to the Athar team.', backSeal: 'Back to Seal',
+    scanVisitor: "Scan the visitor's reward code", cancel: 'Cancel', close: 'Close', done: 'Done',
+    notReward: 'This is not an Athar reward code.', otherPlace: 'This reward belongs to a different place.', notOnList: 'This reward is not on your list.', usedCode: 'This reward code was already used.',
+    give: 'Give the visitor', pts: 'points', confirm: 'Confirm and show receipt', scanReceipt: 'Visitor: scan this receipt', ptsAfter: 'Their points are taken only after they scan it.',
+    noLog: 'No rewards given today yet.',
+    dropTitle: 'Start a Golden Drop', dropLead: 'For a short time, every visitor who checks in here gets extra points. You fund the bonus, like a promotion. Good for quiet hours.',
+    dropFor: 'How long', dropBonus: 'Bonus points per visitor', min: 'min', startNow: 'Start the Drop', endDrop: 'End Drop',
+    dropLive: (b) => `Golden Drop live: +${b} points per visit`, dropLeft: 'left', dropStarted: 'Golden Drop started', dropEnded: 'Golden Drop ended',
+    heatNote: 'Summer tip: between 11 am and 4 pm, run Drops only indoors.' },
+  ar: { forBiz: 'للمحلات', langBtn: 'English', setupTitle: 'سجّل مكانك',
+    setupLead: 'هذا الجوال يصير «ختم أثر» حقك. يصنع مفتاح سري ما يطلع من الجوال أبداً، ويعرض رمز يتغيّر كل 30 ثانية. الزوار يمسحونه عشان يثبتون إنهم وصلوا فعلاً.',
+    placeName: 'اسم المكان', type: 'النوع', rewardsTitle: 'مكافآت يقدر الزوار يحصلونها بالنقاط', addReward: 'أضف مكافأة', reward: 'المكافأة', points: 'النقاط',
+    location: 'الموقع', locNote: 'اختياري لكن ننصح فيه: الزوار البعيدين عن موقعك ما يقدرون يسجلون حضور.', useLoc: 'استخدم موقع هذا الجوال',
+    gettingLoc: 'جاري تحديد الموقع…', locSaved: (a, b, c) => `تم الحفظ: ${a}، ${b} (دقة تقريباً ${c} م)`, locFail: 'ما قدرنا نحدد الموقع. تقدر تكمل بدونه.',
+    create: 'أنشئ ختم أثر', nameFirst: 'اكتب اسم المكان أول',
+    cats: ['مقهى أو مطعم', 'مزرعة', 'حرفة أو حِرفي', 'مرشد أو تجربة', 'فندق أو مخيم', 'محل'],
+    defaults: [['كرك ولقيمات', 300], ['كيلو رطب طازج', 600]],
+    sealLead: 'خلّ هذي الشاشة مفتوحة عند الكاونتر. الزوار يمسحونها عشان يسجلون حضور.', newCode: s => `رمز جديد بعد ${s} ث`, shotsExpire: 'لقطة الشاشة ما تشتغل بعد دقيقة',
+    scanReward: 'امسح مكافأة', startDrop: 'ابدأ هبّة ذهبية', placeCard: 'بطاقة المكان', todayLog: 'سجل اليوم',
+    cardLead: 'الزوار يمسحونها مرة وحدة عشان يضيفون مكانك، لين يوثّقه فريق أثر. آمن تطبعها: فيها بس المفتاح العام.',
+    sendTeam: 'أرسلها لفريق أثر للتوثيق', copy: 'نسخ', copied: 'تم النسخ. أرسله لفريق أثر.', backSeal: 'رجوع للختم',
+    scanVisitor: 'امسح رمز مكافأة الزائر', cancel: 'إلغاء', close: 'إغلاق', done: 'تم',
+    notReward: 'هذا مو رمز مكافأة من أثر.', otherPlace: 'هذي المكافأة لمكان ثاني.', notOnList: 'هذي المكافأة مو في قائمتك.', usedCode: 'رمز المكافأة هذا مستخدم قبل.',
+    give: 'أعطِ الزائر', pts: 'نقطة', confirm: 'تأكيد وعرض الإيصال', scanReceipt: 'الزائر: امسح هذا الإيصال', ptsAfter: 'النقاط تنخصم بس بعد ما يمسحه.',
+    noLog: 'ما في مكافآت اليوم للحين.',
+    dropTitle: 'ابدأ هبّة ذهبية', dropLead: 'لفترة قصيرة، كل زائر يسجّل حضور عندك ياخذ نقاط زيادة. أنت تموّل المكافأة مثل العرض الترويجي. مناسبة للأوقات الهادية.',
+    dropFor: 'المدة', dropBonus: 'نقاط إضافية لكل زائر', min: 'دقيقة', startNow: 'ابدأ الهبّة', endDrop: 'إنهاء الهبّة',
+    dropLive: (b) => `الهبّة الذهبية شغّالة: +${b} نقطة لكل زيارة`, dropLeft: 'متبقي', dropStarted: 'بدأت الهبّة الذهبية', dropEnded: 'انتهت الهبّة الذهبية',
+    heatNote: 'نصيحة الصيف: من 11 الصبح لين 4 العصر، خلّ الهبّات داخل المكان بس.' }
 };
-const t = (k, ...a) => { const v = T[LANG][k]; return typeof v === 'function' ? v(...a) : v; };
-const myPlace = () => { const id = VOX.L('keeper', null); return id ? VOX.place(id) : null; };
-const keeperAnswers = p => { const vids = new Set(VOX.voices(p.id).map(v => v.id)); return VOX.answers().filter(a => a.from === 'visitor' && vids.has(a.voice)).sort((a, b) => b.t - a.t); };
-const unread = p => keeperAnswers(p).filter(a => !VOX.L('kseen', {})[a.id]).length;
-
-function render() {
-  clearInterval(sealTimer);
-  document.documentElement.lang = LANG; document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
-  const p = myPlace();
-  const top = `<div class="top"><a class="brand" href="../index.html"><b>أثر</b><span>athar</span><small>${t('forK')}</small></a>
-    <a class="chip" href="../index.html">${t('open')}</a><button class="chip" id="lang">${t('lang')}</button></div>`;
-  if (!p) return setup(top);
-  const n = unread(p);
-  $('#app').innerHTML = `${top}<header class="ph"><p class="mono">${esc(t('kinds')[p.kind] || '')} · ${esc(p.keeper)}</p><h1 lang="ar">${esc(p.nameAr || p.name)}</h1>${p.nameAr ? `<p>${esc(p.name)}</p>` : ''}</header>
-    <div class="tabs" role="tablist">${['seal', 'voices', 'answers'].map(k => `<button role="tab" data-tab="${k}" aria-selected="${TAB === k}">${t('t' + k[0].toUpperCase() + k.slice(1))}${k === 'answers' && n ? `<span class="n">${n}</span>` : ''}</button>`).join('')}</div>
-    <section class="pane" id="pane"></section>`;
-  ({seal: paneSeal, voices: paneVoices, answers: paneAnswers})[TAB](p);
+let lang = localStorage.getItem('biz.lang') || 'en';
+const t = k => T[lang][k];
+function applyLang() {
+  document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  $$('[data-t]').forEach(el => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
+  $('#lang').textContent = t('langBtn');
+  $('#s-cat').innerHTML = t('cats').map(c => `<option>${c}</option>`).join('');
+  $('#s-name').placeholder = lang === 'ar' ? 'مثلاً: ركن كرك ليوا' : 'e.g. Liwa Karak Corner';
+  $$('#s-rewards input[data-k=name]').forEach(i => i.placeholder = t('reward'));
+  $$('#s-rewards input[data-k=cost]').forEach(i => i.placeholder = t('points'));
+  if (place) { renderDropBanner(); }
 }
+$('#lang').onclick = () => { lang = lang === 'en' ? 'ar' : 'en'; localStorage.setItem('biz.lang', lang);
+  if (!place && !$('#s-rewards').dataset.touched) { $('#s-rewards').innerHTML = ''; t('defaults').forEach(([n, c]) => rewardRow({ name: n, cost: c })); }
+  applyLang(); };
+
+let place = null, privateKey = null, sealTimer = null;
+const toast = m => { const el = $('#toast'); el.textContent = m; el.classList.add('on'); clearTimeout(el._h); el._h = setTimeout(() => el.classList.remove('on'), 2400); };
+const show = id => $$('.view').forEach(v => v.classList.toggle('on', v.id === id));
 
 // ---------- setup ----------
-function setup(top) {
-  let loc = null;
-  $('#app').innerHTML = `${top}<h1>${t('sh1')}</h1><p class="lead">${t('slead')}</p>
-    <div class="row2"><label class="field">${t('pname')}<input id="s-name" maxlength="40" placeholder="Umm Saeed's farm"></label>
-    <label class="field">${t('pnameAr')}<input id="s-ar" maxlength="40" dir="rtl" lang="ar" placeholder="مزرعة أم سعيد"></label></div>
-    <div class="row2"><label class="field">${t('kind')}<select id="s-kind">${Object.entries(t('kinds')).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
-    <label class="field">${t('keeper')}<input id="s-keeper" maxlength="30" autocomplete="given-name"></label></div>
-    <div class="field">${t('loc')}<button class="btn ghost" id="s-loc" type="button">${t('useLoc')}</button><p class="small" id="s-locmsg">${t('locNote')}</p></div>
-    <p class="msg bad" id="s-msg"></p>
-    <button class="btn v wide" id="s-go">${t('create')}</button>
-    <ul class="why">${t('whyH').map((x, i) => i ? `<li>${x}</li>` : `<li><b>${x}</b></li>`).join('')}</ul>`;
-  $('#s-loc').onclick = async () => {
-    const me = await ATHAR.myLocation(12000);
-    if (!me) { $('#s-locmsg').textContent = t('locNo'); return; }
-    loc = {lat: +me.lat.toFixed(5), lon: +me.lon.toFixed(5)}; $('#s-locmsg').textContent = t('locSet', loc.lat, loc.lon);
+function rewardRow(r = { name: '', cost: '' }) {
+  const d = document.createElement('div'); d.className = 'row'; d.style.marginBottom = '8px';
+  d.innerHTML = `<label class="field" style="flex:2;margin:0"><input data-k="name" placeholder="${t('reward')}" value="${esc(r.name)}" maxlength="40" dir="auto"></label>
+    <label class="field" style="margin:0"><input data-k="cost" type="number" inputmode="numeric" placeholder="${t('points')}" value="${r.cost}" min="50" step="50"></label>`;
+  d.addEventListener('input', () => $('#s-rewards').dataset.touched = 1);
+  $('#s-rewards').append(d);
+}
+t('defaults').forEach(([n, c]) => rewardRow({ name: n, cost: c }));
+$('#s-addr').onclick = () => rewardRow();
+let loc = null;
+$('#s-loc').onclick = async () => {
+  $('#s-locnote').textContent = t('gettingLoc');
+  loc = await ATHAR.myLocation(12000);
+  $('#s-locnote').textContent = loc ? t('locSaved')(loc.lat.toFixed(4), loc.lon.toFixed(4), Math.round(loc.acc)) : t('locFail');
+};
+$('#s-go').onclick = async () => {
+  const name = $('#s-name').value.trim();
+  if (!name) return toast(t('nameFirst'));
+  const rewards = [...$('#s-rewards').children].map((row, i) => {
+    const n = row.querySelector('[data-k=name]').value.trim(), c = +row.querySelector('[data-k=cost]').value || 0;
+    return { id: 'r' + (i + 1), name: n, cost: Math.max(50, c) };
+  }).filter(r => r.name);
+  const kp = await ATHAR.newKeyPair();
+  place = { id: ATHAR.rid(8), name, category: $('#s-cat').value, pub: kp.pub, lat: loc ? +loc.lat.toFixed(4) : null, lon: loc ? +loc.lon.toFixed(4) : null, rewards };
+  privateKey = kp.privateKey;
+  await ATHAR.kvSet('biz.place', place); await ATHAR.kvSet('biz.key', privateKey);
+  startSeal();
+};
+
+// ---------- Golden Drop (signed into the Seal; the business funds the bonus) ----------
+const getDrop = () => { const d = JSON.parse(localStorage.getItem('biz.drop') || 'null'); return d && d.end > Date.now() ? d : null; };
+function renderDropBanner() {
+  const d = getDrop();
+  $('#b-drop').textContent = d ? t('endDrop') : t('startDrop');
+  if (!d) { $('#drop-banner').innerHTML = ''; return; }
+  const left = d.end - Date.now(), m = Math.floor(left / 60000), s = Math.floor(left / 1000) % 60;
+  $('#drop-banner').innerHTML = `<div class="drop-live"><svg class="i" style="width:30px;height:30px"><use href="#i-spark"/></svg>
+    <div><b>${t('dropLive')(d.bonus)}</b></div><div class="clk">${m}:${String(s).padStart(2, '0')}</div></div>`;
+}
+$('#b-drop').onclick = () => {
+  if (getDrop()) { localStorage.removeItem('biz.drop'); renderDropBanner(); drawSeal(); return toast(t('dropEnded')); }
+  let mins = 60, bonus = 200;
+  openSheet(`<h1>${t('dropTitle')}</h1><p class="lead">${t('dropLead')}</p>
+    <h2>${t('dropFor')}</h2><div class="choice" id="c-min">${[30, 60, 120].map(v => `<button data-v="${v}" class="${v === mins ? 'on' : ''}">${v} ${t('min')}</button>`).join('')}</div>
+    <h2>${t('dropBonus')}</h2><div class="choice" id="c-bonus">${[100, 200, 300, 500].map(v => `<button data-v="${v}" class="${v === bonus ? 'on' : ''}">+${v}</button>`).join('')}</div>
+    <p class="small" style="margin-bottom:16px">${t('heatNote')}</p>
+    <div class="row"><button class="btn soft" onclick="closeSheet()">${t('cancel')}</button><button class="btn clay" id="go-drop">${t('startNow')}</button></div>`);
+  const pick = (id, set) => $$(id + ' button').forEach(b => b.onclick = () => { $$(id + ' button').forEach(x => x.classList.remove('on')); b.classList.add('on'); set(+b.dataset.v); });
+  pick('#c-min', v => mins = v); pick('#c-bonus', v => bonus = v);
+  $('#go-drop').onclick = () => {
+    localStorage.setItem('biz.drop', JSON.stringify({ bonus, end: Date.now() + mins * 60000 }));
+    closeSheet(); renderDropBanner(); drawSeal(); toast(t('dropStarted'));
   };
-  $('#s-go').onclick = async () => {
-    const name = $('#s-name').value.trim() || $('#s-ar').value.trim(), keeper = $('#s-keeper').value.trim();
-    if (!name || !keeper) { $('#s-msg').textContent = t('need'); return; }
-    const kp = await ATHAR.newKeyPair(), id = ATHAR.rid(10);
-    await ATHAR.kvSet('vkey.' + id, kp.privateKey);
-    VOX.savePlace({id, name, nameAr: $('#s-ar').value.trim(), kind: $('#s-kind').value, keeper, pub: kp.pub, lat: loc ? loc.lat : null, lon: loc ? loc.lon : null, t: Date.now()});
-    VOX.S('keeper', id); TAB = 'voices'; render();
-  };
+};
+
+// ---------- seal ----------
+async function drawSeal() { $('#seal-qr').innerHTML = ATHAR.qrSvg(await ATHAR.makeSeal(place, privateKey, getDrop()), 320); }
+function startSeal() {
+  $('#p-name').textContent = place.name; show('v-seal'); drawSeal(); renderDropBanner();
+  clearInterval(sealTimer);
+  let lastWin = ATHAR.windowNow(), hadDrop = !!getDrop();
+  sealTimer = setInterval(() => {
+    const left = ATHAR.WINDOW_MS - (Date.now() % ATHAR.WINDOW_MS);
+    $('#secs-line').textContent = t('newCode')(Math.ceil(left / 1000));
+    $('#ring').style.strokeDashoffset = 150.8 * (1 - left / ATHAR.WINDOW_MS);
+    const hasDrop = !!getDrop();
+    if (ATHAR.windowNow() !== lastWin || hasDrop !== hadDrop) { lastWin = ATHAR.windowNow(); hadDrop = hasDrop; drawSeal(); }
+    renderDropBanner();
+  }, 250);
+  if ('wakeLock' in navigator) navigator.wakeLock.request('screen').catch(() => {});
 }
 
-// ---------- the live Seal ----------
-async function paneSeal(p) {
-  const key = await ATHAR.kvGet('vkey.' + p.id);
-  $('#pane').innerHTML = `<div class="seal"><div class="qr" id="qr"></div><div class="tick"><i id="tk"></i></div>
-    <p>${t('sealP')}</p><div class="acts"><button class="btn ghost" id="copy">${t('copy')}</button><button class="btn ghost" id="fs">${t('full')}</button></div>
-    <p class="msg ok" id="cmsg"></p></div>`;
-  let code = '', win = -1;
-  const draw = async () => {
-    const w = ATHAR.windowNow();
-    if (w !== win) { win = w; code = await VOX.makeCode(p, key); $('#qr').innerHTML = ATHAR.qrSvg(code, 320); $('#qr').dataset.code = code; }
-    $('#tk').style.transform = `scaleX(${1 - (Date.now() % ATHAR.WINDOW_MS) / ATHAR.WINDOW_MS})`;
-  };
-  await draw(); sealTimer = setInterval(draw, 250);
-  $('#copy').onclick = async () => { try { await navigator.clipboard.writeText(code); } catch {} $('#cmsg').textContent = t('copied'); };
-  $('#fs').onclick = () => document.documentElement.requestFullscreen?.();
-}
+// ---------- place card ----------
+$('#b-card').onclick = () => {
+  const rw = place.rewards.map(r => [r.id, r.name.replace(/[~;|]/g, ' '), r.cost].join('~')).join(';');
+  const card = ['ATHARP', place.id, place.pub, encodeURIComponent(place.name), place.lat ?? '', place.lon ?? '', encodeURIComponent(rw)].join('|');
+  $('#card-qr').innerHTML = ATHAR.qrSvg(card, 300);
+  $('#reg-json').value = JSON.stringify({ id: place.id, name: place.name, category: place.category, pub: place.pub, lat: place.lat, lon: place.lon, rewards: place.rewards }, null, 2);
+  show('v-card');
+};
+$('#b-copy').onclick = () => navigator.clipboard.writeText($('#reg-json').value).then(() => toast(t('copied')));
+$('#b-back1').onclick = $('#b-back2').onclick = () => show('v-seal');
 
-// ---------- voices ----------
-function paneVoices(p) {
-  const vs = VOX.voices(p.id).filter(v => v.source !== 'published');
-  $('#pane').innerHTML = `<details id="nv" ${vs.length ? '' : 'open'}><summary class="btn v" style="width:100%">${t('newVoice')}</summary>
-      <div class="row2"><label class="field">${t('speaker')}<input id="v-speaker" maxlength="40" dir="auto"></label>
-      <label class="field">${t('role')}<input id="v-role" maxlength="60" dir="auto"></label></div>
-      <label class="field">${t('title')}<input id="v-title" maxlength="90" dir="auto"></label>
-      <label class="check"><input type="checkbox" id="v-consent"><span id="v-ctext">${esc(t('consent', ''))}</span></label>
-      <div class="seg" role="group"><button type="button" data-mode="audio" aria-pressed="true">${t('mAudio')}</button><button type="button" data-mode="write" aria-pressed="false">${t('mWrite')}</button></div>
-      <div class="rec" id="v-rec"><div class="bar"><button type="button" class="btn v" id="v-go">${t('start')}</button><span class="lvl"><i id="v-lvl"></i></span><span class="tm mono" id="v-tm">0:00</span></div><div class="done" id="v-done"></div></div>
-      <label class="field" id="v-tlab"><span id="v-tl">${t('transcript')}</span><textarea id="v-text" maxlength="4000" dir="auto"></textarea></label>
-      <label class="field">${t('opens')}<select id="v-opens"><option value="any">${t('any')}</option>${VOX.SEASONS.map(s => `<option value="${s}">${t('seasons')[s]}</option>`).join('')}</select></label>
-      <p class="msg" id="v-msg"></p><button class="btn wide" id="v-save">${t('save')}</button></details>
-    ${vs.length ? `<ul class="list">${vs.map(v => `<li><p class="mono">${esc(v.speaker)}${v.role ? ' · ' + esc(v.role) : ''} · ${v.hasAudio ? VOX.mmss(v.dur) : t('written')}${v.opens && v.opens !== 'any' ? ` · <span class="flag">${t('seasons')[v.opens]}</span>` : ''}</p>
-        <h3 dir="auto">${esc(v.title)}</h3>${v.hasAudio ? VOX.wave(v.peaks, {bars: 72}) : `<p class="txt" dir="auto">${esc((v.transcript || '').slice(0, 140))}</p>`}
-        <div class="acts">${v.hasAudio ? `<button data-listen="${v.id}">${t('listen')}</button>` : ''}<button data-export="${v.id}">${t('exp')}</button><button class="del" data-del="${v.id}">${t('del')}</button></div></li>`).join('')}</ul>` : `<p class="empty">${t('none')}</p>`}`;
-  let mode = 'audio', blob = null, meta = null, rec = null;
-  $('#v-speaker').oninput = e => $('#v-ctext').textContent = t('consent', e.target.value.trim());
-  $$('.seg button').forEach(b => b.onclick = () => {
-    mode = b.dataset.mode; $$('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    $('#v-rec').hidden = mode === 'write'; $('#v-tl').textContent = mode === 'write' ? t('writeIt') : t('transcript');
-  });
-  const done = () => {
-    $('#v-done').innerHTML = blob ? `<span>${VOX.mmss(meta.dur)}</span><button type="button" id="v-play">${t('listen')}</button>` : '';
-    if (blob) $('#v-play').onclick = () => new Audio(URL.createObjectURL(blob)).play();
-  };
-  $('#v-go').onclick = async () => {
-    const msg = $('#v-msg');
-    if (rec) {
-      const r = rec; rec = null; $('#v-go').textContent = t('again'); $('#v-lvl').style.transform = 'scaleX(0)';
-      blob = await r.stop(); meta = await VOX.analyse(blob, 72); done(); return;
-    }
-    try {
-      rec = await VOX.record((l, s) => { $('#v-lvl').style.transform = `scaleX(${Math.min(1, l * 1.6)})`; $('#v-tm').textContent = VOX.mmss(s); }, 300);
-      blob = meta = null; done(); $('#v-go').textContent = t('stop'); msg.textContent = '';
-    } catch { msg.className = 'msg bad'; msg.textContent = t('mic'); }
-  };
-  $('#v-save').onclick = async () => {
-    const speaker = $('#v-speaker').value.trim(), title = $('#v-title').value.trim(), text = $('#v-text').value.trim(), msg = $('#v-msg');
-    if (rec) await $('#v-go').onclick();
-    const hasAudio = mode === 'audio' && !!blob;
-    if (!speaker || !title || !$('#v-consent').checked || (!hasAudio && !text)) { msg.className = 'msg bad'; msg.textContent = t('needV'); return; }
-    await VOX.addVoice({id: ATHAR.rid(10), place: p.id, speaker, role: $('#v-role').value.trim(), title, transcript: text, opens: $('#v-opens').value,
-      hasAudio, dur: hasAudio ? meta.dur : 0, peaks: hasAudio ? meta.peaks : [], consent: true, t: Date.now()}, hasAudio ? blob : null);
-    render(); const m = document.createElement('p'); m.className = 'msg ok'; m.setAttribute('role', 'status'); m.textContent = t('saved'); $('#pane').prepend(m);
+// ---------- redemption ----------
+const used = () => JSON.parse(localStorage.getItem('biz.used') || '[]');
+const bizLog = () => JSON.parse(localStorage.getItem('biz.log') || '[]');
+$('#b-redeem').onclick = () => {
+  openSheet(`<h1>${t('scanVisitor')}</h1><div id="sc"></div><button class="btn soft" style="margin-top:12px" onclick="closeSheet()">${t('cancel')}</button>`);
+  ATHAR.scanner($('#sc'), redeemCode);
+};
+async function redeemCode(text) {
+  const r = ATHAR.parse(text);
+  if (!r || r.kind !== 'redeem') return sheetMsg(t('notReward'));
+  if (r.placeId !== place.id) return sheetMsg(t('otherPlace'));
+  const reward = place.rewards.find(x => x.id === r.rewardId);
+  if (!reward) return sheetMsg(t('notOnList'));
+  if (used().includes(r.nonce)) return sheetMsg(t('usedCode'));
+  $('#sheet-in').innerHTML = `<div class="result"><p class="small">${t('give')}</p><div class="big" style="font-size:30px;color:var(--ink)" dir="auto">${esc(reward.name)}</div>
+    <p class="small" style="margin:6px 0 20px">${reward.cost} ${t('pts')}</p>
+    <button class="btn big clay" id="ok">${t('confirm')}</button><button class="btn soft" style="margin-top:10px" onclick="closeSheet()">${t('cancel')}</button></div>`;
+  $('#ok').onclick = async () => {
+    localStorage.setItem('biz.used', JSON.stringify([...used(), r.nonce]));
+    localStorage.setItem('biz.log', JSON.stringify([...bizLog(), { t: Date.now(), reward: reward.name, cost: reward.cost }]));
+    const receipt = await ATHAR.makeReceipt(place.id, reward.id, r.nonce, privateKey);
+    $('#sheet-in').innerHTML = `<div class="seal"><h1>${t('scanReceipt')}</h1><div class="qr">${ATHAR.qrSvg(receipt, 300)}</div>
+      <p class="small">${t('ptsAfter')}</p><button class="btn" onclick="closeSheet()">${t('done')}</button></div>`;
   };
 }
+function sheetMsg(m) { $('#sheet-in').innerHTML = `<div class="result bad"><div class="big">${esc(m)}</div><button class="btn" style="margin-top:18px" onclick="closeSheet()">${t('close')}</button></div>`; }
+function openSheet(html) { $('#sheet-in').innerHTML = html; $('#sheet').classList.add('on'); }
+function closeSheet() { $('#sheet').classList.remove('on'); $('#sheet-in').innerHTML = ''; }
 
-// ---------- answers from visitors ----------
-function paneAnswers(p) {
-  const list = keeperAnswers(p);
-  $('#pane').innerHTML = list.length ? `<ul class="list">${list.map(a => { const v = VOX.voice(a.voice);
-    return `<li data-a="${a.id}"><p class="mono">${esc(a.name || (LANG === 'ar' ? 'زائر' : 'A visitor'))} · ${VOX.ago(a.t, LANG)} · ${esc(t('to', v ? v.title : ''))}</p>
-      ${a.hasAudio ? `${VOX.wave(a.peaks, {bars: 40})}<div class="acts"><button data-listen="${a.id}">${t('listen')} · ${VOX.mmss(a.dur)}</button></div>` : ''}
-      ${a.text ? `<p class="txt" dir="auto">${esc(a.text)}</p>` : ''}
-      ${VOX.repliesTo(a).map(r => `<div class="reply"><b>${esc(r.name)}</b> <span class="mono">${VOX.ago(r.t, LANG)}</span><p class="txt" dir="auto">${esc(r.text || '')}</p></div>`).join('')}
-      <div class="acts"><button data-back="${a.id}">${t('answerBack')}</button></div><div class="answerbox" hidden></div></li>`; }).join('')}</ul>` : `<p class="empty">${t('noAns')}</p>`;
-  const seen = VOX.L('kseen', {}); list.forEach(a => seen[a.id] = 1); VOX.S('kseen', seen);
-}
-function answerBack(aid) {
-  const li = $(`li[data-a="${aid}"]`), box = $('.answerbox', li), a = VOX.answers().find(x => x.id === aid), p = myPlace();
-  box.hidden = !box.hidden; if (box.hidden) return;
-  box.innerHTML = `<label class="field">${t('yourAns')}<textarea maxlength="500" dir="auto"></textarea></label><button class="btn v">${t('send')}</button><p class="msg"></p>`;
-  $('textarea', box).focus();
-  $('button', box).onclick = async () => {
-    const text = $('textarea', box).value.trim(); if (!text) return;
-    await VOX.addAnswer({id: ATHAR.rid(10), voice: a.voice, place: a.place, from: 'keeper', to: a.id, name: p.keeper, text, hasAudio: false, t: Date.now()});
-    render(); const m = document.createElement('p'); m.className = 'msg ok'; m.setAttribute('role', 'status'); m.textContent = t('sent'); $('#pane').prepend(m);
-  };
-}
+$('#b-log').onclick = () => {
+  const today = new Date().toDateString();
+  const l = bizLog().filter(e => new Date(e.t).toDateString() === today);
+  $('#log').innerHTML = l.length ? l.reverse().map(e => `<div class="item"><div class="dot"><svg class="i"><use href="#i-check"/></svg></div><div class="t"><b dir="auto">${esc(e.reward)}</b><span>${new Date(e.t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span></div><div class="v">${e.cost}</div></div>`).join('')
+    : `<p class="empty">${t('noLog')}</p>`;
+  show('v-log');
+};
 
-document.addEventListener('click', async e => {
-  if (e.target.closest('#lang')) { LANG = LANG === 'ar' ? 'en' : 'ar'; localStorage.setItem('athar.lang', LANG); return render(); }
-  const tb = e.target.closest('[data-tab]'); if (tb) { TAB = tb.dataset.tab; return render(); }
-  const l = e.target.closest('[data-listen]'); if (l) { const id = l.dataset.listen, it = VOX.voice(id) || VOX.answers().find(a => a.id === id); return VOX.play(it, {clear: true}); }
-  const d = e.target.closest('[data-del]'); if (d) { if (confirm(t('delQ'))) { VOX.removeVoice(d.dataset.del); render(); } return; }
-  const x = e.target.closest('[data-export]'); if (x) {
-    const pack = await VOX.exportVoice(x.dataset.export), url = URL.createObjectURL(new Blob([JSON.stringify(pack)], {type: 'application/json'}));
-    const a = document.createElement('a'); a.href = url; a.download = `athar-voice-${pack.voice.id}.json`; document.body.append(a); a.click(); a.remove();
-    const m = document.createElement('p'); m.className = 'msg ok'; m.textContent = t('expN'); x.closest('li').append(m); return;
-  }
-  const b = e.target.closest('[data-back]'); if (b) return answerBack(b.dataset.back);
-});
-addEventListener('storage', e => { if (e.key && e.key.startsWith('athar.v.answers') && TAB !== 'voices' && !$('.answerbox:not([hidden])')) render(); });
-VOX.load().then(render);
+// ---------- boot ----------
+(async () => {
+  applyLang();
+  show('v-setup');                       // visible straight away
+  try {
+    const [p, k] = await Promise.race([
+      Promise.all([ATHAR.kvGet('biz.place'), ATHAR.kvGet('biz.key')]),
+      new Promise((_, no) => setTimeout(() => no(new Error('storage timeout')), 4000))
+    ]);
+    if (p && k) { place = p; privateKey = k; startSeal(); }
+  } catch (e) { console.warn('Athar: could not read saved place', e); }
+})();
 </script>
 </body>
 </html>

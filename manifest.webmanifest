@@ -1,12 +1,12 @@
 {
   "name": "Athar · أثر",
   "short_name": "Athar",
-  "description": "Voices of Al Dhafra's people, kept at the places they speak about. Stand there to hear every word.",
+  "description": "Share Al Dhafra, earn points at local businesses, ride the dunes safely.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#14110f",
-  "theme_color": "#14110f",
+  "background_color": "#fff7e8",
+  "theme_color": "#fff7e8",
   "lang": "en",
   "dir": "auto",
   "icons": [

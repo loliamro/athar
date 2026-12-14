@@ -1,5 +1,0 @@
-{
-  "note": "Voices published by the Athar team after checking consent. Add with: node scripts/publish-voice.mjs <exported file>",
-  "places": [],
-  "voices": []
-}
