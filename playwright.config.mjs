@@ -9,7 +9,9 @@ export default defineConfig({
   fullyParallel: false,
   workers: 2,
   reporter: [['list'], ['html', {open: 'never'}]],
-  use: {baseURL: 'http://127.0.0.1:8766', channel: 'msedge', trace: 'retain-on-failure', screenshot: 'only-on-failure'},
+  use: {baseURL: 'http://127.0.0.1:8766', channel: 'msedge', trace: 'retain-on-failure', screenshot: 'only-on-failure',
+    // a fake microphone and camera, so recording and the Seal scanner can be tested
+    launchOptions: {args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required']}},
   webServer: {command: 'node scripts/serve.mjs 8766', url: 'http://127.0.0.1:8766/index.html', reuseExistingServer: true},
   projects: [
     {name: 'phone-320', use: {viewport: {width: 320, height: 568}, deviceScaleFactor: 2, isMobile: false, hasTouch: true}},

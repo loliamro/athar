@@ -1,6 +1,6 @@
 # Athar (أثر): pitch (8 slides, about 3 minutes)
 
-**One line:** Al Dhafra gets hundreds of thousands of visitors in a few festival weeks. Athar brings them back all year, to the farms, cafés and crafts that are there every day.
+**One line:** Athar keeps the voices of Al Dhafra's people at the places they talk about. From far away you hear them through the sand. Stand there to hear every word, and answer them.
 
 ## The facts we stand on (sourced; nothing invented)
 - **Liwa International Festival 2026:** over **700,000 visitors in 23 days** (12 Dec 2025 to 3 Jan 2026); Liwa Village alone 274,440 visitors. [WAM](https://www.wam.ae/en/article/bywhjcw-liwa-international-festival-2026-welcomes-over), [Zawya](https://www.zawya.com/en/business/travel-and-tourism/liwa-international-festival-2026-welcomes-over-700-000-visitors-ljiu2d4o)
@@ -10,31 +10,49 @@
 - **What we could not find:** published figures on how much small local businesses earn outside festival weeks, or how many festival visitors return. **That gap is what Athar measures.**
 
 ## The slides
-1. **The problem.** Al Dhafra's visitors arrive in waves: 700,000 in 23 days at Liwa, then the season ends. The date farms, cafés and craftspeople who are there all year see little of that after the festival.
-2. **Who it hurts.** Small local businesses and farm families, who need steady visitors rather than one peak. Visitors also have no reason to come back outside an event.
-3. **Athar.** The app gives visitors reasons to return all year, and businesses a way to bring them back, using only real, proven visits.
-4. **How a visit is proven.**
-   - Each business shows a live **Athar Seal**: a code its own device signs, which changes every 30 seconds, so screenshots expire.
-   - A scan earns grains, which are **spent only at local businesses**.
-   - We say plainly that a live code can be relayed by video call, which is why we verify places in person.
-5. **Why people come back (the demo).**
-   - **Notes buried at real places**, opened only by someone standing there. In **AR**, you point your camera at the ground and dig them up. Notes can be season-locked ("opens in summer"), which gives people a reason to return off-season.
-   - **Golden Drops:** a business switches on bonus hours to fill its quiet times.
-   - **The Place Cup:** places compete all year, and summer visits count three times.
-6. **For the business.** A Seal on any phone, rewards they choose, Golden Drops for quiet hours, and a count of verified visits and returning visitors.
-7. **What we measure** (pilot at the Liwa festival, 11 Dec 2026 to 2 Jan 2027, then the months after):
-   - verified visits per business
-   - **the share of visitors who come back to a local business after the festival**
-   - grains redeemed at local businesses
+1. **The problem.**
+   - Al Dhafra's knowledge lives in people's voices: reading a dune, pollinating a palm, Liwa before the road, the names of the Sadu patterns.
+   - Most of it has never been recorded.
+   - 700,000 people pass through in 23 days and hear almost none of it. Then the season ends.
+2. **Athar.** A voice kept at its place.
+   - Play it from anywhere, and it is muffled, as if through sand: you hear its warmth, not its words.
+   - Stand there, and every word is clear.
+   - *Demo: the same recording far away, then at the place.*
+3. **Being there.**
+   - The keeper's phone shows a live Seal, a code signed on the phone that changes every 30 seconds, so a photo of it is useless.
+   - Or your location opens it within about 250 m.
+   - There is no prize, so faking presence gains nothing.
+4. **Answering.**
+   - The visitor answers the person who spoke, in their own voice or in writing.
+   - The keeper answers back.
+   - *Demo: a visitor's thank-you, then the keeper's reply waiting on the visitor's home screen.*
+5. **Why people come back.**
+   - Voices that open only in a season (the date harvest in July, Moreeb in winter).
+   - New voices since your last visit.
+   - Answers.
+   - No points, streaks or feed.
+6. **The community.**
+   - Families and schools record their elders, using a recording kit with consent wording and prompts (docs/VOICES.md).
+   - Farms and cafés become places people travel to, so they come for the voice and stay for the coffee.
+7. **What we measure** in the pilot (Liwa festival, 11 Dec 2026 to 2 Jan 2027, then the months after):
+   - voices recorded, with consent
+   - visits to listening places
+   - answers left
+   - **visitors who come back to hear a seasonal voice**
    
    We report what the pilot measures, not projections.
 8. **Ask and next steps.**
-   - Partner businesses for the pilot.
-   - A shared server, so notes buried on one phone open on another.
+   - Keepers for the pilot: farms, cafés, families, schools.
+   - A shared server, so answers travel between phones.
    - A native Arabic review.
-   - Long term: the same model for every region that lives from a few festival weeks.
+   - The same model for any region whose memory lives in its people.
 
 ## Existing solutions (and why Athar is different)
-- **The Liwa festival's own app:** event schedules and information during the festival. It ends when the festival ends. Athar is about the months after.
-- **Generic loyalty apps and map apps:** they reward any purchase, or list places. They do not prove a visit to an independent place without a till, and give no reason to come back in another season.
-- **Social media:** posts can be made from anywhere, so they prove nothing about being there.
+- **Oral-history archives (national archives, museum collections):** they preserve recordings for research and are listened to anywhere. Athar ties each voice to its ground, and lets the listener answer the speaker.
+- **Audio guides and tourism apps:** written by institutions, the same for everyone, and with no conversation. In Athar the voices are the community's own, and they answer back.
+- **Social media and maps:** posts can be made and seen from anywhere, so they prove nothing about being there and keep nothing for a season.
+
+## Honest limits
+- Without the shared server, answers and locally recorded voices stay on one phone. Voices published by the team reach every phone.
+- Every voice is a real person who agreed to be recorded. Nothing is generated.
+- The earlier version (points, posts, buried notes, AR) is kept at feed.html.
