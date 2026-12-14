@@ -14,6 +14,9 @@
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script>window.ATHAR_REGISTRY = 'app/places.json';</script>
 <script src="app/core.js"></script>
+<script src="app/nasib-config.js"></script>
+<script src="app/nasib.js"></script>
+<link rel="stylesheet" href="app/nasib.css">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/dune/motion.css">
 <style>
@@ -561,6 +564,8 @@
     <div class="stats" id="me-stats"></div>
     <div class="section-h"><span class="ar" lang="ar">مدفوناتي</span><span class="mono">YOUR BURIED NOTES</span></div>
     <div id="me-buried" style="margin:0 18px"></div>
+    <div class="section-h"><span class="ar" lang="ar">لك نصيب</span><span class="mono">YOUR PEOPLE · YOUR ATHARS</span></div>
+    <div id="me-nasib" style="margin:0 18px"></div>
     <div class="section-h"><span class="ar">الطوابع</span><span class="mono">COLLECTIBLES</span></div>
     <div class="stampwall" id="me-stamps"></div>
     <div class="menu-list">
@@ -927,6 +932,7 @@ function renderFeed(){
   const all=[...mine,...TRACES].sort((a,b)=>b.t-a.t);
   const t1=T('t1'),t3=T('t3'),t5=T('t5'),fort=P('fort'),farm=P('farm');
   $('#feed').innerHTML=`
+    <div id="nasib-home"></div>
     <div class="issue"><span>LIVE FROM THE PLACES</span><span lang="ar">من الأماكن</span></div>
     ${[...mine].sort((a,b)=>b.t-a.t).slice(0,3).map(myPostHTML).join('')}
     <article class="story full">
@@ -969,7 +975,7 @@ function renderFeed(){
       <p style="margin-top:4px;line-height:1.5">If you run a stall, cafe or farm, we set up your Athar Seal in two minutes. Find Team SDG at the festival.</p>
     </article>
     <div class="weave-rule" style="background-image:url(assets/dune/editorial/rule-teeth.svg);margin:26px 0 30px"></div>`;
-  renderPeople();renderBurials();
+  renderPeople();renderBurials();if(window.nasibHome)nasibHome();
   $$('#feed img[data-blob]').forEach(async img=>{const b=await ATHAR.kvGet('photo.'+img.dataset.blob);if(b)img.src=URL.createObjectURL(b)});
 }
 document.addEventListener('click',e=>{
@@ -999,7 +1005,7 @@ const STAMP_ORDER=[['ghaf','First trace'],['oryx','Trace at Tal Moreeb'],['falco
 function renderMyBuried(){const l=myBuried().slice().reverse(),dug=dugMap();
   $('#me-buried').innerHTML=l.length?l.map(n=>`<button class="mybury" data-place-go="${n.place}" style="width:100%;text-align:start">${duneSVG()}<span><b dir="auto">${esc(n.text||'Photo note')}</b><span>${dug[n.id]?'DUG UP':n.to==='me'?'FOR FUTURE ME':n.to==='family'?'FOR YOUR FAMILY':n.to==='next'?'FOR THE NEXT PERSON':'FOR ANYONE HERE'}</span> <span>${esc(placeName(n.place)).toUpperCase()}</span>${n.opens?` <span>OPENS IN ${SEASONS[n.opens].name.toUpperCase()}</span>`:''}</span></button>`).join('')
     :'<div class="empty">Nothing buried yet. Seal a visit at a place, then choose Bury a note.</div>'}
-function renderMe(){renderMyBuried();
+function renderMe(){renderMyBuried();if(window.nasibMe)nasibMe();
   const s=stats(),got=earnedStamps();
   $('#me-cover').style.backgroundImage=`url(${weaveOf('me:'+(localStorage.getItem('athar.me')||'visitor'))})`;
   $('#me-stats').innerHTML=`<div><b>${s.traces}</b><span>traces</span></div><div><b>${fmt(ATHAR.balance())}</b><span>grains</span></div><div><b>${got.size}/20</b><span>stamps</span></div>`;
@@ -1095,15 +1101,24 @@ async function handleCode(text){
   if(c.kind==='receipt')return finishRedeem(c);
   if(c.kind!=='seal')return bad('Scan the Seal on the place\'s screen.');
   $('#sheet-in').innerHTML='<div class="grab"></div><div class="res"><p class="lead">Reading the Seal…</p></div>';
-  const r=await ATHAR.checkIn(text);if(!r.ok)return bad(r.why);renderPts();
+  let srv=null;window.NASIB_HERE=null;
+  if(typeof NASIB!=='undefined'){try{await NASIB.init()}catch{}
+    if(NASIB.ready){const s=await NASIB.seal(text);
+      if(s.ok){srv=s.place;window.NASIB_HERE=s.place;ATHAR.addLocalPlace({placeId:s.place.id,pub:s.place.pub,name:s.place.name,lat:'',lon:'',rewards:[]});REG=await ATHAR.registry()}
+      else if(s.error!=='unknown'&&s.error!=='network')return bad(s.why)}}
+  let r=await ATHAR.checkIn(text);
+  if(!r.ok){if(!srv)return bad(r.why);r={ok:true,place:{...srv,verified:true},pts:0,drop:null}}
+  renderPts();if(srv&&window.nasibRefresh)nasibRefresh();
   const target=nearestPlace(r.place.name),sd=store('sealed');sd[target.id]=Date.now();save('sealed',sd);
-  $('#sheet-in').innerHTML=`<div class="grab"></div><div class="res"><div class="burst"><i></i><i></i><i></i><i></i><i></i></div><div class="big">+${r.pts}</div><p style="font-weight:600;font-size:18px">${esc(r.place.name)}</p>
+  $('#sheet-in').innerHTML=`<div class="grab"></div><div class="res"><div class="burst"><i></i><i></i><i></i><i></i><i></i></div><div class="big">${r.pts?'+'+r.pts:'Sealed'}</div><p style="font-weight:600;font-size:18px">${esc(r.place.name)}</p>
     <p style="margin:8px 0 4px">${r.place.verified?'<span class="badge">Verified place</span>':'<span class="badge warn">Unverified place</span>'} ${r.drop?`<span class="badge warn">Golden Drop +${r.drop.bonus}</span>`:''} <span class="badge" style="background:${SEASONS[NOWS].hex};color:#fff">×${SEASONS[NOWS].mult} for the Place Cup</span></p>
     <div class="digbox" id="dig-here"></div>
-    <div class="leave-tabs"><button data-leave="trace" class="on">Leave a trace<small>EVERYONE SEES IT · 24 H</small></button><button data-leave="bury">Bury a note<small>HIDDEN · OPENS ONLY HERE</small></button></div>
+    <div class="leave-tabs"><button data-leave="trace" class="on">Leave a trace<small>EVERYONE SEES IT · 24 H</small></button><button data-leave="bury">Bury a note<small>HIDDEN · OPENS ONLY HERE</small></button>${srv?'<button data-leave="nasib">لك نصيب<small>SEND THIS MOMENT</small></button><button data-leave="relay">ورّث أثرك<small>PASS THE ATHAR</small></button>':''}</div>
     <div id="leave-pane" style="text-align:start"></div></div>`;
   renderDig($('#dig-here'),target.id);
   const pane=kind=>{$$('[data-leave]').forEach(b=>b.classList.toggle('on',b.dataset.leave===kind));
+    if(kind==='nasib'){nasibPane($('#leave-pane'),srv);return}
+    if(kind==='relay'){relayPane($('#leave-pane'),srv);return}
     if(kind==='trace'){$('#leave-pane').innerHTML=`<label class="field"><span>Add a photo to your trace</span><input type="file" accept="image/*" capture="environment" id="tr-photo"></label>
       <label class="field"><span>A few words, Arabic or English</span><input id="tr-text" maxlength="90" dir="auto" placeholder="What's it like here right now?"></label>
       <div class="row2"><button class="btn soft" onclick="closeSheet()">Skip</button><button class="btn clay" id="tr-save">Leave the trace</button></div>`;$('#tr-save').onclick=()=>saveTrace(r.place);return}
@@ -1116,7 +1131,7 @@ async function handleCode(text){
       <p class="fine">In this prototype notes stay on this phone. Opening them on other phones needs the shared Athar server, the next build step.</p>`;
     $$('#bu-chips [data-to]').forEach(b=>b.onclick=()=>{$$('#bu-chips [data-to]').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
     $('#bu-save').onclick=()=>buryNote(target)};
-  $$('[data-leave]').forEach(b=>b.onclick=()=>pane(b.dataset.leave));pane('trace')}
+  $$('[data-leave]').forEach(b=>b.onclick=()=>pane(b.dataset.leave));pane(srv?'nasib':'trace')}
 function shrink(file){return new Promise(ok=>{const img=new Image();img.onload=()=>{const s=Math.min(1,1080/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>ok(b),'image/jpeg',.82);URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(file)})}
 async function saveTrace(place){
   const target=nearestPlace(place.name),f=$('#tr-photo').files[0],id='m'+Date.now(),before=unlocked();
@@ -1271,6 +1286,69 @@ $('#grains').onclick=openPouch;
 <script>
 // ===== ARABIC / ENGLISH (Arabic drafted by the team, needs a native check). Posts people write stay in their own language. =====
 const AR={
+ "A PIECE OF HERE · FOR YOUR PEOPLE":"قطعة من هنا · لناسك",
+ "Your first name":"اسمك الأول",
+ "Only your first name is shared, and only with people you add.":"ما يتشارك إلا اسمك الأول، وبس مع اللي تضيفهم.",
+ "Connecting to Athar…":"جاري الاتصال بأثر…",
+ "لك نصيب needs a connection. Your traces and buried notes still work offline.":"لك نصيب يحتاج إنترنت. آثارك ومدفوناتك تشتغل بدونه.",
+ "Your people":"ناسك",
+ "Bury a surprise for someone →":"ادفن مفاجأة لحد ←",
+ "Add your people →":"أضف ناسك ←",
+ "Your piece of it":"نصيبك منها",
+ "Choose from here":"اختر من هنا",
+ "Ask the place":"اسأل المكان",
+ "Adopt a palm":"تبنَّ نخلة",
+ "Bury a surprise":"ادفن مفاجأة",
+ "Come back together":"نرجع مع بعض",
+ "Send to the place":"أرسل للمكان",
+ "Bury it there":"ادفنها هناك",
+ "Promise it":"تعهّد",
+ "How many":"كم واحد",
+ "Send the moment":"أرسل اللحظة",
+ "The moment":"اللحظة",
+ "A few words":"كلمتين",
+ "ONLY THESE PEOPLE SEE IT":"ما يشوفها إلا هذولا",
+ "WILL GET IT":"بتوصله",
+ "Take it and pass it on":"خذه وورّثه",
+ "Start it":"ابدأه",
+ "Start an Athar here":"ابدأ أثر من هنا",
+ "IT MOVES ONLY WHEN SOMEONE REALLY GOES":"ما يتحرك إلا لما حد يروح فعلاً",
+ "Its name":"اسمه",
+ "Your words":"كلامك",
+ "Where it must go next":"وين لازم يروح بعدين",
+ "Where it goes next":"وين يروح بعدين",
+ "Your mark on it":"بصمتك عليه",
+ "YOUR CODE":"كودك",
+ "Copy invite link":"انسخ رابط الدعوة",
+ "Send invite":"أرسل دعوة",
+ "Their code":"كوده",
+ "No one yet.":"ما في أحد للحين.",
+ "Only people you add see your moments. Nobody follows you, and there are no public counts.":"ما يشوف لحظاتك إلا اللي تضيفهم. ما في متابعين ولا أرقام عامة.",
+ "It opens only when they stand there":"ما تنفتح إلا لما يوقف هناك",
+ "For":"لـ",
+ "Where":"وين",
+ "Continue":"كمّل",
+ "It reached us →":"وصلنا ←",
+ "Open it →":"افتحه ←",
+ "YOUR PEOPLE · YOUR ATHARS":"ناسك · آثارك",
+ "Sent to your people":"انرسلت لناسك",
+ "Promised":"تعهّدت",
+ "Sent to the place":"انرسل للمكان",
+ "Choose one":"اختر واحد",
+ "SENT · WAITING FOR THE PLACE":"انرسل · ينتظر المكان",
+ "ACCEPTED BY THE PLACE":"المكان وافق",
+ "THE PLACE CANNOT DO IT":"المكان ما يقدر",
+ "READY AT THE PLACE":"جاهز في المكان",
+ "DONE":"تم",
+ "RECEIVED":"وصل",
+ "OPENED THERE":"انفتح هناك",
+ "WAITING UNDER THE SAND":"ينتظر تحت الرمل",
+ "A PROMISE":"وعد",
+ "COME BACK TOGETHER":"نرجع مع بعض",
+ "HARVEST":"الحصاد",
+ "FROM THE PLACE":"من المكان",
+ "BURY A SURPRISE · FROM ANYWHERE":"ادفن مفاجأة · من أي مكان",
+ "Sealed":"مختوم",
  "What's happening in Al Dhafra?":"شو صاير في الظفرة؟",
  "Somewhere in Al Dhafra":"مكان ما في الظفرة",
  "Place":"المكان",
@@ -1596,5 +1674,7 @@ if(!localStorage.getItem('athar.onboarded')&&!location.hash)showIntro();
   setTimeout(end,reduce?850:3150)})();
 
 </script>
+<script src="app/nasib-ui.js"></script>
+<script>NASIB.init().catch(()=>{}).finally(()=>{window.nasibHome&&nasibHome()});</script>
 </body>
 </html>

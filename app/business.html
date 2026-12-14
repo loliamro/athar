@@ -23,6 +23,8 @@
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script src="core.js"></script>
+<script src="nasib-config.js"></script>
+<script src="nasib.js"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -229,6 +231,7 @@ function startSeal() {
     renderDropBanner();
   }, 250);
   if ('wakeLock' in navigator) navigator.wakeLock.request('screen').catch(() => {});
+  if (window.nasibHostStart) nasibHostStart();
 }
 
 // ---------- place card ----------
@@ -292,5 +295,6 @@ $('#b-log').onclick = () => {
   } catch (e) { console.warn('Athar: could not read saved place', e); }
 })();
 </script>
+<script src="nasib-host.js"></script>
 </body>
 </html>

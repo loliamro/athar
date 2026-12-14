@@ -1,0 +1,50 @@
+/* لك نصيب, نسيج الظفرة, ورّث أثرك: in Athar's own tokens (index.html :root). Square, inked, editorial. */
+.nb{margin:18px 18px 8px;border:2px solid var(--k);background:var(--i)}
+.nb-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--k);color:var(--i)}
+.nb-h b{font-family:var(--ar);font-size:26px;color:var(--s);line-height:1.2;white-space:nowrap}
+.nb-h .mono{font-size:10.5px}
+.nb-p,.nb-big{padding:12px;line-height:1.5}
+.nb-big{font-size:18px;font-weight:600;line-height:1.35}
+.nb-big b{font-weight:800;color:var(--v)}
+.nb-join{display:flex;gap:8px;padding:0 12px 4px}
+.nb-join input{flex:1;min-width:0;border:2px solid var(--k);background:#fff;padding:10px;font:inherit;font-size:16px}
+.nb .fine{padding:0 12px}
+.nb-strip{display:flex;gap:10px;overflow-x:auto;padding:12px;scrollbar-width:none}
+.nb-m{flex:none;width:128px;position:relative;text-align:start;border:2px solid var(--k);background:#fff}
+.nb-m img,.nb-m .nb-w{display:block;width:100%;height:150px;object-fit:cover}
+.nb-w{background-size:200% auto;background-position:center}
+.nb-m .nb-who{display:block;font-family:var(--mono);font-size:9.5px;padding:6px 8px 0}
+.nb-m b{display:block;font-size:13.5px;line-height:1.2;padding:2px 8px 8px}
+.nb-n{position:absolute;top:6px;inset-inline-end:6px;min-width:22px;height:22px;display:grid;place-items:center;background:var(--v);color:#fff;font:700 12px var(--mono);font-style:normal}
+.nb-empty{padding:4px 0;line-height:1.5}
+.nb-row{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:start;margin:0 12px 8px;width:calc(100% - 24px);padding:10px 12px;border:2px solid var(--k);background:#fff}
+.nb-row b{display:block;font-weight:700;line-height:1.3}
+.nb-row .mono{font-size:10px;line-height:1.4}
+.nb-gold{background:var(--s)}
+.nb-drop{background:var(--s)}.nb-harvest{border-color:var(--d);color:var(--d)}
+.nb-acts{display:flex;flex-wrap:wrap;gap:4px 16px;padding:0 12px 10px}
+.nb-tap{border-top:2px solid var(--k);padding:10px 12px 12px}
+.nb-sub{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.nb-sub b{font-family:var(--ar);font-size:20px;white-space:nowrap}
+.nb-sub .mono{font-size:10px}
+.nb-tap svg{display:block;border:2px solid var(--k)}
+.nb-legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:12px;align-items:center}
+.nb-legend i{display:inline-block;width:10px;height:10px;margin-inline-end:4px;vertical-align:-1px}
+.nb-legend .mono{font-size:9.5px}
+.nb-photo{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border:2px solid var(--k);margin:10px 0}
+.nb-cap{line-height:1.5}
+.nb-thread{margin-top:10px;border-top:2px solid var(--k)}
+.nb-ask{padding:10px 0;border-bottom:1px solid var(--k);line-height:1.45}
+.nb-ask p{margin-top:2px}
+.nb-ask .mono{display:block;font-size:10px;margin-top:4px}
+.nb-ask .act{margin-top:6px;padding:0}
+.nb-relay{border:2px solid var(--k);padding:12px;margin-top:12px}
+.nb-code{display:flex;justify-content:space-between;align-items:center;padding:12px;border:2px solid var(--k);background:var(--s);margin:10px 0}
+.nb-code b{font-size:24px;letter-spacing:.2em}
+.nb-open{padding:22px 16px;margin:12px 0;background:var(--s);border:2px solid var(--k);font-size:20px;line-height:1.45;font-weight:600}
+.giftmenu{display:grid;gap:8px;margin:8px 0}
+.giftmenu button{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:start;padding:12px;border:2px solid var(--k);background:var(--i)}
+.giftmenu button b{font-weight:700}.giftmenu button small{font-size:12.5px;color:var(--k2);grid-column:1}
+.giftmenu button .mono{grid-row:1/3;grid-column:2;align-self:center;font-size:13px}
+.giftmenu button.on{background:var(--k);color:var(--i)}.giftmenu button.on small{color:#d9d1c1}
+.mybury svg{flex:none}
