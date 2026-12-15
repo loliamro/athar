@@ -9,6 +9,7 @@ import {test, expect} from '@playwright/test';
 test.describe.configure({mode: 'serial'});
 test.beforeEach(({}, info) => test.skip(info.project.name !== 'phone-390', 'runs once: it writes to the shared database'));
 test.setTimeout(900_000);
+test.use({actionTimeout: 15000});   // a tap that cannot happen fails in 15 s instead of waiting for the whole test
 const tag = 'S' + Date.now().toString(36).slice(-5);
 
 async function phone(browser) { const c = await browser.newContext({viewport: {width: 390, height: 844}, hasTouch: true}); return [c, await c.newPage()]; }
@@ -85,6 +86,8 @@ test('play it as a person would: a clue, a link to a friend, solve, meet at the 
     await expect(B.locator('.st-top h3')).toContainText('Where did the box sleep the first night?', {timeout: 20000});
     await expect(B.locator('.st-step').first()).toContainText('Your clue');
     await expect(B.locator('.st-wait')).toContainText(`Ask ${tag} Mariam`);
+    await expect(B.locator('.st-means').first()).toContainText('Your number is the palm');
+    await expect(B.locator('.st-missing')).toContainText(`Missing: the row. ${tag} Mariam has it.`);
 
     // Mariam's home now says the same chapter, from her side
     await home(A);
@@ -108,7 +111,8 @@ test('play it as a person would: a clue, a link to a friend, solve, meet at the 
     await go(A);
     await expect(A.locator('.st-focus .st-from').first()).toContainText(`${tag} Lena`);
     await A.locator('[data-st-join-go]').click();
-    await expect(A.locator('.st-joined')).toContainText('THE TWO HALVES, SIDE BY SIDE', {timeout: 10000});
+    await expect(A.locator('.st-joined')).toContainText('THE TWO HALVES, TOGETHER', {timeout: 10000});
+    await expect(A.locator('.st-joined')).toContainText('ROW'); await expect(A.locator('.st-joined')).toContainText('PALM');
     await A.evaluate(() => { closeSheet(); show('evidence'); });
     await expect(A.locator('#evidence .ev-pin').first()).toBeVisible();
     await expect(A.locator('#evidence')).toContainText('SHOWN TO YOU BY FRIENDS');
@@ -122,13 +126,15 @@ test('play it as a person would: a clue, a link to a friend, solve, meet at the 
 
     // a wrong answer says something does not fit; a hint helps without giving it away; the right answer unlocks
     const pa = await piece(A, 'piece.farmer'), pb = await piece(B, 'piece.' + bRole);
-    const row = pb.rule === 'first' ? pa.first : pa.second, palm = pa.rule === 'first' ? pb.first : pb.second;
+    // one number each, said plainly: Mariam's half is the row, Lena's half is the palm
+    expect(pa.what).toBe('row'); expect(pb.what).toBe('palm');
+    const row = pa.value, palm = pb.value;
     await A.locator('.st-ans select').nth(0).selectOption(String(row === 9 ? 2 : row + 1)); await A.locator('.st-ans select').nth(1).selectOption(String(palm));
     await A.locator('[data-st-answer]').click();
     await expect(A.locator('#toast')).toContainText('Not there');
     await expect(A.locator('.st-top .st-kick')).toContainText('SOMETHING DOES NOT FIT YET', {timeout: 15000});
     await A.locator('[data-st-hint]').click();
-    await expect(A.locator('.st-q .st-doc')).toContainText('Read your own piece again', {timeout: 15000});
+    await expect(A.locator('.st-q .st-doc')).toContainText('Your clue is the row', {timeout: 15000});
     await A.locator('.st-ans select').nth(0).selectOption(String(row));
     await A.locator('[data-st-answer]').click();
     await expect(A.locator('#toast')).toContainText('That is where it slept');
@@ -164,7 +170,7 @@ test('play it as a person would: a clue, a link to a friend, solve, meet at the 
     await home(A); await home(B);
     await expect(objective(A)).toContainText('Choose what happens to your half', {timeout: 20000});
     await go(A); await go(B);
-    await expect(A.locator('.st-reunion:visible')).toContainText('count the rows from the well', {timeout: 20000});
+    await expect(A.locator('.st-reunion:visible')).toContainText('Count the rows from the well', {timeout: 20000});
     for (const p of [A, B]) await expect(p.locator('.st-keeper:visible')).toContainText('My grandfather counted the rows');
     await expect(A.locator('.st-reunion:visible')).toContainText('You kept your second line');
     await expect(B.locator('.st-reunion:visible')).toContainText('They did not show it to you');
@@ -222,7 +228,7 @@ test('play it as a person would: a clue, a link to a friend, solve, meet at the 
     await expect(objective(A)).toContainText('Watch a farm pollinate its palms', {timeout: 15000});
     await go(A);
     await A.locator('[data-sp-end][data-apart="0"]').click();
-    await expect(A.locator('.st-reunion:visible', {hasText: 'Pollination at'})).toContainText('two lamps', {timeout: 20000});
+    await expect(A.locator('.st-reunion:visible', {hasText: 'Pollination at'})).toContainText('The line you kept was right', {timeout: 20000});
     await expect(A.locator('.st-reunion:visible', {hasText: 'Pollination at'}).locator('.st-keeper:visible')).toContainText('We climb at 7');
     await home(B); await go(B);
     await B.locator('[data-sp-end][data-apart="1"]').click();
@@ -279,8 +285,33 @@ test('a new player reaches their first clue in three screens, and rewards explai
     await p.click('[data-si-go="look"]');
     await expect(p.locator('#story-home .st-obj .btn[data-obj-go]')).toHaveCount(1);     // one main action on the home
     await expect(p.locator('#story-home .st-obj')).toContainText('Invite a friend');
-    // rewards: what grains are, how to earn, where to spend, how to redeem
+    // share: a photo from the gallery, the Red filter really changes it, words, and it is on the profile
+    await p.click('.nav [data-go="post"]');
+    await p.setInputFiles('#cap-lib', 'assets/photo-plain/palm-grove.jpg');
+    await expect(p.locator('#cap-f [data-f]')).toHaveCount(5);
+    const avg = () => p.evaluate(() => { const c = document.getElementById('cap-cv'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let r = 0, g = 0, b = 0;
+      for (let i = 0; i < d.length; i += 4 * 97) { r += d[i]; g += d[i + 1]; b += d[i + 2]; } return [r, g, b]; });
+    const before = await avg();
+    await p.click('#cap-f [data-f="red"]');
+    const after = await avg();
+    expect(after[0] / after[1]).toBeGreaterThan(before[0] / before[1] * 1.15);        // the photograph is redrawn in vermilion
+    await p.fill('#po-text', `${tag} the oasis from the dune`); await p.click('#po-go');
+    await expect(p.locator('#toast')).toContainText('Shared');
+    // the profile: posts first; edit name, bio and picture
     await p.click('#v-walk .me-chip');
+    await expect(p.locator('#me-posts [data-mypost]')).toHaveCount(1);
+    await p.click('#me-edit');
+    await p.fill('#pe-name', `${tag} Hessa K`); await p.fill('#pe-bio', 'Weekends in Liwa.');
+    await p.setInputFiles('#pe-pic', 'assets/photo-plain/falcon.jpg');
+    await p.click('#pe-save');
+    await expect(p.locator('#me-head h2')).toHaveText(`${tag} Hessa K`, {timeout: 15000});
+    await expect(p.locator('#me-head .pbio')).toHaveText('Weekends in Liwa.');
+    await expect(p.locator('#me-pic')).toHaveAttribute('style', /blob:/, {timeout: 10000});
+    expect(await p.evaluate(() => NASIB.profile.name)).toBe(`${tag} Hessa K`);
+    await p.click('[data-ptab="myst"]'); await expect(p.locator('#me-myst')).toContainText('INVESTIGATING NOW');
+    await p.click('[data-ptab="story"]'); await expect(p.locator('#me-story')).toContainText('The Weaver');
+    await p.click('[data-ptab="posts"]');
+    // rewards: what grains are, how to earn, where to spend, how to redeem (already on Me)
     await expect(p.locator('#me-head .st-char')).toContainText('The Weaver');
     await p.click('#v-me .menu-list [data-go="pouch"]');
     for (const w of ['How you earn them', 'Where you spend them', 'How to redeem', '+30', 'Story and grains are separate']) await expect(p.locator('#sheet-in')).toContainText(w);

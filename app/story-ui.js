@@ -243,11 +243,22 @@
     const head = $('#me-head h2');
     const old = $('#me-head .st-char'); if (old) old.remove();
     if (head) head.insertAdjacentHTML('afterend', S.player ? `<span class="st-char">${band(S.player.role)}${L('carries', 'يحمل')} ${roleName(S.player.role)}</span>` : `<button class="st-char" data-story-open>${L('No piece yet: find yours →', 'بلا نصيب بعد: اعرف نصيبك ←')}</button>`);
+    mysteriesTab();
     const el = $('#me-story'); if (!el) return;
     if (!S.player) { el.innerHTML = `<p class="fine" style="margin:14px 0">${L('You have not taken a piece of the story yet.', 'لم تأخذ نصيبك من القصة بعد.')} <button class="act" data-story-open>${L('Find your piece →', 'اعرف نصيبك ←')}</button></p>`; return; }
     const mine = S.items.filter(i => i.mine).slice().reverse();
     el.innerHTML = `<div class="st-me" style="margin:12px 0">${band(S.player.role)}<span>${roleName(S.player.role)} · ${mine.length} ${L(mine.length === 1 ? 'piece of paper' : 'pieces of paper', 'ورقة')}</span></div>
       ${mine.map(i => { const r = STORY.render(i); return r ? `<button class="st-row" data-story-open><span class="mono">${kindLabel(r.kind)}</span><b>${esc(t2(r.title))}</b></button>` : ''; }).join('')}`;
+  }
+  // the profile's Mysteries tab: what you are investigating now, and what you have solved
+  function mysteriesTab() {
+    const el = $('#me-myst'); if (!el) return;
+    if (!S.player) { el.innerHTML = `<p class="fine" style="margin:14px 0">${L('No mystery yet.', 'لا لغز بعد.')} <button class="act" data-obj-go="start">${L('Start →', 'ابدأ ←')}</button></p>`; return; }
+    const ss = S.sessions.filter(s => s.status !== 'declined'), now = ss.filter(live), done = ss.filter(s => s.status === 'closed');
+    const ep = s => s.chapter === 4 ? L('Episode 2 · The key in the pollen', 'الحلقة ٢ · المفتاح في الطلع') : L('Episode 1 · The box that slept among the palms', 'الحلقة ١ · الصندوق الذي نام بين النخيل');
+    const row = (s, open) => `<button class="my-row ${open ? 'now' : ''}" data-obj-go="open"><span class="mono">${esc(ep(s))}</span><b>${L('With', 'مع')} ${esc(s.partnerName)}</b><small>${open ? esc(ciStatus(s)) : s.reunion === 'together' ? L('Solved · met at the farm', 'حُلّ · التقيتما في المزرعة') : L('Solved', 'حُلّ')}</small></button>`;
+    el.innerHTML = `<div class="ev-h"><span class="mono">${L('INVESTIGATING NOW', 'قيد التحقيق')}</span><span class="mono">${now.length}</span></div>${now.map(s => row(s, true)).join('') || `<p class="fine" style="margin:8px 0">${L('Nothing open. Your next step is on the Story tab.', 'لا شيء مفتوح. خطوتك التالية في تبويب القصة.')}</p>`}
+      <div class="ev-h"><span class="mono">${L('SOLVED', 'محلولة')}</span><span class="mono">${done.length}</span></div>${done.map(s => row(s, false)).join('') || `<p class="fine" style="margin:8px 0">${L('None yet.', 'لا شيء بعد.')}</p>`}`;
   }
   const kindLabel = k => ({letter: L('LETTER', 'رسالة'), log: L('LOG', 'دفتر'), sadu: L('SADU', 'سدو'), tally: L('TALLY', 'حساب'), voice: L('CASSETTE', 'شريط'),
     witness: L('WITNESS', 'شاهد'), sketch: L('DRAWING', 'رسم'), names: L('NAMES', 'أسماء'), secret: L('ONLY YOU', 'لك وحدك'), reunion: L('IN PERSON', 'حضوريًّا'), note: L('NOTE', 'ملاحظة')}[k] || '');
@@ -261,6 +272,7 @@
     for (let i = 0; i < a; i++) s += eye(4 + i * 18, '#ED432B');
     s += `<rect x="${8 + a * 18}" y="6" width="14" height="16" fill="#191919"/>`;
     for (let i = 0; i < b; i++) s += eye(30 + a * 18 + i * 18, '#4a2a22');
+    if (!b) s = s.replace(`<rect x="${8 + a * 18}" y="6" width="14" height="16" fill="#191919"/>`, '');
     return s + '</svg>';
   }
   function sketchSVG(marked) {   // the son's drawing: a well, four palms going away from it, one circled, no names
@@ -275,9 +287,12 @@
     const r = STORY.render(i); if (!r) return ''; if (rendered) rendered.add(i.id);
     const d = i.data || {}, from = !i.mine ? `<span class="st-from">${L('SHOWN TO YOU BY', 'أطلعك عليه')} ${esc(sess && sess.anon ? sess.partnerName : i.fromName)}</span>` : '';
     let body = `<p dir="auto">${esc(t2(r.body))}</p>`;
-    if (r.kind === 'log') body += `<p class="st-num"><s>${d.first}</s> <span class="st-corr">${d.second}</span></p><p class="fine">${L('The first hand wrote the number struck through; another hand wrote the one beside it.', 'الخط الأول كتب الرقم المشطوب؛ ويد أخرى كتبت الرقم الذي بجانبه.')}</p>`;
-    if (r.kind === 'sadu') body += saduSVG(d.first, d.second);
-    if (r.kind === 'tally') body += `<p class="st-num">${tally(d.first)} <span class="st-scratch">${tally(d.second)}</span></p><p class="fine">${L('His own marks, then the count scratched in later.', 'علاماته هو، ثم العدّ المحفور لاحقًا.')}</p>`;
+    const v = STORY.val(d);
+    if (r.kind === 'log') body += d.second != null && d.value == null ? `<p class="st-num"><s>${d.first}</s> <span class="st-corr">${d.second}</span></p>` : `<p class="st-num"><span class="st-corr">${v}</span></p>`;
+    if (r.kind === 'sadu') body += saduSVG(v, d.value == null ? (d.second || 0) : 0);
+    if (r.kind === 'tally') body += `<p class="st-num">${tally(v)}</p>`;
+    if (d.what && /^piece\./.test(i.key) && !still) body += `<p class="st-means">${i.mine ? L(`Your number is <b>${STORY.WHAT[d.what].en}</b>. ${sess ? esc(sess.partnerName) : L('Your friend', 'صاحبك')} has <b>${STORY.WHAT[d.what === 'row' ? 'palm' : 'row'].en}</b>.`, `رقمك هو <b>${STORY.WHAT[d.what].ar}</b>. و<b>${STORY.WHAT[d.what === 'row' ? 'palm' : 'row'].ar}</b> مع ${sess ? esc(sess.partnerName) : 'صاحبك'}.`)
+      : L(`This number is <b>${STORY.WHAT[d.what].en}</b>.`, `هذا الرقم هو <b>${STORY.WHAT[d.what].ar}</b>.`)}</p>`;
     if (r.kind === 'sketch') body += sketchSVG(d.marked);
     if (r.kind === 'voice') body += `<button class="act" data-st-voice="${i.id}">▶ ${L('Play the cassette', 'شغّل الشريط')}</button><p class="fine">${L('Your phone reads it aloud. The cassette is part of the fiction.', 'هاتفك يقرؤه بصوت عالٍ. الشريط جزء من القصة المتخيَّلة.')}</p>`;
     if (d.rule && i.mine) body += `<p class="st-pencil">${L(`Pencilled at the edge: “Whoever holds ${R[d.partner_role].en.toLowerCase()}’s piece: in theirs, trust ${STORY.HAND[d.rule].en}.”`, `بقلم رصاص على الحافة: «من يحمل نصيب ${R[d.partner_role].ar}: في نصيبه، صدّق ${STORY.HAND[d.rule].ar}.»`)}</p>`;
@@ -337,7 +352,10 @@
     if (spring) ans = `<div class="st-palms">${Object.keys(STORY.PALM).map(k => `<button class="btn soft" data-sp-answer="${s.id}" data-palm="${k}">${esc(t2(STORY.PALM[k]))}</button>`).join('')}</div>`;
     else { const pk = picked[s.id] || {}, opts = v => [2, 3, 4, 5, 6, 7, 8, 9].map(x => `<option ${x === v ? 'selected' : ''}>${x}</option>`).join('');
       ans = `<div class="st-ans"><label>${L('Row', 'الصف')} <select id="st-row-${s.id}" data-pick="${s.id}" data-n="row">${opts(pk.row)}</select></label><label>${L('Palm', 'النخلة')} <select id="st-palm-${s.id}" data-pick="${s.id}" data-n="palm">${opts(pk.palm)}</select></label><button class="btn clay" data-st-answer="${s.id}">${L('Answer', 'أجب')}</button></div>`; }
-    return `<div class="st-step"><span class="st-n">1</span><b>${L('Your clue', 'دليلك')}</b></div>${mine.filter(i => !/hint$/.test(i.key)).map(i => itemHTML(i, s)).join('')}
+    const myWhat = ((mine.find(i => /^piece\./.test(i.key)) || {}).data || {}).what;
+    const missingLine = spring ? L(`Missing: ${theirs.length ? 'nothing, you have both' : `${s.partnerName}’s half`}.`, `الناقص: ${theirs.length ? 'لا شيء، معكما الاثنان' : `نصف ${s.partnerName}`}.`)
+      : myWhat ? (theirs.length ? L('You have both numbers now. Answer below.', 'معك الرقمان الآن. أجب بالأسفل.') : L(`Missing: ${STORY.WHAT[myWhat === 'row' ? 'palm' : 'row'].en}. ${s.partnerName} has it.`, `الناقص: ${STORY.WHAT[myWhat === 'row' ? 'palm' : 'row'].ar}. وهو مع ${s.partnerName}.`)) : '';
+    return `${missingLine ? `<p class="st-missing">${esc(missingLine)}</p>` : ''}<div class="st-step"><span class="st-n">1</span><b>${L('Your clue', 'دليلك')}</b></div>${mine.filter(i => !/hint$/.test(i.key)).map(i => itemHTML(i, s)).join('')}
       <div class="st-step"><span class="st-n">2</span><b>${L(`${s.partnerName}’s clue`, `دليل ${s.partnerName}`)}</b></div>
       ${theirs.length ? theirs.map(i => itemHTML(i, s)).join('') : `<p class="st-wait">${L(`Not shown yet. Ask ${s.partnerName} what their clue says, or show them yours first.`, `لم يُكشف بعد. اسأل ${s.partnerName} ماذا يقول دليله، أو أطلعه على دليلك أولًا.`)}</p>`}
       ${theirs.length && mine.length ? joinHTML(s, mine, theirs) : ''}
@@ -353,10 +371,10 @@
     const a = STORY.render(mine.find(i => !/hint|archive/.test(i.key)) || mine[0]), b = STORY.render(theirs[0]);
     if (!joined[s.id]) return `<div class="st-join" data-st-join="${s.id}"><div class="st-half l"><span class="mono">${L('YOURS', 'لك')}</span><b>${esc(t2(a.title))}</b></div><div class="st-half r"><span class="mono">${esc(s.partnerName)}</span><b>${esc(t2(b.title))}</b></div>
       <button class="btn clay st-join-go" data-st-join-go="${s.id}">${L('Put the halves together', 'اجمع النصفين')}</button></div>`;
-    const md = (mine.find(i => /^piece\./.test(i.key)) || {}).data || {}, td = (theirs.find(i => /^piece\./.test(i.key)) || {}).data || {};
-    const col = (who, d, rule) => d.first ? `<div><span class="mono">${who}</span><p>${L(STORY.WHAT[d.what].en, STORY.WHAT[d.what].ar)}: <b class="mono">${d.first}</b> ${L('or', 'أو')} <b class="mono">${d.second}</b></p>${rule ? `<p class="fine">${L('The other clue says: trust', 'الدليل الآخر يقول: صدّق')} ${t2(STORY.HAND[rule])}</p>` : ''}</div>` : '';
-    return `<div class="st-joined"><span class="mono">${L('THE TWO HALVES, SIDE BY SIDE', 'النصفان، جنبًا إلى جنب')}</span><div class="st-cols">${col(L('YOURS', 'لك'), md, td.rule)}${col(esc(s.partnerName), td, md.rule)}</div>
-      ${s.chapter === 4 ? `<p class="fine">${L('The drawing gives a number from the well; the names give the order from the well.', 'الرسم يعطي رقمًا من البئر؛ والأسماء تعطي الترتيب من البئر.')}</p>` : ''}</div>`;
+    const mi = mine.find(i => /^(piece\.|spring\.(sketch|names))/.test(i.key)), ti = theirs.find(i => /^(piece\.|spring\.(sketch|names))/.test(i.key));
+    const lab = i => { const d = (i && i.data) || {}; return d.what ? L(STORY.WHAT[d.what].en.replace('the ', '').toUpperCase(), STORY.WHAT[d.what].ar) : i && /sketch/.test(i.key) ? L('WHICH NUMBER', 'أي رقم') : L('THE NAMES', 'الأسماء'); };
+    return `<div class="st-joined"><span class="mono">${L('THE TWO HALVES, TOGETHER', 'النصفان، معًا')}</span><div class="st-cols">
+      <div><span class="mono">${L('YOURS', 'لك')} · ${lab(mi)}</span>${mi ? itemHTML(mi, s, true) : ''}</div><div><span class="mono">${esc(s.partnerName)} · ${lab(ti)}</span>${ti ? itemHTML(ti, s, true) : ''}</div></div></div>`;
   }
   // sand blows from the tear when the halves meet (Athar's own palette; skipped when motion is reduced)
   function sand(el, done) {
@@ -576,6 +594,7 @@
   const _close = window.closeSheet; window.closeSheet = function () { open = false; changing = false; return _close.apply(this, arguments); };
   const _lang = window.setLang; if (_lang) window.setLang = function () { const r = _lang.apply(this, arguments); home(); profileTab(); return r; };
   window.storyOpen = () => sheet();
+  window.storyEpisodeNow = () => (S.player ? episode(next()).title : null);   // for "Add to my mystery" when sharing
   // one paper, full size, from the Evidence board
   function openPaper(id) {
     const i = S.items.find(x => x.id === id); if (!i) return;

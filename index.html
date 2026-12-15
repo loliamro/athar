@@ -18,6 +18,7 @@
 <script src="app/nasib.js"></script>
 <link rel="stylesheet" href="app/nasib.css">
 <link rel="stylesheet" href="app/story.css">
+<script src="app/filters.js"></script>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/dune/motion.css">
 <style>
@@ -621,12 +622,12 @@
     <div class="cover" id="me-cover" hidden></div>
     <header class="prof" id="me-head"></header>
     <div class="ptabs" role="tablist">
-      <button role="tab" data-ptab="story" aria-selected="true">Story</button><button role="tab" data-ptab="posts" aria-selected="false">Posts</button><button role="tab" data-ptab="buried" aria-selected="false">Buried</button><button role="tab" data-ptab="stamps" aria-selected="false">Stamps</button>
+      <button role="tab" data-ptab="posts" aria-selected="true">Posts</button><button role="tab" data-ptab="myst" aria-selected="false">Mysteries</button><button role="tab" data-ptab="story" aria-selected="false">Clues</button><button role="tab" data-ptab="stamps" aria-selected="false">Stamps</button>
     </div>
-    <div class="ppane" id="pp-posts" hidden><div class="pgrid" id="me-posts"></div></div>
-    <div class="ppane" id="pp-buried" hidden><div id="me-buried" style="margin:12px 18px 0"></div></div>
-    <div class="ppane" id="pp-stamps" hidden><div class="stampwall" id="me-stamps"></div></div>
-    <div class="ppane" id="pp-story"><div id="me-story" style="margin:0 18px"></div></div>
+    <div class="ppane" id="pp-posts"><div class="pgrid" id="me-posts"></div><div class="section-h" style="margin-top:16px"><span class="ar" lang="ar">مدفون</span><span class="mono">YOUR BURIED NOTES</span></div><div id="me-buried" style="margin:6px 18px 0"></div></div>
+    <div class="ppane" id="pp-myst" hidden><div id="me-myst" style="margin:0 18px"></div></div>
+    <div class="ppane" id="pp-story" hidden><div id="me-story" style="margin:0 18px"></div></div>
+    <div class="ppane" id="pp-stamps" hidden><button class="pgrains" data-go="pouch"><b class="mono" id="pp-grains">0</b> grains · rewards →</button><div class="stampwall" id="me-stamps"></div></div>
     <div id="me-nasib" hidden></div>
     <div class="section-h"><span class="ar" lang="ar">المزيد</span><span class="mono">MORE</span></div>
     <div class="menu-list">
@@ -738,6 +739,14 @@ const TRACES=[
   {id:'t11',place:'fort',by:'rania.jo',plain:1,img:'assets/photo-plain/liwa-fort.jpg',text:'Morning light on the east tower',t:NOW-7*H,likes:92},
   {id:'t12',place:'falcon',by:'amina.sd',plain:1,img:'assets/photo-plain/falcon.jpg',text:'School trip today. The class met a falcon up close.',t:NOW-8*H,likes:58},
   {id:'t13',place:'moreeb',by:'bilal.pk',plain:1,img:'assets/photo-plain/moreeb.jpg',text:'Wind dropped. The hill is open in the safe zone until 5.',t:NOW-2.5*H,likes:37},
+  {id:'t14',place:'farm',by:'joy.ph',plain:1,img:'assets/dune/photo/dates-festival-halftone-vermilion.webp',text:'First time at the date festival. The tasting queue was worth every minute.',t:NOW-1.5*H,likes:64},
+  {id:'t15',place:'falcon',by:'amina.sd',plain:1,img:'assets/dune/photo/sadu-majlis-duotone-vermilion.webp',text:'Sadu class at the majlis on Thursday. Bring your own thread if you have it.',t:NOW-4*H,likes:29},
+  {id:'t16',place:'fort',by:'arjun.trips',plain:1,img:'assets/dune/photo/liwa-sunset-riso-vermilion.webp',text:'Sunset on the road back to the fort. Nobody talked for ten minutes.',t:NOW-5*H,likes:77},
+  {id:'t17',place:'mirfa',by:'hassan.mirfa',text:'Boats came back early today. Fresh catch at the harbour until noon.',t:NOW-3.5*H,likes:18},
+  {id:'t18',place:'moreeb',by:'lena.travels',plain:1,img:'assets/dune/photo/empty-quarter-riso-vermilion.webp',text:'Went out with a guide, back before the heat. So quiet out there.',t:NOW-9*H,likes:45},
+  {id:'t19',place:'farm',by:'saeed.farm',plain:1,img:'assets/dune/photo/oasis-palms-duotone-date.webp',text:'Fresh dates at the farm gate this week. Come early, they go fast.',t:NOW-6*H,likes:33},
+  {id:'t20',place:'falcon',by:'kofi.d',text:'Weekend plan: the fort in the morning, the farm stall after lunch. Anyone been to the sadu class?',t:NOW-10*H,likes:12},
+  {id:'t21',place:'fort',by:'rania.jo',plain:1,img:'assets/dune/photo/liwa-fort-night-duotone-ink.webp',text:'The fort after dark. Worth staying for.',t:NOW-11*H,likes:58},
   {id:'t9',place:'fort',by:'amr.sdg',img:W+'9/92/Liwa_International_Festival.jpg/330px-Liwa_International_Festival.jpg',text:'Testing Athar at Liwa this week. Find Team SDG!',t:NOW-5*H,likes:73}
 ];
 const SHOTS={
@@ -828,39 +837,51 @@ function digNote(id){const n=allNotes().find(x=>x.id===id);if(!n||digBlock(n))re
 
 // ===== POST: write and share in one tap; sealed posts earn, unsealed posts are labelled =====
 function sealedPlaceNow(){return PLACES.find(p=>sealedHere(p.id))||null}
+// Share: take a photo or pick one, keep it as it is or choose an Athar filter (each one redraws the photo), add words,
+// and, if you like, add it to your mystery. Digging and burying stay one tap below.
+let CAP={img:null,filter:'original'};
 function openPost(){
-  const sp=sealedPlaceNow();
-  openSheet(`<h3>Post</h3><div class="composer2">
-      <textarea id="po-text" maxlength="280" dir="auto" placeholder="What's happening in Al Dhafra?"></textarea>
+  const sp=sealedPlaceNow(),ep=window.storyEpisodeNow?storyEpisodeNow():null;CAP={img:null,filter:'original'};
+  openSheet(`<h3>Share</h3><div class="composer2 cap">
+      <div class="cap-pick" id="cap-pick"><label class="btn clay"><input type="file" accept="image/*" capture="environment" id="cap-cam" hidden>Take a photo</label><label class="btn soft"><input type="file" accept="image/*" id="cap-lib" hidden>From your gallery</label></div>
+      <div class="cap-prev" id="cap-prev" hidden><canvas id="cap-cv"></canvas><div class="cap-f" id="cap-f" role="radiogroup" aria-label="Filter"></div><button class="act" id="cap-re" type="button">Change photo</button></div>
+      <textarea id="po-text" maxlength="280" dir="auto" placeholder="Say something about it"></textarea>
       <div class="row"><label for="po-place">Place</label><select id="po-place">${PLACES.map(p=>`<option value="${p.id}" ${sp&&sp.id===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}<option value="dhafra" ${sp?'':'selected'}>Somewhere in Al Dhafra</option></select></div>
-      <div class="row"><label for="po-photo">Photo</label><input type="file" id="po-photo" accept="image/*"></div>
+      ${ep?`<label class="cap-link"><input type="checkbox" id="po-myst"> <span>Add to my mystery: <b>${esc(ep)}</b></span></label>`:''}
       <p class="sealnote ${sp?'ok':'no'}" id="po-seal"></p>
-      <button class="postbtn" id="po-go">Post</button></div>
-    <div class="orline">OR, AT A PLACE</div>
-    <button class="bigopt dig" id="po-dig"><b>Dig here</b><span>Scan the place's Seal and dig up what is buried there.</span><i lang="ar">احفر</i></button>
-    <button class="bigopt" id="po-bury"><b>Bury a note</b><span>Scan the Seal, then leave something only the next person there can open.</span><i lang="ar">ادفن</i></button>`);
+      <button class="postbtn" id="po-go">Share</button></div>
+    <details class="cap-more"><summary>At a place: dig or bury</summary>
+      <button class="bigopt dig" id="po-dig"><b>Dig here</b><span>Scan the place's Seal and dig up what is buried there.</span><i lang="ar">احفر</i></button>
+      <button class="bigopt" id="po-bury"><b>Bury a note</b><span>Scan the Seal, then leave something only the next person there can open.</span><i lang="ar">ادفن</i></button></details>`);
   const sealLine=()=>{const pid=$('#po-place').value,ok=pid!=='dhafra'&&sealedHere(pid);$('#po-seal').className='sealnote '+(ok?'ok':'no');
     $('#po-seal').textContent=ok?`SEALED AT ${PLACES.find(p=>p.id===pid).name.toUpperCase()} · COUNTS FOR THE PLACE CUP`:'NOT SEALED · EVERYONE SEES IT, BUT IT DOES NOT COUNT FOR A PLACE'};
   sealLine();$('#po-place').onchange=sealLine;
+  const take=f=>{if(!f)return;const img=new Image();img.onload=()=>{CAP.img=img;CAP.filter='original';$('#cap-pick').hidden=true;$('#cap-prev').hidden=false;capThumbs();capDraw()};img.src=URL.createObjectURL(f)};
+  $('#cap-cam').onchange=e=>take(e.target.files[0]);$('#cap-lib').onchange=e=>take(e.target.files[0]);
+  $('#cap-re').onclick=()=>{CAP.img=null;$('#cap-prev').hidden=true;$('#cap-pick').hidden=false};
   $('#po-dig').onclick=()=>openScan();
   $('#po-bury').onclick=()=>openScan('Scan the Athar Seal on the place\'s screen, then choose Bury a note.');
-  $('#po-go').onclick=savePost;
-  setTimeout(()=>$('#po-text').focus(),60)}
+  $('#po-go').onclick=savePost}
+// the preview: the chosen filter at full size; the thumbnails are the same filters, small
+function capDraw(){const cv=$('#cap-cv'),out=ATHAR_FILTERS.render(CAP.img,CAP.filter,1080);cv.width=out.width;cv.height=out.height;cv.getContext('2d').drawImage(out,0,0)}
+function capThumbs(){$('#cap-f').innerHTML=Object.keys(ATHAR_FILTERS.NAMES).map(k=>`<button type="button" role="radio" aria-checked="${k===CAP.filter}" data-f="${k}" class="${k===CAP.filter?'on':''}"><canvas></canvas><span>${LANG==='ar'?ATHAR_FILTERS.NAMES[k][1]:ATHAR_FILTERS.NAMES[k][0]}</span></button>`).join('');
+  $$('#cap-f [data-f]').forEach(b=>{const t=ATHAR_FILTERS.render(CAP.img,b.dataset.f,160),c=b.querySelector('canvas');c.width=t.width;c.height=t.height;c.getContext('2d').drawImage(t,0,0);
+    b.onclick=()=>{CAP.filter=b.dataset.f;$$('#cap-f [data-f]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});capDraw()}})}
 async function savePost(){
-  const text=$('#po-text').value.trim(),f=$('#po-photo').files[0],pid=$('#po-place').value;
-  if(!text&&!f){toast('Write something or add a photo');return $('#po-text').focus()}
+  const text=$('#po-text').value.trim(),pid=$('#po-place').value,photo=!!CAP.img,myst=$('#po-myst')&&$('#po-myst').checked&&window.storyEpisodeNow?storyEpisodeNow():null;
+  if(!text&&!photo){toast('Add a photo or a few words');return $('#po-text').focus()}
   const sealed=pid!=='dhafra'&&sealedHere(pid),id='m'+Date.now(),before=unlocked();
-  if(f)await ATHAR.kvSet('photo.'+id,await shrink(f));
-  const mt=store('mytraces');(mt[pid]=mt[pid]||[]).unshift({id,t:Date.now(),text,photo:!!f,likes:0,sealed});save('mytraces',mt);
+  if(photo)await ATHAR.kvSet('photo.'+id,await new Promise(ok=>$('#cap-cv').toBlob(ok,'image/jpeg',.86)));
+  const mt=store('mytraces');(mt[pid]=mt[pid]||[]).unshift({id,t:Date.now(),text,photo,likes:0,sealed,filter:photo?CAP.filter:null,mystery:myst});save('mytraces',mt);
   if(sealed){const pl=PLACES.find(p=>p.id===pid);if(pl)pl.jar[NOWS]++}
   closeSheet();renderFeed();$('#v-walk').scrollTop=0;if(!$('#v-walk').classList.contains('on'))show('walk');
   const fresh=unlocked().filter(x=>!before.includes(x));
-  toast(sealed?'Posted, sealed at '+placeName(pid):'Posted');
+  toast(sealed?'Shared, sealed at '+placeName(pid):'Shared');
   if(fresh.length)setTimeout(()=>openOasis('collection',fresh),900)}
 function myPostHTML(t){const pl=PLACES.find(p=>p.id===t.place),where=pl?pl.name:'Al Dhafra',sealed=t.sealed!==false;
   return `<article class="post mypost ${t.photo?'':'textonly'}"><div class="byline top"><span style="width:34px;height:34px;background:var(--v);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center">ME</span>
     <div><b>You</b><span class="badge-seal ${sealed?'ok':'no'}">${sealed?'SEALED':'NOT SEALED'}</span><span class="seal" style="${sealed?'':'color:var(--k2)'}">${sealed?'SEALED AT '+esc(where).toUpperCase():'POSTED FROM '+esc(where).toUpperCase()} · ${Math.max(1,Math.round((Date.now()-t.t)/60000))} MIN AGO</span></div></div>
-    ${t.photo?`<img class="pimg" data-blob="${t.id}" alt="">`:''}<p class="ptxt" dir="auto">${esc(t.text||'')}</p></article>`}
+    ${t.photo?`<img class="pimg" data-blob="${t.id}" alt="">`:''}<p class="ptxt" dir="auto">${esc(t.text||'')}</p>${t.mystery?`<p class="mtag">PART OF MY MYSTERY · ${esc(t.mystery).toUpperCase()}</p>`:''}</article>`}
 
 // ===== AR DIG VIEW =====
 // The camera shows the real ground at the place; the notes buried here are placed around you and stay in their
@@ -1009,17 +1030,17 @@ function renderFeed(){
       <div class="head"><p class="ar" lang="ar">${esc(t1.text)}</p><p class="en">“No answer for a Moreeb sunset.” Everyone checked in safe.</p></div>
       <div class="acts">${likeBtn('t1',t1.likes)}${shareBtn(t1.text)}<button class="act" data-place-go="moreeb">Open place →</button></div>
     </article>
-    ${postHTML(T('t13'))}
+    ${postHTML(T('t13'))}${postHTML(T('t14'))}
     <a class="story" href="emergency.html?rehearse" style="display:block;margin:14px 18px 0;border:2px solid var(--k);padding:14px;text-decoration:none;background:var(--s)">
       <div class="kicker" style="padding:0">قبل الطوارئ · THE MISSING MINUTES</div>
       <p class="ar" lang="ar" style="font-size:30px;font-weight:700;line-height:1.3;margin-top:4px">الدقائق المفقودة</p>
       <p style="font-weight:700;font-size:17px;line-height:1.3">When something happens at a farm, everyone knows a different piece. Rehearse putting them together, so responders get one clear picture.</p>
       <span class="mono" style="font-size:11px;display:block;margin-top:8px">REHEARSE WITH FRIENDS · IN A REAL EMERGENCY, CALL 998 FIRST →</span></a>
-    ${postHTML(T('t11'))}
+    ${postHTML(T('t11'))}${postHTML(T('t17'))}${postHTML(T('t16'))}
 
-    ${postHTML(T('t10'))}
+    ${postHTML(T('t10'))}${postHTML(T('t15'))}
 
-    ${postHTML(T('t12'))}
+    ${postHTML(T('t12'))}${postHTML(T('t18'))}
     <details class="more-ed"><summary><span class="ar" lang="ar">المزيد من الأماكن</span><span class="mono">MORE FROM THE PLACES · GOLDEN DROP · YOUR PALM · SHOT OF THE WEEK</span></summary>
     <article class="story ticket">
       <div class="kicker" style="padding:0">GOLDEN DROP · TODAY 4–5 PM</div>
@@ -1033,7 +1054,7 @@ function renderFeed(){
       <div class="head"><p class="ar" lang="ar">تبنَّ نخلة في ليوا</p><p class="en">Adopt a real palm. The farmer sends updates; you come back to harvest.</p></div>
       <div class="acts"><button class="act" data-go="oasis">See the palms →</button></div>
     </article>
-    ${postHTML(T('t4'))}
+    ${postHTML(T('t19'))}${postHTML(T('t21'))}${postHTML(T('t20'))}${postHTML(T('t4'))}
     <article class="story strip">
       <div class="wv" style="background-image:url(${fort.idw})"></div>
       <div class="txt"><div class="kicker" style="padding:0">TRACE · LIWA FORT</div><p class="en" style="font-weight:800;font-size:24px;line-height:1.1;letter-spacing:-.02em;margin-top:6px">${esc(t3.text)}</p>
@@ -1091,14 +1112,35 @@ function myPosts(){return Object.entries(store('mytraces')).flatMap(([pid,l])=>l
 function renderProfile(){
   const posts=myPosts(),got=earnedStamps(),places=new Set(posts.filter(p=>p.sealed!==false).map(p=>p.place));
   const name=(typeof NASIB!=='undefined'&&NASIB.profile&&NASIB.profile.name)||'Visitor';
-  $('#me-head').innerHTML=`<div class="pav" style="background-image:url(${weaveOf('me:'+(localStorage.getItem('athar.me')||'visitor'))})"></div>
-    <div><h2 dir="auto">${esc(name)}</h2><span class="mono">@${esc(name.toLowerCase().split(' ').join(''))} · AL DHAFRA</span><span class="mono">${SEASONS[NOWS].name.toUpperCase()} · ${places.size} PLACES SEALED</span></div>
+  const bio=localStorage.getItem('athar.bio')||'';
+  $('#me-head').innerHTML=`<button class="pav" id="me-pic" aria-label="Change your picture" style="background-image:url(${weaveOf('me:'+(localStorage.getItem('athar.me')||'visitor'))})"></button>
+    <div><h2 dir="auto">${esc(name)}</h2><span class="mono">@${esc(name.toLowerCase().split(' ').join(''))} · AL DHAFRA</span>${bio?`<p class="pbio" dir="auto">${esc(bio)}</p>`:`<span class="mono">${SEASONS[NOWS].name.toUpperCase()} · ${places.size} PLACES SEALED</span>`}</div>
     <div class="pstats"><div><b>${posts.length}</b><span>posts</span></div><div><b>${places.size}</b><span>places</span></div><div><b>${fmt(ATHAR.balance())}</b><span>grains</span></div><div><b>${got.size}</b><span>stamps</span></div></div>
-    <div class="pacts"><button class="v" data-go="post">+ New post</button><button data-people="">Your people</button></div>`;
+    <div class="pacts"><button class="v" data-go="post">+ Share</button><button id="me-edit">Edit profile</button></div>`;
+  ATHAR.kvGet('me.avatar').then(b=>{if(b&&$('#me-pic'))$('#me-pic').style.backgroundImage=`url(${URL.createObjectURL(b)})`}).catch(()=>{});
+  $('#me-pic').onclick=$('#me-edit').onclick=editProfile;if($('#pp-grains'))$('#pp-grains').textContent=fmt(ATHAR.balance());
   $('#me-posts').innerHTML=posts.length?posts.map(p=>`<button data-mypost="${p.id}" aria-label="${esc(p.text||'Photo')}, ${esc(placeName(p.place))}">${p.photo?`<img data-blob="${p.id}" alt="">`:`<div class="ptext" style="background-image:url(${weaveOf('t:'+p.id)})"><span dir="auto">${esc((p.text||'').slice(0,60))}</span></div>`}<span class="pl ${p.sealed===false?'ns':''}">${esc(p.place==='dhafra'?'Al Dhafra':placeName(p.place))}</span></button>`).join('')
     :`<div class="pempty">Your posts will be here. Post from anywhere, or scan a place's Seal to post from there.<br><button data-go="post">+ New post</button></div>`;
   $$('#me-posts img[data-blob]').forEach(async img=>{const b=await ATHAR.kvGet('photo.'+img.dataset.blob);if(b)img.src=URL.createObjectURL(b)});
 }
+// edit your profile: picture (stays on this phone), the name your friends see (saved to Athar), a short bio
+function editProfile(){const name=(typeof NASIB!=='undefined'&&NASIB.profile&&NASIB.profile.name)||'';
+  openSheet(`<h3>Edit profile</h3>
+    <div class="ped"><span class="pav big" id="pe-av" style="background-image:url(${weaveOf('me:'+(localStorage.getItem('athar.me')||'visitor'))})"></span>
+      <label class="act"><input type="file" accept="image/*" id="pe-pic" hidden>Change picture</label><button class="act" id="pe-nopic" type="button">Use the woven picture</button></div>
+    <p class="fine">Your picture stays on this phone.</p>
+    <label class="field"><span>Name your friends see</span><input id="pe-name" maxlength="30" dir="auto" value="${esc(name)}"></label>
+    <label class="field"><span>Bio</span><textarea id="pe-bio" maxlength="120" rows="2" dir="auto" placeholder="A line about you">${esc(localStorage.getItem('athar.bio')||'')}</textarea></label>
+    <div class="row2"><button class="btn soft" onclick="closeSheet()">Cancel</button><button class="btn clay" id="pe-save">Save</button></div>`);
+  let pic=null,clear=false;ATHAR.kvGet('me.avatar').then(b=>{if(b)$('#pe-av').style.backgroundImage=`url(${URL.createObjectURL(b)})`}).catch(()=>{});
+  $('#pe-pic').onchange=async e=>{const f=e.target.files[0];if(!f)return;pic=await shrinkTo(f,480);clear=false;$('#pe-av').style.backgroundImage=`url(${URL.createObjectURL(pic)})`};
+  $('#pe-nopic').onclick=()=>{pic=null;clear=true;$('#pe-av').style.backgroundImage=`url(${weaveOf('me:'+(localStorage.getItem('athar.me')||'visitor'))})`};
+  $('#pe-save').onclick=async()=>{const n=$('#pe-name').value.trim();
+    if(pic)await ATHAR.kvSet('me.avatar',pic);if(clear)await ATHAR.kvSet('me.avatar',null);
+    localStorage.setItem('athar.bio',$('#pe-bio').value.trim());
+    if(n&&typeof NASIB!=='undefined'&&(!NASIB.profile||NASIB.profile.name!==n)){try{await NASIB.init();await NASIB.setName(n)}catch(e){toast(e.message);return}}
+    closeSheet();renderMe();toast('Saved')}}
+function shrinkTo(file,side){return new Promise(ok=>{const img=new Image();img.onload=()=>{const s=Math.min(1,side/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>ok(b),'image/jpeg',.85);URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(file)})}
 function openMyPost(id){const p=myPosts().find(x=>x.id===id);if(!p)return;const where=p.place==='dhafra'?'Al Dhafra':placeName(p.place),age=Date.now()-p.t;
   openSheet(`<div class="pview">${p.photo?`<img data-blob="${p.id}" alt="">`:''}<p class="t" dir="auto">${esc(p.text||'')}</p>
     <p class="mono" style="font-size:11px">${p.sealed===false?'POSTED FROM':'SEALED AT'} ${esc(where.toUpperCase())} · ${new Date(p.t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).toUpperCase()}</p>
@@ -1404,6 +1446,25 @@ const AR={
  "Posts":"المنشورات",
  "Stamps":"الطوابع",
  "Story":"القصة",
+ "Mysteries":"ألغازي",
+ "Clues":"الأدلة",
+ "Edit profile":"عدّل ملفك",
+ "Change picture":"غيّر الصورة",
+ "Use the woven picture":"استخدم الصورة المنسوجة",
+ "Your picture stays on this phone.":"صورتك تبقى على هذا الهاتف.",
+ "Name your friends see":"الاسم الذي يراه أصحابك",
+ "Bio":"نبذة",
+ "A line about you":"سطر عنك",
+ "YOUR BURIED NOTES":"رسائلي المدفونة",
+ "+ Share":"+ شارك",
+ "Share":"شارك",
+ "Take a photo":"التقط صورة",
+ "From your gallery":"من معرض صورك",
+ "Change photo":"غيّر الصورة",
+ "Say something about it":"قل شيئًا عنها",
+ "At a place: dig or bury":"في مكان: انبش أو ادفن",
+ "Add a photo or a few words":"أضف صورة أو بضع كلمات",
+ "Shared":"تمت المشاركة",
  "Oasis and your palm":"الواحة ونخلتك",
  "MORE":"المزيد",
  "+ New post":"+ منشور جديد",
@@ -1570,7 +1631,6 @@ const AR={
  "Scan the Athar Seal on the place's screen. Then dig up what is buried here, or leave something of your own.":"امسح ختم أثر على شاشة المكان. بعدها احفر اللي مدفون هنا، أو اترك شي منك.",
  "Buried":"المدفون",
  "Sample notes from the sample accounts. Your own notes stay on this phone until the shared Athar server is built.":"رسائل تجريبية من الحسابات التجريبية. رسائلك تظل في هذا الجوال لين يجهز خادم أثر المشترك.",
- "YOUR BURIED NOTES":"رسائلي المدفونة",
  "Nothing buried yet. Seal a visit at a place, then choose Bury a note.":"ما دفنت شي للحين. اختم زيارة في مكان، بعدين اختر ادفن رسالة.",
  "Photo note":"رسالة بصورة",
  "DUG UP":"انحفرت",

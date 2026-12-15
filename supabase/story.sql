@@ -181,7 +181,8 @@ begin
     then raise exception 'you already share a chapter'; end if;
   -- the reunion happens at a place whose owner said yes to the story (the one asked for, or the one with room today)
   select h.place_id into pl from story_hosts h where h.on_air and (at_place is null or h.place_id = at_place)
-    order by (select count(*) from story_sessions x where x.place_id = h.place_id and x.created_at > now() - interval '1 day') limit 1;
+    order by exists (select 1 from visits v where v.place_id = h.place_id and v.user_id in (auth.uid(), friend) and v.created_at > now() - interval '30 days') desc,
+      (select count(*) from story_sessions x where x.place_id = h.place_id and x.created_at > now() - interval '1 day') limit 1;
   insert into story_sessions (a, b, a_role, b_role, place_id) values (auth.uid(), friend, me.role, them.role, pl) returning id into s;
   insert into story_secrets values (s,
     2 + floor(random() * 8)::int, 0, random() < .5,
@@ -210,15 +211,9 @@ begin
   select * into k from story_secrets where session_id = s;
   select name into pname from places where id = r.place_id;
   -- the inviter holds the row, the friend holds the palm; each piece also carries the rule for reading the OTHER piece
-  perform story_give(r.a, s, 1, 'piece.' || r.a_role, jsonb_build_object('what', 'row',
-    'first', case when k.row_first then k.row_true else k.row_false end, 'second', case when k.row_first then k.row_false else k.row_true end,
-    'rule', case when k.palm_first then 'first' else 'second' end, 'partner_role', r.b_role, 'place', pname));
-  perform story_give(r.b, s, 1, 'piece.' || r.b_role, jsonb_build_object('what', 'palm',
-    'first', case when k.palm_first then k.palm_true else k.palm_false end, 'second', case when k.palm_first then k.palm_false else k.palm_true end,
-    'rule', case when k.row_first then 'first' else 'second' end, 'partner_role', r.a_role, 'place', pname));
-  -- the same night, seen from where each of them stands
-  perform story_give(r.a, s, 1, 'night.' || r.a_role, jsonb_build_object('partner_role', r.b_role));
-  perform story_give(r.b, s, 1, 'night.' || r.b_role, jsonb_build_object('partner_role', r.a_role));
+  -- one number each, said plainly: the inviter's half is the row, the friend's half is the palm
+  perform story_give(r.a, s, 1, 'piece.' || r.a_role, jsonb_build_object('what', 'row', 'value', k.row_true, 'partner_role', r.b_role, 'place', pname));
+  perform story_give(r.b, s, 1, 'piece.' || r.b_role, jsonb_build_object('what', 'palm', 'value', k.palm_true, 'partner_role', r.a_role, 'place', pname));
   return r;
 end $$;
 

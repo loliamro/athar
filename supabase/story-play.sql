@@ -46,7 +46,8 @@ begin
   select id into s from story_sessions where chapter = 1 and ((a = friend and b = auth.uid()) or (a = auth.uid() and b = friend)) and status in ('invited','active','solved','reunited') limit 1;
   if s is not null then return s; end if;
   select h.place_id into pl from story_hosts h where h.on_air
-    order by (select count(*) from story_sessions x where x.place_id = h.place_id and x.created_at > now() - interval '1 day') limit 1;
+    order by exists (select 1 from visits v where v.place_id = h.place_id and v.user_id in (auth.uid(), friend) and v.created_at > now() - interval '30 days') desc,
+      (select count(*) from story_sessions x where x.place_id = h.place_id and x.created_at > now() - interval '1 day') limit 1;
   insert into story_sessions (a, b, a_role, b_role, place_id) values (friend, auth.uid(), them.role, me.role, pl) returning id into s;
   insert into story_secrets values (s, 2 + floor(random() * 8)::int, 0, random() < .5, 2 + floor(random() * 8)::int, 0, random() < .5);
   update story_secrets set row_false = 2 + ((row_true - 2 + 1 + floor(random() * 7)::int) % 8),
@@ -70,8 +71,7 @@ begin
   end if;
   select * into k from story_secrets where session_id = s;
   if not exists (select 1 from story_items where session_id = s and user_id = auth.uid() and key = 'hint') then
-    perform story_give(auth.uid(), s, 1, 'hint', case when auth.uid() = r.a then jsonb_build_object('own', case when k.row_first then 'first' else 'second' end, 'what', 'row')
-                                                    else jsonb_build_object('own', case when k.palm_first then 'first' else 'second' end, 'what', 'palm') end);
+    perform story_give(auth.uid(), s, 1, 'hint', jsonb_build_object('what', case when auth.uid() = r.a then 'row' else 'palm' end));
   end if;
   return json_build_object('ok', true);
 end $$;
