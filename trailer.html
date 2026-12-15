@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#191919">
+<title>Athar · Nobody has the full story · trailer</title>
+<link rel="icon" href="assets/brand/athar-app-icon.svg">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<!-- A 90-second trailer for النصف الآخر, in Athar's own type, colours, photographs and stamps.
+     It is a trailer: fiction, staged, and not evidence of testing or use. Tap to play; it runs by itself.
+     To record it: open on a phone or a 9:16 browser window, start a screen recording, tap. -->
+<style>
+  :root{--v:#ED432B;--u:#2538D9;--s:#F3C43D;--i:#F5EFE3;--k:#191919;--d:#425D43;
+    --ar:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;--en:"Bricolage Grotesque","IBM Plex Sans Arabic",sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#0d0d0d;color:var(--i);font-family:var(--en);overflow:hidden}
+  .frame{position:relative;height:100dvh;max-width:calc(100dvh * 9 / 16);margin:0 auto;background:var(--k);overflow:hidden}
+  canvas#sand{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+  .scene{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:center;padding:9% 8%;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+  .scene.on{opacity:1}
+  .ph{position:absolute;inset:0;background:center/cover no-repeat;z-index:1;opacity:0;transition:opacity 1.6s ease,transform 12s linear;transform:scale(1.08)}
+  .ph.on{opacity:.9;transform:scale(1)}
+  .mono{font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;font-size:clamp(10px,2.4vh,14px)}
+  .ar{font-family:var(--ar);direction:rtl;text-align:right}
+  .big{font-weight:800;letter-spacing:-.03em;line-height:1.02;font-size:clamp(28px,6.4vh,60px)}
+  .mid{font-weight:700;line-height:1.2;font-size:clamp(18px,3.4vh,30px)}
+  .giant{font-family:var(--ar);font-weight:700;color:var(--v);font-size:clamp(70px,17vh,170px);line-height:1;direction:rtl}
+  .fic{display:inline-block;background:var(--i);color:var(--k);padding:3px 8px;margin-bottom:14px}
+  .words > *{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease}
+  .on .words > *{opacity:1;transform:none}
+  .on .words > :nth-child(2){transition-delay:.9s}.on .words > :nth-child(3){transition-delay:1.9s}.on .words > :nth-child(4){transition-delay:2.9s}.on .words > :nth-child(5){transition-delay:3.9s}
+  .four{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+  .four div{background:var(--i);color:var(--k);padding:10px;display:flex;gap:10px;align-items:center;opacity:0;transform:scale(1.4) rotate(-8deg);transition:all .8s cubic-bezier(.2,1.4,.4,1)}
+  .on .four div{opacity:1;transform:none}
+  .on .four div:nth-child(2){transition-delay:1.2s}.on .four div:nth-child(3){transition-delay:2.4s}.on .four div:nth-child(4){transition-delay:3.6s}
+  .four .st{display:block;width:52px;height:64px;flex:none}.four .st svg{width:100%;height:100%}.four b{display:block;font-size:clamp(14px,2.4vh,18px)}.four small{font-family:var(--ar);font-size:clamp(14px,2.4vh,18px)}
+  .halves{position:relative;height:38vh;margin:22px 0}
+  .half{position:absolute;top:0;width:52%;height:100%;background:var(--i);color:var(--k);padding:14px;border:3px solid var(--k);transition:transform 2.4s cubic-bezier(.6,0,.2,1) 1.2s}
+  .half.l{left:-2%;transform:translateX(-16%) rotate(-3deg);clip-path:polygon(0 0,100% 0,92% 18%,100% 36%,90% 58%,100% 78%,93% 100%,0 100%)}
+  .half.r{right:-2%;transform:translateX(16%) rotate(3deg);clip-path:polygon(0 0,100% 0,100% 100%,7% 100%,0 80%,10% 60%,0 38%,8% 20%);background:#efe7d6}
+  .on .half.l{transform:translateX(2%)}.on .half.r{transform:translateX(-2%)}
+  .half .mono{font-size:10px}.half b{display:block;font-size:clamp(14px,2.6vh,20px);margin:8px 0}
+  .num{font-family:var(--mono);font-size:clamp(30px,7vh,58px);display:flex;gap:16px;align-items:center}
+  .num s{text-decoration-thickness:4px}.num em{font-style:normal;color:var(--v);font-family:var(--ar);transform:rotate(-6deg);display:inline-block}
+  .tally{display:flex;gap:6px;margin-top:10px}.tally i{width:5px;height:42px;background:var(--k)}
+  .seal{width:44vh;max-width:78%;aspect-ratio:1;margin:18px auto;background:var(--i);padding:12px;display:grid;grid-template-columns:repeat(13,1fr);gap:2px;border:4px solid var(--s)}
+  .seal i{background:var(--k);opacity:0;transition:opacity .2s}
+  .quote{background:var(--i);color:var(--k);padding:14px;border-inline-start:8px solid var(--d);margin-top:14px;font-size:clamp(15px,2.6vh,20px);line-height:1.4}
+  .three{display:grid;gap:12px;margin-top:18px}
+  .three b{font-size:clamp(26px,5.4vh,46px);font-weight:800;letter-spacing:-.03em}
+  .three b:nth-child(1){color:var(--s)}.three b:nth-child(2){color:var(--i)}.three b:nth-child(3){color:var(--v)}
+  .logo{display:flex;align-items:baseline;gap:6px;justify-content:center}.logo b{font-weight:800;font-size:clamp(44px,9vh,80px);letter-spacing:-.04em}.logo span{font-family:var(--ar);color:var(--v);font-size:clamp(50px,10vh,90px);font-weight:700}
+  .end{text-align:center;align-items:center}
+  .shade{background:linear-gradient(180deg,rgba(25,25,25,.15),rgba(25,25,25,.85) 70%)}
+  .bar{position:absolute;left:0;bottom:0;height:5px;width:0;z-index:9;background:repeating-linear-gradient(90deg,var(--v) 0 10px,var(--s) 10px 14px)}
+  .start{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--k);cursor:pointer;text-align:center;padding:10%}
+  .start button{font:700 18px var(--en);background:var(--v);color:#fff;border:0;padding:16px 26px;cursor:pointer}
+  .start p{font-family:var(--mono);font-size:11px;opacity:.7;line-height:1.6}
+  .tag{position:absolute;top:2.4vh;left:6%;right:6%;z-index:8;display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;opacity:.65}
+  @media (prefers-reduced-motion:reduce){.ph{transition:opacity .6s}.half{transition:none}}
+</style>
+</head>
+<body>
+<div class="frame" id="frame">
+  <div class="ph" data-ph="palm" style="background-image:url(assets/dune/photo/oasis-palms-duotone-date.webp)"></div>
+  <div class="ph" data-ph="moreeb" style="background-image:url(assets/photo-plain/moreeb.jpg)"></div>
+  <div class="ph" data-ph="fort" style="background-image:url(assets/photo-plain/liwa-fort.jpg)"></div>
+  <div class="ph" data-ph="falcon" style="background-image:url(assets/photo-plain/falcon.jpg)"></div>
+  <div class="ph" data-ph="grove" style="background-image:url(assets/photo-plain/palm-grove.jpg)"></div>
+  <div class="ph" data-ph="sunset" style="background-image:url(assets/dune/photo/liwa-sunset-riso-vermilion.webp)"></div>
+  <canvas id="sand"></canvas>
+  <div class="tag"><span>ATHAR · TRAILER</span><span>FICTION · THE PLACES ARE REAL</span></div>
+
+  <section class="scene" data-at="0" data-to="9" data-sand="0.6">
+    <div class="words"><p class="mono">Mirfa · winter 1969</p><p class="ar mid" style="margin-top:8px">المرفأ، شتاء ١٩٦٩</p>
+      <p class="big" style="margin-top:26px">A brass box with a chart of stars was sold to a foreign boat.</p></div>
+  </section>
+  <section class="scene shade" data-at="9" data-to="19" data-ph="palm" data-sand="0.3">
+    <div class="words"><p class="big">The night before it sailed, four friends took it back.</p>
+      <p class="ar mid" style="margin-top:14px">في الليلة التي سبقت إبحاره، استرجعه أربعة أصدقاء.</p></div>
+  </section>
+  <section class="scene" data-at="19" data-to="29" data-sand="0.4">
+    <div class="words"><p class="mid">They split the plan so nobody could ever hold all of it.</p></div>
+    <div class="four">
+      <div><span class="st" data-stamp="dhow"></span><span><b>Rashid</b><small>الملّاح</small></span></div>
+      <div><span class="st" data-stamp="sadu"></span><span><b>Moza</b><small>الحائكة</small></span></div>
+      <div><span class="st" data-stamp="farms"></span><span><b>Obaid</b><small>المزارع</small></span></div>
+      <div><span class="st" data-stamp="falcon"></span><span><b>Hamad</b><small>الصقّار</small></span></div>
+    </div>
+  </section>
+  <section class="scene" data-at="29" data-to="37" data-sand="1">
+    <div class="words"><p class="giant">ما أحد عنده القصة كاملة.</p><p class="big" style="margin-top:12px">Nobody has the full story.</p></div>
+  </section>
+  <section class="scene" data-at="37" data-to="49" data-sand="0.2" data-burst="44.2">
+    <div class="words"><p class="mid">Fifty years later, you get one piece.</p><p class="mid" style="color:var(--s)">Your friend has the other.</p></div>
+    <div class="halves">
+      <div class="half l"><span class="mono">Rashid’s log · yours</span><b>The palm in that row</b><div class="num"><s>3</s><em>4</em></div></div>
+      <div class="half r"><span class="mono">Obaid’s tally · hers</span><b>“Trust the later correction.”</b><div class="tally"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    </div>
+  </section>
+  <section class="scene shade" data-at="49" data-to="60" data-ph="moreeb" data-ph2="fort" data-ph2at="54" data-sand="0.5">
+    <div class="words" style="margin-top:auto"><p class="big">The story begins anywhere.</p><p class="big" style="color:var(--s)">The truth waits in Al Dhafra.</p>
+      <p class="ar mid" style="margin-top:12px">القصة تبدأ من أي مكان. والحقيقة تنتظر في الظفرة.</p></div>
+  </section>
+  <section class="scene" data-at="60" data-to="70" data-sand="0.2" data-seal="1">
+    <div class="words"><p class="mid">Meet at a date farm in Liwa. Scan its Seal together.</p></div>
+    <div class="seal" id="seal"></div>
+    <div class="words"><p class="quote">“My grandfather counted the rows from the well too. Ask me and I will show you.”<br><span class="mono" style="font-size:10px">The farmer, to the two who came</span></p></div>
+  </section>
+  <section class="scene shade" data-at="70" data-to="80" data-ph="grove" data-sand="0.8">
+    <div class="words" style="margin-top:auto"><p class="mid">What you do with your half changes someone else’s story.</p></div>
+    <div class="three words"><b>Keep it.</b><b>Give it.</b><b>Bury it for a stranger.</b></div>
+  </section>
+  <section class="scene end" data-at="80" data-to="91" data-ph="sunset" data-sand="0.5">
+    <div class="words" style="background:rgba(25,25,25,.82);padding:22px 18px">
+      <div class="logo"><b>athar</b><span>أثر</span></div>
+      <p class="mid" style="margin-top:12px">Nobody has the full story.</p>
+      <p class="ar mid">ما أحد عنده القصة كاملة.</p>
+      <p class="mono" style="margin-top:16px">Episode 1 · The box that slept among the palms</p>
+      <p class="mono" style="margin-top:6px;opacity:.7">A mystery game across Al Dhafra</p></div>
+  </section>
+  <i class="bar" id="bar"></i>
+  <div class="start" id="start"><div class="logo"><b>athar</b><span>أثر</span></div><button id="play">Play the trailer · 90 s</button>
+    <p>Fiction. The places are real. A staged trailer, not a recording of real use.</p></div>
+</div>
+<script>
+(() => {
+  const D = 90, scenes = [...document.querySelectorAll('.scene')], photos = Object.fromEntries([...document.querySelectorAll('[data-ph]')].filter(e => e.classList.contains('ph')).map(e => [e.dataset.ph, e]));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // sand: grains drifting on the wind; a burst where the halves meet
+  const c = document.getElementById('sand'), g = c.getContext('2d'); let W, H, grains = [], wind = .4;
+  const cols = ['#F3C43D', '#d9b25a', '#ED432B', '#F5EFE3'];
+  function size() { const r = c.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; c.width = W * dpr; c.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  size(); addEventListener('resize', size);
+  const grain = (x, y, vx, vy, life) => ({x, y, vx, vy, s: .8 + Math.random() * 2, c: cols[Math.floor(Math.random() * cols.length)], life, max: life});
+  function burst() { for (let i = 0; i < 420; i++) grains.push(grain(W / 2 + (Math.random() - .5) * 10, H * .45 + (Math.random() - .5) * H * .3, (Math.random() - .5) * 9, -Math.random() * 4, 60 + Math.random() * 70)); }
+  function frame() {
+    g.clearRect(0, 0, W, H);
+    if (!reduce && Math.random() < wind) for (let i = 0; i < 3; i++) grains.push(grain(-5, Math.random() * H, 1.5 + Math.random() * 3, (Math.random() - .5) * .6, 200 + Math.random() * 200));
+    grains = grains.filter(q => q.life > 0 && q.x < W + 10 && q.y < H + 10);
+    for (const q of grains) { q.life--; q.vx += .02 * wind; q.vy += .03; q.x += q.vx; q.y += q.vy; g.globalAlpha = Math.min(1, q.life / 40) * .9; g.fillStyle = q.c; g.fillRect(q.x, q.y, q.s, q.s); }
+    requestAnimationFrame(frame);
+  }
+  // the Seal, drawn as it changes every few seconds
+  const seal = document.getElementById('seal'); seal.innerHTML = '<i></i>'.repeat(169);
+  const reseal = () => seal.querySelectorAll('i').forEach(i => i.style.opacity = Math.random() < .5 ? 1 : 0);
+  let t0 = 0, burstDone = false, sealT = 0;
+  function tick() {
+    const t = (performance.now() - t0) / 1000; document.getElementById('bar').style.width = Math.min(100, t / D * 100) + '%';
+    let ph = null;
+    for (const s of scenes) { const on = t >= +s.dataset.at && t < +s.dataset.to; s.classList.toggle('on', on);
+      if (on) { wind = +s.dataset.sand; ph = s.dataset.ph2 && t >= +s.dataset.ph2at ? s.dataset.ph2 : s.dataset.ph || null;
+        if (s.dataset.burst && !burstDone && t >= +s.dataset.burst) { burstDone = true; if (!reduce) burst(); }
+        if (s.dataset.seal && t - sealT > 2.5) { sealT = t; reseal(); } } }
+    for (const k in photos) photos[k].classList.toggle('on', k === ph);
+    if (t < D) requestAnimationFrame(tick); else { document.getElementById('start').style.display = 'flex'; document.getElementById('play').textContent = 'Play again'; }
+  }
+  document.getElementById('start').onclick = () => { document.getElementById('start').style.display = 'none'; t0 = performance.now(); burstDone = false; sealT = 0; grains = []; tick();
+    if (document.documentElement.requestFullscreen && matchMedia('(pointer:coarse)').matches) document.documentElement.requestFullscreen().catch(() => {}); };
+  frame();
+  // the stamps are drawn inline (as in the app) so they always render
+  document.querySelectorAll('[data-stamp]').forEach(async el => { const r = await fetch(`assets/dune/stamps/stamp-${el.dataset.stamp}.svg`).catch(() => null); if (r && r.ok) el.innerHTML = await r.text(); });
+  if (new URLSearchParams(location.search).has('autoplay')) document.getElementById('start').click();
+})();
+</script>
+</body>
+</html>

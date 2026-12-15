@@ -90,6 +90,8 @@ test('play it as a person would: a clue, a link to a friend, solve, meet at the 
     await home(A);
     await expect(objective(A)).toContainText('Where did the box sleep the first night?', {timeout: 20000});
     await expect(objective(A)).toContainText('Compare clues');
+    await expect(objective(A).locator('.st-steps .now')).toHaveText('Investigate');
+    await expect(objective(A)).toContainText('The box that slept among the palms');
 
     // nobody has the full story: each sees only their own clue, and nobody can read the answer
     const [aItems, bItems] = await Promise.all([A, B].map(p => p.evaluate(() => NASIB.storyMe().then(m => m.items.filter(i => i.mine).map(i => i.key)))));
@@ -105,7 +107,15 @@ test('play it as a person would: a clue, a link to a friend, solve, meet at the 
     await expect(objective(A)).toContainText('SHOWED YOU THEIR CLUE', {timeout: 20000});
     await go(A);
     await expect(A.locator('.st-focus .st-from').first()).toContainText(`${tag} Lena`);
-    await A.fill('.st-say input', 'Mine says to trust one of your two numbers. Which hand is first on yours?');
+    await A.locator('[data-st-join-go]').click();
+    await expect(A.locator('.st-joined')).toContainText('THE TWO HALVES, SIDE BY SIDE', {timeout: 10000});
+    await A.evaluate(() => { closeSheet(); show('evidence'); });
+    await expect(A.locator('#evidence .ev-pin').first()).toBeVisible();
+    await expect(A.locator('#evidence')).toContainText('SHOWN TO YOU BY FRIENDS');
+    await expect(A.locator('#evidence .ev-pin small').first()).toContainText(`${tag} Lena`);
+    await expect(A.locator('#evidence .ev-q')).toContainText('Where did the box sleep');
+    await A.locator('#evidence .ev-q').click();
+    await A.fill('#sheet-in .st-say input', 'Mine says to trust one of your two numbers. Which hand is first on yours?');
     await A.locator('[data-st-say]').click();
     await sync(B);
     await expect(B.locator('.st-talk')).toContainText('Which hand is first', {timeout: 15000});
@@ -135,6 +145,13 @@ test('play it as a person would: a clue, a link to a friend, solve, meet at the 
     // the next part is at the farm, explained: why, what, who, what you earn, when
     await home(A);
     await expect(objective(A)).toContainText(`Meet ${tag} Lena at ${tag} Saeed date farm`, {timeout: 15000});
+    await expect(objective(A).locator('.st-u.story')).toContainText('a different ending for each of you');
+    await expect(objective(A).locator('.st-u.grains')).toContainText('+30');
+    await expect(objective(A).locator('.st-u.host')).toContainText('A box of Khalas packed the old way');
+    await expect(objective(A).locator('.st-why')).toContainText(`${tag} Saeed date farm`);
+    await A.evaluate(() => show('atlas'));
+    await expect(A.locator('#discover .di-card.next')).toContainText('YOUR NEXT CHAPTER IS HERE');
+    await A.evaluate(() => show('walk'));
     await go(A);
     const visit = A.locator('.st-visit');
     for (const w of ['Why here', 'What you find', 'Who comes', 'What you earn', 'When']) await expect(visit).toContainText(w);
@@ -161,7 +178,10 @@ test('play it as a person would: a clue, a link to a friend, solve, meet at the 
     await A.locator('[data-st-choose][data-c="bury"]').click();
     await B.locator('[data-st-choose][data-c="give"]').click();
     await home(A);
-    await expect(objective(A)).not.toContainText('Choose what happens', {timeout: 15000});
+    await expect(objective(A)).toContainText('Share what you found', {timeout: 15000});
+    await expect(objective(A).locator('.st-steps .now')).toHaveText('Share');
+    await A.locator('#story-home [data-obj-go="noshare"]').click();
+    await home(B); await B.locator('#story-home [data-obj-go="noshare"]').click();
     const aKeys = await A.evaluate(() => NASIB.storyMe().then(m => m.items.map(i => i.key)));
     expect(aKeys).toEqual(expect.arrayContaining(['after.bury', 'given']));
 
@@ -211,6 +231,9 @@ test('play it as a person would: a clue, a link to a friend, solve, meet at the 
     // the stranger link: Mariam opens spring with whoever dug up her half; neither ever sees a name
     await S.evaluate(() => NASIB.storyJoin('weaver', null, 'chosen'));     // the stranger has a piece of their own
     await home(A);
+    await expect(objective(A)).toContainText('Share what you found', {timeout: 20000});
+    await A.locator('#story-home [data-obj-go="noshare"]').click();
+    await home(A);
     await expect(objective(A)).toContainText('the one who found your half', {timeout: 20000});
     await go(A);
     await home(S);
@@ -225,7 +248,7 @@ test('play it as a person would: a clue, a link to a friend, solve, meet at the 
     expect(m).toMatchObject({chapters: 1, together: 1, people_in_person: 2, spring_in_person: 1, spring_chapters: 2, buried_here: 1, found_here: 1, product_requests: 1});
 
     // emergencies stay outside the game: 998 on every main screen, and Emergency one tap from Me
-    for (const v of ['walk', 'people', 'me']) { await A.evaluate(v => show(v), v); await expect(A.locator(`#v-${v} a[href="tel:998"]`)).toBeVisible(); }
+    for (const v of ['walk', 'evidence', 'people', 'atlas', 'me']) { await A.evaluate(v => show(v), v); await expect(A.locator(`#v-${v} a[href="tel:998"]`)).toBeVisible(); }
     await expect(A.locator('#v-me .menu-em')).toHaveAttribute('href', 'emergency.html');
   } finally {
     for (const p of places) await p.evaluate(async () => { const {createClient} = await import('https://esm.sh/@supabase/supabase-js@2.45.4');
@@ -257,7 +280,7 @@ test('a new player reaches their first clue in three screens, and rewards explai
     await expect(p.locator('#story-home .st-obj .btn[data-obj-go]')).toHaveCount(1);     // one main action on the home
     await expect(p.locator('#story-home .st-obj')).toContainText('Invite a friend');
     // rewards: what grains are, how to earn, where to spend, how to redeem
-    await p.click('.nav [data-view="me"]');
+    await p.click('#v-walk .me-chip');
     await expect(p.locator('#me-head .st-char')).toContainText('The Weaver');
     await p.click('#v-me .menu-list [data-go="pouch"]');
     for (const w of ['How you earn them', 'Where you spend them', 'How to redeem', '+30', 'Story and grains are separate']) await expect(p.locator('#sheet-in')).toContainText(w);

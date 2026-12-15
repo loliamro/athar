@@ -569,7 +569,7 @@
 
   <!-- WALK: the feed as a bilingual publication -->
   <section class="view on" id="v-walk" aria-label="Feed">
-    <header class="mast"><div class="logo"><b>athar</b><span>أثر</span></div><div class="mast-r" id="mast-r"><a class="chip-btn" href="tel:998" aria-label="Emergency: call 998" style="background:var(--v);color:#fff;font-weight:800;text-decoration:none;border-color:var(--k)">998</a><button class="chip-btn ink" id="grains" aria-label="Your pouch"><span class="mono" id="pts">0</span> grains</button></div></header>
+    <header class="mast"><div class="logo"><b>athar</b><span>أثر</span></div><div class="mast-r" id="mast-r"><a class="chip-btn" href="tel:998" aria-label="Emergency: call 998" style="background:var(--v);color:#fff;font-weight:800;text-decoration:none;border-color:var(--k)">998</a><button class="chip-btn me-chip" data-view-go="me" aria-label="Me">Me</button><button class="chip-btn ink" id="grains" aria-label="Your pouch"><span class="mono" id="pts">0</span> grains</button></div></header>
     <span class="mono" id="issue-line" hidden></span>
     <div id="feed"></div>
     <div id="nasib-tapestry"></div>
@@ -587,16 +587,28 @@
     <div style="height:28px"></div>
   </section>
 
+  <!-- EVIDENCE: every clue you hold, what friends showed you, what is missing, your theories -->
+  <section class="view" id="v-evidence" aria-label="Evidence">
+    <header class="mast"><div class="logo"><b>Evidence</b><span>الأدلة</span></div><div class="mast-r"><a class="chip-btn" href="tel:998" aria-label="Emergency: call 998" style="background:var(--v);color:#fff;font-weight:800;text-decoration:none;border-color:var(--k)">998</a><button class="chip-btn me-chip" data-view-go="me" aria-label="Me">Me</button></div></header>
+    <div id="evidence" class="sec-pad"></div>
+    <div style="height:28px"></div>
+  </section>
+
   <!-- PEOPLE: your people and what they send you (لك نصيب). Sharing is how the pieces of the story travel. -->
   <section class="view" id="v-people" aria-label="People">
-    <header class="mast"><div class="logo"><b>People</b><span>ناسك</span></div><div class="mast-r"><a class="chip-btn" href="tel:998" aria-label="Emergency: call 998" style="background:var(--v);color:#fff;font-weight:800;text-decoration:none;border-color:var(--k)">998</a></div></header>
+    <header class="mast"><div class="logo"><b>Circle</b><span>دائرتك</span></div><div class="mast-r"><a class="chip-btn" href="tel:998" aria-label="Emergency: call 998" style="background:var(--v);color:#fff;font-weight:800;text-decoration:none;border-color:var(--k)">998</a><button class="chip-btn me-chip" data-view-go="me" aria-label="Me">Me</button></div></header>
+    <div id="circle" class="sec-pad"></div>
+    <div class="section-h" style="margin-top:18px"><span class="ar" lang="ar">لحظات</span><span class="mono">MOMENTS FROM YOUR CIRCLE</span></div>
     <div id="nasib-home"></div>
     <div style="height:28px"></div>
   </section>
 
   <!-- ATLAS: a living region -->
   <section class="view" id="v-atlas" aria-label="Atlas">
-    <header class="mast"><div class="logo"><b>Places</b><span>الأماكن</span></div><span class="mono" style="font-size:11px">AL DHAFRA · 5 PLACES</span></header>
+    <header class="mast"><div class="logo"><b>Discoveries</b><span>اكتشافات</span></div><div class="mast-r"><a class="chip-btn" href="tel:998" aria-label="Emergency: call 998" style="background:var(--v);color:#fff;font-weight:800;text-decoration:none;border-color:var(--k)">998</a><button class="chip-btn me-chip" data-view-go="me" aria-label="Me">Me</button></div></header>
+    <div class="section-h" style="margin-top:4px"><span class="ar" lang="ar">ينتظرك في الظفرة</span><span class="mono">WAITING ACROSS AL DHAFRA</span></div>
+    <div id="discover" class="sec-pad"></div>
+    <div class="section-h" style="margin-top:18px"><span class="ar" lang="ar">الخريطة</span><span class="mono">THE MAP · 5 PLACES</span></div>
     <div class="map" id="map"></div>
     <div class="section-h"><span class="ar">الأماكن</span><span class="mono">RANKED BY THE PLACE CUP</span></div>
     <div id="locs"></div>
@@ -631,10 +643,10 @@
 
   <nav class="nav" aria-label="Main">
     <button class="on" data-view="walk"><b lang="ar">القصة</b>Story</button>
-    <button data-view="people"><b lang="ar">ناسك</b>People</button>
-    <button class="trace" data-go="post" aria-label="Post"><b lang="ar">+ انشر</b>Post</button>
-    <button data-view="atlas"><b lang="ar">الأماكن</b>Places</button>
-    <button data-view="me"><b lang="ar">أثري</b>Me</button>
+    <button data-view="evidence"><b lang="ar">الأدلة</b>Evidence</button>
+    <button class="trace" data-go="post" aria-label="Share a moment"><b lang="ar">+ شارك</b>Share</button>
+    <button data-view="people"><b lang="ar">دائرتك</b>Circle</button>
+    <button data-view="atlas"><b lang="ar">اكتشافات</b>Discover</button>
   </nav>
 
   <div class="sheet" id="sheet"><div class="in" id="sheet-in"></div></div>
@@ -1574,6 +1586,12 @@ const AR={
  "SEND IT TO YOUR PEOPLE · IT MAY BE THE PIECE THEY NEED":"أرسلها لناسك · قد تكون النصيب الذي ينقصهم",
  "Papers":"أوراقي",
  "People":"ناسك",
+ "Circle":"دائرتك",
+ "Evidence":"الأدلة",
+ "Discoveries":"اكتشافات",
+ "MOMENTS FROM YOUR CIRCLE":"لحظات من دائرتك",
+ "WAITING ACROSS AL DHAFRA":"ينتظرك في الظفرة",
+ "THE MAP · 5 PLACES":"الخريطة · ٥ أماكن",
  "AROUND AL DHAFRA · BURIED NOTES AND EVERYTHING ELSE":"حول الظفرة · ملاحظات مدفونة وكل شيء آخر",
  "MORE FROM THE PLACES · GOLDEN DROP · YOUR PALM · SHOT OF THE WEEK":"المزيد من الأماكن · الهبّة الذهبية · نخلتك · لقطة الأسبوع",
  "Me":"أنا",

@@ -50,6 +50,8 @@
   // Athar works out where the player is and shows one headline, one line and one main action. Everything else
   // (old papers, other people, settings) is one tap away but never competes with it.
   const live = s => ['invited', 'active', 'solved', 'reunited'].includes(s.status);
+  const sharedEp = id => !!JSON.parse(localStorage.getItem('athar.story.shared') || '{}')[id];
+  const markShared = id => { const m = JSON.parse(localStorage.getItem('athar.story.shared') || '{}'); m[id] = 1; localStorage.setItem('athar.story.shared', JSON.stringify(m)); };
   const chosen = (s, k) => S.choices.find(c => c.session_id === s.id && c.key === k);
   const ended4 = s => S.items.some(i => i.session_id === s.id && i.mine && (i.key === 'spring.place' || i.key === 'spring.apart'));
   function next() {
@@ -84,6 +86,10 @@
     const reu = ss.find(s => s.chapter === 1 && s.status === 'reunited' && !chosen(s, 'leave'));
     if (reu) return {state: 'decide', s: reu, kick: reu.reunion === 'together' ? L('YOU MET', 'التقيتما') : L('YOU WENT ON APART', 'أكملتما عن بُعد'),
       title: L('Choose what happens to your half', 'اختر ماذا يحدث لنصفك'), line: L('Keep it, give it, or bury it for a stranger. Your story goes a different way each time.', 'احتفظ به، أو أعطه، أو ادفنه لغريب. قصتك تمضي في طريق مختلف كل مرة.'), go: {label: L('Choose', 'اختر'), act: 'open'}};
+    const toShare = S.sessions.find(s => !sharedEp(s.id) && ((s.chapter === 1 && chosen(s, 'leave')) || (s.chapter === 4 && ended4(s))));
+    if (toShare) return {state: 'share', s: toShare, kick: L('SHARE', 'شارك'), title: L('Share what you found', 'شارك ما وجدته'),
+      line: L('A photo or a few words from this chapter, for your circle. Your friends see the moment, never the clues.', 'صورة أو كلمات من هذا الفصل، لدائرتك. أصحابك يرون اللحظة، لا الأدلة.'),
+      go: {label: L('Share a moment', 'شارك لحظة'), act: 'share', id: toShare.id}, alt: {label: L('Not now', 'ليس الآن'), act: 'noshare', id: toShare.id}};
     const sp4 = ss.find(s => s.chapter === 4 && (s.status === 'solved' || s.status === 'reunited') && !ended4(s));
     if (sp4) return {state: 'visit4', s: sp4, kick: L('SPRING · THE LAST PART', 'الربيع · الجزء الأخير'), title: L('Watch a farm pollinate its palms', 'شاهد مزرعة تنبّت نخيلها'),
       line: L('Scan the Seal at any farm where pollination has started. You can go alone, or finish from home.', 'امسح الختم في أي مزرعة بدأ فيها التنبيت. يمكنك الذهاب وحدك، أو الإنهاء من البيت.'), go: {label: L('See the visit', 'تفاصيل الزيارة'), act: 'open'}};
@@ -105,17 +111,109 @@
       line: L('Visit a place, share what you see, or invite a friend to start their own half.', 'زر مكانًا، شارك ما تراه، أو ادعُ صديقًا ليبدأ نصفه.'), go: {label: L('Invite a friend', 'ادعُ صديقًا'), act: 'link'}, alt: {label: L('Explore places', 'استكشف الأماكن'), act: 'places'}};
   }
 
-  // ---------- home: the story comes first, as one objective ----------
+  // ---------- the episode: one recognisable structure for every chapter ----------
+  const STEPS = [['receive', 'Receive', 'استلم'], ['connect', 'Connect', 'تواصل'], ['investigate', 'Investigate', 'حقّق'], ['visit', 'Visit', 'زُر'], ['reveal', 'Reveal', 'اكشف'], ['share', 'Share', 'شارك']];
+  const STEP_OF = {new: 0, found: 0, offline: 0, invite: 1, invited: 1, waiting: 1, spring: 1, solve: 2, reveal: 2, visit: 3, visit4: 3, decide: 4, share: 5, continue: 6};
+  function episode(o) {
+    const sp = o.s ? o.s.chapter === 4 : o.state === 'spring' || o.state === 'visit4';
+    return {n: sp ? 2 : 1, title: sp ? L('The key in the pollen', 'المفتاح في الطلع') : L('The box that slept among the palms', 'الصندوق الذي نام بين النخيل'), step: STEP_OF[o.state] ?? 0};
+  }
+  const stepsLine = step => `<p class="st-steps" aria-label="${L('Episode progress', 'تقدّم الحلقة')}">${STEPS.map(([k, en, ar], i) => `<span class="${i < step ? 'done' : i === step ? 'now' : ''}">${L(en, ar)}</span>`).join('<i>·</i>')}</p>`;
+  // what this step gives: story, grains and what a host offers are never mixed up
+  function unlocks(o) {
+    const s = o.s, h = s && s.place_id ? S.hosts.find(x => x.place_id === s.place_id) : null;
+    const u = {
+      new: [['story', L('your first clue', 'أول دليل لك')]], found: [['story', L('a story that starts from someone else’s', 'قصة تبدأ من قصة غيرك')]],
+      invite: [['story', L('the other half of your clue', 'النصف الآخر من دليلك')]], invited: [['story', L('a clue only you will have', 'دليل لن يملكه غيرك')]],
+      waiting: [['story', L('the chapter, as soon as they join', 'الفصل، حالما ينضم')]], spring: [['story', L('spring: what you did in winter changes it', 'الربيع: ما فعلته في الشتاء يغيّره')]],
+      solve: [['story', L('a line only you will see', 'سطر لن يراه غيرك')]], reveal: [['story', L('the place where the next part waits', 'المكان الذي ينتظر فيه الجزء التالي')]],
+      visit: [['story', L('a different ending for each of you', 'نهاية مختلفة لكل منكما')], ['grains', L('+30 for scanning the Seal', '+٣٠ لمسح الختم')]].concat(h && h.product ? [['host', h.product + (h.product_aed != null ? ` · ${h.product_aed} AED` : '')]] : []),
+      visit4: [['story', L('the end of spring', 'نهاية الربيع')], ['grains', L('+30 for scanning the Seal', '+٣٠ لمسح الختم')], ['host', L('watching the pollination, with the owner', 'مشاهدة التنبيت مع صاحب المزرعة')]],
+      decide: [['story', L('where your story goes next', 'إلى أين تمضي قصتك')]], share: [['story', L('your circle sees the moment', 'دائرتك ترى اللحظة')]],
+      continue: [['story', L('the next season’s chapter', 'فصل الموسم القادم')]],
+    }[o.state] || [];
+    const lab = {story: L('STORY', 'القصة'), grains: L('GRAINS', 'الحبات'), host: L('FROM THE HOST', 'من المضيف')};
+    return u.length ? `<p class="st-unl"><span class="mono">${L('UNLOCKS', 'يفتح')}</span>${u.map(([k, t]) => `<span class="st-u ${k}"><b class="mono">${lab[k]}</b> ${esc(t)}</span>`).join('')}</p>` : '';
+  }
+  function whyDhafra(o) {
+    const s = o.s;
+    if (s && s.place) return `<p class="st-why"><span class="mono">${L('WHY AL DHAFRA', 'لماذا الظفرة')}</span>${L(`The next part waits at ${s.place.name}. Only people who go there receive it.`, `الجزء التالي ينتظر في ${s.place.name_ar || s.place.name}. لا يناله إلا من يذهب.`)}</p>`;
+    if (o.state === 'visit4' || o.state === 'spring') return `<p class="st-why"><span class="mono">${L('WHY AL DHAFRA', 'لماذا الظفرة')}</span>${L('Spring ends at a farm while it pollinates its palms, something you can only see there.', 'الربيع ينتهي في مزرعة وقت التنبيت، وهذا لا يُرى إلا هناك.')}</p>`;
+    return `<p class="st-why"><span class="mono">${L('WHY AL DHAFRA', 'لماذا الظفرة')}</span>${L('The story begins anywhere. The truth waits at a farm in Liwa.', 'القصة تبدأ من أي مكان. والحقيقة تنتظر في مزرعة في ليوا.')}</p>`;
+  }
+  // what I found, and what my friends found (titles only; the papers are on the Evidence board)
+  function foundLines(o) {
+    const mine = S.items.filter(i => i.mine && /^(prologue|piece|night|second|spring\.(sketch|names|kept|two|found|kept_line)|found)/.test(i.key)).slice(-2);
+    const theirs = S.items.filter(i => !i.mine).slice(-2);
+    const li = (i, who) => { const r = STORY.render(i); return r ? `<button class="st-fl" data-view-go="evidence"><b>${esc(t2(r.title))}</b><span class="mono">${who}</span></button>` : ''; };
+    if (!mine.length && !theirs.length) return '';
+    return `<div class="st-found"><div><span class="mono">${L('YOU FOUND', 'وجدت')}</span>${mine.map(i => li(i, kindLabel(STORY.render(i).kind))).join('') || `<p class="fine">—</p>`}</div>
+      <div><span class="mono">${L('YOUR FRIENDS FOUND', 'وجد أصحابك')}</span>${theirs.map(i => li(i, esc(i.fromName || ''))).join('') || `<p class="fine">${o.s && o.s.partnerName ? L(`${esc(o.s.partnerName)} has not shown you anything yet`, `${esc(o.s.partnerName)} لم يُطلعك على شيء بعد`) : L('Nothing yet. Their half is with them.', 'لا شيء بعد. نصفهم معهم.')}</p>`}</div></div>`;
+  }
+
+  // ---------- home: the current episode is the page; friends come after it ----------
   function home() {
     const el = $('#story-home'); if (!el) return;
     const o = next(), fresh = S.items.filter(i => !seen()[i.id] && (i.mine || i.shared_to)).length;
+    const ep = episode(o);
     el.innerHTML = `<article class="st-obj ${o.state}">
-      <div class="st-k">${fiction()}<span class="mono">${esc(o.kick)}${fresh ? ` · <b class="st-newn">${fresh} ${L('NEW', 'جديد')}</b>` : ''}</span></div>
+      <div class="st-k"><span class="st-fic">${L(`EPISODE ${ep.n} · FICTION`, `الحلقة ${ep.n} · قصة متخيَّلة`)}</span><span class="mono">${esc(o.kick)}${fresh ? ` · <b class="st-newn">${fresh} ${L('NEW', 'جديد')}</b>` : ''}</span></div>
+      ${o.state === 'new' ? '' : `<p class="st-ep" dir="auto">${esc(ep.title)}</p>${stepsLine(ep.step)}`}
       ${o.state === 'new' ? `<p class="st-line ar" lang="ar">${STORY.LINE.ar}</p><p class="st-line en">${STORY.LINE.en}</p>` : `<h2 dir="auto">${esc(o.title)}</h2>`}
       <p class="st-say1" dir="auto">${esc(o.state === 'new' ? o.line : o.line)}</p>
       <div class="st-obj-acts"><button class="btn clay" data-obj-go="${o.go.act}" data-id="${o.go.id || ''}">${esc(o.go.label)}</button>${o.alt ? `<button class="st-alt" data-obj-go="${o.alt.act}" data-id="${o.alt.id || ''}">${esc(o.alt.label)}</button>` : ''}</div>
-    </article>`;
+      ${unlocks(o)}${whyDhafra(o)}
+    </article>${foundLines(o)}`;
+    evidence(); circle(); discoveries();
   }
+  // ---------- Evidence board: every clue you hold, what friends showed you, what is still missing, your theories ----------
+  function evidence() {
+    const el = $('#evidence'); if (!el) return;
+    if (!S.player) { el.innerHTML = `<p class="ev-empty">${L('Your clues will be pinned here. Start the story to receive your first.', 'أدلتك ستُثبَّت هنا. ابدأ القصة لتستلم أولها.')}</p><button class="btn clay" data-obj-go="start">${L('Start', 'ابدأ')}</button>`; return; }
+    const o = next(), cur = o.s;
+    const keep = i => /^(prologue|piece|night|second|solved|spring\.(letter|sketch|names|kept|two|found|kept_line|gave|solved)|found|given|archive|hint)/.test(i.key);
+    const mine = S.items.filter(i => i.mine && keep(i)).reverse(), theirs = S.items.filter(i => !i.mine).reverse();
+    const pin = (i, k) => { const r = STORY.render(i); return r ? `<button class="ev-pin" data-ev="${i.id}" style="--r:${(k % 2 ? 1.6 : -1.4)}deg"><i class="tape"></i><span class="mono">${kindLabel(r.kind)}</span><b dir="auto">${esc(t2(r.title))}</b>${!i.mine ? `<small>${esc(i.fromName)}</small>` : ''}</button>` : ''; };
+    const missing = cur && ['solve', 'invited'].includes(o.state) && !theirs.some(i => i.session_id === cur.id)
+      ? `<div class="ev-missing"><b>?</b><span>${L(`${esc(cur.partnerName)}’s half`, `نصف ${esc(cur.partnerName)}`)}</span><small>${L('Ask them to show it to you', 'اطلب منه أن يُطلعك عليه')}</small></div>`
+      : !cur && !S.sessions.length ? `<div class="ev-missing"><b>?</b><span>${L('The other half', 'النصف الآخر')}</span><small>${L('One of your friends will hold it', 'سيكون مع أحد أصحابك')}</small></div>` : '';
+    const theories = cur ? S.msgs.filter(m => m.session_id === cur.id).slice(-4) : [];
+    el.innerHTML = `${cur && o.state === 'solve' ? `<button class="ev-q" data-obj-go="open"><span class="mono">${L('THE QUESTION', 'السؤال')}</span><b dir="auto">${esc(o.title)}</b><span class="mono">${L('ANSWER →', 'أجب ←')}</span></button>` : ''}
+      <div class="ev-h"><span class="mono">${L('YOUR CLUES', 'أدلتك')}</span><span class="mono">${mine.length}</span></div><div class="ev-board">${mine.map(pin).join('')}</div>
+      <div class="ev-h"><span class="mono">${L('SHOWN TO YOU BY FRIENDS', 'أطلعك عليه أصحابك')}</span><span class="mono">${theirs.length}</span></div><div class="ev-board">${theirs.map(pin).join('') || ''}${missing}</div>
+      ${cur ? `<div class="ev-h"><span class="mono">${L('THEORIES', 'نظريات')}</span></div><div class="ev-th">${theories.map(m => `<p dir="auto"><b>${m.from_user === NASIB.me ? L('You', 'أنت') : esc(cur.partnerName)}</b> ${esc(m.text)}</p>`).join('') || `<p class="fine">${L('Nothing yet. Say what you think happened.', 'لا شيء بعد. قل ماذا تظن أنه حدث.')}</p>`}
+        <div class="st-say"><input id="ev-say" maxlength="400" dir="auto" placeholder="${L(`Your theory, to ${cur.partnerName}`, `نظريتك، إلى ${cur.partnerName}`)}"><button class="act" data-ev-say="${cur.id}">${L('Send', 'أرسل')}</button></div></div>` : ''}`;
+  }
+  // ---------- Your Circle: who holds which half, and your conversations (the moments band follows below) ----------
+  function circle() {
+    const el = $('#circle'); if (!el) return;
+    if (!S.player) { el.innerHTML = ''; return; }
+    const rows = S.sessions.filter(s => s.status !== 'declined').map(s => {
+      const last = S.msgs.filter(m => m.session_id === s.id).slice(-1)[0];
+      return `<button class="ci-row" data-obj-go="open"><span class="ci-av" style="--c:${R[s.partnerRole].col}"></span><span><b>${esc(s.partnerName)}</b><small>${L('holds', 'يحمل')} ${L(R[s.partnerRole].who.en, R[s.partnerRole].who.ar)}${L('’s half', '')} · ${esc(ciStatus(s))}</small>${last ? `<small class="ci-last" dir="auto">${last.from_user === NASIB.me ? L('You: ', 'أنت: ') : ''}${esc(last.text.slice(0, 60))}</small>` : ''}</span></button>`; });
+    const free = S.partners.filter(x => !x.busy).map(x => `<div class="ci-row"><span class="ci-av" style="--c:${R[x.role].col}"></span><span><b>${esc(x.name)}</b><small>${L('holds', 'يحمل')} ${L(R[x.role].who.en, R[x.role].who.ar)}${L('’s half', '')}</small></span><button class="act" data-obj-go="invite" data-id="${x.id}">${L('Play', 'العب')}</button></div>`);
+    el.innerHTML = `<div class="ev-h"><span class="mono">${L('YOUR HALVES', 'أنصافك')}</span><span class="mono">${L('YOU HOLD', 'معك')} ${L(R[S.player.role].who.en, R[S.player.role].who.ar).toUpperCase()}</span></div>
+      ${[...rows, ...free].join('') || `<p class="fine" style="margin:8px 0">${L('Nobody in your circle holds a half yet.', 'لا أحد في دائرتك يحمل نصفًا بعد.')}</p>`}
+      <button class="btn soft ci-inv" data-obj-go="link">${L('Invite a friend to hold the other half', 'ادعُ صديقًا ليحمل النصف الآخر')}</button>`;
+  }
+  const ciStatus = s => s.status === 'invited' ? (s.meA ? L('invited', 'مدعو') : L('invited you', 'دعاك')) : s.status === 'active' ? L('investigating with you', 'يحقّق معك')
+    : s.status === 'solved' ? L('next: a visit', 'التالي: زيارة') : s.status === 'reunited' ? L('choosing', 'يختار') : L('chapter closed', 'انتهى الفصل');
+  // ---------- Discoveries: what waits at real places across Al Dhafra ----------
+  function discoveries() {
+    const el = $('#discover'); if (!el) return;
+    const o = next(), target = o.s && o.s.place_id, names = S.placeNames || {};
+    const hs = S.hosts.filter(h => h.on_air).sort((a, b) => (b.place_id === target) - (a.place_id === target));
+    if (!hs.length) { el.innerHTML = `<p class="fine" style="margin:10px 0">${L('No place has opened a chapter yet. When one does, it appears here with what waits there.', 'لم يفتح أي مكان فصلًا بعد. حين يفعل، يظهر هنا مع ما ينتظر فيه.')}</p>`; return; }
+    el.innerHTML = hs.map(h => `<article class="di-card ${h.place_id === target ? 'next' : ''}">
+      <span class="mono">${h.place_id === target ? L('YOUR NEXT CHAPTER IS HERE', 'فصلك التالي هنا') : h.spring_open ? L('POLLINATING NOW', 'تنبّت الآن') : L('A CHAPTER ENDS HERE', 'فصل ينتهي هنا')}</span>
+      <h3 dir="auto">${esc(names[h.place_id] || h.place_id)}</h3>
+      <ul><li><b class="mono">${L('STORY', 'القصة')}</b> ${h.spring_open ? L('the end of spring, watching the palms pollinated by hand', 'نهاية الربيع، ومشاهدة النخيل تُنبَّت باليد') : L('a different ending for each of the two who come', 'نهاية مختلفة لكل من الاثنين القادمين')}</li>
+        <li><b class="mono">${L('GRAINS', 'الحبات')}</b> ${L('+30 for scanning the Seal', '+٣٠ لمسح الختم')}</li>
+        ${h.product ? `<li><b class="mono">${L('FROM THE HOST', 'من المضيف')}</b> ${esc(h.product)}${h.product_aed != null ? ` · ${h.product_aed} AED` : ''} <small>${L('(optional)', '(اختياري)')}</small></li>` : ''}
+        ${h.fragment || h.spring_words ? `<li><b class="mono">${L('THE HOST', 'المضيف')}</b> ${L('has words for people who come in person', 'عنده كلمات لمن يأتي بنفسه')}</li>` : ''}</ul>
+    </article>`).join('');
+  }
+
   async function doObj(a, id) {
     if (a === 'start') return window.storyIntro ? storyIntro(1) : sheet();
     if (a === 'retry') return refresh();
@@ -127,6 +225,8 @@
     if (a === 'spring') { await NASIB.springInvite(id, null); toast(L('Invitation sent', 'أُرسلت الدعوة')); return refresh(); }
     if (a === 'springlink') { await NASIB.springInvite(null, id); toast(L('Invitation sent, without your name', 'أُرسلت الدعوة، دون اسمك')); return refresh(); }
     if (a === 'places') { closeSheet(); return show('atlas'); }
+    if (a === 'share') { markShared(id); closeSheet(); home(); return openPost(); }
+    if (a === 'noshare') { markShared(id); return refresh(); }
   }
   // invite someone by link: opening it gives them the other half and starts the chapter at once
   async function inviteLink(reminder) {
@@ -240,12 +340,38 @@
     return `<div class="st-step"><span class="st-n">1</span><b>${L('Your clue', 'دليلك')}</b></div>${mine.filter(i => !/hint$/.test(i.key)).map(i => itemHTML(i, s)).join('')}
       <div class="st-step"><span class="st-n">2</span><b>${L(`${s.partnerName}’s clue`, `دليل ${s.partnerName}`)}</b></div>
       ${theirs.length ? theirs.map(i => itemHTML(i, s)).join('') : `<p class="st-wait">${L(`Not shown yet. Ask ${s.partnerName} what their clue says, or show them yours first.`, `لم يُكشف بعد. اسأل ${s.partnerName} ماذا يقول دليله، أو أطلعه على دليلك أولًا.`)}</p>`}
+      ${theirs.length && mine.length ? joinHTML(s, mine, theirs) : ''}
       ${talkHTML(s, msgs)}
       <div class="st-step"><span class="st-n">3</span><b>${L('Answer together', 'أجيبا معًا')}</b></div>
       <div class="st-q">${ans}
         ${s.tries ? `<p class="fine">${L('Something does not fit yet. Check which number each clue says to trust.', 'شيء لا يتطابق بعد. تأكّدا أي رقم يقول كل دليل أن نصدّقه.')}</p>` : ''}
         ${hints.map(i => itemHTML(i, s)).join('')}
         <div class="st-acts">${hints.length ? '' : `<button class="act" data-st-hint="${s.id}">${L('Get a hint', 'اطلب تلميحًا')}</button>`}${quiet(s) ? `<button class="act" data-st-archive="${s.id}">${L(`${s.partnerName} is quiet: ask the archive for a copy`, `${s.partnerName} صامت: اطلب نسخة من الأرشيف`)}</button>` : ''}</div></div>`;
+  }
+  const joined = {};
+  function joinHTML(s, mine, theirs) {
+    const a = STORY.render(mine.find(i => !/hint|archive/.test(i.key)) || mine[0]), b = STORY.render(theirs[0]);
+    if (!joined[s.id]) return `<div class="st-join" data-st-join="${s.id}"><div class="st-half l"><span class="mono">${L('YOURS', 'لك')}</span><b>${esc(t2(a.title))}</b></div><div class="st-half r"><span class="mono">${esc(s.partnerName)}</span><b>${esc(t2(b.title))}</b></div>
+      <button class="btn clay st-join-go" data-st-join-go="${s.id}">${L('Put the halves together', 'اجمع النصفين')}</button></div>`;
+    const md = (mine.find(i => /^piece\./.test(i.key)) || {}).data || {}, td = (theirs.find(i => /^piece\./.test(i.key)) || {}).data || {};
+    const col = (who, d, rule) => d.first ? `<div><span class="mono">${who}</span><p>${L(STORY.WHAT[d.what].en, STORY.WHAT[d.what].ar)}: <b class="mono">${d.first}</b> ${L('or', 'أو')} <b class="mono">${d.second}</b></p>${rule ? `<p class="fine">${L('The other clue says: trust', 'الدليل الآخر يقول: صدّق')} ${t2(STORY.HAND[rule])}</p>` : ''}</div>` : '';
+    return `<div class="st-joined"><span class="mono">${L('THE TWO HALVES, SIDE BY SIDE', 'النصفان، جنبًا إلى جنب')}</span><div class="st-cols">${col(L('YOURS', 'لك'), md, td.rule)}${col(esc(s.partnerName), td, md.rule)}</div>
+      ${s.chapter === 4 ? `<p class="fine">${L('The drawing gives a number from the well; the names give the order from the well.', 'الرسم يعطي رقمًا من البئر؛ والأسماء تعطي الترتيب من البئر.')}</p>` : ''}</div>`;
+  }
+  // sand blows from the tear when the halves meet (Athar's own palette; skipped when motion is reduced)
+  function sand(el, done) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
+    const r = el.getBoundingClientRect(), c = document.createElement('canvas'), dpr = Math.min(2, devicePixelRatio || 1);
+    c.className = 'st-sand'; c.width = r.width * dpr; c.height = r.height * dpr; c.style.width = r.width + 'px'; c.style.height = r.height + 'px'; el.appendChild(c);
+    const g = c.getContext('2d'); g.scale(dpr, dpr);
+    const cols = ['#F3C43D', '#ED432B', '#191919', '#d9b25a', '#F3C43D'];
+    const ps = Array.from({length: 260}, () => ({x: r.width / 2 + (Math.random() - .5) * 8, y: Math.random() * r.height, vx: (Math.random() - .5) * 7, vy: -Math.random() * 3 - .5, s: 1 + Math.random() * 2.4, c: cols[Math.floor(Math.random() * cols.length)], life: 40 + Math.random() * 40}));
+    el.classList.add('meeting'); let t = 0;
+    (function tick() {
+      g.clearRect(0, 0, r.width, r.height); t++;
+      for (const q of ps) { if (q.life <= 0) continue; q.life--; q.vy += .12; q.vx *= .98; q.x += q.vx; q.y += q.vy; g.globalAlpha = Math.max(0, Math.min(1, q.life / 30)); g.fillStyle = q.c; g.fillRect(q.x, q.y, q.s, q.s); }
+      if (t < 75) requestAnimationFrame(tick); else { c.replaceWith(''); done(); }
+    })();
   }
   const choiceSecond = s => `<div class="st-q"><p>${L(`Show it to ${s.partnerName}, or keep it?`, `تُطلع ${s.partnerName} عليه، أم تحتفظ به؟`)}</p><p class="fine">${L('They will not see what you chose. It changes what each of you finds later.', 'لن يرى ما اخترت. لكنه يغيّر ما يجده كل منكما لاحقًا.')}</p>
     <div class="row2"><button class="btn soft" data-st-choose="${s.id}" data-k="second" data-c="keep">${L('Keep it', 'احتفظ به')}</button><button class="btn clay" data-st-choose="${s.id}" data-k="second" data-c="share">${L('Show it', 'أطلعه')}</button></div></div>`;
@@ -382,6 +508,7 @@
     act('[data-sp-answer]', async b => { const r = await NASIB.springAnswer(b.dataset.spAnswer, b.dataset.palm); toast(r.ok ? L('That is the palm.', 'هذه هي النخلة.') : L('Not that one. Talk it through.', 'ليست هذه. تناقشا.')); await refresh(); });
     act('[data-sp-end]', async b => { const r = await NASIB.springEnd(b.dataset.spEnd, b.dataset.apart === '1');
       if (r.ok === false) toast(L('Seal a farm where pollination has started first: tap Post, then scan its Seal.', 'اختم أولًا مزرعة بدأ فيها التنبيت: اضغط انشر، ثم امسح ختمها.')); await refresh(); });
+    box.querySelectorAll('[data-st-join-go]').forEach(b => b.onclick = () => { const id = b.dataset.stJoinGo; b.disabled = true; sand(b.closest('.st-join'), () => { joined[id] = true; sheet(true); }); });
     act('[data-st-hint]', async b => { await NASIB.storyHint(b.dataset.stHint); await refresh(); });
     box.querySelectorAll('[data-st-scan]').forEach(b => b.onclick = () => openScan(L('Scan the Athar Seal on the place’s screen.', 'امسح ختم أثر على شاشة المكان.')));
     act('[data-st-archive]', async b => { await NASIB.storyArchive(b.dataset.stArchive); await refresh(); });
@@ -427,6 +554,9 @@
 
   document.addEventListener('click', async e => {
     if (e.target.closest('[data-story-open]')) { e.preventDefault(); return sheet(); }
+    const vg = e.target.closest('[data-view-go]'); if (vg) { e.preventDefault(); closeSheet(); return show(vg.dataset.viewGo); }
+    const ev = e.target.closest('[data-ev]'); if (ev) { e.preventDefault(); return openPaper(ev.dataset.ev); }
+    const es = e.target.closest('[data-ev-say]'); if (es) { e.preventDefault(); const v = ($('#ev-say').value || '').trim(); if (!v) return; try { await NASIB.storySay(es.dataset.evSay, v); await refresh(); } catch (err) { toast(err.message); } return; }
     const g = e.target.closest('[data-obj-go]'); if (!g || g.disabled) return;
     e.preventDefault(); g.disabled = true;
     try { await doObj(g.dataset.objGo, g.dataset.id); } catch (err) { toast(err.message || String(err)); } g.disabled = false;
@@ -446,6 +576,12 @@
   const _close = window.closeSheet; window.closeSheet = function () { open = false; changing = false; return _close.apply(this, arguments); };
   const _lang = window.setLang; if (_lang) window.setLang = function () { const r = _lang.apply(this, arguments); home(); profileTab(); return r; };
   window.storyOpen = () => sheet();
+  // one paper, full size, from the Evidence board
+  function openPaper(id) {
+    const i = S.items.find(x => x.id === id); if (!i) return;
+    openSheet(`<div data-paper>${itemHTML(i, S.sessions.find(x => x.id === i.session_id), true)}<button class="btn soft" style="width:100%;margin-top:12px" onclick="closeSheet()">${L('Back to the board', 'ارجع للوحة')}</button></div>`);
+    markSeen([id]);
+  }
   window.storyProfile = () => { const c = $('#me-head .st-char'); if (c) c.remove(); profileTab(); };
   window.storyRefresh = refresh;
   if (typeof NASIB !== 'undefined') { NASIB.on(() => {}); refresh().then(playFromLink); setInterval(() => { if (document.visibilityState === 'visible') refresh(); }, 20000); }

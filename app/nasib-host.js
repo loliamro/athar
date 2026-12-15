@@ -43,7 +43,9 @@
   async function nextStep() {
     const el = $('#nh-next'); if (!el) return;
     try {
-      const [asks, mem, hosts, mine] = await Promise.all([NASIB.hostAsks(place.id), NASIB.memory(place.id), NASIB.storyHosts(), NASIB.myPlaces()]);
+      // each count stands on its own: one slow or failed call never hides the others
+      const got = await Promise.allSettled([NASIB.hostAsks(place.id), NASIB.memory(place.id), NASIB.storyHosts(), NASIB.myPlaces()]);
+      const [asks, mem, hosts, mine] = got.map(r => (r.status === 'fulfilled' ? r.value : []));
       const me = mine.find(x => x.id === place.id) || {}, h = hosts.find(x => x.place_id === place.id), newN = asks.filter(r => r.status === 'sent').length, memN = mem.filter(x => !x.approved).length;
       const n = $('#nh-n'); if (n) n.textContent = newN ? `(${newN})` : '';
       const m = $('#nh-memn'); if (m) m.textContent = memN ? `(${memN})` : '';

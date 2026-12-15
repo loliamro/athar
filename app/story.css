@@ -188,3 +188,71 @@ button.st-char{font-family:var(--mono);font-size:11.5px;text-decoration:underlin
 .pouch-steps{margin:0;padding-inline-start:20px;display:grid;gap:4px;line-height:1.4}
 .menu-list .menu-em{width:100%;display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:2px solid var(--k);font-weight:700;font-size:16px;text-decoration:none;color:var(--v)}.menu-list .menu-em .ar{font-size:18px}
 
+
+/* ===== mystery first: the episode, the evidence board, the circle, discoveries ===== */
+.sec-pad{margin:0 18px}
+.me-chip{font-weight:700}
+.st-ep{font-family:var(--en);font-weight:700;font-size:14px;margin-top:10px;color:var(--u)}
+.st-steps{display:flex;flex-wrap:wrap;gap:2px 6px;align-items:baseline;margin-top:6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;text-transform:uppercase;color:#9a8f7f}
+.st-steps i{font-style:normal;opacity:.6}
+.st-steps .done{color:var(--k);text-decoration:line-through;text-decoration-thickness:1.5px}
+.st-steps .now{color:var(--i);background:var(--v);padding:1px 5px}
+.st-unl{display:flex;flex-direction:column;gap:3px;margin-top:12px;padding-top:10px;border-top:2px dashed var(--k)}
+.st-unl > .mono{font-size:10px}
+.st-u{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:baseline;font-size:14px;line-height:1.35}
+.st-u b{font-size:10px}
+.st-u.story b{color:var(--u)}.st-u.grains b{color:#9a6b00}.st-u.host b{color:var(--d)}
+.st-why{margin-top:10px;font-size:14px;line-height:1.4}
+.st-why .mono{display:block;font-size:10px;margin-bottom:2px}
+.st-found{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 18px 0}
+.st-found > div > .mono{font-size:10px;display:block;margin-bottom:4px}
+.st-fl{display:block;width:100%;text-align:start;padding:6px 0;border-bottom:1px solid #cfc5b3}
+.st-fl b{display:block;font-size:13.5px;line-height:1.25}
+.st-fl .mono{font-size:9.5px;color:var(--k2)}
+
+/* combining the halves */
+.st-join{position:relative;margin:14px 0;padding:12px;border:2px solid var(--k);background:#fff;overflow:hidden}
+.st-half{display:inline-block;width:calc(50% - 6px);vertical-align:top;padding:10px;background:var(--i);border:2px solid var(--k);transition:transform .7s var(--out)}
+.st-half.l{clip-path:polygon(0 0,100% 0,92% 20%,100% 40%,90% 62%,100% 80%,94% 100%,0 100%)}
+.st-half.r{margin-inline-start:12px;clip-path:polygon(0 0,100% 0,100% 100%,6% 100%,0 82%,9% 60%,0 40%,8% 22%)}
+.st-half .mono{display:block;font-size:10px}.st-half b{font-size:14px;line-height:1.25}
+.st-join.meeting .st-half.l{transform:translateX(7px)}.st-join.meeting .st-half.r{transform:translateX(-7px)}
+[dir=rtl] .st-join.meeting .st-half.l{transform:translateX(-7px)}[dir=rtl] .st-join.meeting .st-half.r{transform:translateX(7px)}
+.st-join-go{width:100%;margin-top:10px}
+.st-sand{position:absolute;inset:0;pointer-events:none}
+.st-joined{margin:14px 0;padding:12px;border:2px solid var(--k);background:var(--s)}
+.st-joined > .mono{font-size:10px}
+.st-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.st-cols .mono{font-size:10px;display:block}
+.st-cols b.mono{font-size:18px;display:inline}
+
+/* the evidence board: papers pinned like the prints on the home */
+.ev-h{display:flex;justify-content:space-between;margin:18px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--k)}
+.ev-h .mono{font-size:10.5px}
+.ev-board{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ev-pin{position:relative;display:flex;flex-direction:column;gap:4px;text-align:start;padding:14px 10px 10px;background:var(--i);border:2px solid var(--k);box-shadow:3px 3px 0 var(--k);transform:rotate(var(--r))}
+.ev-pin .tape{position:absolute;top:-8px;left:50%;width:44px;height:14px;margin-left:-22px;background:rgb(243 196 61/.75)}
+.ev-pin .mono{font-size:9.5px}.ev-pin b{font-size:14px;line-height:1.25}.ev-pin small{font-family:var(--mono);font-size:10px;color:var(--u)}
+.ev-missing{display:flex;flex-direction:column;gap:2px;padding:14px 10px;border:2px dashed var(--k);background:transparent}
+.ev-missing b{font-size:34px;line-height:1;color:var(--v)}.ev-missing small{font-family:var(--mono);font-size:10px}
+.ev-q{display:flex;flex-direction:column;gap:4px;width:100%;text-align:start;margin-top:12px;padding:12px;background:var(--k);color:var(--i)}
+.ev-q b{font-size:19px;line-height:1.2}.ev-q .mono{font-size:10px}
+.ev-th p{margin:6px 0;line-height:1.4}
+.ev-empty{margin:20px 0 12px;font-size:16px;line-height:1.45}
+
+/* your circle */
+.ci-row{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:10px 0;border-bottom:1px solid #cfc5b3}
+.ci-row > span:nth-child(2){flex:1}
+.ci-av{width:38px;height:38px;flex:none;background:var(--c);border:2px solid var(--k);background-image:repeating-linear-gradient(135deg,transparent 0 5px,rgba(245,239,227,.55) 5px 7px)}
+.ci-row b{display:block}.ci-row small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--k2)}
+.ci-last{font-family:var(--en)!important;font-size:13px!important;color:var(--k)!important;margin-top:2px}
+.ci-inv{width:100%;margin-top:12px}
+
+/* discoveries */
+.di-card{margin:10px 0;padding:12px;border:2px solid var(--k);background:#fff}
+.di-card.next{background:var(--s);box-shadow:5px 5px 0 var(--k)}
+.di-card > .mono{font-size:10px}
+.di-card h3{font-weight:800;font-size:20px;margin:4px 0 8px}
+.di-card ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.di-card li{font-size:14px;line-height:1.35}.di-card li b{font-size:10px;display:inline-block;min-width:96px}
+.di-card small{font-family:var(--mono);font-size:10px}
