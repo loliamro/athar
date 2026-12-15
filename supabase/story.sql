@@ -30,6 +30,7 @@ create table if not exists public.story_sessions (
   a_last timestamptz not null default now(), b_last timestamptz,
   created_at timestamptz not null default now(),
   check (a <> b));
+alter table public.story_sessions add column if not exists chapter int not null default 1;   -- 1: two halves (to chapter 3), 4: spring
 alter table public.story_sessions enable row level security;
 drop policy if exists ss_read on public.story_sessions;
 create policy ss_read on public.story_sessions for select to authenticated using (a = auth.uid() or b = auth.uid());
@@ -205,6 +206,7 @@ begin
     return r;
   end if;
   update story_sessions set status = 'active', b_last = now() where id = s returning * into r;
+  if r.chapter = 4 then perform story_spring_start(s); return r; end if;      -- spring: supabase/story-spring.sql
   select * into k from story_secrets where session_id = s;
   select name into pname from places where id = r.place_id;
   -- the inviter holds the row, the friend holds the palm; each piece also carries the rule for reading the OTHER piece
@@ -238,6 +240,7 @@ language plpgsql security definer set search_path = public as $$
 declare r story_sessions; k story_secrets;
 begin
   r := story_touch(s);
+  if r.chapter <> 1 then raise exception 'not this chapter'; end if;
   if r.status <> 'active' then return json_build_object('ok', r.status in ('solved','reunited','closed'), 'status', r.status); end if;
   select * into k from story_secrets where session_id = s;
   if p_row = k.row_true and p_palm = k.palm_true then
@@ -264,6 +267,7 @@ language plpgsql security definer set search_path = public as $$
 declare r story_sessions; other uuid; mine uuid;
 begin
   r := story_touch(s);
+  if r.chapter <> 1 then raise exception 'not this chapter'; end if;
   other := case when r.a = auth.uid() then r.b else r.a end;
   if p_key = 'second' then
     if r.status not in ('solved','reunited') or p_choice not in ('share','keep') then raise exception 'not now'; end if;
@@ -301,6 +305,7 @@ language plpgsql security definer set search_path = public as $$
 declare r story_sessions; va timestamptz; vb timestamptz; h story_hosts; pname text; both_shared boolean; my_kept boolean; their_kept boolean; u uuid; rl text; prole text;
 begin
   r := story_touch(s);
+  if r.chapter <> 1 then raise exception 'not this chapter'; end if;
   if r.status = 'reunited' or r.status = 'closed' then return json_build_object('ok', true, 'status', r.status, 'reunion', r.reunion); end if;
   if r.status <> 'solved' then raise exception 'find where the box slept first'; end if;
   if not apart then
@@ -340,7 +345,12 @@ begin
   if r.id is null or auth.uid() not in (r.a, r.b) then raise exception 'not your story'; end if;
   quiet := case when auth.uid() = r.a then coalesce(r.b_last, r.created_at) else r.a_last end;
   if r.status not in ('active') or quiet > now() - interval '2 days' then raise exception 'they were here in the last two days; give them time'; end if;
-  if exists (select 1 from story_items where session_id = s and user_id = auth.uid() and key = 'archive') then return json_build_object('ok', true); end if;
+  if exists (select 1 from story_items where session_id = s and user_id = auth.uid() and key in ('archive','spring.archive')) then return json_build_object('ok', true); end if;
+  if r.chapter = 4 then
+    perform story_give(auth.uid(), s, 4, 'spring.archive', (select case when auth.uid() = r.a then jsonb_build_object('palms', to_jsonb(x.palms)) else jsonb_build_object('marked', x.marked) end
+      from story_spring_secrets x where x.session_id = s));
+    return json_build_object('ok', true);
+  end if;
   select * into k from story_secrets where session_id = s;
   perform story_give(auth.uid(), s, 1, 'archive', jsonb_build_object(
     'what', case when auth.uid() = r.a then 'palm' else 'row' end,
@@ -371,9 +381,11 @@ language plpgsql stable security definer set search_path = public as $$
 begin
   if not owns_place(p) then raise exception 'not your place'; end if;
   return json_build_object(
-    'chapters', (select count(*) from story_sessions where place_id = p and status <> 'declined'),
+    'chapters', (select count(*) from story_sessions where place_id = p and chapter = 1 and status <> 'declined'),
+    'spring_chapters', (select count(*) from story_sessions where place_id = p and chapter = 4 and status <> 'declined'),
     'together', (select count(*) from story_sessions where place_id = p and reunion = 'together'),
     'people_in_person', (select count(*) * 2 from story_sessions where place_id = p and reunion = 'together'),
+    'spring_in_person', (select count(*) from story_items where key = 'spring.place' and data->>'place_id' = p),
     'buried_here', (select count(*) from story_caches where place_id = p),
     'found_here', (select count(*) from story_caches where place_id = p and found_by is not null),
     'product_requests', (select count(*) from asks where place_id = p and item_id = 'story'),

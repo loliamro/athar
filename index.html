@@ -598,12 +598,12 @@
     <div class="cover" id="me-cover" hidden></div>
     <header class="prof" id="me-head"></header>
     <div class="ptabs" role="tablist">
-      <button role="tab" data-ptab="posts" aria-selected="true">Posts</button><button role="tab" data-ptab="buried" aria-selected="false">Buried</button><button role="tab" data-ptab="stamps" aria-selected="false">Stamps</button><button role="tab" data-ptab="story" aria-selected="false">Story</button>
+      <button role="tab" data-ptab="story" aria-selected="true">Story</button><button role="tab" data-ptab="posts" aria-selected="false">Posts</button><button role="tab" data-ptab="buried" aria-selected="false">Buried</button><button role="tab" data-ptab="stamps" aria-selected="false">Stamps</button>
     </div>
-    <div class="ppane" id="pp-posts"><div class="pgrid" id="me-posts"></div></div>
+    <div class="ppane" id="pp-posts" hidden><div class="pgrid" id="me-posts"></div></div>
     <div class="ppane" id="pp-buried" hidden><div id="me-buried" style="margin:12px 18px 0"></div></div>
     <div class="ppane" id="pp-stamps" hidden><div class="stampwall" id="me-stamps"></div></div>
-    <div class="ppane" id="pp-story" hidden><div id="me-story" style="margin:0 18px"></div></div>
+    <div class="ppane" id="pp-story"><div id="me-story" style="margin:0 18px"></div></div>
     <div class="section-h"><span class="ar" lang="ar">لك نصيب</span><span class="mono">YOUR PEOPLE · YOUR ATHARS</span></div>
     <div id="me-nasib" style="margin:0 18px"></div>
     <div class="section-h"><span class="ar" lang="ar">المزيد</span><span class="mono">MORE</span></div>
@@ -619,10 +619,10 @@
   </section>
 
   <nav class="nav" aria-label="Main">
-    <button class="on" data-view="walk"><b lang="ar">اليوم</b>Today</button>
+    <button class="on" data-view="walk"><b lang="ar">القصة</b>Story</button>
     <button data-view="atlas"><b lang="ar">الأماكن</b>Places</button>
     <button class="trace" data-go="post" aria-label="Post"><b lang="ar">+ انشر</b>Post</button>
-    <button data-story-open><b lang="ar">القصة</b>Story</button>
+    <button data-story-open><b lang="ar">أوراقي</b>Papers</button>
     <button data-view="me"><b lang="ar">أثري</b>My Athar</button>
   </nav>
 
@@ -984,7 +984,7 @@ function renderFeed(){
       <p class="ar" lang="ar" style="font-size:30px;font-weight:700;line-height:1.3;margin-top:4px">الدقائق المفقودة</p>
       <p style="font-weight:700;font-size:17px;line-height:1.3">When something happens at a farm, everyone knows a different piece. Rehearse putting them together, so responders get one clear picture.</p>
       <span class="mono" style="font-size:11px;display:block;margin-top:8px">REHEARSE WITH FRIENDS · IN A REAL EMERGENCY, CALL 998 FIRST →</span></a>
-    <div class="issue"><span>LIVE FROM THE PLACES</span><span lang="ar">من الأماكن</span></div>
+    <div class="issue"><span>WHAT PEOPLE SAW TODAY · ANY OF IT COULD MATTER</span><span lang="ar">ما رآه الناس اليوم</span></div>
     ${[...mine].sort((a,b)=>b.t-a.t).slice(0,3).map(myPostHTML).join('')}
     <article class="story full">
       ${byline(t1.by,'Tal Moreeb',t1.t).replace('class="byline"','class="byline top"')}
@@ -1082,7 +1082,7 @@ function openMyPost(id){const p=myPosts().find(x=>x.id===id);if(!p)return;const 
   $$('#sheet-in img[data-blob]').forEach(async img=>{const b=await ATHAR.kvGet('photo.'+img.dataset.blob);if(b)img.src=URL.createObjectURL(b)})}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-ptab]');if(t){$$('[data-ptab]').forEach(b=>b.setAttribute('aria-selected',b===t));$$('.ppane').forEach(p=>p.hidden=p.id!=='pp-'+t.dataset.ptab);return}
   const m=e.target.closest('[data-mypost]');if(m)openMyPost(m.dataset.mypost)});
-function renderMe(){renderMyBuried();renderProfile();if(window.nasibMe)nasibMe();
+function renderMe(){renderMyBuried();renderProfile();if(window.storyProfile)storyProfile();if(window.nasibMe)nasibMe();
   const s=stats(),got=earnedStamps();
   $('#me-cover').style.backgroundImage=`url(${weaveOf('me:'+(localStorage.getItem('athar.me')||'visitor'))})`;
   if($('#me-stats'))$('#me-stats').innerHTML=`<div><b>${s.traces}</b><span>traces</span></div><div><b>${fmt(ATHAR.balance())}</b><span>grains</span></div><div><b>${got.size}/20</b><span>stamps</span></div>`;
@@ -1544,6 +1544,9 @@ const AR={
  "Every real visit to Al Dhafra, proven and rewarded.":"كل زيارة حقيقية للظفرة، مثبتة ولها مكافأة.",
  "SEALED VISITS TODAY":"زيارات مختومة اليوم",
  "LIVE FROM THE PLACES":"مباشر من الأماكن",
+ "WHAT PEOPLE SAW TODAY · ANY OF IT COULD MATTER":"ما رآه الناس اليوم · قد يكون لأي منه شأن",
+ "SEND IT TO YOUR PEOPLE · IT MAY BE THE PIECE THEY NEED":"أرسلها لناسك · قد تكون النصيب الذي ينقصهم",
+ "Papers":"أوراقي",
  "Your visits":"زياراتي",
  "THE ATHAR SEAL":"ختم أثر",
  "SIGNED":"موقّع",
@@ -1753,7 +1756,7 @@ function showIntro(){let i=0;const box=document.createElement('div');box.classNa
     box.style.display='flex';
     $('#in-skip').onclick=done;$('#in-next').onclick=()=>{i<INTRO.length-1?(i++,draw()):done()};$('#in-lang').onclick=()=>{setLang(LANG==='ar'?'en':'ar');draw()}};
   const done=()=>{localStorage.setItem('athar.onboarded','1');box.classList.add('out');setTimeout(()=>box.remove(),420)};draw()}
-if(!localStorage.getItem('athar.onboarded')&&!location.hash)showIntro();
+// the opening is now the game's: app/story-intro.js (the older slides stay in showIntro, unused)
 
 // ===== OPENING, then the notification =====
 (()=>{const sp=$('#splash'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1773,6 +1776,7 @@ if(!localStorage.getItem('athar.onboarded')&&!location.hash)showIntro();
 <script src="app/nasib-ui.js"></script>
 <script src="app/story-text.js"></script>
 <script src="app/story-ui.js"></script>
+<script src="app/story-intro.js"></script>
 <script>NASIB.init().catch(()=>{}).finally(()=>{window.nasibHome&&nasibHome()});</script>
 </body>
 </html>

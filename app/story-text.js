@@ -10,6 +10,8 @@ const STORY = (() => {
     farmer:    {en: 'The Farmer', ar: 'المزارع', who: {en: 'Obaid', ar: 'عبيد'}, col: '#425D43', knows: {en: 'the palms', ar: 'النخيل'}},
     falconer:  {en: 'The Falconer', ar: 'الصقّار', who: {en: 'Hamad', ar: 'حمد'}, col: '#F3C43D', knows: {en: 'the hour', ar: 'الساعة'}},
   };
+  // Obaid's four palms (invented names; the varieties are not named on purpose)
+  const PALM = {tall: {en: 'the Tall One', ar: 'الطويلة'}, leaning: {en: 'the Leaning One', ar: 'المايلة'}, twin: {en: 'the Twin', ar: 'التوأم'}, quiet: {en: 'the Quiet One', ar: 'الساكتة'}};
   const WHAT = {row: {en: 'the row', ar: 'الصف'}, palm: {en: 'the palm in that row, counted from the well', ar: 'النخلة في ذلك الصف، عدًّا من البئر'}};
   const HAND = {first: {en: 'the first hand', ar: 'الخط الأول'}, second: {en: 'the later correction', ar: 'التصحيح اللاحق'}};
   const AR_N = ['صفر', 'واحد', 'اثنان', 'ثلاثة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة'];
@@ -126,6 +128,63 @@ const STORY = (() => {
     'was_found': d => ({kind: 'note', title: {en: 'Your half was found', ar: 'وُجد نصفك'},
       body: {en: `Someone sealed ${d.place} and dug up the half you left. Their story starts where yours went quiet.`,
              ar: `أحدهم ختم ${d.place} ونبش النصف الذي تركته. قصته تبدأ من حيث سكتت قصتك.`}}),
+
+    // ---------- chapter 4 · spring: التنبيت, hand pollination. What you did at the end of chapter 3 comes with you. ----------
+    'spring.invite': d => ({kind: 'note', title: d.anon
+        ? (d.they_found ? {en: 'The one who dug up your half wants to open spring with you', ar: 'من نبش نصفك يريد أن يفتح الربيع معك'}
+                        : {en: 'The one who left the half you found wants to open spring with you', ar: 'من ترك النصف الذي وجدته يريد أن يفتح الربيع معك'})
+        : {en: `${d.from} asks you into spring`, ar: `${d.from} يدعوك إلى الربيع`},
+      body: d.anon ? {en: 'Neither of you will see the other’s name. You only know each other through the sand.', ar: 'لن يرى أيّ منكما اسم الآخر. لا تعرفان بعضكما إلا عبر الرمل.'}
+        : {en: 'The farms are pollinating. Something moved in the story while you were away.', ar: 'المزارع تنبّت نخيلها. وشيء تحرّك في القصة أثناء غيابك.'}}),
+    'spring.letter': d => ({kind: 'letter', title: {en: 'A letter from Obaid’s son, spring 1970', ar: 'رسالة من ابن عبيد، ربيع ١٩٧٠'},
+      body: {en: 'Every spring my father climbed four palms himself and tied the pollen in by hand. He would not let anyone else do those four. The spring after the box came, he tied something else in with the pollen of one of them. He never told me which. I drew what I remembered, and I wrote down their names, but I gave the drawing and the names to different people.',
+             ar: 'كل ربيع كان أبي يصعد أربع نخلات بنفسه ويربط فيها الطلع بيده. لم يكن يسمح لأحد غيره بهذه الأربع. وفي الربيع الذي تلا مجيء الصندوق، ربط شيئًا آخر مع طلع واحدة منها. ولم يخبرني أيّها. رسمت ما تذكّرته، وكتبت أسماءها، لكني أعطيت الرسم والأسماء لشخصين مختلفين.'},
+      role: d.role}),
+    'spring.sketch': d => ({kind: 'sketch', title: {en: 'The son’s drawing', ar: 'رسم الابن'},
+      body: {en: 'The well, and four palms in a line going away from it. He circled one. He did not write any names.', ar: 'البئر، وأربع نخلات في صف يبتعد عنه. وضع دائرة حول واحدة. ولم يكتب أي اسم.'}}),
+    'spring.names': d => { const P = (d.palms || []).map(k => PALM[k] || {en: k, ar: k});
+      return {kind: 'names', title: {en: 'The son’s list of names', ar: 'قائمة الابن بالأسماء'},
+        body: {en: `${cap(P[0].en)} stands nearest the well. ${cap(P[3].en)} is the last before the sand. ${cap(P[2].en)} stands between ${P[1].en} and ${P[3].en}. My father said ${P[1].en} was the one he trusted most.`,
+               ar: `${P[0].ar} هي الأقرب إلى البئر. ${P[3].ar} هي الأخيرة قبل الرمل. ${P[2].ar} تقف بين ${P[1].ar} و${P[3].ar}. وكان أبي يقول إن ${P[1].ar} هي التي يثق بها أكثر.`}}; },
+
+    'spring.kept': d => ({kind: 'letter', title: {en: 'The half you kept', ar: 'النصف الذي احتفظت به'},
+      body: {en: 'The paper you kept through the winter has dried. A line has come through that the damp had hidden: “The key went with the pollen.”', ar: 'الورقة التي احتفظت بها طوال الشتاء جفّت. وظهر سطر كانت الرطوبة تخفيه: «المفتاح ذهب مع الطلع.»'}}),
+    'spring.gave': d => ({kind: 'witness', title: {en: 'What you remember', ar: 'ما تتذكّره'},
+      body: {en: 'You gave your half away, so you have no paper this spring. What you have is a memory from the story: the smell of pollen on the hands of the man who carried the box.', ar: 'أعطيت نصفك، فليس معك ورقة هذا الربيع. ما معك ذكرى من القصة: رائحة الطلع على يدي الرجل الذي حمل الصندوق.'}}),
+    'spring.two': d => ({kind: 'letter', title: {en: 'Two pieces, laid side by side', ar: 'نصيبان، جنبًا إلى جنب'},
+      body: {en: `You carry your piece and ${ROLE[d.role] ? ROLE[d.role].en.toLowerCase() + '’s' : 'another'}. Laid together, the torn edges match: they were cut from one sheet. On the back, across the tear: “four, by hand”.`,
+             ar: `معك نصيبك ونصيب ${ROLE[d.role] ? ROLE[d.role].ar : 'آخر'}. إذا وضعتهما معًا، تتطابق الحواف الممزّقة: قُصّا من ورقة واحدة. وعلى الظهر، عبر التمزّق: «أربع، باليد».`}}),
+    'spring.buried_waiting': d => ({kind: 'note', title: {en: 'Your half is still in the sand', ar: 'نصفك ما زال في الرمل'},
+      body: {en: `Nobody has dug up what you left at ${d.place} yet. It is waiting for whoever seals there next.`, ar: `لم ينبش أحد ما تركته في ${d.place} بعد. إنه ينتظر أول من يختم هناك.`}}),
+    'spring.buried_found': d => ({kind: 'note', title: {en: 'Your half travelled without you', ar: 'نصفك سافر من دونك'},
+      body: {en: `Someone dug up what you left at ${d.place}. Their story started from yours. You can open spring with them, without either of you seeing a name.`, ar: `أحدهم نبش ما تركته في ${d.place}. وبدأت قصته من قصتك. يمكنك أن تفتح الربيع معه، دون أن يرى أيّ منكما اسم الآخر.`}}),
+    'spring.apart_before': d => ({kind: 'note', title: {en: 'The place you did not go to', ar: 'المكان الذي لم تذهب إليه'},
+      body: {en: `In winter you went on apart. ${d.place || 'The farm'} still keeps what you missed. This time the ending is at a farm too, and you can go alone.`, ar: `في الشتاء أكملت عن بُعد. ${d.place || 'المزرعة'} ما زالت تحتفظ بما فاتك. وهذه المرة أيضًا النهاية في مزرعة، ويمكنك أن تذهب وحدك.`}}),
+    'spring.kept_line': d => ({kind: 'secret', title: {en: 'The line you kept back', ar: 'السطر الذي أخفيته'},
+      body: {en: 'The second line you never showed anyone has changed its meaning. It was not about the box. It was about the key.', ar: 'السطر الثاني الذي لم تُطلع عليه أحدًا تغيّر معناه. لم يكن عن الصندوق. كان عن المفتاح.'}}),
+    'spring.found': d => ({kind: 'letter', title: {en: 'The half you dug up, in spring', ar: 'النصف الذي نبشته، في الربيع'},
+      body: {en: `The half you found at ${d.place} has a mark you did not notice in winter: four short strokes, like palms in a row.`, ar: `النصف الذي وجدته في ${d.place} عليه علامة لم تنتبه لها في الشتاء: أربعة خطوط قصيرة، كنخلات في صف.`}}),
+    'spring.plain': d => ({kind: 'note', title: {en: 'Spring', ar: 'الربيع'}, body: {en: 'The farms are pollinating. The story moved while you were away.', ar: 'المزارع تنبّت نخيلها. والقصة تحرّكت أثناء غيابك.'}}),
+
+    'spring.hint': d => ({kind: 'note', title: {en: 'Read your paper again', ar: 'اقرأ ورقتك من جديد'},
+      body: d.part === 'sketch' ? {en: 'Count the palms from the well, not from the sand. Tell the other person the number of the circled one.', ar: 'عُدّ النخلات من البئر، لا من الرمل. وأخبر الشخص الآخر برقم النخلة المحاطة بالدائرة.'}
+        : {en: 'Put the four names in order from the well before you guess. The other person only knows a number.', ar: 'رتّب الأسماء الأربعة من البئر قبل أن تخمّن. الشخص الآخر لا يعرف إلا رقمًا.'}}),
+    'spring.archive': d => ({kind: 'note', title: {en: 'From the archive', ar: 'من الأرشيف'},
+      body: d.palms ? {en: 'The other paper went quiet, so the archive kept the names in order from the well: ' + d.palms.map(k => PALM[k].en).join(', ') + '.', ar: 'الورقة الأخرى صمتت، فاحتفظ الأرشيف بالأسماء مرتّبة من البئر: ' + d.palms.map(k => PALM[k].ar).join('، ') + '.'}
+        : {en: `The other paper went quiet, so the archive kept the drawing: the circled palm is number ${d.marked} from the well.`, ar: `الورقة الأخرى صمتت، فاحتفظ الأرشيف بالرسم: النخلة المحاطة بالدائرة رقمها ${d.marked} من البئر.`}}),
+    'spring.solved': d => ({kind: 'letter', title: {en: `The key was tied to ${PALM[d.palm].en}`, ar: `المفتاح رُبط بـ${PALM[d.palm].ar}`},
+      body: {en: 'Obaid tied the key of the box into the pollen strand, high in the palm, where only the person who climbs at pollination would ever find it. Every spring, he climbed and checked that it was still there. The spring he did not climb was the spring it went missing.',
+             ar: 'ربط عبيد مفتاح الصندوق في شمراخ الطلع، عاليًا في النخلة، حيث لا يجده إلا من يصعد وقت التنبيت. وكل ربيع كان يصعد ويتأكد أنه ما زال هناك. والربيع الذي لم يصعد فيه هو الربيع الذي اختفى فيه.'},
+      next: {en: 'The last part is at a farm, while it is pollinating. Go when the farm says it has started, and seal it. You can go on your own.', ar: 'الجزء الأخير في مزرعة، وقت التنبيت. اذهب حين تقول المزرعة إنه بدأ، واختمها. يمكنك أن تذهب وحدك.'}}),
+    'spring.place': d => { const out = {kind: 'reunion', title: {en: `Pollination at ${d.place}`, ar: `التنبيت في ${d.place}`},
+        body: {en: 'Watch someone climb and tie the pollen in by hand, the way Obaid did. Nobody climbs for a key any more. Everyone climbs for the dates.', ar: 'شاهد أحدهم يصعد ويربط الطلع بيده، كما كان يفعل عبيد. لم يعد أحد يصعد من أجل مفتاح. الجميع يصعد من أجل التمر.'}, extra: [],
+        next: {en: 'In summer the farms rest, and so does the story. It picks up again after the heat.', ar: 'في الصيف ترتاح المزارع، وترتاح القصة. وتعود بعد الحر.'}};
+      if (d.words) out.extra.push({who: 'keeper', en: d.words, ar: d.words});
+      if (d.kept_line) out.extra.push({en: 'You think of the line you kept back. The one with two lamps took the key down the spring Obaid did not climb. You are the only one who can know that.', ar: 'تتذكّر السطر الذي أخفيته. صاحب الفانوسين أنزل المفتاح في الربيع الذي لم يصعد فيه عبيد. وأنت وحدك من يمكنه أن يعرف ذلك.'});
+      return out; },
+    'spring.apart': d => ({kind: 'letter', title: {en: 'Spring, from where you are', ar: 'الربيع، من مكانك'},
+      body: {en: 'You finished spring without going to a farm. The key is somewhere between a palm and a man with two lamps. When you can, go and watch the pollination: it is the only part of this story that is real.', ar: 'أنهيت الربيع دون أن تذهب إلى مزرعة. المفتاح في مكان ما بين نخلة ورجل معه فانوسان. وحين تستطيع، اذهب وشاهد التنبيت: إنه الجزء الوحيد الحقيقي في هذه القصة.'},
+      next: {en: 'In summer the farms rest, and so does the story. It picks up again after the heat.', ar: 'في الصيف ترتاح المزارع، وترتاح القصة. وتعود بعد الحر.'}}),
   };
 
   function reunion(d, own) {
@@ -151,5 +210,5 @@ const STORY = (() => {
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
   function render(item) { const f = T[item.key]; return f ? {...f(item.data || {}), key: item.key} : null; }
-  return {ROLE, WHAT, HAND, LINE, PREMISE, T, render, EN_N, AR_N};
+  return {ROLE, PALM, WHAT, HAND, LINE, PREMISE, T, render, EN_N, AR_N};
 })();

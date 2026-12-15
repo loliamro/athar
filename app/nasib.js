@@ -191,12 +191,16 @@ const NASIB = (() => {
     async storyArchive(s) { const r = must(await sb.rpc('story_archive', {s})); emit(); return r; },
     async storyDig(place) { const r = must(await sb.rpc('story_dig', {at_place: place})); emit(); return r; },
     async storySay(session_id, text) { const r = must(await sb.from('story_msgs').insert({session_id, text}).select().single()); emit(); return r; },
+    async springReady() { return must(await sb.rpc('story_spring_ready')); },
+    async springInvite(friend, cache) { const r = must(await sb.rpc('story_spring_invite', {friend: friend || null, via_cache: cache || null})); emit(); return r; },
+    async springAnswer(s, palm) { const r = must(await sb.rpc('story_spring_answer', {s, palm})); emit(); return r; },
+    async springEnd(s, apart) { const r = must(await sb.rpc('story_spring_end', {s, apart: !!apart})); emit(); return r; },
     async storyHosts() { return must(await sb.from('story_hosts').select('*')); },
     async storyOrder(place_id, product, aed) {   // optional: never needed to go on with the story
       return this.ask({place_id, kind: 'request', item_id: 'story', item_name: product, aed: aed ?? null, qty: 1, text: 'From النصف الآخر (The Other Half)'});
     },
     async hostStory(place_id, h) {
-      const row = {place_id, on_air: !!h.on_air, fragment: h.fragment || null, product: h.product || null, product_aed: h.product_aed ?? null, per_day: h.per_day || 10, updated_at: new Date().toISOString()};
+      const row = {place_id, on_air: !!h.on_air, spring_open: !!h.spring_open, spring_words: h.spring_words || null, fragment: h.fragment || null, product: h.product || null, product_aed: h.product_aed ?? null, per_day: h.per_day || 10, updated_at: new Date().toISOString()};
       return must(await sb.from('story_hosts').upsert(row).select().single());
     },
     async hostStoryMetrics(p) { return must(await sb.rpc('story_host_metrics', {p})); },

@@ -100,3 +100,35 @@
 .st-sealnote{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;margin:0 0 14px;padding:12px;border:2px solid var(--k);background:var(--i);text-align:start}
 .st-sealnote span:last-child{font-family:var(--mono);font-size:12px}
 [dir=rtl] .st-log{transform:rotate(.4deg)}
+/* spring: the son's drawing and the four palms */
+.st-drawing{display:block;width:100%;height:auto;margin:10px 0 4px;background:#fffdf7;border:2px solid var(--k)}
+.st-names p:first-of-type{font-size:16px;line-height:1.6}
+.st-spring{background:#f3f7ee}
+.st-palms{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.st-palms .btn{height:auto;min-height:48px;font-size:14px;padding:6px 8px}
+
+/* the opening: the mystery, how it is played, your name, your character, your first move */
+.intro.si{justify-content:flex-start;gap:18px;overflow-y:auto}
+.intro.si .giant{font-size:132px}
+.intro.si .si-foot{margin-top:auto}
+.intro.si .si-foot .dots{margin:10px 0 12px}
+.st-fic{display:inline-block}
+.si-how{list-style:none;counter-reset:n;display:grid;gap:12px;margin:0;padding:0}
+.si-how li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;gap:4px 10px;line-height:1.45;font-size:15px}
+.si-how li::before{content:counter(n);grid-row:span 2;font-family:var(--mono);font-size:15px;width:30px;height:30px;display:grid;place-items:center;background:var(--k);color:var(--i)}
+.si-how li b{display:block;font-size:16.5px;line-height:1.25}
+.si-safe{font-family:var(--mono);font-size:11.5px;border:2px solid var(--k);padding:8px 10px;background:#fff}
+.si-chars{display:grid;gap:8px}
+.si-char{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;padding:8px 10px;border:2px solid var(--k);background:#fff;text-align:start;position:relative}
+.si-char::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:6px;background:var(--c)}
+.si-em{display:block;width:52px;height:52px}.si-em svg{width:100%;height:100%}
+.si-char b{display:block;font-size:17px}.si-char small{display:block;font-family:var(--mono);font-size:11px;color:var(--k2);margin-top:2px}
+.si-char small[lang=ar]{font-family:var(--ar);font-size:14px;color:var(--k)}
+.si-char.on,.si-later.on{background:var(--s);box-shadow:4px 4px 0 var(--k)}
+.si-later{padding:10px 12px;border:2px dashed var(--k);text-align:start;font-weight:700;background:transparent}
+.si-later small{display:block;font-weight:400;font-family:var(--mono);font-size:11px;margin-top:3px}
+.si-big{width:96px;height:96px;margin:14px 0 4px}
+.si-moves{display:grid;gap:8px;margin-top:auto}
+.si-moves .btn{height:auto;min-height:52px;padding:10px 14px;text-align:center}
+.st-char{display:flex;align-items:center;gap:8px;font-size:13.5px;margin:4px 0 2px;text-align:start}
+button.st-char{font-family:var(--mono);font-size:11.5px;text-decoration:underline;text-underline-offset:3px}

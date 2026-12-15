@@ -53,7 +53,7 @@
   // ---------- home: your people's moments, what is waiting for you, the season, the tapestry ----------
   function home() {
     const el = $('#nasib-home'); if (!el) return;
-    const head = `<div class="nb-h"><b lang="ar">لك نصيب</b><span class="mono">A PIECE OF HERE · FOR YOUR PEOPLE</span></div>`;
+    const head = `<div class="nb-h"><b lang="ar">لك نصيب</b><span class="mono">SEND IT TO YOUR PEOPLE · IT MAY BE THE PIECE THEY NEED</span></div>`;
     const tapBox = $('#nasib-tapestry');
     const tapHTML = `<div class="nb-tap"><div class="nb-sub"><b lang="ar">نسيج الظفرة</b><span class="mono">${C.tap.length} ${C.tap.length === 1 ? "THREAD" : "THREADS"} · EVERY ONE A VERIFIED VISIT</span></div>${tapestrySVG(C.tap.slice().reverse())}
       <p class="nb-legend">${Object.entries(REGION).slice(0, 4).map(([k, v]) => `<span><i style="background:${v[0]}"></i>${v[1]}</span>`).join('')}<span class="mono">◆ WINTER ▲ SPRING ═ SUMMER ● AUTUMN</span></p></div>`;

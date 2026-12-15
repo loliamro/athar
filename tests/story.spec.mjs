@@ -174,9 +174,66 @@ test('two friends, two different halves, one farm: the story only moves when bot
     await storyRefresh(A);
     expect(await A.evaluate(() => NASIB.storyMe().then(m => m.items.some(i => i.key === 'was_found')))).toBe(true);
 
+    // ---------- spring: the farm says pollination has started, and what each did in winter comes with them ----------
+    await farm.click('#nh-story');
+    await farm.check('#hs-spring');
+    await farm.fill('#hs-sw', 'We climb at 7 in the morning, before it gets hot. Ask for Saeed.');
+    await farm.click('#hs-save');
+    await expect(farm.locator('#toast')).toContainText('Saved');
+    // the stranger takes a piece, so the one who buried the half can reach them, without names
+    await S.evaluate(() => closeSheet()); await S.click('#story-home');
+    await S.locator('[data-st-pick="weaver"]').click();
+    await expect(S.locator('.st-top h3')).toContainText('The Weaver', {timeout: 20000});
+    await storyRefresh(A); await A.evaluate(() => storyOpen());
+    await expect(A.locator('[data-sp-invite]')).toHaveCount(1, {timeout: 20000});
+    await expect(A.locator('.st-partner', {hasText: 'The one who dug up your half'})).toBeVisible();
+    await A.locator('[data-sp-invite]').click();
+    await storyRefresh(B); await B.evaluate(() => storyOpen());
+    await expect(B.locator('.st-sess', {hasText: 'asks you into spring'})).toBeVisible({timeout: 20000});
+    await B.locator('.st-sess', {hasText: 'asks you into spring'}).locator('[data-st-accept][data-yes="1"]').click();
+    await expect(B.locator('.st-names')).toBeVisible({timeout: 20000});
+    await storyRefresh(A);
+    await expect(A.locator('.st-sketch')).toBeVisible({timeout: 20000});
+    // what came with each of them from winter: different papers
+    const sp = p => p.evaluate(() => NASIB.storyMe().then(m => m.items.filter(i => i.key.startsWith('spring.')).map(i => i.key)));
+    const [aSp, bSp] = [await sp(A), await sp(B)];
+    expect(aSp).toEqual(expect.arrayContaining(['spring.sketch', 'spring.buried_found', 'spring.kept_line', 'spring.two']));
+    expect(aSp).not.toContain('spring.names');
+    expect(bSp).toEqual(expect.arrayContaining(['spring.names', 'spring.gave']));
+    expect(bSp).not.toContain('spring.sketch'); expect(bSp).not.toContain('spring.kept_line');
+    expect(await raw(A, async sb => (await sb.from('story_spring_secrets').select('*')).data)).toEqual([]);
+    // the drawing and the names only answer it together
+    const marked = (await piece(A, 'spring.sketch')).marked, palms = (await piece(B, 'spring.names')).palms;
+    const answer = palms[marked - 1], wrongPalm = palms[marked % 4];
+    await A.locator(`[data-sp-answer][data-palm="${wrongPalm}"]`).click();
+    await expect(A.locator('#toast')).toContainText('Not that one');
+    await A.locator(`[data-sp-answer][data-palm="${answer}"]`).click();
+    await expect(A.locator('#toast')).toContainText('That is the palm');
+    // Mariam is at the pollinating farm; Lena finishes from where she is
+    await A.locator('[data-sp-end][data-apart="0"]').click();
+    await expect(A.locator('.st-reunion', {hasText: 'Pollination at'})).toContainText('two lamps', {timeout: 20000});   // her kept line pays off
+    await expect(A.locator('.st-reunion', {hasText: 'Pollination at'}).locator('.st-keeper')).toContainText('We climb at 7');
+    await storyRefresh(B);
+    B.once('dialog', d => d.accept());
+    await B.locator('[data-sp-end][data-apart="1"]').click();
+    await expect(B.locator('.st-doc', {hasText: 'Spring, from where you are'})).toBeVisible({timeout: 20000});
+    await expect(B.locator('.st-spring .st-sess-h')).toContainText('SPRING CLOSED', {timeout: 20000});
+    // the stranger link: Mariam opens spring with whoever dug up her half; neither sees a name
+    await storyRefresh(A);
+    await A.locator('[data-sp-link]').click();
+    await storyRefresh(S); await S.evaluate(() => storyOpen());
+    const inv = S.locator('.st-sess', {hasText: 'The one who left the half you found'});
+    await expect(inv).toBeVisible({timeout: 20000});
+    await inv.locator('[data-st-accept][data-yes="1"]').click();
+    await expect(S.locator('.st-spring .st-sess-h')).toContainText('the one who left the half you found', {timeout: 20000});
+    expect(await S.locator('#sheet-in').textContent()).not.toContain(`${tag} Mariam`);
+    await storyRefresh(A);
+    await expect(A.locator('.st-spring .st-sess-h', {hasText: 'the one who dug up your half'})).toBeVisible({timeout: 20000});
+    expect(await A.locator('#sheet-in').textContent()).not.toContain(`${tag} Stranger`);
+
     // what the story brought the farm, from real records only
     const m = await farm.evaluate(() => NASIB.hostStoryMetrics(place.id));
-    expect(m).toMatchObject({chapters: 1, together: 1, people_in_person: 2, buried_here: 1, found_here: 1, product_requests: 1});
+    expect(m).toMatchObject({chapters: 1, together: 1, people_in_person: 2, spring_in_person: 1, spring_chapters: 2, buried_here: 1, found_here: 1, product_requests: 1});
 
     // real emergencies are never part of it: 998 is still one tap away on the home page
     await A.evaluate(() => closeSheet());
@@ -187,5 +244,45 @@ test('two friends, two different halves, one farm: the story only moves when bot
     for (const p of people) await p.evaluate(async () => { const {createClient} = await import('https://esm.sh/@supabase/supabase-js@2.45.4');
       const sb = createClient(window.ATHAR_NASIB.url, window.ATHAR_NASIB.key, {auth: {storageKey: 'athar.nasib.auth'}}); await sb.from('profiles').delete().eq('id', NASIB.me); }).catch(() => {});
     for (const c of ctx) await c.close();
+  }
+});
+
+test('the opening: the mystery, how it is played, a name, a character, then the first paper', async ({browser}) => {
+  const [c, p] = await phone(browser);
+  try {
+    await p.goto('/index.html?nosplash');
+    await p.evaluate(() => localStorage.setItem('athar.lang', 'en'));
+    await p.reload();
+    const intro = p.locator('.intro.si');
+    await expect(intro).toContainText('Nobody has the full story.');
+    await expect(intro).toContainText('FICTION');
+    await expect(p.locator('#notif')).toBeHidden();                       // nothing covers the opening
+    await p.click('#si-next');
+    await expect(intro).toContainText('Your people carry the others');
+    await expect(intro).toContainText('998 is on every screen');
+    await p.click('#si-next');
+    await p.click('#si-next');
+    await expect(p.locator('#toast')).toContainText('Add your name');      // a name is needed
+    await p.fill('#si-name', `${tag} Hessa`); await p.click('#si-next');
+    await expect(p.locator('[data-si-char]')).toHaveCount(5, {timeout: 20000});
+    await p.click('#si-next');
+    await expect(p.locator('#toast')).toContainText('Choose one');
+    await p.click('[data-si-char="weaver"]'); await p.click('#si-next');
+    await expect(intro).toContainText('You carry The Weaver’s piece', {timeout: 20000});
+    await p.click('[data-si-go="story"]');
+    await expect(p.locator('.st-top h3')).toContainText('The Weaver', {timeout: 20000});
+    await expect(p.locator('.st-doc')).toContainText('Moza wove the plan');
+    // the server knows them by the name they chose, and their character is on their profile
+    expect(await p.evaluate(() => NASIB.profile.name)).toBe(`${tag} Hessa`);
+    await p.evaluate(() => closeSheet()); await p.click('.nav [data-view="me"]');
+    await expect(p.locator('#me-head .st-char')).toContainText('The Weaver');
+    await expect(p.locator('[data-ptab="story"]')).toHaveAttribute('aria-selected', 'true');
+    // it does not come back on the next visit
+    await p.reload(); await p.waitForTimeout(1500);
+    await expect(p.locator('.intro.si')).toHaveCount(0);
+  } finally {
+    await p.evaluate(async () => { const {createClient} = await import('https://esm.sh/@supabase/supabase-js@2.45.4');
+      const sb = createClient(window.ATHAR_NASIB.url, window.ATHAR_NASIB.key, {auth: {storageKey: 'athar.nasib.auth'}}); if (NASIB.me) await sb.from('profiles').delete().eq('id', NASIB.me); }).catch(() => {});
+    await c.close();
   }
 });

@@ -125,6 +125,8 @@ test('A visits a farm, B takes a piece of it from far away, the farmer fulfils i
 
   // ورّث أثرك: A starts an Athar at the farm bound for Mirfa; B carries it on only by really going to Mirfa
   const mirfaId = await mirfa.evaluate(() => place.id);
+  // a visit is counted once per 30-second Seal window: wait for the next one, as a real second visit would be
+  await A.evaluate(() => new Promise(r => setTimeout(r, ATHAR.WINDOW_MS - (Date.now() % ATHAR.WINDOW_MS) + 800)));
   await scan(A, await sealCode(farm));
   await A.click('[data-leave="relay"]');
   await A.fill('#nb-rt', `${tag} From Liwa to the sea`); await A.fill('#nb-rw', 'Dates from Saeed');
