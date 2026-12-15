@@ -294,6 +294,21 @@ $('#b-log').onclick = () => {
 // ---------- boot ----------
 (async () => {
   applyLang();
+  // A private hand-over link (business.html#farm=...) makes this device the screen of an existing place: used for the
+  // labelled Demo farm, whose key was made once to be handed over. The link is read here and removed from the address bar.
+  if (location.hash.startsWith('#farm=')) {
+    const raw = location.hash.slice(6); history.replaceState(null, '', location.pathname + location.search);
+    try {
+      const d = JSON.parse(new TextDecoder().decode(ATHAR.b64u.dec(raw)));
+      const had = await Promise.race([ATHAR.kvGet('biz.place'), new Promise(r => setTimeout(() => r(null), 1500))]);
+      if (!had || confirm((lang === 'ar' ? 'هذا الجهاز بيصير شاشة ' : 'This device will become the screen of ') + d.place.name + '. ' + (lang === 'ar' ? 'المكان الحالي على هذا الجهاز بيُستبدل.' : 'The place on this device now will be replaced.'))) {
+        const key = await crypto.subtle.importKey('jwk', d.jwk, {name: 'ECDSA', namedCurve: 'P-256'}, false, ['sign']);   // kept non-extractable from here on
+        await ATHAR.kvSet('biz.place', d.place); await ATHAR.kvSet('biz.key', key);
+        if (d.cfg) localStorage.setItem('biz.nasib', JSON.stringify(d.cfg));
+        if (d.auth) localStorage.setItem('athar.nasib.auth', d.auth);
+      }
+    } catch (e) { toast(lang === 'ar' ? 'الرابط غير صالح' : 'This link is not valid'); }
+  }
   show('v-setup');                       // visible straight away
   try {
     const [p, k] = await Promise.race([
