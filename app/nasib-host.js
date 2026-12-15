@@ -22,12 +22,16 @@
       <p class="small">${err ? esc(err) : L('When a visitor here sends a moment to their family, those people can ask you for something: a box of dates, a palm to adopt, a question. You decide.', 'لما زائر هنا يرسل لحظة لأهله، يقدرون يطلبون منك شي: علبة تمر، نخلة يتبنونها، سؤال. القرار لك.')}</p>
       ${connected ? `<div class="row" style="margin-top:10px"><button class="btn clay" id="nh-req">${L('Requests', 'الطلبات')} <span id="nh-n"></span></button><button class="btn soft" id="nh-menu">${L('What people can ask for', 'شو يقدرون يطلبون')}</button></div>
       <div class="row" style="margin-top:10px"><button class="btn soft" id="nh-up">${L('Post a season update', 'انشر خبر الموسم')}</button><button class="btn soft" id="nh-met">${L('What Athar brought you', 'شو جاب لك أثر')}</button></div>
+      <h2 style="margin-top:22px">${L('النصف الآخر · the story at your place', 'النصف الآخر · القصة في مكانك')}</h2>
+      <p class="small">${L('Athar runs a story across Al Dhafra (fiction, labelled as fiction). If you say yes, some chapters end here: two friends come together, seal your place, and receive something only people who come in person get. You decide what you say and what, if anything, you offer.', 'أثر يدير قصة عبر الظفرة (متخيَّلة، ومكتوب عليها ذلك). إذا وافقت، تنتهي بعض الفصول عندك: صديقان يأتيان معًا، يختمان مكانك، ويستلمان شيئًا لا يناله إلا من يحضر بنفسه. أنت تقرر ماذا تقول وماذا تعرض، إن أردت.')}</p>
+      ${connected ? `<div class="row" style="margin-top:10px"><button class="btn soft" id="nh-story">${L('The story at your place', 'القصة في مكانك')} <span id="nh-ston"></span></button></div>` : ''}
       <h2 style="margin-top:22px">${L('توأم المكان · if something happens here', 'توأم المكان · إذا صار شي هنا')}</h2>
       <p class="small">${L('You know the fastest way in. Write it down once, so the people around can tell responders. Athar never calls 998 for anyone.', 'أنت تعرف أسرع طريق للمزرعة. اكتبه مرة، عشان اللي حولك يقولونه للمسعفين. أثر ما يتصل على 998 عن أحد.')}</p>
       <div class="row" style="margin-top:10px"><button class="btn soft" id="nh-twin">${L('Emergency access', 'الطريق للمكان')}</button><button class="btn soft" id="nh-mem">${L('Place memory', 'ذاكرة المكان')} <span id="nh-memn"></span></button></div>` : ''}`;
     if (!connected) return;
     $('#nh-req').onclick = openRequests; $('#nh-menu').onclick = openMenu; $('#nh-up').onclick = openUpdate; $('#nh-met').onclick = openMetrics;
-    $('#nh-twin').onclick = openTwin; $('#nh-mem').onclick = openMemory;
+    $('#nh-twin').onclick = openTwin; $('#nh-mem').onclick = openMemory; $('#nh-story').onclick = openStory;
+    NASIB.storyHosts().then(l => { const h = l.find(x => x.place_id === place.id), el = $('#nh-ston'); if (el) el.textContent = h && h.on_air ? L('(on)', '(مفعّلة)') : ''; }).catch(() => {});
     NASIB.memory(place.id).then(l => { const n = l.filter(x => !x.approved).length; const el = $('#nh-memn'); if (el) el.textContent = n ? `(${n})` : ''; }).catch(() => {});
   }
   async function poll() {
@@ -39,9 +43,9 @@
     const rows = await NASIB.hostAsks(place.id);
     openSheet(`<h1>${L('Requests', 'الطلبات')}</h1><p class="lead">${L('Each one comes from someone whose friend or family member was here. Answer, and they see it straight away.', 'كل طلب من شخص صاحبه أو أهله كانوا هنا. رد، ويشوفونه على طول.')}</p>
       <div class="list">${rows.map(r => `<div class="item" style="display:block" data-ask="${r.id}">
-        <b dir="auto">${r.kind === 'request' ? esc(r.text) : esc(r.item_name || '') + (r.qty ? ' × ' + r.qty : '')}</b>
+        <b dir="auto">${r.kind === 'request' && !r.item_name ? esc(r.text) : esc(r.item_name || '') + (r.qty ? ' × ' + r.qty : '')}</b>
         <div class="small">${esc(r.fromName)} ${L('for', 'لـ')} ${esc(r.forName)} · ${STATUS[r.status] ? L(...STATUS[r.status]) : r.status}${r.kind === 'adopt' ? ' · ' + L('adoption', 'تبنّي') : ''}${r.aed ? ' · AED ' + r.aed : ''}${r.sale_aed != null ? ' · ' + L('paid', 'مدفوع') + ' AED ' + r.sale_aed : ''}</div>
-        ${r.kind !== 'request' && r.text ? `<div class="small" dir="auto">“${esc(r.text)}”</div>` : ''}${r.host_note ? `<div class="small">${L('Your note', 'ملاحظتك')}: ${esc(r.host_note)}</div>` : ''}
+        ${(r.kind !== 'request' || r.item_name) && r.text ? `<div class="small" dir="auto">“${esc(r.text)}”</div>` : ''}${r.host_note ? `<div class="small">${L('Your note', 'ملاحظتك')}: ${esc(r.host_note)}</div>` : ''}
         <div class="choice" style="margin:10px 0 0">${r.status === 'sent' ? `<button data-st="accepted">${L('Accept', 'اقبل')}</button><button data-st="declined">${L('Decline', 'ارفض')}</button>` : ''}
           ${['accepted'].includes(r.status) ? `<button data-st="ready">${L('Ready to collect', 'جاهز للاستلام')}</button>` : ''}
           ${['accepted', 'ready'].includes(r.status) ? `<button data-st="fulfilled">${L('Handed over', 'تم التسليم')}</button>` : ''}</div></div>`).join('') || `<p class="empty">${L('No requests yet.', 'ما في طلبات للحين.')}</p>`}</div>
@@ -88,6 +92,27 @@
       <h2>${L('Interest', 'الاهتمام')}</h2><div class="list">${line(m.moments_shared, 'moments sent from here', 'لحظة انرسلت من هنا')}${line(m.people_reached, 'people who received them', 'شخص وصلته')}</div>
       <h2>${L('Requests and sales', 'الطلبات والمبيعات')}</h2><div class="list">${line(m.requests, 'requests received', 'طلب وصلك')}${line(m.fulfilled, 'handed over', 'تم تسليمها')}${line(m.confirmed_sales, 'confirmed sales', 'مبيعات مؤكدة', ['marked paid by you', 'سجلتها مدفوعة'])}${line('AED ' + m.sales_aed, 'confirmed sales value', 'قيمة المبيعات المؤكدة')}${line(m.new_customers, 'new customers', 'زبائن جدد', ['asked before ever visiting', 'طلبوا قبل ما يزورون'])}${line(m.remote_then_visited, 'asked from far away, then came', 'طلبوا من بعيد وبعدين جو')}</div>
       <button class="btn soft" style="margin-top:14px" onclick="closeSheet()">${L('Close', 'سكّر')}</button>`);
+  }
+
+  // ---------- النصف الآخر: say yes to the story, in your own words; see what it brought ----------
+  async function openStory() {
+    const [hosts, m] = await Promise.all([NASIB.storyHosts(), NASIB.hostStoryMetrics(place.id).catch(() => null)]);
+    const h = hosts.find(x => x.place_id === place.id) || {on_air: false, per_day: 10};
+    const line = (n, en, ar) => `<div class="item" style="display:block"><b style="font-size:26px">${n}</b><div class="small">${L(en, ar)}</div></div>`;
+    openSheet(`<h1>${L('The story at your place', 'القصة في مكانك')}</h1>
+      <p class="lead">${L('Nobody has the full story. Two people each hold half of an invented 1969 story; the chapter only goes on when both stand at your place and seal it.', 'ما أحد عنده القصة كاملة. شخصان كل واحد معه نصف قصة متخيَّلة من ١٩٦٩؛ والفصل لا يكمل إلا إذا وقف الاثنان في مكانك وختماه.')}</p>
+      <label class="field" style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="hs-on" ${h.on_air ? 'checked' : ''} style="width:22px;height:22px"><span style="margin:0;font-size:15px">${L('Yes, chapters can end at my place', 'نعم، الفصول تقدر تنتهي في مكاني')}</span></label>
+      <label class="field"><span>${L('What you tell people who come in person (your own words, a story of the place, a welcome)', 'ماذا تقول لمن يأتي بنفسه (بكلماتك، حكاية عن المكان، ترحيب)')}</span><textarea id="hs-frag" maxlength="400" dir="auto" rows="3" placeholder="${L('My grandfather counted the rows from the well too. Ask me to show you.', 'جدي كان يعد الصفوف من البئر بعد. اسألوني أوريكم.')}">${esc(h.fragment || '')}</textarea></label>
+      <label class="field"><span>${L('Something you offer them, if you want (optional; the story never needs it)', 'شي تعرضه عليهم إذا تبغى (اختياري؛ القصة ما تحتاجه)')}</span><input id="hs-prod" maxlength="80" dir="auto" value="${esc(h.product || '')}" placeholder="${L('A box of Khalas packed the old way', 'علبة خلاص مرصوصة على الطريقة القديمة')}"></label>
+      <div class="row"><label class="field" style="flex:1"><span>${L('Price, AED', 'السعر، درهم')}</span><input id="hs-aed" type="number" min="0" max="10000" value="${h.product_aed ?? ''}"></label>
+        <label class="field" style="flex:1"><span>${L('Pairs per day, at most', 'عدد الأزواج في اليوم، كحد أقصى')}</span><input id="hs-per" type="number" min="1" max="200" value="${h.per_day || 10}"></label></div>
+      <div class="row"><button class="btn soft" onclick="closeSheet()">${L('Close', 'سكّر')}</button><button class="btn clay" id="hs-save">${L('Save', 'احفظ')}</button></div>
+      ${m ? `<h2 style="margin-top:20px">${L('What the story brought you', 'شو جابت لك القصة')}</h2><div class="list">${line(m.chapters, 'chapters set at your place', 'فصل عندك')}${line(m.people_in_person, 'people who came in person for it', 'شخص جاء بنفسه')}${line(m.buried_here, 'halves buried here for the next visitor', 'نصف مدفون هنا للزائر القادم')}${line(m.product_requests, 'requests for what you offer', 'طلب لما تعرضه')}${line('AED ' + m.product_sales_aed, 'of those, marked paid by you', 'منها، سجلتها مدفوعة')}</div>` : ''}`);
+    $('#hs-save').onclick = async () => {
+      const aed = $('#hs-aed').value === '' ? null : +$('#hs-aed').value;
+      try { await NASIB.hostStory(place.id, {on_air: $('#hs-on').checked, fragment: $('#hs-frag').value.trim(), product: $('#hs-prod').value.trim(), product_aed: aed, per_day: +$('#hs-per').value || 10});
+        closeSheet(); toast(L('Saved', 'انحفظ')); status(); } catch (e) { toast(e.message); }
+    };
   }
 
   // ---------- توأم المكان: the place's emergency access, in the owner's words, with what they checked in person ----------

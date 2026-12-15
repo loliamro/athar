@@ -163,6 +163,43 @@ const NASIB = (() => {
     async proposeMemory(place_id, kind, text, season, source = 'rehearsal') { return must(await sb.from('memory_notes').insert({place_id, kind, text, season: season || null, source}).select().single()); },
     async approveMemory(id, ok) { return ok ? must(await sb.from('memory_notes').update({approved: true, approved_at: new Date().toISOString()}).eq('id', id).select().single()) : must(await sb.from('memory_notes').delete().eq('id', id)); },
     async saveTwin(placeId, twin) { return must(await sb.from('places').update({twin}).eq('id', placeId).select('twin').single()); },
+
+    // ---------- النصف الآخر: the story (supabase/story.sql). The server decides who receives what. ----------
+    async storyMe() {
+      const player = must(await sb.from('story_players').select('*').eq('user_id', me).maybeSingle());
+      const items = must(await sb.from('story_items').select('*').order('created_at').limit(300));
+      const sessions = must(await sb.from('story_sessions').select('*').order('created_at', {ascending: false}).limit(20));
+      const ids = sessions.map(s => s.id);
+      const msgs = ids.length ? must(await sb.from('story_msgs').select('*').in('session_id', ids).order('created_at').limit(300)) : [];
+      const choices = ids.length ? must(await sb.from('story_choices').select('*').in('session_id', ids)) : [];
+      const n = await names([...sessions.flatMap(s => [s.a, s.b]), ...items.map(i => i.user_id)]);
+      const ps = await places();
+      return {player, choices, msgs,
+        items: items.map(i => ({...i, mine: i.user_id === me, fromName: n[i.user_id] || ''})),
+        sessions: sessions.map(s => ({...s, meA: s.a === me, partner: s.a === me ? s.b : s.a, partnerName: n[s.a === me ? s.b : s.a] || '',
+          myRole: s.a === me ? s.a_role : s.b_role, partnerRole: s.a === me ? s.b_role : s.a_role, place: ps.find(p => p.id === s.place_id) || null}))};
+    },
+    async storyJoin(role, why, how) { const r = must(await sb.rpc('story_join', {p_role: role, p_why: why || null, p_how: how || 'chosen'})); emit(); return r; },
+    async storySettings(open, paused) { const r = must(await sb.rpc('story_settings', {p_open: open, p_paused: paused})); emit(); return r; },
+    async storyPartners() { return must(await sb.rpc('story_partners')); },
+    async storyInvite(friend, place) { const r = must(await sb.rpc('story_invite', {friend, at_place: place || null})); emit(); return r; },
+    async storyAccept(s, yes) { const r = must(await sb.rpc('story_accept', {s, yes})); emit(); return r; },
+    async storyShow(item) { const r = must(await sb.rpc('story_show', {item})); emit(); return r; },
+    async storyAnswer(s, row, palm) { const r = must(await sb.rpc('story_answer', {s, p_row: row, p_palm: palm})); emit(); return r; },
+    async storyChoose(s, key, choice) { const r = must(await sb.rpc('story_choose', {s, p_key: key, p_choice: choice})); emit(); return r; },
+    async storyReunite(s, apart) { const r = must(await sb.rpc('story_reunite', {s, apart: !!apart})); emit(); return r; },
+    async storyArchive(s) { const r = must(await sb.rpc('story_archive', {s})); emit(); return r; },
+    async storyDig(place) { const r = must(await sb.rpc('story_dig', {at_place: place})); emit(); return r; },
+    async storySay(session_id, text) { const r = must(await sb.from('story_msgs').insert({session_id, text}).select().single()); emit(); return r; },
+    async storyHosts() { return must(await sb.from('story_hosts').select('*')); },
+    async storyOrder(place_id, product, aed) {   // optional: never needed to go on with the story
+      return this.ask({place_id, kind: 'request', item_id: 'story', item_name: product, aed: aed ?? null, qty: 1, text: 'From النصف الآخر (The Other Half)'});
+    },
+    async hostStory(place_id, h) {
+      const row = {place_id, on_air: !!h.on_air, fragment: h.fragment || null, product: h.product || null, product_aed: h.product_aed ?? null, per_day: h.per_day || 10, updated_at: new Date().toISOString()};
+      return must(await sb.from('story_hosts').upsert(row).select().single());
+    },
+    async hostStoryMetrics(p) { return must(await sb.rpc('story_host_metrics', {p})); },
   };
   return api;
 })();

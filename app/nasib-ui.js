@@ -62,9 +62,11 @@
     if (tapBox) tapBox.innerHTML = `<section class="nb" style="margin-top:26px">${tapHTML.replace('nb-tap', 'nb-tap nb-tap-solo')}</section>`;
     if (!NASIB.ready) { el.innerHTML = `<section class="nb">${head}<p class="nb-p">${C.err ? 'لك نصيب needs a connection. Your traces and buried notes still work offline.' : 'Connecting to Athar…'}</p></section>`; return; }
     if (!NASIB.profile) {
+      const typed = $('#nb-name'), was = typed ? typed.value : '', focused = typed && document.activeElement === typed;   // a redraw never wipes what someone is typing
       el.innerHTML = `<section class="nb">${head}<p class="nb-big">When you stand somewhere in Al Dhafra, send that moment to your people. <b>They don't just see it: they choose something from the farm, ask the farmer, bury a surprise for you, or promise to come back with you.</b></p>
         <div class="nb-join"><input id="nb-name" maxlength="30" dir="auto" placeholder="Your first name" aria-label="Your first name"><button class="btn clay" id="nb-go">Start</button></div>
         <p class="fine">Only your first name is shared, and only with people you add.</p>${tap}</section>`;
+      if (was) $('#nb-name').value = was; if (focused) $('#nb-name').focus();
       $('#nb-go').onclick = async () => { try { await NASIB.setName($('#nb-name').value); await joinFromLink(); refresh(); } catch (e) { toast(e.message); } };
       return;
     }

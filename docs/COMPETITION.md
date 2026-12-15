@@ -113,3 +113,56 @@ These are our own estimates, not a prediction of the result.
 | One real farm: a Twin checked in person, and a menu | Team | Open |
 | A cleaner home screen | Build | Open |
 | Revoke the Supabase setup token when done | Amr | Open (it expires on its own in 7 days) |
+
+## 7. The story world, النصف الآخر (added 15 Dec, evening)
+
+The brief: Athar should become a social game played across Al Dhafra. Its signature is that **nobody has the full story**. Details are in `docs/STORY.md`.
+
+**What exists elsewhere.** These are well-known products, from general knowledge. We did not check them again today, so do not quote them as research.
+- **Location games:** Ingress and Pokémon GO.
+- **Alternative reality games:** *I Love Bees*.
+- **Immersive theatre:** Punchdrunk's *Sleep No More*.
+- **Games built on split information:** *Keep Talking and Nobody Explodes*, *We Were Here*.
+
+Split information between players is an established game design, not our invention. What we did not find is the combination below, but "not found" is not "first":
+- split evidence between people who already know each other;
+- unlocked only by both being verified at a real local business;
+- the business taking part in its own words;
+- a stranger's story starting from what someone left in the sand.
+
+**The panel again, briefly and critically.**
+- **Judge:** the five-second message is now clear on the home screen. The risk is that judges see three products: social, game and emergency. Answer: the same principle ("nobody has the full story") runs through the game *and* the Missing Minutes, and the demo must say that in one sentence.
+- **Adult player:** the evidence is varied (a log, a weave, a tally, a cassette), and the private keep-or-show choice is a real social choice. **Weakness:** there is only one full chapter. After it, "spring" is a promise, not content. A returning player has nothing new yet.
+- **Farmer:** it is simple (one switch, their own words, an optional offer) and the numbers come from real records. **Weakness:** one pair per chapter is small; the value only shows at scale.
+- **Game and narrative designer:** consequences are real but shallow (two choices). The pairing only works if your friends play, although the archive and "not now" keep it from blocking.
+- **AI engineer:** the AI is real and measured, but it chooses and connects; it does not write. If we claim "AI-generated story", we lose credibility. Say exactly what it does.
+- **Emergency specialist and paramedic:** unchanged and kept separate, which is correct. The fictional emergency rehearsal is not yet connected to the story's split-information format.
+- **Investor:** the story gives a reason to visit and to bring someone, which is the business model. It needs a writer who can keep adding chapters.
+
+| Criterion (internal) | Weight | Before the story | Now |
+|---|---|---|---|
+| Originality and innovation | 25% | 7.0 | 8.0 |
+| Community and economic impact | 20% | 6.0 | 6.5 |
+| AI and technical innovation | 15% | 6.5 | 7.0 |
+| Emergency medical value | 15% | 5.5 | 5.5 |
+| Engagement and user experience | 10% | 6.0 | 7.0 |
+| Technical feasibility | 10% | 7.0 | 7.0 |
+| Scalability and sustainability | 5% | 6.0 | 6.0 |
+| **Weighted total** | | **6.4** | **7.0 / 10** |
+
+These are still our own estimates. **Why we might still lose:**
+1. Only one chapter is written.
+2. No real farm has said yes yet.
+3. No clinician has reviewed the emergency part.
+4. Arabic needs a native review.
+5. The live demo depends on the network and on two phones.
+
+**The demo, with the story (about 3 minutes).**
+1. Open Athar: "Nobody has the full story."
+2. Phone A finds its piece from a farm visit, with its reason shown.
+3. Phone B takes another piece. A invites B, and each shows that its evidence is different.
+4. They talk it through and answer. Each finds a private second line; one keeps it, one shows it.
+5. Both scan the farm's Seal. Each phone shows a different text, the owner's own words, and the optional offer, which reaches the farm's app.
+6. A buries her half. A third phone seals the farm and digs it up.
+7. Switch to the Missing Minutes, clearly marked as a rehearsal: the same principle, real AI, 998 first.
+8. End: "Nobody has the full story. Everyone leaves an athar."

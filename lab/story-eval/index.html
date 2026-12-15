@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Story matcher evaluation</title>
+<body style="font-family:monospace;padding:16px"><h1>النصف الآخر: piece matcher on unseen cases</h1><pre id="out">running…</pre>
+<script type="module">
+import {matchPiece} from '../../app/story-ai.js';
+const local = new URLSearchParams(location.search).has('local');
+const {cases} = await (await fetch('cases.json')).json();
+const roles = ['navigator', 'weaver', 'farmer', 'falconer'], conf = Object.fromEntries(roles.map(r => [r, Object.fromEntries(roles.map(q => [q, 0]))]));
+let ok = 0, unsure = 0; const rows = [];
+for (const c of cases) {
+  const r = await matchPiece(c.ex.map(text => ({text, source: 'case'})), {local});
+  conf[c.expect][r.role]++; if (r.role === c.expect) ok++; if (!r.sure) unsure++;
+  rows.push(`${r.role === c.expect ? 'OK  ' : 'MISS'} expect ${c.expect.padEnd(9)} got ${r.role.padEnd(9)} margin ${r.margin}${r.sure ? '' : ' (told the person it is a close call)'}  ${c.ex.join(' | ')}`);
+}
+const res = {n: cases.length, correct: ok, accuracy: +(ok / cases.length).toFixed(3), close_calls: unsure, chance: 0.25, confusion: conf};
+document.getElementById('out').textContent = JSON.stringify(res, null, 1) + '\n\n' + rows.join('\n');
+window.RESULT = res;
+</script>

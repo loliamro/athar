@@ -1,0 +1,102 @@
+/* النصف الآخر · The Other Half. Athar's own palette and type: ivory paper, ink rules, vermilion, ultramarine, saffron,
+   date green. The story looks like papers someone kept, not like a game screen. */
+.st-home{display:block;margin:14px 18px 0;border:2px solid var(--k);background:var(--i);padding:14px 14px 12px;cursor:pointer;position:relative;
+  background-image:linear-gradient(90deg,transparent calc(50% - 1px),rgba(25,25,25,.14) calc(50% - 1px),rgba(25,25,25,.14) calc(50% + 1px),transparent calc(50% + 1px))}
+.st-home:active{transform:scale(.99)}
+.st-k{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.st-k .mono{font-size:10.5px}
+.st-fic{font-family:var(--mono);font-size:10.5px;background:var(--k);color:var(--i);padding:2px 6px;letter-spacing:.04em;display:inline-block}
+.st-line.ar{font-family:var(--ar);font-size:38px;font-weight:700;line-height:1.2;margin-top:10px;text-align:right;color:var(--k)}
+.st-line.en{font-weight:800;font-size:24px;letter-spacing:-.03em;line-height:1.05;margin-top:2px}
+.st-prem{margin-top:10px;line-height:1.5;font-size:15px;max-width:34em;background:var(--i)}
+.st-me{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px}
+.st-band{display:inline-block;width:26px;height:14px;background:var(--c);border:2px solid var(--k);flex:none;
+  background-image:repeating-linear-gradient(135deg,transparent 0 4px,rgba(245,239,227,.55) 4px 6px)}
+.st-peek{margin-top:10px;border-top:2px dashed var(--k);padding-top:8px;display:flex;gap:10px;align-items:baseline;background:var(--i)}
+.st-peek .mono{font-size:10.5px;flex:none}.st-peek.new .mono{background:var(--v);color:#fff;padding:1px 5px}
+.st-peek b{font-size:16px;line-height:1.25}
+.st-go{display:block;margin-top:10px;font-family:var(--mono);font-size:12px;text-align:end}
+
+/* the sheet */
+[data-story]{text-align:start}
+.st-top h3{font-weight:800;font-size:24px;letter-spacing:-.02em;margin:8px 0 6px;line-height:1.1}
+.st-top .st-band{width:100%;height:12px}
+.st-top q{font-style:normal;font-weight:600}
+.st-h{font-family:var(--mono);font-size:11px;margin:22px 0 8px;border-bottom:2px solid var(--k);padding-bottom:4px}
+.st-sess{border:2px solid var(--k);margin:18px 0;padding:12px;background:#fff8ec}
+.st-sess-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px}
+.st-sess-h .mono{font-size:10.5px;margin-inline-start:auto}
+
+/* papers: each kind looks like what it is */
+.st-doc{position:relative;margin:12px 0;padding:12px 12px 10px;background:var(--i);border:2px solid var(--k);box-shadow:4px 4px 0 var(--k)}
+.st-doc.new::after{content:"";position:absolute;top:-6px;inset-inline-end:-6px;width:12px;height:12px;background:var(--v);border:2px solid var(--k)}
+.st-doc header{display:flex;justify-content:space-between;gap:8px;font-size:10.5px}
+.st-doc header .mono{font-size:10.5px}
+.st-from{font-family:var(--mono);font-size:10px;color:var(--u)}
+.st-doc h4{font-weight:800;font-size:18px;line-height:1.2;margin:6px 0}
+.st-doc p{line-height:1.5}
+.st-log{background:repeating-linear-gradient(#F5EFE3 0 25px,#c9d2f2 25px 26px);transform:rotate(-.4deg)}
+.st-tally,.st-sadu-w{display:inline-flex}
+.st-tally{gap:4px;align-items:center;position:relative;padding:2px 0}
+.st-tally i{display:block;width:3px;height:26px;background:var(--k)}
+.st-tally i.x{width:3px;margin-inline-start:-22px;margin-inline-end:8px;transform:rotate(-62deg);height:32px;background:var(--k)}
+.st-scratch .st-tally i{background:#8c7f6e;height:20px}
+.st-num{font-family:var(--mono);font-size:30px;margin:8px 0 2px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.st-num s{text-decoration-thickness:3px;text-decoration-color:var(--k)}
+.st-corr{color:var(--v);font-family:var(--ar);font-weight:700;transform:rotate(-6deg);display:inline-block}
+.st-sadu{display:block;width:100%;height:auto;margin:10px 0 4px;border:2px solid var(--k)}
+.st-voice{background:#efe7d6}
+.st-voice p:first-of-type{font-family:var(--mono);font-size:13.5px}
+.st-witness p:first-of-type{font-style:italic}
+.st-secret{background:var(--k);color:var(--i);box-shadow:4px 4px 0 var(--v)}
+.st-secret .fine{color:#cfc6b5}
+.st-reunion{border-color:var(--d);box-shadow:4px 4px 0 var(--d)}
+.st-note{box-shadow:none;border-style:dashed}
+.st-pencil{margin-top:10px;font-size:14px;color:#5a5149;border-top:1px solid #b9ad99;padding-top:6px;font-style:italic}
+.st-extra{margin-top:8px;font-weight:600}
+.st-keeper{margin:10px 0 0;padding:8px 10px;border-inline-start:4px solid var(--d);background:#fff}
+.st-keeper .mono{font-size:10px;display:block;margin-bottom:4px}
+.st-next{margin-top:10px;padding:8px;border:2px solid var(--k);background:var(--s)}
+.st-next .mono{display:block;font-size:10px;margin-bottom:3px}
+.st-offer{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;border-top:2px dashed var(--k);padding-top:8px}
+.st-offer span{font-weight:700}.st-offer small{flex-basis:100%;font-family:var(--mono);font-size:10.5px;color:var(--k2)}
+.st-acts{display:flex;gap:8px;margin-top:8px;align-items:center}
+.st-acts .act,.st-offer .act,.st-partner .act,.st-q .act{border:2px solid var(--k);background:#fff}
+.st-shared{font-family:var(--mono);font-size:10.5px;color:var(--d)}
+
+/* the shared question, the meeting, the choices */
+.st-q{margin:14px 0;padding:12px;border:2px solid var(--k);background:#fff}
+.st-q > .mono{font-size:10.5px;display:block}
+.st-q > p:not(.fine){font-weight:800;font-size:19px;line-height:1.25;margin-top:4px}
+.st-meet{background:var(--s)}
+.st-ans{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:10px}
+.st-ans label{font-family:var(--mono);font-size:12px;display:flex;flex-direction:column;gap:4px}
+.st-ans select{height:52px;min-width:72px;border:2px solid var(--k);font-size:22px;font-family:var(--mono);background:var(--i);padding:0 8px}
+.st-q .row2,.st-sess .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.st-q .row2 .btn{height:auto;min-height:52px;padding:8px 10px;font-size:14px}
+.st-leave{display:grid;gap:8px;margin-top:10px}
+.st-leave .btn{height:auto;min-height:56px;flex-direction:column;align-items:flex-start;padding:10px 12px;text-align:start}
+.st-leave small{font-weight:400;font-size:12.5px;line-height:1.35}
+.st-talk{margin-top:12px;border-top:2px solid var(--k);padding-top:8px}
+.st-talk > .mono{font-size:10.5px}
+.st-talk p{margin:6px 0;line-height:1.4}.st-talk p.me{text-align:end}
+.st-say{display:flex;gap:6px;margin-top:6px}
+.st-say input{flex:1;height:42px;border:2px solid var(--k);padding:0 10px;font:inherit;background:var(--i);min-width:0}
+
+.st-partner{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #cfc5b3}
+.st-partner span{flex:1}.st-partner .mono{font-size:10px;flex:none}
+.st-roles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.st-role{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px;border:2px solid var(--k);background:var(--i);text-align:start}
+.st-role small{font-family:var(--mono);font-size:10.5px;color:var(--k2)}
+.st-ai{margin:14px 0;padding:12px;border:2px solid var(--k);background:#fff}
+.st-ai .mono{font-size:10.5px}
+.st-ai.done h3{font-weight:800;font-size:26px;margin:4px 0}
+.st-ai.done .btn{width:100%;margin-top:10px}
+.st-set{margin:22px 0 6px;border-top:2px solid var(--k);padding-top:8px}
+.st-set summary{font-family:var(--mono);font-size:12px;cursor:pointer}
+.st-check{display:flex;gap:8px;align-items:center;margin:10px 0;font-size:14px}
+.st-row{display:flex;gap:10px;align-items:baseline;width:100%;padding:10px 0;border-bottom:1px solid #cfc5b3;text-align:start}
+.st-row .mono{font-size:10px;flex:none;width:72px}
+.st-sealnote{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;margin:0 0 14px;padding:12px;border:2px solid var(--k);background:var(--i);text-align:start}
+.st-sealnote span:last-child{font-family:var(--mono);font-size:12px}
+[dir=rtl] .st-log{transform:rotate(.4deg)}

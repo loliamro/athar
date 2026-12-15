@@ -17,6 +17,7 @@
 <script src="app/nasib-config.js"></script>
 <script src="app/nasib.js"></script>
 <link rel="stylesheet" href="app/nasib.css">
+<link rel="stylesheet" href="app/story.css">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/dune/motion.css">
 <style>
@@ -597,17 +598,19 @@
     <div class="cover" id="me-cover" hidden></div>
     <header class="prof" id="me-head"></header>
     <div class="ptabs" role="tablist">
-      <button role="tab" data-ptab="posts" aria-selected="true">Posts</button><button role="tab" data-ptab="buried" aria-selected="false">Buried</button><button role="tab" data-ptab="stamps" aria-selected="false">Stamps</button>
+      <button role="tab" data-ptab="posts" aria-selected="true">Posts</button><button role="tab" data-ptab="buried" aria-selected="false">Buried</button><button role="tab" data-ptab="stamps" aria-selected="false">Stamps</button><button role="tab" data-ptab="story" aria-selected="false">Story</button>
     </div>
     <div class="ppane" id="pp-posts"><div class="pgrid" id="me-posts"></div></div>
     <div class="ppane" id="pp-buried" hidden><div id="me-buried" style="margin:12px 18px 0"></div></div>
     <div class="ppane" id="pp-stamps" hidden><div class="stampwall" id="me-stamps"></div></div>
+    <div class="ppane" id="pp-story" hidden><div id="me-story" style="margin:0 18px"></div></div>
     <div class="section-h"><span class="ar" lang="ar">لك نصيب</span><span class="mono">YOUR PEOPLE · YOUR ATHARS</span></div>
     <div id="me-nasib" style="margin:0 18px"></div>
     <div class="section-h"><span class="ar" lang="ar">المزيد</span><span class="mono">MORE</span></div>
     <div class="menu-list">
       <button data-go="ride"><span>Ride check-in</span><span class="ar" lang="ar">تسجيل الطلعة</span></button>
       <button data-go="pouch"><span>Pouch and rewards</span><span class="ar" lang="ar">الصرّة</span></button>
+      <button data-go="oasis"><span>Oasis and your palm</span><span class="ar" lang="ar">الواحة</span></button>
       <button data-go="cup"><span>Place Cup</span><span class="ar" lang="ar">كأس الأماكن</span></button>
       <button data-go="shots"><span>Shots of the week</span><span class="ar" lang="ar">لقطات الأسبوع</span></button>
     </div>
@@ -619,7 +622,7 @@
     <button class="on" data-view="walk"><b lang="ar">اليوم</b>Today</button>
     <button data-view="atlas"><b lang="ar">الأماكن</b>Places</button>
     <button class="trace" data-go="post" aria-label="Post"><b lang="ar">+ انشر</b>Post</button>
-    <button data-go="oasis"><b lang="ar">الواحة</b>Oasis</button>
+    <button data-story-open><b lang="ar">القصة</b>Story</button>
     <button data-view="me"><b lang="ar">أثري</b>My Athar</button>
   </nav>
 
@@ -974,6 +977,7 @@ function renderFeed(){
   const all=[...mine,...TRACES].sort((a,b)=>b.t-a.t);
   const t1=T('t1'),t3=T('t3'),t5=T('t5'),fort=P('fort'),farm=P('farm');
   $('#feed').innerHTML=`
+    <div id="story-home"></div>
     <div id="nasib-home"></div>
     <a class="story" href="emergency.html?rehearse" style="display:block;margin:14px 18px 0;border:2px solid var(--k);padding:14px;text-decoration:none;background:var(--s)">
       <div class="kicker" style="padding:0">قبل الطوارئ · THE MISSING MINUTES</div>
@@ -1028,7 +1032,7 @@ function renderFeed(){
     </article>
     </details>
     <div class="weave-rule" style="background-image:url(assets/dune/editorial/rule-teeth.svg);margin:26px 0 30px"></div>`;
-  renderPeople();renderBurials();if(window.nasibHome)nasibHome();
+  renderPeople();renderBurials();if(window.nasibHome)nasibHome();if(window.storyRefresh)storyRefresh();
   $$('#feed img[data-blob]').forEach(async img=>{const b=await ATHAR.kvGet('photo.'+img.dataset.blob);if(b)img.src=URL.createObjectURL(b)});
 }
 document.addEventListener('click',e=>{
@@ -1181,7 +1185,7 @@ async function handleCode(text){
       else if(s.error!=='unknown'&&s.error!=='network')return bad(s.why)}}
   let r=await ATHAR.checkIn(text);
   if(!r.ok){if(!srv)return bad(r.why);r={ok:true,place:{...srv,verified:true},pts:0,drop:null}}
-  renderPts();if(srv&&window.nasibRefresh)nasibRefresh();
+  renderPts();if(srv&&window.nasibRefresh)nasibRefresh();if(srv&&window.storyAfterSeal)storyAfterSeal(srv.id);
   const target=nearestPlace(r.place.name),sd=store('sealed');sd[target.id]=Date.now();save('sealed',sd);
   $('#sheet-in').innerHTML=`<div class="grab"></div><div class="res"><div class="burst"><i></i><i></i><i></i><i></i><i></i></div><div class="big">${r.pts?'+'+r.pts:'Sealed'}</div><p style="font-weight:600;font-size:18px">${esc(r.place.name)}</p>
     <p style="margin:8px 0 4px">${r.place.verified&&!srv?'<span class="badge">Verified place</span>':srv?'<span class="badge">Seal checked by Athar</span>':'<span class="badge warn">Unverified place</span>'} ${r.drop?`<span class="badge warn">Golden Drop +${r.drop.bonus}</span>`:''} <span class="badge" style="background:${SEASONS[NOWS].hex};color:#fff">×${SEASONS[NOWS].mult} for the Place Cup</span></p>
@@ -1361,6 +1365,8 @@ $('#grains').onclick=openPouch;
 const AR={
  "Posts":"المنشورات",
  "Stamps":"الطوابع",
+ "Story":"القصة",
+ "Oasis and your palm":"الواحة ونخلتك",
  "MORE":"المزيد",
  "+ New post":"+ منشور جديد",
  "posts":"منشور",
@@ -1765,6 +1771,8 @@ if(!localStorage.getItem('athar.onboarded')&&!location.hash)showIntro();
 
 </script>
 <script src="app/nasib-ui.js"></script>
+<script src="app/story-text.js"></script>
+<script src="app/story-ui.js"></script>
 <script>NASIB.init().catch(()=>{}).finally(()=>{window.nasibHome&&nasibHome()});</script>
 </body>
 </html>
