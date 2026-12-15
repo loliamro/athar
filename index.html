@@ -1116,7 +1116,7 @@ async function handleCode(text){
   renderPts();if(srv&&window.nasibRefresh)nasibRefresh();
   const target=nearestPlace(r.place.name),sd=store('sealed');sd[target.id]=Date.now();save('sealed',sd);
   $('#sheet-in').innerHTML=`<div class="grab"></div><div class="res"><div class="burst"><i></i><i></i><i></i><i></i><i></i></div><div class="big">${r.pts?'+'+r.pts:'Sealed'}</div><p style="font-weight:600;font-size:18px">${esc(r.place.name)}</p>
-    <p style="margin:8px 0 4px">${r.place.verified?'<span class="badge">Verified place</span>':'<span class="badge warn">Unverified place</span>'} ${r.drop?`<span class="badge warn">Golden Drop +${r.drop.bonus}</span>`:''} <span class="badge" style="background:${SEASONS[NOWS].hex};color:#fff">×${SEASONS[NOWS].mult} for the Place Cup</span></p>
+    <p style="margin:8px 0 4px">${r.place.verified&&!srv?'<span class="badge">Verified place</span>':srv?'<span class="badge">Seal checked by Athar</span>':'<span class="badge warn">Unverified place</span>'} ${r.drop?`<span class="badge warn">Golden Drop +${r.drop.bonus}</span>`:''} <span class="badge" style="background:${SEASONS[NOWS].hex};color:#fff">×${SEASONS[NOWS].mult} for the Place Cup</span></p>
     <div class="digbox" id="dig-here"></div>
     <div class="leave-tabs"><button data-leave="trace" class="on">Leave a trace<small>EVERYONE SEES IT · 24 H</small></button><button data-leave="bury">Bury a note<small>HIDDEN · OPENS ONLY HERE</small></button>${srv?'<button data-leave="nasib">لك نصيب<small>SEND THIS MOMENT</small></button><button data-leave="relay">ورّث أثرك<small>PASS THE ATHAR</small></button>':''}</div>
     <div id="leave-pane" style="text-align:start"></div></div>`;
@@ -1291,6 +1291,7 @@ $('#grains').onclick=openPouch;
 <script>
 // ===== ARABIC / ENGLISH (Arabic drafted by the team, needs a native check). Posts people write stay in their own language. =====
 const AR={
+ "Seal checked by Athar":"الختم تحقق منه أثر",
  "When something happens at a farm, everyone knows a different piece. Rehearse putting them together, so responders get one clear picture.":"لما يصير شي في مزرعة، كل واحد يعرف قطعة. تدرّبوا تجمعونها، عشان المسعفين ياخذون صورة وحدة واضحة.",
  "REHEARSE WITH FRIENDS · IN A REAL EMERGENCY, CALL 998 FIRST →":"تدرّب مع ربعك · في الطوارئ الحقيقية اتصل على 998 أول ←",
  "قبل الطوارئ · THE MISSING MINUTES":"قبل الطوارئ · الدقائق المفقودة",
