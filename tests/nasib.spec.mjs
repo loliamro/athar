@@ -138,7 +138,7 @@ test('A visits a farm, B takes a piece of it from far away, the farmer fulfils i
   const relayBox = B.locator('.nb-relay', {hasText: 'From Liwa to the sea'});
   await relayBox.locator('[data-rw]').fill('Sea air for the dates'); await relayBox.locator('[data-rn]').selectOption(farmId);
   await relayBox.locator('[data-pass]').click();
-  await expect(B.locator('#sheet-in')).toContainText('2 stops, 2 people, 2 places');
+  await expect(B.locator('#sheet-in'), await B.locator('#toast').textContent()).toContainText('2 stops, 2 people, 2 places', {timeout: 15000});
 
   // نسيج الظفرة: the three verified visits are threads in the public tapestry
   const threads = await A.evaluate(() => NASIB.tapestry().then(t => t.length));

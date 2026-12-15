@@ -48,3 +48,4 @@
 .giftmenu button .mono{grid-row:1/3;grid-column:2;align-self:center;font-size:13px}
 .giftmenu button.on{background:var(--k);color:var(--i)}.giftmenu button.on small{color:#d9d1c1}
 .mybury svg{flex:none}
+.nb-tap-solo{border-top:0}

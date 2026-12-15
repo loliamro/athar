@@ -54,8 +54,12 @@
   function home() {
     const el = $('#nasib-home'); if (!el) return;
     const head = `<div class="nb-h"><b lang="ar">لك نصيب</b><span class="mono">A PIECE OF HERE · FOR YOUR PEOPLE</span></div>`;
-    const tap = `<div class="nb-tap"><div class="nb-sub"><b lang="ar">نسيج الظفرة</b><span class="mono">${C.tap.length} ${C.tap.length === 1 ? "THREAD" : "THREADS"} · EVERY ONE A VERIFIED VISIT</span></div>${tapestrySVG(C.tap.slice().reverse())}
+    const tapBox = $('#nasib-tapestry');
+    const tapHTML = `<div class="nb-tap"><div class="nb-sub"><b lang="ar">نسيج الظفرة</b><span class="mono">${C.tap.length} ${C.tap.length === 1 ? "THREAD" : "THREADS"} · EVERY ONE A VERIFIED VISIT</span></div>${tapestrySVG(C.tap.slice().reverse())}
       <p class="nb-legend">${Object.entries(REGION).slice(0, 4).map(([k, v]) => `<span><i style="background:${v[0]}"></i>${v[1]}</span>`).join('')}<span class="mono">◆ WINTER ▲ SPRING ═ SUMMER ● AUTUMN</span></p></div>`;
+    // the tapestry lives lower on the page when the page has a place for it
+    const tap = tapBox ? '' : tapHTML;
+    if (tapBox) tapBox.innerHTML = `<section class="nb" style="margin-top:26px">${tapHTML.replace('nb-tap', 'nb-tap nb-tap-solo')}</section>`;
     if (!NASIB.ready) { el.innerHTML = `<section class="nb">${head}<p class="nb-p">${C.err ? 'لك نصيب needs a connection. Your traces and buried notes still work offline.' : 'Connecting to Athar…'}</p></section>`; return; }
     if (!NASIB.profile) {
       el.innerHTML = `<section class="nb">${head}<p class="nb-big">When you stand somewhere in Al Dhafra, send that moment to your people. <b>They don't just see it: they choose something from the farm, ask the farmer, bury a surprise for you, or promise to come back with you.</b></p>
@@ -139,6 +143,7 @@
     if (!NASIB.profile) { el.innerHTML = `<label class="field"><span>Your first name, so your people know it's you</span><input id="nb-n2" maxlength="30" dir="auto"></label><button class="btn clay" id="nb-n2go" style="width:100%">Continue</button>`;
       $('#nb-n2go').onclick = async () => { try { await NASIB.setName($('#nb-n2').value); nasibPane(el, sealed); } catch (e) { toast(e.message); } }; return; }
     const fr = await NASIB.friends();
+    if (el.dataset.kind && el.dataset.kind !== 'nasib') return;   // another tab was chosen while this loaded
     if (!fr.length) { el.innerHTML = `<p class="lead">Add your people first: share your code <b class="mono">${esc(NASIB.profile.code)}</b> or open Your people.</p><button class="btn soft" style="width:100%" data-people="">Your people</button>`; return; }
     el.innerHTML = `<label class="field"><span>The moment</span><input type="file" accept="image/*" capture="environment" id="nb-photo"></label>
       <label class="field"><span>A few words</span><input id="nb-mtext" maxlength="200" dir="auto" placeholder="I'm at ${esc(sealed.name)}. What should I bring you?"></label>
@@ -159,6 +164,7 @@
     if (!NASIB.profile) { el.innerHTML = '<p class="fine">Choose your name in لك نصيب first.</p>'; return; }
     const [waiting, ps] = await Promise.all([NASIB.relaysWaitingAt([sealed.id]), NASIB.places()]);
     const full = waiting.length ? await NASIB.relays(waiting.map(r => r.id)) : [];
+    if (el.dataset.kind && el.dataset.kind !== 'relay') return;
     const opts = ps.filter(p => p.id !== sealed.id).map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
     el.innerHTML = `${full.map(r => `<div class="nb-relay"><div class="nb-sub"><b>${esc(r.title)}</b><span class="mono">${r.legs.length} ${r.legs.length === 1 ? 'STOP' : 'STOPS'} · STARTED BY ${esc(r.creatorName.toUpperCase())}</span></div>${relayStrip(r.legs)}
         <label class="field"><span>Your mark on it</span><input data-rw="${r.id}" maxlength="200" dir="auto" placeholder="What this place gave you"></label>

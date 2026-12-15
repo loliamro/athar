@@ -496,6 +496,40 @@
   .bigopt.dig{background:var(--k);color:var(--i)}.bigopt.dig span{color:#ddd5c4}
   .mypost .badge-seal{display:inline-block;font-family:var(--mono);font-size:10px;padding:2px 6px;margin-inline-start:6px}
   .mypost .badge-seal.ok{background:var(--d);color:var(--i)}.mypost .badge-seal.no{border:1px solid var(--k)}
+  .more-ed{margin:18px 0 0}
+  .more-ed>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 18px;padding:12px 0;border-top:2px solid var(--k);border-bottom:2px solid var(--k)}
+  .more-ed>summary::-webkit-details-marker{display:none}
+  .more-ed>summary .ar{font-family:var(--ar);font-size:22px}
+  .more-ed>summary .mono{font-size:10.5px}
+  .more-ed>summary::after{content:"+";font-family:var(--mono);font-size:22px;line-height:1}
+  .more-ed[open]>summary::after{content:"−"}
+  /* ===== My Athar: a simple profile ===== */
+  .prof{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;padding:22px 18px 6px}
+  .prof .pav{width:84px;height:84px;border:2px solid var(--k);background-size:cover;background-position:center}
+  .prof h2{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+  .prof .mono{font-size:10.5px;display:block;margin-top:3px}
+  .pstats{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--k);border-bottom:2px solid var(--k);margin-top:12px}
+  .pstats div{padding:10px 4px;text-align:center}
+  .pstats div+div{border-inline-start:1px solid var(--k)}
+  .pstats b{display:block;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+  .pstats span{font-family:var(--mono);font-size:10px;text-transform:uppercase}
+  .prof .pacts{grid-column:1/-1;display:flex;gap:8px;margin-top:4px}
+  .prof .pacts button{flex:1;min-height:44px;border:2px solid var(--k);font-weight:700;background:#fff}
+  .prof .pacts button.v{background:var(--v);color:#fff}
+  .ptabs{display:flex;margin:14px 18px 0;border-bottom:2px solid var(--k)}
+  .ptabs button{flex:1;min-height:46px;font-weight:700;text-align:center;border-bottom:4px solid transparent;margin-bottom:-2px;color:var(--k2)}
+  .ptabs button[aria-selected=true]{color:var(--k);border-color:var(--v)}
+  .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:3px 18px 0}
+  .pgrid button{position:relative;aspect-ratio:1;overflow:hidden;background:var(--k);display:block}
+  .pgrid img{width:100%;height:100%;object-fit:cover;display:block}
+  .pgrid .ptext{position:absolute;inset:0;padding:8px;display:flex;align-items:flex-end;font-size:12.5px;font-weight:700;line-height:1.25;color:var(--k);background-size:220% auto;text-align:start}
+  .pgrid .ptext span{background:var(--i);padding:2px 4px}
+  .pgrid .pl{position:absolute;left:4px;top:4px;font-family:var(--mono);font-size:9px;background:var(--i);padding:1px 4px}
+  .pgrid .pl.ns{background:#fff;opacity:.85}
+  .pempty{grid-column:1/-1;padding:20px 0;line-height:1.5;color:var(--k2)}
+  .pempty button{margin-top:10px;min-height:44px;padding:0 16px;border:2px solid var(--k);background:var(--v);color:#fff;font-weight:700;display:inline-block;aspect-ratio:auto}
+  .pview img{width:100%;max-height:60vh;object-fit:cover;border:2px solid var(--k)}
+  .pview p.t{font-size:19px;font-weight:700;margin:10px 0 4px;line-height:1.35}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -536,13 +570,14 @@
   <section class="view on" id="v-walk" aria-label="Feed">
     <header class="mast"><div class="logo"><b>athar</b><span>أثر</span></div><div class="mast-r" id="mast-r"><a class="chip-btn" href="tel:998" aria-label="Emergency: call 998" style="background:var(--v);color:#fff;font-weight:800;text-decoration:none;border-color:var(--k)">998</a><button class="chip-btn ink" id="grains" aria-label="Your pouch"><span class="mono" id="pts">0</span> grains</button></div></header>
     <span class="mono" id="issue-line" hidden></span>
+    <div id="feed"></div>
     <div class="people-h"><span>SEALED VISITS TODAY</span><span id="people-n"></span></div>
     <div class="people" id="people"></div>
-    <div id="feed"></div>
     <div class="section-h" style="margin-top:8px"><span class="ar" lang="ar">مدفون في الظفرة</span><span class="mono">TAP A PLACE</span></div>
     <div class="sandcount" id="sandcount"></div>
     <div class="burials" id="burials"></div>
     <div class="dugfeed" id="dugfeed"></div>
+    <div id="nasib-tapestry"></div>
     <div class="section-h" style="margin-top:18px"><span class="ar" lang="ar">في أثر أيضًا</span><span class="mono">ALSO IN ATHAR</span></div>
     <div class="rail" id="rail" aria-label="What Athar does"></div>
     <div class="seasonbar slim" id="seasonbar" role="button" aria-label="Season and Place Cup" style="margin-bottom:24px"></div>
@@ -559,22 +594,25 @@
 
   <!-- ME: a personal publication -->
   <section class="view" id="v-me" aria-label="Me">
-    <div class="cover" id="me-cover"></div>
-    <div class="me-name"><div><span class="mono" style="font-size:11px">@VISITOR · AL DHAFRA</span><p class="en" style="font-weight:800;font-size:26px;letter-spacing:-.02em">Your visits</p></div><span class="ar" lang="ar" style="font-size:40px;font-weight:700">أثري</span></div>
-    <div class="stats" id="me-stats"></div>
-    <div class="section-h"><span class="ar" lang="ar">مدفوناتي</span><span class="mono">YOUR BURIED NOTES</span></div>
-    <div id="me-buried" style="margin:0 18px"></div>
+    <div class="cover" id="me-cover" hidden></div>
+    <header class="prof" id="me-head"></header>
+    <div class="ptabs" role="tablist">
+      <button role="tab" data-ptab="posts" aria-selected="true">Posts</button><button role="tab" data-ptab="buried" aria-selected="false">Buried</button><button role="tab" data-ptab="stamps" aria-selected="false">Stamps</button>
+    </div>
+    <div class="ppane" id="pp-posts"><div class="pgrid" id="me-posts"></div></div>
+    <div class="ppane" id="pp-buried" hidden><div id="me-buried" style="margin:12px 18px 0"></div></div>
+    <div class="ppane" id="pp-stamps" hidden><div class="stampwall" id="me-stamps"></div></div>
     <div class="section-h"><span class="ar" lang="ar">لك نصيب</span><span class="mono">YOUR PEOPLE · YOUR ATHARS</span></div>
     <div id="me-nasib" style="margin:0 18px"></div>
-    <div class="section-h"><span class="ar">الطوابع</span><span class="mono">COLLECTIBLES</span></div>
-    <div class="stampwall" id="me-stamps"></div>
+    <div class="section-h"><span class="ar" lang="ar">المزيد</span><span class="mono">MORE</span></div>
     <div class="menu-list">
       <button data-go="ride"><span>Ride check-in</span><span class="ar" lang="ar">تسجيل الطلعة</span></button>
       <button data-go="pouch"><span>Pouch and rewards</span><span class="ar" lang="ar">الصرّة</span></button>
       <button data-go="cup"><span>Place Cup</span><span class="ar" lang="ar">كأس الأماكن</span></button>
       <button data-go="shots"><span>Shots of the week</span><span class="ar" lang="ar">لقطات الأسبوع</span></button>
     </div>
-    <p class="fine" style="margin:14px 18px 28px">Everything here is kept on this phone. Athar never asks for your name, number or email.</p>
+    <p class="fine" style="margin:14px 18px 0">Some photos: Wikimedia Commons, CC BY-SA 4.0 and public domain (<a href="assets/photo-plain/CREDITS.md">credits</a>).</p>
+    <p class="fine" style="margin:6px 18px 28px">Everything here is kept on this phone. Athar never asks for your name, number or email.</p>
   </section>
 
   <nav class="nav" aria-label="Main">
@@ -670,6 +708,10 @@ const TRACES=[
   {id:'t6',place:'falcon',by:'kofi.d',img:W+'c/c3/Falcon_uae.jpg/330px-Falcon_uae.jpg',text:'First falconry session, unreal',t:NOW-14*H,likes:40},
   {id:'t7',place:'mirfa',by:'hassan.mirfa',img:null,text:'Quiet sea today, double points till 6',t:NOW-3*H,likes:22},
   {id:'t8',place:'moreeb',by:'mousa.sdg',img:W+'8/89/The_desert_in_qasr_al_sarab.jpg/330px-The_desert_in_qasr_al_sarab.jpg',text:'Tested the ride check-in with the squad',t:NOW-18*H,likes:48},
+  {id:'t10',place:'farm',by:'saeed.farm',plain:1,img:'assets/photo-plain/palm-grove.jpg',text:'Pollination done on row three. Come and see the new fronds.',t:NOW-3*H,likes:41},
+  {id:'t11',place:'fort',by:'rania.jo',plain:1,img:'assets/photo-plain/liwa-fort.jpg',text:'Morning light on the east tower',t:NOW-7*H,likes:92},
+  {id:'t12',place:'falcon',by:'amina.sd',plain:1,img:'assets/photo-plain/falcon.jpg',text:'School trip today. The class met a falcon up close.',t:NOW-8*H,likes:58},
+  {id:'t13',place:'moreeb',by:'bilal.pk',plain:1,img:'assets/photo-plain/moreeb.jpg',text:'Wind dropped. The hill is open in the safe zone until 5.',t:NOW-2.5*H,likes:37},
   {id:'t9',place:'fort',by:'amr.sdg',img:W+'9/92/Liwa_International_Festival.jpg/330px-Liwa_International_Festival.jpg',text:'Testing Athar at Liwa this week. Find Team SDG!',t:NOW-5*H,likes:73}
 ];
 const SHOTS={
@@ -879,7 +921,7 @@ const PLACE_LOOK={fort:{photo:'liwa-fort-duotone-ultramarine',weave:'gathering',
   farm:{photo:'oasis-palms-duotone-date',weave:'date-season',xy:[27,52]},falcon:{photo:'camel-race-liwa-halftone-ink',weave:'keepers',xy:[63,30]},mirfa:{photo:'road-to-moreeb-threshold-ultramarine',weave:'coast',xy:[80,12]}};
 PLACES.forEach(p=>{const L=PLACE_LOOK[p.id];p.img=PH+L.photo+'.webp';p.hero=p.img;p.idw=`assets/dune/weave/weave-${L.weave}.svg`});
 const TRACE_PHOTO={t1:'empty-quarter-duotone-vermilion',t2:'road-to-moreeb-threshold-ultramarine',t3:'liwa-fort-halftone-ink',t4:'oasis-palms-threshold-date',t5:'palm-grove-b-halftone-date',t6:'camel-race-liwa-riso-ultramarine',t7:null,t8:'sand-race-duotone-ink',t9:'camel-race-liwa-halftone-ink'};
-TRACES.forEach(t=>{t.img=TRACE_PHOTO[t.id]?PH+TRACE_PHOTO[t.id]+'.webp':null});
+TRACES.forEach(t=>{if(t.plain)return;t.img=TRACE_PHOTO[t.id]?PH+TRACE_PHOTO[t.id]+'.webp':null});   // plain posts keep their own, unfiltered photo
 Object.values(SHOTS).flat().forEach((s,i)=>{const pool=['liwa-fort-duotone-ultramarine','liwa-sunset-riso-vermilion','dates-festival-halftone-vermilion','empty-quarter-duotone-vermilion','palm-grove-a-duotone-date','sadu-majlis-duotone-vermilion','camel-race-liwa-riso-ultramarine','liwa-fort-night-duotone-ink','oasis-road-halftone-ultramarine','life-in-desert-riso-date'];s.img=PH+pool[i%pool.length]+'.webp'});
 SEASONS.winter.hex='#2538D9';SEASONS.spring.hex='#425D43';SEASONS.summer.hex='#ED432B';SEASONS.autumn.hex='#B07A1F';
 let REG={places:[],drops:[]};
@@ -946,13 +988,23 @@ function renderFeed(){
       <div class="head"><p class="ar" lang="ar">${esc(t1.text)}</p><p class="en">“No answer for a Moreeb sunset.” Everyone checked in safe.</p></div>
       <div class="acts">${likeBtn('t1',t1.likes)}${shareBtn(t1.text)}<button class="act" data-place-go="moreeb">Open place →</button></div>
     </article>
-    ${postHTML(T('t4'))}
+    ${postHTML(T('t13'))}${postHTML(T('t11'))}
     <article class="story ticket">
       <div class="kicker" style="padding:0">GOLDEN DROP · TODAY 4–5 PM</div>
       <p class="ar" lang="ar">الهبّة الذهبية</p>
       <div class="row"><p style="font-weight:700;font-size:17px;line-height:1.25;max-width:200px">+200 grains for every trace at a Liwa date farm.</p><span class="mono" style="font-size:30px">+200</span></div>
       ${byline(t5.by,'Date farms',t5.t)}
     </article>
+    ${postHTML(T('t10'))}
+    <article class="story arch">
+      <div class="kicker">OASIS · LIWA DATE FARMS</div>
+      <img class="cut" src="${PH}dates-festival-duotone-vermilion.webp" alt="Date bunches at the Liwa Date Festival">
+      <div class="head"><p class="ar" lang="ar">تبنَّ نخلة في ليوا</p><p class="en">Adopt a real palm. The farmer sends updates; you come back to harvest.</p></div>
+      <div class="acts"><button class="act" data-go="oasis">See the palms →</button></div>
+    </article>
+    ${postHTML(T('t12'))}
+    <details class="more-ed"><summary><span class="ar" lang="ar">المزيد من الأماكن</span><span class="mono">MORE FROM THE PLACES · TRACES · SHOT OF THE WEEK</span></summary>
+    ${postHTML(T('t4'))}
     <article class="story strip">
       <div class="wv" style="background-image:url(${fort.idw})"></div>
       <div class="txt"><div class="kicker" style="padding:0">TRACE · LIWA FORT</div><p class="en" style="font-weight:800;font-size:24px;line-height:1.1;letter-spacing:-.02em;margin-top:6px">${esc(t3.text)}</p>
@@ -967,18 +1019,14 @@ function renderFeed(){
     <div class="prints">${all.slice(0,9).map(t=>{const p=P(t.place)||{};const age=Math.min(1,(Date.now()-t.t)/(24*H));
       return `<button class="print" data-place-go="${t.place}" style="opacity:${(1-age*.55).toFixed(2)}"><i class="tape"></i>${t.img?`<img src="${t.img}" alt="">`:t.photo?`<img data-blob="${t.id}" alt="">`:`<div style="height:120px;background:url(${weaveOf(t.by)}) 0 0/100% auto"></div>`}<p dir="auto">${esc(t.text||'')}</p><span class="mono" style="font-size:10px">${t.by==='me'?'YOU':esc((ACC[t.by]||{}).name||'').toUpperCase()} · ${esc(p.name||'')}</span></button>`}).join('')}</div>
     ${postHTML(T('t6'))}
-    <article class="story arch">
-      <div class="kicker">OASIS · LIWA DATE FARMS</div>
-      <img class="cut" src="${PH}dates-festival-duotone-vermilion.webp" alt="Date bunches at the Liwa Date Festival">
-      <div class="head"><p class="ar" lang="ar">تبنَّ نخلة في ليوا</p><p class="en">Adopt a real palm. The farmer sends updates; you come back to harvest.</p></div>
-      <div class="acts"><button class="act" data-go="oasis">See the palms →</button></div>
-    </article>
+    
     <article class="story" style="margin:22px 18px;border:2px solid var(--k);padding:14px">
       <div class="kicker" style="padding:0">THE ATHAR TEAM · TEAM SDG</div>
       <div style="display:flex;gap:6px;margin:10px 0">${['amr.sdg','mohammad.sdg','mousa.sdg'].map(h=>avatar(h,64)).join('')}</div>
       <p class="ar" lang="ar" style="font-size:28px;font-weight:700;text-align:right">نجرّب أثر في ليوا هالأسبوع</p>
       <p style="margin-top:4px;line-height:1.5">If you run a stall, cafe or farm, we set up your Athar Seal in two minutes. Find Team SDG at the festival.</p>
     </article>
+    </details>
     <div class="weave-rule" style="background-image:url(assets/dune/editorial/rule-teeth.svg);margin:26px 0 30px"></div>`;
   renderPeople();renderBurials();if(window.nasibHome)nasibHome();
   $$('#feed img[data-blob]').forEach(async img=>{const b=await ATHAR.kvGet('photo.'+img.dataset.blob);if(b)img.src=URL.createObjectURL(b)});
@@ -1010,10 +1058,30 @@ const STAMP_ORDER=[['ghaf','First trace'],['oryx','Trace at Tal Moreeb'],['falco
 function renderMyBuried(){const l=myBuried().slice().reverse(),dug=dugMap();
   $('#me-buried').innerHTML=l.length?l.map(n=>`<button class="mybury" data-place-go="${n.place}" style="width:100%;text-align:start">${duneSVG()}<span><b dir="auto">${esc(n.text||'Photo note')}</b><span>${dug[n.id]?'DUG UP':n.to==='me'?'FOR FUTURE ME':n.to==='family'?'FOR YOUR FAMILY':n.to==='next'?'FOR THE NEXT PERSON':'FOR ANYONE HERE'}</span> <span>${esc(placeName(n.place)).toUpperCase()}</span>${n.opens?` <span>OPENS IN ${SEASONS[n.opens].name.toUpperCase()}</span>`:''}</span></button>`).join('')
     :'<div class="empty">Nothing buried yet. Seal a visit at a place, then choose Bury a note.</div>'}
-function renderMe(){renderMyBuried();if(window.nasibMe)nasibMe();
+function myPosts(){return Object.entries(store('mytraces')).flatMap(([pid,l])=>l.map(t=>({...t,place:pid}))).sort((a,b)=>b.t-a.t)}
+function renderProfile(){
+  const posts=myPosts(),got=earnedStamps(),places=new Set(posts.filter(p=>p.sealed!==false).map(p=>p.place));
+  const name=(typeof NASIB!=='undefined'&&NASIB.profile&&NASIB.profile.name)||'Visitor';
+  $('#me-head').innerHTML=`<div class="pav" style="background-image:url(${weaveOf('me:'+(localStorage.getItem('athar.me')||'visitor'))})"></div>
+    <div><h2 dir="auto">${esc(name)}</h2><span class="mono">@${esc(name.toLowerCase().split(' ').join(''))} · AL DHAFRA</span><span class="mono">${SEASONS[NOWS].name.toUpperCase()} · ${places.size} PLACES SEALED</span></div>
+    <div class="pstats"><div><b>${posts.length}</b><span>posts</span></div><div><b>${places.size}</b><span>places</span></div><div><b>${fmt(ATHAR.balance())}</b><span>grains</span></div><div><b>${got.size}</b><span>stamps</span></div></div>
+    <div class="pacts"><button class="v" data-go="post">+ New post</button><button data-people="">Your people</button></div>`;
+  $('#me-posts').innerHTML=posts.length?posts.map(p=>`<button data-mypost="${p.id}" aria-label="${esc(p.text||'Photo')}, ${esc(placeName(p.place))}">${p.photo?`<img data-blob="${p.id}" alt="">`:`<div class="ptext" style="background-image:url(${weaveOf('t:'+p.id)})"><span dir="auto">${esc((p.text||'').slice(0,60))}</span></div>`}<span class="pl ${p.sealed===false?'ns':''}">${esc(p.place==='dhafra'?'Al Dhafra':placeName(p.place))}</span></button>`).join('')
+    :`<div class="pempty">Your posts will be here. Post from anywhere, or scan a place's Seal to post from there.<br><button data-go="post">+ New post</button></div>`;
+  $$('#me-posts img[data-blob]').forEach(async img=>{const b=await ATHAR.kvGet('photo.'+img.dataset.blob);if(b)img.src=URL.createObjectURL(b)});
+}
+function openMyPost(id){const p=myPosts().find(x=>x.id===id);if(!p)return;const where=p.place==='dhafra'?'Al Dhafra':placeName(p.place),age=Date.now()-p.t;
+  openSheet(`<div class="pview">${p.photo?`<img data-blob="${p.id}" alt="">`:''}<p class="t" dir="auto">${esc(p.text||'')}</p>
+    <p class="mono" style="font-size:11px">${p.sealed===false?'POSTED FROM':'SEALED AT'} ${esc(where.toUpperCase())} · ${new Date(p.t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).toUpperCase()}</p>
+    <p class="fine">${age<24*H?'Everyone can see it for '+Math.max(1,Math.ceil((24*H-age)/H))+' more hours. It stays here on your profile.':'Others no longer see it. It stays here on your profile.'}</p>
+    <div class="row2" style="margin-top:12px"><button class="btn soft" onclick="closeSheet()">Close</button>${p.place!=='dhafra'?`<button class="btn clay" data-place-go="${p.place}" onclick="closeSheet()">Open ${esc(where)}</button>`:''}</div></div>`);
+  $$('#sheet-in img[data-blob]').forEach(async img=>{const b=await ATHAR.kvGet('photo.'+img.dataset.blob);if(b)img.src=URL.createObjectURL(b)})}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-ptab]');if(t){$$('[data-ptab]').forEach(b=>b.setAttribute('aria-selected',b===t));$$('.ppane').forEach(p=>p.hidden=p.id!=='pp-'+t.dataset.ptab);return}
+  const m=e.target.closest('[data-mypost]');if(m)openMyPost(m.dataset.mypost)});
+function renderMe(){renderMyBuried();renderProfile();if(window.nasibMe)nasibMe();
   const s=stats(),got=earnedStamps();
   $('#me-cover').style.backgroundImage=`url(${weaveOf('me:'+(localStorage.getItem('athar.me')||'visitor'))})`;
-  $('#me-stats').innerHTML=`<div><b>${s.traces}</b><span>traces</span></div><div><b>${fmt(ATHAR.balance())}</b><span>grains</span></div><div><b>${got.size}/20</b><span>stamps</span></div>`;
+  if($('#me-stats'))$('#me-stats').innerHTML=`<div><b>${s.traces}</b><span>traces</span></div><div><b>${fmt(ATHAR.balance())}</b><span>grains</span></div><div><b>${got.size}/20</b><span>stamps</span></div>`;
   $('#me-stamps').innerHTML=STAMP_ORDER.map(([id,how])=>`<div class="st ${got.has(id)?'':'locked'}" data-stamp="${id}"><small>${got.has(id)?'COLLECTED':esc(how).toUpperCase()}</small></div>`).join('');
   fillStamps($('#me-stamps'));
 }
@@ -1121,7 +1189,7 @@ async function handleCode(text){
     <div class="leave-tabs"><button data-leave="trace" class="on">Leave a trace<small>EVERYONE SEES IT · 24 H</small></button><button data-leave="bury">Bury a note<small>HIDDEN · OPENS ONLY HERE</small></button>${srv?'<button data-leave="nasib">لك نصيب<small>SEND THIS MOMENT</small></button><button data-leave="relay">ورّث أثرك<small>PASS THE ATHAR</small></button>':''}</div>
     <div id="leave-pane" style="text-align:start"></div></div>`;
   renderDig($('#dig-here'),target.id);
-  const pane=kind=>{$$('[data-leave]').forEach(b=>b.classList.toggle('on',b.dataset.leave===kind));
+  const pane=kind=>{$$('[data-leave]').forEach(b=>b.classList.toggle('on',b.dataset.leave===kind));$('#leave-pane').dataset.kind=kind;   // panels that load late check this before drawing
     if(kind==='nasib'){nasibPane($('#leave-pane'),srv);return}
     if(kind==='relay'){relayPane($('#leave-pane'),srv);return}
     if(kind==='trace'){$('#leave-pane').innerHTML=`<label class="field"><span>Add a photo to your trace</span><input type="file" accept="image/*" capture="environment" id="tr-photo"></label>
@@ -1291,6 +1359,19 @@ $('#grains').onclick=openPouch;
 <script>
 // ===== ARABIC / ENGLISH (Arabic drafted by the team, needs a native check). Posts people write stay in their own language. =====
 const AR={
+ "Posts":"المنشورات",
+ "Stamps":"الطوابع",
+ "MORE":"المزيد",
+ "+ New post":"+ منشور جديد",
+ "posts":"منشور",
+ "places":"أماكن",
+ "Your posts will be here. Post from anywhere, or scan a place's Seal to post from there.":"منشوراتك بتكون هنا. انشر من أي مكان، أو امسح ختم مكان وانشر منه.",
+ "Others no longer see it. It stays here on your profile.":"الناس ما عادوا يشوفونه. يبقى هنا في ملفك.",
+ "When you stand somewhere in Al Dhafra, send that moment to your people. ":"لما توقف في مكان في الظفرة، أرسل هاللحظة لناسك. ",
+ "When you stand somewhere in Al Dhafra, send that moment to your people.":"لما توقف في مكان في الظفرة، أرسل هاللحظة لناسك.",
+ "They don't just see it: they choose something from the farm, ask the farmer, bury a surprise for you, or promise to come back with you.":"ما يشوفونها وبس: يختارون شي من المزرعة، يسألون المزارع، يدفنون لك مفاجأة، أو يوعدونك يرجعون معك.",
+ "No moments yet. At a place, scan its Seal and send the moment to your people. ":"ما في لحظات للحين. في أي مكان، امسح ختمه وأرسل اللحظة لناسك. ",
+ "MORE FROM THE PLACES · TRACES · SHOT OF THE WEEK":"المزيد من الأماكن · الآثار · لقطة الأسبوع",
  "Seal checked by Athar":"الختم تحقق منه أثر",
  "When something happens at a farm, everyone knows a different piece. Rehearse putting them together, so responders get one clear picture.":"لما يصير شي في مزرعة، كل واحد يعرف قطعة. تدرّبوا تجمعونها، عشان المسعفين ياخذون صورة وحدة واضحة.",
  "REHEARSE WITH FRIENDS · IN A REAL EMERGENCY, CALL 998 FIRST →":"تدرّب مع ربعك · في الطوارئ الحقيقية اتصل على 998 أول ←",
