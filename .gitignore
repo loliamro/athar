@@ -4,3 +4,4 @@ playwright-report/
 dev/screens-jpg/
 .env
 supabase/.temp/
+models-local/

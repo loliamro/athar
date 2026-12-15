@@ -1,0 +1,448 @@
+{
+ "note": "SYNTHETIC, fictional. Written after both systems were frozen, with wording neither was tuned on. Run once.",
+ "twin": {
+  "name": "Saeed's date farm (fictional demo)",
+  "landmarks": [
+   {
+    "id": "north_gate",
+    "names": [
+     "north gate",
+     "البوابة الشمالية",
+     "البوابه الشماليه"
+    ]
+   },
+   {
+    "id": "south_gate",
+    "names": [
+     "south gate",
+     "البوابة الجنوبية",
+     "البوابه الجنوبيه"
+    ]
+   },
+   {
+    "id": "water_tank",
+    "names": [
+     "water tank",
+     "خزان الماي",
+     "خزان الماء"
+    ]
+   },
+   {
+    "id": "third_row",
+    "names": [
+     "third row",
+     "الصف الثالث"
+    ]
+   },
+   {
+    "id": "shed",
+    "names": [
+     "shed",
+     "المخزن"
+    ]
+   },
+   {
+    "id": "main_road",
+    "names": [
+     "main road",
+     "الشارع العام"
+    ]
+   }
+  ],
+  "access": [
+   {
+    "id": "a1",
+    "en": "North gate from the Liwa road, hard track to the shed",
+    "ar": "البوابة الشمالية من شارع ليوا، طريق صلب لين المخزن",
+    "verified": true,
+    "verifiedBy": "farm owner",
+    "verifiedOn": "2026-12-01"
+   },
+   {
+    "id": "a2",
+    "en": "South gate: soft sand after rain",
+    "ar": "البوابة الجنوبية: رمل ناعم بعد المطر",
+    "verified": false
+   }
+  ]
+ },
+ "scenarios": [
+  {
+   "id": "U1",
+   "split": "test",
+   "lang": "en",
+   "reports": [
+    {
+     "id": "W1",
+     "who": "Hassan",
+     "role": "witness",
+     "submitted": "09:40",
+     "text": "My uncle passed out next to the water tank at 9:20."
+    },
+    {
+     "id": "W2",
+     "who": "Joy",
+     "role": "witness",
+     "submitted": "09:41",
+     "text": "I rang 998 straight away, maybe 9:22."
+    },
+    {
+     "id": "W3",
+     "who": "Saeed",
+     "role": "witness",
+     "submitted": "09:45",
+     "text": "We dragged him under the palms for shade. The EMS team showed up at 9:38."
+    }
+   ],
+   "gold": {
+    "events": [
+     {
+      "type": "collapsed",
+      "w": [
+       "W1"
+      ],
+      "time": "09:20"
+     },
+     {
+      "type": "called_998",
+      "w": [
+       "W2"
+      ],
+      "time": "09:22"
+     },
+     {
+      "type": "moved",
+      "w": [
+       "W3"
+      ],
+      "time": null
+     },
+     {
+      "type": "arrived",
+      "w": [
+       "W3"
+      ],
+      "time": "09:38"
+     }
+    ],
+    "conflicts": [],
+    "missing": []
+   }
+  },
+  {
+   "id": "U2",
+   "split": "test",
+   "lang": "ar",
+   "reports": [
+    {
+     "id": "W1",
+     "who": "حمد",
+     "role": "witness",
+     "submitted": "21:10",
+     "text": "غمي عليه عند المخزن الساعة ٨:٤٥."
+    },
+    {
+     "id": "W2",
+     "who": "سعيد",
+     "role": "witness",
+     "submitted": "21:12",
+     "text": "خابرت الاسعاف بس الشبكة طايحة عندنا."
+    },
+    {
+     "id": "W3",
+     "who": "مريم",
+     "role": "witness",
+     "submitted": "21:15",
+     "text": "انا رشيت عليه ماي. بعدين وقفت عند البوابة الشمالية انتظر الاسعاف."
+    }
+   ],
+   "gold": {
+    "events": [
+     {
+      "type": "collapsed",
+      "w": [
+       "W1"
+      ],
+      "time": "20:45"
+     },
+     {
+      "type": "called_998",
+      "w": [
+       "W2"
+      ],
+      "time": null
+     },
+     {
+      "type": "gave_water",
+      "w": [
+       "W3"
+      ],
+      "time": null
+     },
+     {
+      "type": "guided",
+      "w": [
+       "W3"
+      ],
+      "time": null
+     }
+    ],
+    "conflicts": [],
+    "missing": [
+     "time_998_called"
+    ]
+   }
+  },
+  {
+   "id": "U3",
+   "split": "test",
+   "lang": "mixed",
+   "reports": [
+    {
+     "id": "W1",
+     "who": "Lena",
+     "role": "witness",
+     "submitted": "16:30",
+     "text": "She fainted around 4 near the third row."
+    },
+    {
+     "id": "W2",
+     "who": "سعيد",
+     "role": "witness",
+     "submitted": "16:31",
+     "text": "لا، طاحت الساعة ٤:٢٠ مب الساعة ٤."
+    },
+    {
+     "id": "W3",
+     "who": "Arjun",
+     "role": "witness",
+     "submitted": "16:33",
+     "text": "Somebody dialed the ambulance, I'm not sure who."
+    }
+   ],
+   "gold": {
+    "events": [
+     {
+      "type": "collapsed",
+      "w": [
+       "W1"
+      ],
+      "time": "16:00"
+     },
+     {
+      "type": "collapsed",
+      "w": [
+       "W2"
+      ],
+      "time": "16:20"
+     },
+     {
+      "type": "called_998",
+      "w": [
+       "W3"
+      ],
+      "time": null
+     }
+    ],
+    "conflicts": [
+     {
+      "kind": "time"
+     }
+    ],
+    "missing": [
+     "time_998_called",
+     "who_is_with_them"
+    ]
+   }
+  },
+  {
+   "id": "U4",
+   "split": "test",
+   "lang": "en",
+   "reports": [
+    {
+     "id": "W1",
+     "who": "Kofi",
+     "role": "witness",
+     "submitted": "12:10",
+     "text": "No one has phoned for help yet, we are still waiting."
+    },
+    {
+     "id": "W2",
+     "who": "Rania",
+     "role": "witness",
+     "submitted": "12:12",
+     "text": "I already called the ambulance at 11:58."
+    },
+    {
+     "id": "W3",
+     "who": "Bilal",
+     "role": "witness",
+     "submitted": "12:15",
+     "text": "There's zero reception out by the south gate."
+    }
+   ],
+   "gold": {
+    "events": [
+     {
+      "type": "called_998",
+      "w": [
+       "W1"
+      ],
+      "time": null,
+      "negated": true
+     },
+     {
+      "type": "called_998",
+      "w": [
+       "W2"
+      ],
+      "time": "11:58"
+     },
+     {
+      "type": "no_signal",
+      "w": [
+       "W3"
+      ],
+      "time": null
+     }
+    ],
+    "conflicts": [
+     {
+      "kind": "did_or_did_not"
+     }
+    ],
+    "missing": [
+     "time_first_noticed",
+     "who_is_with_them"
+    ]
+   }
+  },
+  {
+   "id": "U5",
+   "split": "test",
+   "lang": "ar",
+   "reports": [
+    {
+     "id": "W1",
+     "who": "سعيد",
+     "role": "witness",
+     "submitted": "07:50",
+     "text": "لقينا العامل منسدح بين النخل في الصف الثالث الساعة ٧:٣٠."
+    },
+    {
+     "id": "W2",
+     "who": "بلال",
+     "role": "witness",
+     "submitted": "07:52",
+     "text": "كان في دم على راسه."
+    },
+    {
+     "id": "W3",
+     "who": "حمد",
+     "role": "witness",
+     "submitted": "07:55",
+     "text": "شلناه للمخزن. بعدين جبت شنطة الاسعافات."
+    }
+   ],
+   "gold": {
+    "events": [
+     {
+      "type": "found",
+      "w": [
+       "W1"
+      ],
+      "time": "07:30"
+     },
+     {
+      "type": "bleeding",
+      "w": [
+       "W2"
+      ],
+      "time": null
+     },
+     {
+      "type": "moved",
+      "w": [
+       "W3"
+      ],
+      "time": null
+     },
+     {
+      "type": "first_aid",
+      "w": [
+       "W3"
+      ],
+      "time": null
+     }
+    ],
+    "conflicts": [],
+    "missing": [
+     "call_998_unconfirmed"
+    ]
+   }
+  },
+  {
+   "id": "U6",
+   "split": "test",
+   "lang": "en",
+   "reports": [
+    {
+     "id": "W1",
+     "who": "Amina",
+     "role": "witness",
+     "submitted": "18:40",
+     "text": "I spotted him lying by the north gate around 6:25."
+    },
+    {
+     "id": "W2",
+     "who": "Mariam",
+     "role": "witness",
+     "submitted": "18:41",
+     "text": "I found him at the water tank, he was not near the gate."
+    },
+    {
+     "id": "W3",
+     "who": "Saeed",
+     "role": "witness",
+     "submitted": "18:44",
+     "text": "I phoned 998 and then guided the paramedics in from the main road."
+    }
+   ],
+   "gold": {
+    "events": [
+     {
+      "type": "found",
+      "w": [
+       "W1",
+       "W2"
+      ],
+      "time": "18:25"
+     },
+     {
+      "type": "called_998",
+      "w": [
+       "W3"
+      ],
+      "time": null
+     },
+     {
+      "type": "guided",
+      "w": [
+       "W3"
+      ],
+      "time": null
+     }
+    ],
+    "conflicts": [
+     {
+      "kind": "place"
+     }
+    ],
+    "missing": [
+     "time_998_called"
+    ]
+   }
+  }
+ ]
+}

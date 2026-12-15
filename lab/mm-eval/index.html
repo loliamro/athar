@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Missing Minutes evaluation</title>
+<style>body{font:14px/1.5 system-ui;margin:20px;max-width:1000px}table{border-collapse:collapse;margin:10px 0}td,th{border:1px solid #999;padding:4px 8px;text-align:right}th:first-child,td:first-child{text-align:left}</style></head>
+<body><h1>Missing Minutes: evaluation on synthetic scenarios</h1><p id="s">Running…</p><div id="out"></div>
+<script type="module">
+// Runs the real pipeline (app/emergency/mm.js) on the labelled synthetic scenarios and a keyword baseline.
+// ?local=1 loads the models from /models-local/ (used where Hugging Face downloads are blocked).
+import * as MM from '../../app/emergency/mm.js';
+const local = new URLSearchParams(location.search).has('local');
+const data = await (await fetch((new URLSearchParams(location.search).get('set') || 'scenarios') + '.json')).json();
+const toMin = s => { if (!s) return null; const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+
+// ---------- the keyword baseline: same rules for time, negation, landmarks; words instead of a model ----------
+const KW = [
+  ['arrived', ['arrived', 'reached us', 'وصل']], ['guided', ['show the ambulance', 'waited at the gate', 'ادل', 'انتظرت']],
+  ['access_problem', ['locked', 'stuck', 'could not find', 'مقفله', 'غرزت', 'ما لقي', 'ما قدرنا ندخل']], ['no_signal', ['signal', 'network', 'تغطيه', 'شبكه']],
+  ['called_998', ['998', 'called the ambulance', 'phoned', 'اتصل', 'اتصلت', 'اتصلنا']], ['first_aid', ['first aid', 'الاسعافات']],
+  ['cpr', ['cpr', 'compressions', 'انعاش', 'يضغط']], ['moved', ['moved', 'carried', 'نقلنا', 'نقلناه', 'شلنا', 'شلناها']],
+  ['gave_water', ['water', 'ماي']], ['bleeding', ['blood', 'bleeding', 'دم', 'نزيف', 'تنزف']], ['breathing', ['breathing', 'breath', 'يتنفس', 'تنفس']],
+  ['not_answering', ['not answering', 'respond', 'ما كان يرد', 'ما رد', 'ما ردت']], ['collapsed', ['fell', 'collapsed', 'fall', 'dropped', 'طاح', 'انهار']],
+  ['found', ['found', 'saw him', 'saw her', 'لقيت', 'لقيته', 'لقيتها', 'شفته', 'شفتها']], ['heat', ['sun', 'hot', 'heat', 'الشمس', 'حار']]];
+async function reconstructKeyword(reports, twin) {
+  // identical to the AI pipeline except: type = first keyword list that matches (no model, no contradiction check)
+  const keyword = cl => cl.map(c => { const n = MM.norm(c.text), hit = KW.find(([, w]) => w.some(x => n.includes(MM.norm(x)))); return {...c, v: [0], type: hit ? hit[0] : null, score: hit ? 1 : 0}; });
+  return MM.reconstruct(reports, twin, {contradiction: null}, {useNli: false, classify: keyword});
+}
+
+// ---------- scoring ----------
+function score(sc, r) {
+  const g = sc.gold, P = r.events, used = new Set(), matched = [];
+  for (const ge of g.events) {
+    const p = P.find(e => !used.has(e.id) && e.type === ge.type && !!e.negated === !!ge.negated && e.sources.some(s => ge.w.includes(s.witness)));
+    if (p) { used.add(p.id); matched.push([ge, p]); }
+  }
+  const timeOk = matched.filter(([ge, p]) => ge.time == null ? true : p.time && Math.abs(p.time.min - toMin(ge.time)) <= 2).length;
+  const timedGold = matched.filter(([ge]) => ge.time);
+  let pairs = 0, agree = 0;
+  const idx = p => r.timeline.indexOf(p);
+  for (let i = 0; i < timedGold.length; i++) for (let j = i + 1; j < timedGold.length; j++) {
+    const [ga, pa] = timedGold[i], [gb, pb] = timedGold[j], dg = toMin(ga.time) - toMin(gb.time); if (!dg) continue;
+    pairs++; if (Math.sign(dg) === Math.sign(idx(pa) - idx(pb))) agree++;
+  }
+  const gk = g.conflicts.map(c => c.kind), pk = r.conflicts.map(c => c.kind);
+  const cTP = gk.filter(k => pk.includes(k)).length;
+  const conflictFP = pk.filter(k => !gk.includes(k)).length;
+  const gm = new Set(g.missing), pm = new Set(r.missing), inter = [...gm].filter(x => pm.has(x)).length, uni = new Set([...gm, ...pm]).size;
+  const lines = MM.handover(r, sc.reports, data.twin, 'en').filter(l => l.k === 'event' || l.k === 'conflict');
+  return {tp: matched.length, fp: P.length - matched.length, fn: g.events.length - matched.length, timeOk, timeN: matched.length, pairs, agree,
+    cTP, cFN: gk.length - cTP, cFP: conflictFP, missingExact: +(inter === uni), missingJ: uni ? inter / uni : 1,
+    unsupported: lines.filter(l => !l.src || !l.src.length).length, lines: lines.length, ms: r.ms};
+}
+const sum = (rows, k) => rows.reduce((s, x) => s + x[k], 0);
+function summary(rows) {
+  const p = sum(rows, 'tp') / Math.max(1, sum(rows, 'tp') + sum(rows, 'fp')), rc = sum(rows, 'tp') / Math.max(1, sum(rows, 'tp') + sum(rows, 'fn'));
+  return {events_precision: +p.toFixed(3), events_recall: +rc.toFixed(3), events_f1: +(2 * p * rc / Math.max(1e-9, p + rc)).toFixed(3),
+    time_accuracy: +(sum(rows, 'timeOk') / Math.max(1, sum(rows, 'timeN'))).toFixed(3), order_agreement: +(sum(rows, 'agree') / Math.max(1, sum(rows, 'pairs'))).toFixed(3),
+    conflict_recall: +(sum(rows, 'cTP') / Math.max(1, sum(rows, 'cTP') + sum(rows, 'cFN'))).toFixed(3), conflict_false_alarms: sum(rows, 'cFP'),
+    missing_exact: +(sum(rows, 'missingExact') / rows.length).toFixed(3), unsupported_lines: sum(rows, 'unsupported') + '/' + sum(rows, 'lines'),
+    ms_per_case: Math.round(sum(rows, 'ms') / rows.length)};
+}
+
+const status = t => document.getElementById('s').textContent = t;
+const t0 = performance.now();
+status('Loading models…');
+const models = await MM.loadModels({local, nli: true});   // the evaluation includes the optional contradiction check
+const loadMs = Math.round(performance.now() - t0);
+const results = {loadMs, systems: {}};
+for (const [name, fn] of [
+  ['keyword baseline', sc => reconstructKeyword(sc.reports, data.twin)],
+  ['AI (embeddings)', sc => MM.reconstruct(sc.reports, data.twin, models, {useNli: false})],
+  ['AI (embeddings + contradiction model)', sc => MM.reconstruct(sc.reports, data.twin, models, {useNli: true})]]) {
+  const per = [];
+  for (const sc of data.scenarios) { status(`${name}: ${sc.id}`); const r = await fn(sc); per.push({id: sc.id, split: sc.split, lang: sc.lang, ...score(sc, r)}); }
+  results.systems[name] = {dev: summary(per.filter(x => x.split === 'dev')), test: summary(per.filter(x => x.split === 'test')), per};
+}
+window.__eval = results;
+status('Done.');
+const keys = Object.keys(results.systems[Object.keys(results.systems)[0]].test);
+document.getElementById('out').innerHTML = ['dev', 'test'].map(split => `<h2>${split}</h2><table><tr><th>system</th>${keys.map(k => `<th>${k}</th>`).join('')}</tr>
+  ${Object.entries(results.systems).map(([n, s]) => `<tr><td>${n}</td>${keys.map(k => `<td>${s[split][k]}</td>`).join('')}</tr>`).join('')}</table>`).join('');
+</script></body></html>

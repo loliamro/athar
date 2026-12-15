@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset="utf-8"><title>debug</title>
+<script type="module">
+import * as MM from '../../app/emergency/mm.js';
+const data = await (await fetch('scenarios.json')).json();
+const m = await MM.loadModels({local: true, nli: true});
+const ids = (new URLSearchParams(location.search).get('ids') || 'S1,S2,S3,S4').split(',');
+const out = [];
+for (const sc of data.scenarios.filter(s => ids.includes(s.id))) {
+  const r = await MM.reconstruct(sc.reports, data.twin, m, {useNli: true});
+  out.push({id: sc.id, clauses: r.clauses.map(c => `${c.id} [${c.type || '-'} ${c.score} vs ${c.runnerUp}${c.negated ? ' NEG' : ''}${c.time ? ' t=' + MM.fmtMin(c.time.min) : ''}${c.landmarks.length ? ' @' + c.landmarks : ''}] ${c.text}`),
+    events: r.events.map(e => `${e.type}${e.negated ? '!' : ''} ${e.sources.map(s => s.witness)} ${e.time ? MM.fmtMin(e.time.min) : '-'}`),
+    gold: sc.gold.events.map(e => `${e.type}${e.negated ? '!' : ''} ${e.w} ${e.time || '-'}`),
+    conflicts: r.conflicts.map(c => c.kind + ':' + c.a + '|' + c.b + (c.p ? ' p=' + c.p : '')), goldConf: sc.gold.conflicts.map(c => c.kind), missing: r.missing, goldMissing: sc.gold.missing});
+}
+window.__dbg = out;
+</script>

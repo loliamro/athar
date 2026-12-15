@@ -1,0 +1,93 @@
+{
+  "note": "SYNTHETIC, fictional test scenarios written by the Athar team to measure the Missing Minutes pipeline. Not real incidents, not clinical data, not validation. 'dev' scenarios were used to tune thresholds; 'test' scenarios were held out.",
+  "twin": {
+    "name": "Saeed's date farm (fictional demo)",
+    "landmarks": [
+      {"id": "north_gate", "names": ["north gate", "البوابة الشمالية", "البوابه الشماليه"]},
+      {"id": "south_gate", "names": ["south gate", "البوابة الجنوبية", "البوابه الجنوبيه"]},
+      {"id": "water_tank", "names": ["water tank", "خزان الماي", "خزان الماء"]},
+      {"id": "third_row", "names": ["third row", "الصف الثالث"]},
+      {"id": "shed", "names": ["shed", "المخزن"]},
+      {"id": "main_road", "names": ["main road", "الشارع العام"]}
+    ],
+    "access": [
+      {"id": "a1", "en": "North gate from the Liwa road, hard track to the shed", "ar": "البوابة الشمالية من شارع ليوا، طريق صلب لين المخزن", "verified": true, "verifiedBy": "farm owner", "verifiedOn": "2026-12-01"},
+      {"id": "a2", "en": "South gate: soft sand after rain", "ar": "البوابة الجنوبية: رمل ناعم بعد المطر", "verified": false}
+    ]
+  },
+  "scenarios": [
+    {"id": "S1", "split": "dev", "lang": "en", "reports": [
+      {"id": "W1", "who": "Mariam", "role": "visitor", "submitted": "16:05", "text": "I found the farmer lying near the water tank at 3:40. He was not answering when I called his name. I called 998 at 3:43."},
+      {"id": "W2", "who": "Saeed", "role": "farmer", "submitted": "16:06", "text": "We moved him into the shade of the shed. Then I drove to the main road to show the ambulance the way."},
+      {"id": "W3", "who": "Lena", "role": "visitor", "submitted": "16:08", "text": "I think he fell around 3:35 while carrying boxes. I gave him some water."}],
+     "gold": {"events": [
+      {"type": "collapsed", "w": ["W3"], "time": "15:35"}, {"type": "found", "w": ["W1"], "time": "15:40"}, {"type": "not_answering", "w": ["W1"], "time": null},
+      {"type": "called_998", "w": ["W1"], "time": "15:43"}, {"type": "moved", "w": ["W2"], "time": null}, {"type": "guided", "w": ["W2"], "time": null}, {"type": "gave_water", "w": ["W3"], "time": null}],
+      "conflicts": [], "missing": []}},
+    {"id": "S2", "split": "dev", "lang": "ar", "reports": [
+      {"id": "W1", "who": "حمد", "role": "visitor", "submitted": "17:20", "text": "لقيته طايح عند البوابة الشمالية الساعة ٥:١٥. اتصلت على ٩٩٨."},
+      {"id": "W2", "who": "سعيد", "role": "farmer", "submitted": "17:22", "text": "انا شفته عند خزان الماي مب عند البوابة. عطيته ماي."},
+      {"id": "W3", "who": "مريم", "role": "visitor", "submitted": "17:25", "text": "السيارة غرزت في الرمل عند البوابة الجنوبية وما قدرنا ندخل."}],
+     "gold": {"events": [
+      {"type": "found", "w": ["W1", "W2"], "time": "17:15"}, {"type": "called_998", "w": ["W1"], "time": null}, {"type": "gave_water", "w": ["W2"], "time": null}, {"type": "access_problem", "w": ["W3"], "time": null}],
+      "conflicts": [{"kind": "place"}], "missing": ["time_998_called", "who_is_with_them"]}},
+    {"id": "S3", "split": "dev", "lang": "mixed", "reports": [
+      {"id": "W1", "who": "Joy", "role": "visitor", "submitted": "14:30", "text": "He collapsed at 2:10 in the third row. ما كان يرد علي لما ناديته."},
+      {"id": "W2", "who": "Arjun", "role": "visitor", "submitted": "14:32", "text": "Nobody called the ambulance yet. There is no signal here."},
+      {"id": "W3", "who": "سعيد", "role": "farmer", "submitted": "14:35", "text": "I called 998 from the shed at 2:20."}],
+     "gold": {"events": [
+      {"type": "collapsed", "w": ["W1"], "time": "14:10"}, {"type": "not_answering", "w": ["W1"], "time": null}, {"type": "called_998", "w": ["W2"], "time": null, "negated": true},
+      {"type": "no_signal", "w": ["W2"], "time": null}, {"type": "called_998", "w": ["W3"], "time": "14:20"}],
+      "conflicts": [{"kind": "did_or_did_not"}], "missing": ["who_is_with_them"]}},
+    {"id": "S4", "split": "dev", "lang": "en", "reports": [
+      {"id": "W1", "who": "Kofi", "role": "visitor", "submitted": "16:00", "text": "She collapsed next to the truck at 3:30."},
+      {"id": "W2", "who": "Rania", "role": "visitor", "submitted": "16:02", "text": "I saw her fall at about 3:50, near the shed."},
+      {"id": "W3", "who": "Saeed", "role": "farmer", "submitted": "16:05", "text": "I brought the first aid kit from the office. The paramedics reached us at 4:02."}],
+     "gold": {"events": [
+      {"type": "collapsed", "w": ["W1"], "time": "15:30"}, {"type": "collapsed", "w": ["W2"], "time": "15:50"}, {"type": "first_aid", "w": ["W3"], "time": null}, {"type": "arrived", "w": ["W3"], "time": "16:02"}],
+      "conflicts": [{"kind": "time"}], "missing": ["call_998_unconfirmed", "who_is_with_them"]}},
+    {"id": "S5", "split": "test", "lang": "ar", "reports": [
+      {"id": "W1", "who": "بلال", "role": "worker", "submitted": "13:50", "text": "كان يشتغل في الشمس طول الظهر. طاح فجأة حوالي الساعة ١:٣٠."},
+      {"id": "W2", "who": "سعيد", "role": "farmer", "submitted": "13:52", "text": "نقلناه للمخزن. اتصلت بالإسعاف الساعة ١:٣٥."},
+      {"id": "W3", "who": "حمد", "role": "neighbour", "submitted": "13:58", "text": "رحت للشارع العام عشان ادل الاسعاف. وصل الاسعاف الساعة ١:٥٥."}],
+     "gold": {"events": [
+      {"type": "heat", "w": ["W1"], "time": null}, {"type": "collapsed", "w": ["W1"], "time": "13:30"}, {"type": "moved", "w": ["W2"], "time": null},
+      {"type": "called_998", "w": ["W2"], "time": "13:35"}, {"type": "guided", "w": ["W3"], "time": null}, {"type": "arrived", "w": ["W3"], "time": "13:55"}],
+      "conflicts": [], "missing": []}},
+    {"id": "S6", "split": "test", "lang": "en", "reports": [
+      {"id": "W1", "who": "Lena", "role": "visitor", "submitted": "10:20", "text": "I found him between the palms in the third row at 10:05. There was blood on his hand."},
+      {"id": "W2", "who": "Mariam", "role": "visitor", "submitted": "10:22", "text": "I called 998 at 10:08. He told me he felt dizzy before."},
+      {"id": "W3", "who": "Saeed", "role": "farmer", "submitted": "10:30", "text": "The main gate was locked so I opened the north gate for the ambulance."}],
+     "gold": {"events": [
+      {"type": "found", "w": ["W1"], "time": "10:05"}, {"type": "bleeding", "w": ["W1"], "time": null}, {"type": "called_998", "w": ["W2"], "time": "10:08"}, {"type": "access_problem", "w": ["W3"], "time": null}],
+      "conflicts": [], "missing": ["who_is_with_them"]}},
+    {"id": "S7", "split": "test", "lang": "mixed", "reports": [
+      {"id": "W1", "who": "Arjun", "role": "visitor", "submitted": "18:10", "text": "I found her sitting on the sand near the south gate. Her breathing sounded strange."},
+      {"id": "W2", "who": "سعيد", "role": "farmer", "submitted": "18:12", "text": "انا لقيتها عند خزان الماي الساعة ٦:٠٠."},
+      {"id": "W3", "who": "Joy", "role": "visitor", "submitted": "18:15", "text": "We put water on her face. Then we carried her to the shed."}],
+     "gold": {"events": [
+      {"type": "found", "w": ["W1", "W2"], "time": "18:00"}, {"type": "breathing", "w": ["W1"], "time": null}, {"type": "gave_water", "w": ["W3"], "time": null}, {"type": "moved", "w": ["W3"], "time": null}],
+      "conflicts": [{"kind": "place"}], "missing": ["call_998_unconfirmed"]}},
+    {"id": "S8", "split": "test", "lang": "en", "reports": [
+      {"id": "W1", "who": "Kofi", "role": "visitor", "submitted": "15:10", "text": "My brother called the ambulance at 2:55."},
+      {"id": "W2", "who": "Amina", "role": "teacher", "submitted": "15:12", "text": "We phoned the ambulance at around 2:56 I think."},
+      {"id": "W3", "who": "Saeed", "role": "farmer", "submitted": "15:20", "text": "The ambulance could not find the entrance. I waited at the gate for the ambulance."}],
+     "gold": {"events": [
+      {"type": "called_998", "w": ["W1", "W2"], "time": "14:55"}, {"type": "access_problem", "w": ["W3"], "time": null}, {"type": "guided", "w": ["W3"], "time": null}],
+      "conflicts": [], "missing": ["exact_place", "time_first_noticed"]}},
+    {"id": "S9", "split": "test", "lang": "ar", "reports": [
+      {"id": "W1", "who": "مريم", "role": "visitor", "submitted": "20:05", "text": "محد اتصل بالاسعاف للحين."},
+      {"id": "W2", "who": "حمد", "role": "neighbour", "submitted": "20:06", "text": "اخوي اتصل بالاسعاف الساعة ٧:٥٥."},
+      {"id": "W3", "who": "سعيد", "role": "farmer", "submitted": "20:10", "text": "ما في تغطيه عند الصفوف الورانيه. لقيت الرجال بين النخل في الصف الثالث."}],
+     "gold": {"events": [
+      {"type": "called_998", "w": ["W1"], "time": null, "negated": true}, {"type": "called_998", "w": ["W2"], "time": "19:55"}, {"type": "no_signal", "w": ["W3"], "time": null}, {"type": "found", "w": ["W3"], "time": null}],
+      "conflicts": [{"kind": "did_or_did_not"}], "missing": ["time_first_noticed", "who_is_with_them"]}},
+    {"id": "S10", "split": "test", "lang": "en", "reports": [
+      {"id": "W1", "who": "Bilal", "role": "worker", "submitted": "11:30", "text": "He dropped while carrying the boxes about 15 minutes ago."},
+      {"id": "W2", "who": "Rania", "role": "visitor", "submitted": "11:31", "text": "I called 998 10 minutes ago."},
+      {"id": "W3", "who": "Saeed", "role": "farmer", "submitted": "11:33", "text": "We moved him into the shade near the water tank."}],
+     "gold": {"events": [
+      {"type": "collapsed", "w": ["W1"], "time": "11:15"}, {"type": "called_998", "w": ["W2"], "time": "11:21"}, {"type": "moved", "w": ["W3"], "time": null}],
+      "conflicts": [], "missing": []}}
+  ]
+}
