@@ -1,0 +1,161 @@
+ATHAR (أثر): WHAT IT IS, WHAT IT DOES, AND WHAT IS NOT DONE YET
+Team SDG · Tatweer Hackathon Edition 2, Track 2 (Community) · state on 16 December 2026
+Live: https://loliamro.github.io/athar/
+
+==============================================================================
+1. IN ONE PARAGRAPH
+==============================================================================
+Athar is a mystery game you play with your friends through a social app, set in the real places of Al Dhafra. Its idea is one line: "Nobody has the full story" (ما أحد عنده القصة كاملة). Each player gets a different half of the same invented 1969 mystery. A friend holds the other half. Together you solve it, and the next part opens only when you go to a real farm in Al Dhafra and scan its Athar Seal. Around the game is a small social app (photos, friends, moments, rewards in "grains" spent at local businesses), an app for farms and businesses, and a separate emergency tool, The Missing Minutes, that turns what witnesses saw into one clear account for paramedics.
+
+==============================================================================
+2. THE MYSTERY GAME (النصف الآخر · THE OTHER HALF)
+==============================================================================
+The story (fiction, labelled as fiction on every screen)
+- Liwa, winter 1969: four friends hide a brass box of star charts so it can never be sold. Each keeps one part of the secret. They are Rashid (the Navigator), Moza (the Weaver), Obaid (the Farmer) and Hamad (the Falconer). All four are invented; the places are real.
+
+Starting (about three screens)
+- Screen 1: "Nobody has the full story", plus one sentence.
+- Screen 2: your name. No phone number or email.
+- Screen 3: your first clue.
+- Your half is given automatically. You can choose another, or let the AI on your phone suggest one from what you have done in Athar.
+
+Episode 1: where was the box hidden?
+- You invite a friend with a link. Opening it gives them a different half and starts the chapter for both of you at once.
+- Your half holds one number, the ROW. Your friend's half holds the other, the PALM. Each number is between 2 and 9, random for every pair, and stored only on the server. Neither player's phone can read the answer.
+- Each clue has its own form: a ship's log (a written number), a sadu strip (count the diamonds), a harvest tally (count the marks) or a cassette (the phone reads it aloud).
+- Each clue says plainly: "Your number is the row. [Friend] has the palm."
+- You can show your clue to your friend, message each other, and tap "Put the halves together". Sand blows across the screen and the two clues appear side by side.
+- You answer row + palm together.
+  - A wrong answer says something does not fit.
+  - A hint is available on request. After three wrong answers, both of you get a hint automatically.
+  - If your friend says nothing for two days, an "archive" gives you a copy of their number, so you are never stuck.
+- When you solve it, a short explanation of what you found appears.
+- Then each of you sees a hidden line that only you can see, and chooses to show it or keep it. The other person is not told what you chose, but it changes what each of you reads later.
+
+The farm visit (the physical part)
+- The next part happens at a real farm that has switched the story on in its business app. Athar picks a participating farm that one of you has visited in the last 30 days, or else the least busy one.
+- Both of you scan the farm's Athar Seal within two hours of each other.
+- Each of you then gets a different ending, plus the farm owner's own words, which are only given in person.
+- If you cannot travel, you can finish "apart", without what the farm gives.
+- You decide what to do with your half: keep it, give it to your friend (who then holds two), or bury it at the farm.
+- A buried half can be dug up by a stranger who later scans the same farm. Their story starts from yours. You learn that it was found, never by whom.
+- Each episode ends with an optional "Share a moment".
+
+Spring (episode 2: which palm holds the key?)
+- Opens when it is spring (March to May), or earlier when a participating farm switches on "hand pollination has started here".
+- What each player did in winter decides which extra papers they receive.
+- One person gets a drawing with one palm circled (a number). The other gets a list of four palm names in order from the well. Together they name the palm.
+- The ending is at any farm that is pollinating, and you can go alone or finish from home.
+- The stranger who dug up your half and you can play spring together. Neither of you sees the other's name.
+- Each pair plays spring once.
+- The next season's chapter is not written yet.
+
+What the screens show
+- The home screen is the current episode:
+  - its name and where you are in Receive · Connect · Investigate · Visit · Reveal · Share;
+  - one next action;
+  - what it unlocks, labelled STORY, GRAINS or FROM THE HOST;
+  - why Al Dhafra;
+  - what you and your friends have found.
+- The tabs:
+  - Story: the episode.
+  - Evidence: your clues and friends' clues pinned like prints, the missing half as "?", and theories.
+  - + Share.
+  - Circle: who holds which half, conversations, and moments from your people.
+  - Discover: what waits at each participating place, and the map.
+- "Me" (your profile) is a button at the top of every section.
+
+==============================================================================
+3. THE SOCIAL APP AROUND IT
+==============================================================================
+- + Share:
+  - take a photo or pick one from your gallery;
+  - keep it original, or apply one of four Athar filters that recalculate the photo's pixels (Red, Ultramarine, Desert, Editorial halftone);
+  - preview each filter first, add a caption, and optionally mark the post as part of your mystery.
+  HONEST NOTE: these posts are saved only on your own phone. Other people do not see them. The way to send photos to friends on other phones is the لك نصيب moment, below.
+- Profile:
+  - your own picture (kept only on your phone), the name your friends see (saved to the server), and a bio (on your phone);
+  - tabs: Posts (with your buried notes), Mysteries (active and solved), Clues, and Stamps with your grains.
+- لك نصيب (a piece of here):
+  - after scanning a place's Seal, you send that moment (photo and words) to friends you have added by code or link; it is stored privately on the server;
+  - friends far away can act on it: pick something from the farm's list, send the farmer a request, ask to adopt a palm, bury a surprise that opens only when they stand there, or promise to come back together in a season;
+  - the farm sees these requests in its app.
+- Also in the app:
+  - relays: a trace carried place to place by real visits;
+  - the Al Dhafra tapestry (نسيج الظفرة): every verified visit becomes a coloured thread, with no names;
+  - buried notes and digging, the Place Cup, palm adoption (the Oasis), the Golden Drop, Shot of the Week, a ride check-in for desert trips;
+  - English and Arabic, with right-to-left layout.
+- HONEST NOTE ABOUT THE FEED: the community posts on the home screen (date festival, sadu class, Liwa Fort, Moreeb and so on) are example posts written by the team, from illustrated example accounts, so the app does not look empty. They are not posts by real users. Some photos are real (Wikimedia Commons, credited); others are the team's own red and blue editorial treatments.
+
+==============================================================================
+4. REWARDS
+==============================================================================
+- Grains are the only points.
+  - Scanning a place's Seal gives +30 (once every 4 hours per place).
+  - A Golden Drop adds a bonus while it runs.
+  - A ride check-in gives +40 with a helmet and +20 for coming back on time.
+- Solving the story unlocks chapters, not grains. They are kept separate.
+- Grains are spent at places that list a reward. Redeeming means showing a code at the place, the place confirming, and you scanning the place's signed receipt.
+- HONEST NOTE: grains are kept on the phone, not on a server. At the moment no place lists a reward, so there is nothing to spend them on yet.
+
+==============================================================================
+5. FOR FARMS AND BUSINESSES (the business app)
+==============================================================================
+- Setup takes a minute: the place's name, then the phone or tablet shows the place's live Seal, a signed code that changes every 30 seconds so screenshots stop working.
+- Under it:
+  - one "needs you now" card (new requests, a lesson to review, what you offer, your way in for emergencies, the story switch);
+  - four short groups: requests and what you offer, the story at your place, if something happens here, and how it is going.
+- Owners decide whether the story ends at their place, write their own words for visitors, set an optional product and price, and switch on spring pollination.
+- Counts come only from real records: verified visits, requests, and sales the owner marks as paid.
+- A clearly labelled "Demo farm · Liwa" is set up on the live site so the demo and testers can play the farm visit. It has no location, so it can be scanned anywhere. It is not a real farm.
+
+==============================================================================
+6. EMERGENCIES (separate from the game)
+==============================================================================
+- 998 is one tap away on every main screen. The emergency page opens with "Call 998 first". It needs no game, no account and no Seal.
+- The Missing Minutes: after calling 998, each person who saw something types or speaks it.
+  - Witnesses join with a short code, and each sees only their own statement.
+  - An AI on the phone orders the statements into one timeline. Every line shows who said it, disagreements stay visible, and unknown times stay unknown.
+  - It adds the farm's way in, as written by the owner. Routes the owner checked in person are marked verified; the rest say "do not rely on it".
+  - It produces a short summary to read or send to paramedics.
+- Rehearsal mode is clearly marked SIMULATION.
+- Place memory: lessons from past incidents ("the east gate is locked at night"), public only after the owner approves.
+- It never diagnoses, never judges how serious anything is, never recommends treatment, and never calls anyone. It is not connected to any ambulance service.
+
+==============================================================================
+7. THE AI, EXACTLY
+==============================================================================
+- All models are open-source and run inside the phone's browser (transformers.js). Nothing is sent to an AI company.
+  - multilingual-e5-small (MIT) suggests your half from your own posts and visits, and offers "this might connect" when a friend's moment is close in meaning to your clues. It also sorts witness sentences in The Missing Minutes and finds related place lessons.
+  - whisper-base (Apache-2.0) turns spoken statements into text.
+  - An optional NLI model (mDeBERTa, MIT) exists but is off by default; it did not improve results.
+- Measured on our own test sets:
+  - The half suggester picked the expected half in 23 of 24 cases we wrote ourselves. Real posts will be harder.
+  - The Missing Minutes scored F1 0.61 on six unseen fictional scenarios, against 0.45 for a keyword baseline, with 0 invented lines.
+- The AI does NOT write the story. People wrote every line of it. The server's rules decide who gets what.
+- The models download once (about tens of MB). This was tested only with a local copy, because this computer's network blocks the model site. Downloading on a normal phone has not been tested.
+
+==============================================================================
+8. HOW IT IS BUILT
+==============================================================================
+- A web app (HTML, CSS and JavaScript) that can be installed on the phone's home screen and partly works offline, hosted on GitHub Pages.
+- Shared data in Supabase (Postgres) with row-level security on every table:
+  - each phone signs in as an anonymous guest;
+  - only names are shared, and only with people you add;
+  - answers, other players' clues and private choices are never readable by the wrong person;
+  - the Seal is checked by a server function against the place's public key.
+- Places sign their Seals with ECDSA P-256 keys that are created on the place's device and cannot be copied off it.
+- 63 automated browser tests cover the whole game played by separate "phones": a farm, two friends and a stranger. They run against the live database and clean up after themselves.
+- A 90-second trailer is a separate page (trailer.html). It is staged fiction, not footage of real use.
+
+==============================================================================
+9. WHAT IS NOT DONE OR NOT PROVEN (be honest with judges)
+==============================================================================
+- No person new to Athar has played it yet. The kit for testing with at least two real people is in docs/TESTER-KIT.md.
+- No real farm or business has joined. Only the labelled Demo farm.
+- No clinician has reviewed the emergency feature.
+- The Arabic text needs review by a native speaker.
+- Only two episodes are written (winter and spring).
+- Feed posts are examples, + Share posts stay on your own phone, and grains are kept on the phone.
+- One test (لك نصيب) failed once in two runs, because an older screen update could overwrite a newer one. A fix is written on this computer but not yet tested or published.
+- The judge-panel scores in docs/COMPETITION.md are our own estimates, not results.

@@ -1,0 +1,54 @@
+Paste everything below this line into the new Claude Code session (open it on THIS computer, with E:\Athar as the folder).
+------------------------------------------------------------------------------------------------
+
+You are taking over Athar (أثر), Team SDG's entry in Tatweer Hackathon Edition 2, Track 2 (Community). The final deadline is 19 December 2026. Another Claude session built most of it; continue from where it stopped. Read before changing anything:
+
+1. E:\Athar\ATHAR-DESCRIPTION.txt  (what the app is, how it works, what is NOT done; honest)
+2. E:\Athar\docs\MYSTERY-FIRST.md, docs\SIMPLIFY.md, docs\STORY.md, docs\EMERGENCY.md, docs\COMPETITION.md, docs\TESTER-KIT.md
+3. git log --oneline -15 in E:\Athar
+
+WHERE THINGS ARE
+- Code: E:\Athar  (static HTML/CSS/JS PWA; main app index.html; business app app/business.html; emergency.html; trailer.html)
+- GitHub: github.com/loliamro/athar (the gh CLI on this computer is already signed in). Live site: https://loliamro.github.io/athar/ (GitHub Pages, deploys on push to main).
+- Database: Supabase project ref ylryisqrisnhrrqyznyw (eu-west-1). The public anon key is in app/nasib-config.js (it is meant to be public). SQL files: supabase/nasib.sql, emergency.sql, story.sql, story-spring.sql, story-play.sql (run in that order; all are re-runnable).
+  To run SQL: the Supabase dashboard SQL editor (sign in through the browser), or the Management API POST /v1/projects/ylryisqrisnhrrqyznyw/database/query with a personal access token. A short-lived token from the previous session is in a file on this computer (ask me for the path; never print it, never commit it). If it has expired, ask me to create a new one in the Supabase dashboard, Account > Access Tokens.
+- Edge function: supabase/functions/seal (already deployed).
+
+GITHUB, IN FULL
+- Account: loliamro (the gh CLI on this computer is signed in as loliamro, scopes repo/gist/read:org; check with: gh auth status).
+- Repository: https://github.com/loliamro/athar  (remote "origin" = https://github.com/loliamro/athar.git). Work on branch main.
+- GitHub Pages publishes from branch main, folder / (root). Every push to main goes live in about a minute at https://loliamro.github.io/athar/
+- Backup branches (keep them all; never delete or force-push): archive/v1-buried-in-the-sand, backup/voices-version, backup/before-emergency-ai, backup/before-story-world, backup/before-simplify, backup/before-business-simplify, backup/before-mystery-first, backup/before-clues-and-profile.
+- Commits: author name "Amr Jallad" only (git -c user.name="Amr Jallad" commit ...), no Claude co-author line.
+- If a push fails with an SSL error, use the schannel command in RULES below. Never force-push main.
+
+ACCOUNTS IN THE BROWSER
+- GitHub and Supabase are signed in through the Brave browser on this computer (that is how the Supabase project was created). If you need the Supabase dashboard (SQL editor, auth settings, access tokens), ask me to open it in Brave; do not try to sign in yourself.
+- Supabase organisation "Team SDG", project ref ylryisqrisnhrrqyznyw, free plan, anonymous sign-ins enabled.
+- Demo farm: a labelled "Demo farm · Liwa" (place id demo-liwa-farm) is live. Its private hand-over link is in E:\Athar\demo-farm\ (git-ignored). Never commit or print that folder's contents. node scripts/make-demo-farm.mjs makes a new one if needed.
+
+RULES (from the team; follow exactly)
+- Before big changes, create a backup branch (git branch backup/<name> && push it).
+- Commit as the user only: git -c user.name="Amr Jallad" commit ...  Do NOT add any Claude co-author line (hackathon rule).
+- Push: (git push 2>/dev/null || git -c http.sslBackend=schannel -c http.schannelCheckRevoke=false push). Then wait for Pages: until [ "$(gh api repos/loliamro/athar/pages/builds/latest --jq .status)" = "built" ]; do sleep 5; done
+- Preserve the exact visual identity (palette vermilion #ED432B, ultramarine #2538D9, saffron #F3C43D, ivory #F5EFE3, ink #191919, date green #425D43; Reem Kufi / IBM Plex Sans Arabic / Bricolage Grotesque / IBM Plex Mono; Sadu details, editorial Arabic). No rebuilds, no generic game UI, no emoji, illustrated avatars only, no fake strangers' photos.
+- Honesty: never invent statistics, never claim real users, real farms, clinical value or ambulance integration. Story is fiction and labelled so. The AI does not write the story; say exactly what it does.
+- Emergency: 998 first, always separate from the game; never diagnose, triage or recommend treatment; never delay a call.
+- Never put service-role keys or tokens in the frontend or in git. No personal data collection.
+- Ask me before: deleting data in the live database, creating accounts, accepting terms.
+
+THIS COMPUTER'S QUIRKS
+- An antivirus proxy blocks Hugging Face model downloads and some npm/pip installs and cuts large downloads. AI models are mirrored in E:\Athar\models-local\ (git-ignored); add ?local=1 to a page URL to use them.
+- Tests: Playwright with Microsoft Edge. Full suite: cd E:\Athar && npx playwright test --reporter=line  (about 5 minutes; ~63 pass, shared-database tests run only at phone-390). Story tests: npx playwright test tests/story.spec.mjs --project=phone-390. Test server is node scripts/serve.mjs 8766 (Playwright starts it); a preview server may run on 8765. If tests hang, check nothing is stuck on port 8766.
+- The safety checker sometimes blocks shell commands that contain the text ".remove()" or long heredocs; write the edit as a small Python script file and run it instead.
+
+STATE WHEN HANDED OVER (16 Dec 2026)
+- Live and committed up to 3f63544: mystery-first home, simplified clues (one number each: row/palm), invite-by-link play, farm visit with Seal, spring chapter, Evidence/Circle/Discover tabs, sand "put the halves together", share with real photo filters (app/filters.js), personal profile (picture, name, bio, Posts/Mysteries/Clues/Stamps), simplified business app, Demo farm, trailer.html, tester kit.
+- UNCOMMITTED: app/nasib-ui.js has a fix for a race (an older لك نصيب refresh could overwrite a newer one; uses a lastRun counter). It is NOT tested yet. First task: run npx playwright test tests/nasib.spec.mjs --project=phone-390 three times; if it passes every time, commit and push it.
+- ATHAR-DESCRIPTION.txt and HANDOFF-PROMPT.txt are notes, not app files (do not need to be committed).
+
+NEXT TASKS (ask me which first)
+1. Test and publish the nasib-ui.js fix (above).
+2. Make a video: either record trailer.html at 9:16 with Playwright's recordVideo, or record a real demo of the live app (new player, invite link, put the halves together, solve, both scan the Demo farm Seal, different endings, share with a filter, The Missing Minutes rehearsal).
+3. Help me run the real tester sessions with docs/TESTER-KIT.md and write up the results honestly in docs/feedback/.
+4. Anything I ask, following the rules above.

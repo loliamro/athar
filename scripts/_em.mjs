@@ -1,0 +1,25 @@
+import {chromium} from '@playwright/test';
+const out = process.argv[2], U = 'http://127.0.0.1:8765/';
+const b = await chromium.launch({channel: 'msedge'}); const errs = [];
+const ctx = async () => { const c = await b.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 2}); const p = await c.newPage(); p.on('pageerror', e => errs.push(e.message)); return p; };
+const C = await ctx(); await C.goto(U + 'emergency.html?local=1'); await C.evaluate(() => localStorage.setItem('athar.lang', 'en')); await C.reload();
+await C.screenshot({path: `${out}/e1-start.png`, fullPage: true});
+await C.click('#go-sim'); await C.waitForSelector('#share .code', {timeout: 30000});
+const code = (await C.textContent('#share .code')).trim();
+await C.click('#st-demo'); await C.waitForTimeout(4000);
+// a fourth witness, on another phone, with the code
+const W = await ctx(); await W.goto(U + 'emergency.html?add=' + code); await W.waitForSelector('#addBanner.sim', {timeout: 30000});
+await W.fill('#ad-who', 'Hamad'); await W.selectOption('#ad-role', 'worker'); await W.fill('#ad-text', 'The north gate was locked, so the ambulance waited at the south gate. I opened it at 3:58.');
+await W.click('#ad-send'); await W.waitForTimeout(1500); console.log('witness:', await W.textContent('#ad-msg'));
+await W.screenshot({path: `${out}/e2-witness.png`, fullPage: true});
+await C.waitForFunction(() => document.querySelectorAll('#stList .st').length >= 4, null, {timeout: 20000});
+await C.click('#run'); await C.waitForSelector('#res .ev', {timeout: 120000}); await C.waitForTimeout(500);
+console.log('prog:', await C.textContent('#prog'));
+console.log('TIMELINE', (await C.locator('#res .ev').allInnerTexts()).map(t => t.replace(/\s+/g, ' ')).join(' || '));
+console.log('CONFLICTS', (await C.locator('#res .cf').allInnerTexts()).map(t => t.replace(/\s+/g, ' ')).join(' || '));
+console.log('UNKNOWN', (await C.locator('#res .ms').allInnerTexts()).join(' | '));
+await C.screenshot({path: `${out}/e3-result.png`, fullPage: true});
+await C.click('#lang'); await C.waitForTimeout(500); await C.screenshot({path: `${out}/e4-result-ar.png`, fullPage: true});
+console.log('handover:\n' + (await C.textContent('#htext')).slice(0, 900));
+console.log(JSON.stringify({errs}));
+await b.close();

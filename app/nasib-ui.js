@@ -36,16 +36,21 @@
   }
 
   // ---------- data ----------
+  // refreshes can overlap (a timer, a send, a Seal): only the newest one may replace what is on screen,
+  // so an older one finishing late never hides something that was just sent
+  let lastRun = 0;
   async function refresh() {
+    const run = ++lastRun;
     try {
       await NASIB.init();
       const tap = NASIB.tapestry().catch(() => []);
-      if (!NASIB.profile) { C = {...C, tap: await tap, at: Date.now(), err: null}; return draw(); }
+      if (!NASIB.profile) { const t = await tap; if (run !== lastRun) return; C = {...C, tap: t, at: Date.now(), err: null}; return draw(); }
       const [moments, asks, friends, here, visits] = await Promise.all([NASIB.moments(), NASIB.asks(), NASIB.friends(), NASIB.hereAt(), NASIB.visits()]);
       const pids = [...new Set([...visits.map(v => v.place_id), ...asks.map(a => a.place_id), ...moments.map(m => m.place_id)])];
       const [updates, relays] = await Promise.all([NASIB.updates(pids), NASIB.relaysWaitingAt(here)]);
-      C = {moments, asks, friends, here, updates, relays, tap: await tap, visits, at: Date.now(), err: null};
-    } catch (e) { C.err = e.message || String(e); }
+      const t = await tap; if (run !== lastRun) return;
+      C = {moments, asks, friends, here, updates, relays, tap: t, visits, at: Date.now(), err: null};
+    } catch (e) { if (run !== lastRun) return; C.err = e.message || String(e); }
     draw();
   }
   const draw = () => { if ($('#nasib-home')) home(); if ($('#v-me').classList.contains('on')) me(); const s = $('#sheet-in [data-moment-sheet]'); if (s) openMoment(s.dataset.momentSheet, true); };

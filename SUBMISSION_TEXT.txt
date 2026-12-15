@@ -1,0 +1,9 @@
+ATHAR (أثر) — What works and who tested it
+
+Athar is a working, bilingual (Arabic/English) web app, installable on a phone and live at loliamro.github.io/athar. Its core is a two-player mystery, "The Other Half": two friends each receive a different half of the same fictional 1969 Liwa story. One holds the "row" number, the other the "palm" — neither phone can read the answer. They message, compare clues and "put the halves together" to solve it; the answer is checked on a server (Supabase, with row-level security on every table). The next chapter unlocks only by visiting a real Al Dhafra farm and scanning its Athar Seal, a signed code that rotates every 30 seconds. Around the game sit a feed, places to discover, photo posts with editorial filters, buried notes a stranger can later dig up, and a separate emergency tool, The Missing Minutes, that orders witness statements into one timeline using on-device AI (nothing leaves the phone). 63 automated browser tests run the full game across separate "phones" against the live database.
+
+Who tested it: two brothers — friends from outside our team, the first people outside SDG to use Athar — tried it on their own phones at the Liwa Festival. They opened the app cold, browsed the feed and the Al Dhafra places (Marfa, date farms), used the Post feature and explored buried notes.
+
+What we learned: unprompted, one brother named the exact problem we are solving — people come to the Liwa Festival and never come back, so we need a reason to return. The other saw the point clearly: people from across the UAE can come together and share ideas, even if they don't know each other, through the tapestry and posts. The concept read without us explaining it, and the social and place features drew them in — while showing where onboarding can make the two-player "halves" mechanic land faster.
+
+GitHub: github.com/loliamro/athar
