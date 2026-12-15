@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Athar · أثر — Milestone 3 film</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+  :root{
+    --v:#ED432B;--u:#2538D9;--s:#F3C43D;--i:#F5EFE3;--k:#191919;--d:#425D43;--k2:#4a4540;
+    --ar:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;
+    --en:"Bricolage Grotesque","IBM Plex Sans Arabic",sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--k);color:var(--i);font-family:var(--en);min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;padding:40px 20px 60px}
+  .hair{height:5px;width:100%;max-width:1100px;background:linear-gradient(90deg,var(--v) 0 33.3%,var(--s) 33.3% 66.6%,var(--u) 66.6% 100%);margin-bottom:34px}
+  .logo{font-weight:800;font-size:40px;letter-spacing:-.04em}
+  .logo span{font-family:var(--ar);color:var(--v)}
+  .kick{font-family:var(--mono);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#8a8580;margin-top:10px}
+  h1{font-weight:800;font-size:clamp(28px,4vw,46px);letter-spacing:-.03em;margin:22px 0 4px;text-align:center}
+  h1 .p{color:var(--v)}
+  .ar-line{font-family:var(--ar);font-size:clamp(22px,3vw,32px);color:#cfc9bf;direction:rtl;margin-bottom:26px}
+  video{width:100%;max-width:1100px;border-radius:14px;box-shadow:0 30px 70px rgba(0,0,0,.6);background:#000;display:block}
+  .row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+  a.btn{font-family:var(--en);font-weight:700;font-size:16px;text-decoration:none;padding:13px 22px;border-radius:999px}
+  a.go{background:var(--v);color:#fff}
+  a.soft{background:transparent;color:var(--i);border:2px solid #3a3733}
+  .meta{font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;color:#8a8580;text-transform:uppercase;text-align:center;line-height:2;margin-top:34px}
+  .meta b{color:var(--i)}
+  .note{max-width:760px;text-align:center;color:#b7b1a7;font-size:15px;line-height:1.6;margin-top:20px;font-weight:500}
+</style>
+</head>
+<body>
+  <div class="hair"></div>
+  <div class="logo">athar <span>أثر</span></div>
+  <div class="kick">Tatweer Hackathon Edition 2 · Community Track · Team SDG</div>
+  <h1>Nobody has the full story<span class="p">.</span></h1>
+  <div class="ar-line">ما أحد عنده القصة كاملة</div>
+
+  <video controls preload="metadata" playsinline>
+    <source src="athar-milestone3.mp4" type="video/mp4">
+    Your browser can't play this video — <a href="athar-milestone3.mp4">download it here</a>.
+  </video>
+
+  <div class="row">
+    <a class="btn go" href="index.html">Open the live app →</a>
+    <a class="btn soft" href="https://github.com/loliamro/athar">GitHub repository</a>
+  </div>
+
+  <p class="note">Athar is a mystery you play with a friend across the real places of Al Dhafra: each of you holds a
+  different half of the same 1969 story, and the next chapter only opens at a real farm. This film shows two brothers
+  genuinely trying it at the Liwa Festival, alongside the working app.</p>
+
+  <div class="meta">
+    Built by Team SDG — Amro Kamal Jallad · Mohammad Abu Zahra · Mousa Herzallah<br>
+    <b>loliamro.github.io/athar</b><br>
+    Music: "Ibn Al-Noor" — Kevin MacLeod (incompetech.com), CC BY 4.0
+  </div>
+</body>
+</html>
