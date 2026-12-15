@@ -21,9 +21,14 @@
     box.innerHTML = `<h2>${L('لك نصيب · requests from Athar', 'لك نصيب · طلبات من أثر')}</h2>
       <p class="small">${err ? esc(err) : L('When a visitor here sends a moment to their family, those people can ask you for something: a box of dates, a palm to adopt, a question. You decide.', 'لما زائر هنا يرسل لحظة لأهله، يقدرون يطلبون منك شي: علبة تمر، نخلة يتبنونها، سؤال. القرار لك.')}</p>
       ${connected ? `<div class="row" style="margin-top:10px"><button class="btn clay" id="nh-req">${L('Requests', 'الطلبات')} <span id="nh-n"></span></button><button class="btn soft" id="nh-menu">${L('What people can ask for', 'شو يقدرون يطلبون')}</button></div>
-      <div class="row" style="margin-top:10px"><button class="btn soft" id="nh-up">${L('Post a season update', 'انشر خبر الموسم')}</button><button class="btn soft" id="nh-met">${L('What Athar brought you', 'شو جاب لك أثر')}</button></div>` : ''}`;
+      <div class="row" style="margin-top:10px"><button class="btn soft" id="nh-up">${L('Post a season update', 'انشر خبر الموسم')}</button><button class="btn soft" id="nh-met">${L('What Athar brought you', 'شو جاب لك أثر')}</button></div>
+      <h2 style="margin-top:22px">${L('توأم المكان · if something happens here', 'توأم المكان · إذا صار شي هنا')}</h2>
+      <p class="small">${L('You know the fastest way in. Write it down once, so the people around can tell responders. Athar never calls 998 for anyone.', 'أنت تعرف أسرع طريق للمزرعة. اكتبه مرة، عشان اللي حولك يقولونه للمسعفين. أثر ما يتصل على 998 عن أحد.')}</p>
+      <div class="row" style="margin-top:10px"><button class="btn soft" id="nh-twin">${L('Emergency access', 'الطريق للمكان')}</button><button class="btn soft" id="nh-mem">${L('Place memory', 'ذاكرة المكان')} <span id="nh-memn"></span></button></div>` : ''}`;
     if (!connected) return;
     $('#nh-req').onclick = openRequests; $('#nh-menu').onclick = openMenu; $('#nh-up').onclick = openUpdate; $('#nh-met').onclick = openMetrics;
+    $('#nh-twin').onclick = openTwin; $('#nh-mem').onclick = openMemory;
+    NASIB.memory(place.id).then(l => { const n = l.filter(x => !x.approved).length; const el = $('#nh-memn'); if (el) el.textContent = n ? `(${n})` : ''; }).catch(() => {});
   }
   async function poll() {
     try { const rows = await NASIB.hostAsks(place.id), n = rows.filter(r => r.status === 'sent').length; const el = $('#nh-n'); if (el) el.textContent = n ? `(${n})` : '';
@@ -83,6 +88,47 @@
       <h2>${L('Interest', 'الاهتمام')}</h2><div class="list">${line(m.moments_shared, 'moments sent from here', 'لحظة انرسلت من هنا')}${line(m.people_reached, 'people who received them', 'شخص وصلته')}</div>
       <h2>${L('Requests and sales', 'الطلبات والمبيعات')}</h2><div class="list">${line(m.requests, 'requests received', 'طلب وصلك')}${line(m.fulfilled, 'handed over', 'تم تسليمها')}${line(m.confirmed_sales, 'confirmed sales', 'مبيعات مؤكدة', ['marked paid by you', 'سجلتها مدفوعة'])}${line('AED ' + m.sales_aed, 'confirmed sales value', 'قيمة المبيعات المؤكدة')}${line(m.new_customers, 'new customers', 'زبائن جدد', ['asked before ever visiting', 'طلبوا قبل ما يزورون'])}${line(m.remote_then_visited, 'asked from far away, then came', 'طلبوا من بعيد وبعدين جو')}</div>
       <button class="btn soft" style="margin-top:14px" onclick="closeSheet()">${L('Close', 'سكّر')}</button>`);
+  }
+
+  // ---------- توأم المكان: the place's emergency access, in the owner's words, with what they checked in person ----------
+  async function openTwin() {
+    const cur = (await NASIB.twinOf(place.id))?.twin || {landmarks: [], access: []};
+    const lmRow = (l = {names: []}) => `<div class="row nh-lm" style="margin-top:8px;flex-wrap:wrap"><input data-k="en" value="${esc(l.names.find(n => !/[؀-ۿ]/.test(n)) || '')}" placeholder="${L('e.g. water tank', 'مثلاً: water tank')}" style="flex:1;min-width:130px"><input data-k="ar" dir="rtl" value="${esc(l.names.find(n => /[؀-ۿ]/.test(n)) || '')}" placeholder="خزان الماي" style="flex:1;min-width:130px"></div>`;
+    const acRow = (a = {}) => `<div class="nh-ac" style="margin-top:10px;padding:10px;border-radius:14px;background:#fff"><input data-k="en" value="${esc(a.en || '')}" placeholder="${L('e.g. North gate from the Liwa road, hard track to the shed', 'مثلاً: البوابة الشمالية من شارع ليوا')}" style="width:100%">
+      <input data-k="ar" dir="rtl" value="${esc(a.ar || '')}" placeholder="البوابة الشمالية من شارع ليوا، طريق صلب" style="width:100%;margin-top:6px">
+      <label class="small" style="display:flex;gap:8px;align-items:center;margin-top:6px"><input type="checkbox" data-k="ok" ${a.verified ? 'checked' : ''}> ${L('I checked this way in myself', 'تأكدت من هالطريق بنفسي')}${a.verifiedOn ? ' · ' + esc(a.verifiedOn) : ''}</label></div>`;
+    openSheet(`<h1>${L('Emergency access', 'الطريق للمكان')}</h1><p class="lead">${L('Shown to the people gathering what happened, with your name and the date. Only tick what you checked in person. Athar never says a route is safe.', 'يبان للي يجمعون شو صار، مع اسمك والتاريخ. لا تأشر إلا على اللي تأكدت منه بنفسك. أثر ما يقول إن الطريق آمن.')}</p>
+      <h2>${L('Landmarks people will name', 'معالم بيذكرها الناس')}</h2><div id="nh-lms">${(cur.landmarks.length ? cur.landmarks : [{names: []}]).map(lmRow).join('')}</div><button class="btn soft" id="nh-lmadd" style="margin-top:8px">${L('Add a landmark', 'أضف معلم')}</button>
+      <h2>${L('Ways in', 'طرق الدخول')}</h2><div id="nh-acs">${(cur.access.length ? cur.access : [{}]).map(acRow).join('')}</div><button class="btn soft" id="nh-acadd" style="margin-top:8px">${L('Add a way in', 'أضف طريق')}</button>
+      <label class="field"><span>${L('Where to meet the ambulance', 'وين تلاقون الإسعاف')}</span><input id="nh-meet" value="${esc(cur.meet || '')}" dir="auto"></label>
+      <label class="field"><span>${L('Phone signal', 'تغطية التلفون')}</span><input id="nh-sig" value="${esc(cur.signal || '')}" dir="auto" placeholder="${L('e.g. no signal past the third row', 'مثلاً: ما في تغطية بعد الصف الثالث')}"></label>
+      <div class="row" style="margin-top:16px"><button class="btn soft" onclick="closeSheet()">${L('Cancel', 'إلغاء')}</button><button class="btn clay" id="nh-tsave">${L('Save', 'احفظ')}</button></div>`);
+    $('#nh-lmadd').onclick = () => $('#nh-lms').insertAdjacentHTML('beforeend', lmRow());
+    $('#nh-acadd').onclick = () => $('#nh-acs').insertAdjacentHTML('beforeend', acRow());
+    $('#nh-tsave').onclick = async () => {
+      const today = new Date().toISOString().slice(0, 10), who = place.name;
+      const landmarks = $$('.nh-lm').map((r, i) => ({id: 'l' + (i + 1), names: [r.querySelector('[data-k=en]').value.trim(), r.querySelector('[data-k=ar]').value.trim()].filter(Boolean)})).filter(l => l.names.length);
+      const access = $$('.nh-ac').map((r, i) => { const old = cur.access[i] || {}, ok = r.querySelector('[data-k=ok]').checked, en = r.querySelector('[data-k=en]').value.trim(), ar = r.querySelector('[data-k=ar]').value.trim();
+        const changed = en !== (old.en || '') || ar !== (old.ar || '');
+        return {id: 'a' + (i + 1), en, ar, verified: ok, verifiedBy: ok ? (changed || !old.verified ? who : old.verifiedBy) : null, verifiedOn: ok ? (changed || !old.verified ? today : old.verifiedOn) : null}; }).filter(a => a.en || a.ar);
+      try { await NASIB.saveTwin(place.id, {name: place.name, landmarks, access, meet: $('#nh-meet').value.trim(), signal: $('#nh-sig').value.trim(), updated: today}); closeSheet(); toast(L('Saved', 'انحفظ')); } catch (e) { toast(e.message); }
+    };
+  }
+  // ---------- ذاكرة المكان: lessons proposed after rehearsals; public only once the owner approves ----------
+  async function openMemory() {
+    const list = await NASIB.memory(place.id), KIND = {hazard: L('Hazard', 'خطر'), access: L('Access', 'الوصول'), lesson: L('Lesson', 'درس')};
+    const row = m => `<div class="item" style="display:block" data-mem="${m.id}"><b dir="auto">${esc(m.text)}</b><div class="small">${KIND[m.kind]}${m.season ? ' · ' + m.season : ''} · ${m.source === 'rehearsal' ? L('from a rehearsal', 'من تدريب') : m.source === 'owner' ? L('by you', 'منك') : L('from a review', 'من مراجعة')} · ${m.approved ? L('public', 'منشور') : L('waiting for you', 'ينتظرك')}</div>
+      ${m.approved ? `<div class="choice" style="margin:8px 0 0"><button data-no>${L('Remove', 'احذف')}</button></div>` : `<div class="choice" style="margin:8px 0 0"><button data-ok>${L('Approve', 'وافق')}</button><button data-no>${L('Reject', 'ارفض')}</button></div>`}</div>`;
+    openSheet(`<h1>${L('Place memory', 'ذاكرة المكان')}</h1><p class="lead">${L('What this place has learned: hazards, ways in, what worked in rehearsals. No names, no medical details. Nothing is public until you approve it.', 'اللي تعلّمه هالمكان: مخاطر، طرق دخول، شو نفع في التدريبات. بدون أسماء ولا تفاصيل طبية. ما ينشر شي لين توافق.')}</p>
+      <div class="list">${list.map(row).join('') || `<p class="empty">${L('Nothing yet.', 'ما في شي للحين.')}</p>`}</div>
+      <h2>${L('Add one yourself', 'أضف بنفسك')}</h2>
+      <div class="choice" id="nh-mk">${['hazard', 'access', 'lesson'].map((k, i) => `<button data-k="${k}" class="${i ? '' : 'on'}">${KIND[k]}</button>`).join('')}</div>
+      <label class="field"><span>${L('What should the next people know?', 'شو لازم يعرفون اللي بعدكم؟')}</span><textarea id="nh-mt" maxlength="400" rows="3" dir="auto" placeholder="${L('In summer the south track is soft after 11 am. Use the north gate.', 'في الصيف طريق الجنوب ناعم بعد الساعة ١١. استخدموا البوابة الشمالية.')}"></textarea></label>
+      <div class="row" style="margin-top:12px"><button class="btn soft" onclick="closeSheet()">${L('Close', 'سكّر')}</button><button class="btn clay" id="nh-madd">${L('Add', 'أضف')}</button></div>`);
+    $$('#nh-mk button').forEach(b => b.onclick = () => { $$('#nh-mk button').forEach(x => x.classList.remove('on')); b.classList.add('on'); });
+    $$('[data-mem] [data-ok], [data-mem] [data-no]').forEach(b => b.onclick = async () => { try { await NASIB.approveMemory(b.closest('[data-mem]').dataset.mem, b.hasAttribute('data-ok')); openMemory(); status(); } catch (e) { toast(e.message); } });
+    $('#nh-madd').onclick = async () => { const t = $('#nh-mt').value.trim(); if (t.length < 3) return;
+      try { const r = await NASIB.proposeMemory(place.id, $('#nh-mk .on').dataset.k, t, null, 'owner'); await NASIB.approveMemory(r.id, true); openMemory(); } catch (e) { toast(e.message); } };
   }
 
   // a Golden Drop started on this phone is also announced to the people who know this place

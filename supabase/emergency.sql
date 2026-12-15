@@ -56,3 +56,26 @@ grant execute on function public.add_statement(text,text,text,text), public.inci
 
 -- an Emergency Twin per place: landmarks and access notes, each with who verified it and when (public: it is for finding people)
 alter table public.places add column if not exists twin jsonb not null default '{"landmarks":[],"access":[]}';
+
+-- ذاكرة المكان · Living Memory: non-identifying lessons a place keeps (hazards, access, what worked in a rehearsal).
+-- Anyone signed in can propose one; it is public only after the place's owner approves it. Never names or medical details.
+create table if not exists public.memory_notes (
+  id uuid primary key default gen_random_uuid(),
+  place_id text not null references public.places on delete cascade,
+  kind text not null check (kind in ('hazard','access','lesson')),
+  text text not null check (char_length(text) between 3 and 400),
+  season text check (season in ('winter','spring','summer','autumn')),
+  source text not null default 'rehearsal' check (source in ('rehearsal','review','owner')),
+  proposed_by uuid not null default auth.uid() references auth.users on delete cascade,
+  approved boolean not null default false,
+  approved_at timestamptz,
+  created_at timestamptz not null default now());
+alter table public.memory_notes enable row level security;
+drop policy if exists memory_read on public.memory_notes;
+create policy memory_read on public.memory_notes for select using (approved or proposed_by = auth.uid() or public.owns_place(place_id));
+drop policy if exists memory_ins on public.memory_notes;
+create policy memory_ins on public.memory_notes for insert to authenticated with check (proposed_by = auth.uid() and (approved = false or public.owns_place(place_id)));
+drop policy if exists memory_owner on public.memory_notes;
+create policy memory_owner on public.memory_notes for update to authenticated using (public.owns_place(place_id)) with check (public.owns_place(place_id));
+drop policy if exists memory_del on public.memory_notes;
+create policy memory_del on public.memory_notes for delete to authenticated using (public.owns_place(place_id) or proposed_by = auth.uid());

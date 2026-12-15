@@ -272,3 +272,11 @@ export async function transcribe(blob, {local = false, onProgress} = {}) {
   const out = await asr(pcm, {task: 'transcribe', chunk_length_s: 30, stride_length_s: 5});   // the language is detected (Arabic or English)
   return {text: String(out.text || '').trim(), ms: Math.round(performance.now() - t0)};
 }
+
+// ---------- ذاكرة المكان: which of a place's approved lessons relate to what witnesses are reporting ----------
+// Semantic retrieval with the same multilingual model; returns the lessons with their similarity, best first.
+export async function relatedLessons(statements, notes, m, k = 3) {
+  if (!notes.length || !statements.length) return [];
+  const [q, ...v] = await m.embed([statements.join(' '), ...notes.map(n => n.text)]);
+  return notes.map((n, i) => ({...n, sim: +cos(q, v[i]).toFixed(3)})).sort((a, b) => b.sim - a.sim).slice(0, k);
+}

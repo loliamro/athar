@@ -28,6 +28,20 @@ The home screen has a 998 button and a "قبل الطوارئ" rehearsal entry.
 - **Rehearsals are labelled SIMULATION** everywhere, including in the copied handover.
 - **Access information shows who verified it and when.** Unverified entries say "do not rely on it". Athar never declares a route safe.
 
+## توأم المكان and ذاكرة المكان
+
+- **Emergency access (توأم المكان).** In the business app, a farm owner names:
+  - the landmarks people will mention
+  - the ways in, each with a tick for "I checked this myself"; the owner's name and the date are recorded
+  - where to meet the ambulance
+  - where there is no phone signal
+
+  The coordinator's board uses all of this. Only the ways in the owner ticked are shown as verified.
+- **Place memory (ذاكرة المكان).** A place keeps short, non-identifying lessons: hazards, access, what went wrong in a rehearsal.
+  - Anyone can propose one after a rehearsal, but it becomes visible only once the owner approves it.
+  - After the statements are ordered, the board shows the three lessons closest in meaning to what was reported, using the same on-phone model.
+  - Safety-critical information never depends on digging up a note: it is shown directly.
+
 ## The AI
 
 - **Statement analysis:** open-source models run on the phone (transformers.js); statements are not sent to an AI service. The models:
@@ -41,5 +55,5 @@ The home screen has a 998 button and a "قبل الطوارئ" rehearsal entry.
 
 - **Review by an emergency medicine professional** of the wording, the event types and the "missing information" checklist.
 - **Agreement with the UAE emergency services** before any handover format is used with them. Athar is not integrated with 998 and does not dispatch.
-- **Emergency Twins for real places,** verified in person. The demo farm's Twin is fictional. Owner editing in the business app is the next step.
+- **Emergency Twins for real places,** verified in person by the Athar team as well as the owner. The demo farm's Twin and its lessons are fictional.
 - **Real-world evaluation.** The current numbers are synthetic only.

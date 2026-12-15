@@ -96,6 +96,7 @@
   <!-- the board: statements and the reconstruction -->
   <section id="v-board" class="hidden">
     <div class="banner" id="banner"></div>
+    <div class="panel" id="placeBox"><label class="f" style="margin-top:0"><span id="placeL">Which place?</span><select id="placeSel"></select></label><p class="fine" id="placeNote"></p></div>
     <div class="panel" id="share"></div>
     <div class="panel">
       <h2 data-t="stH">What people saw</h2>
@@ -155,7 +156,12 @@ const REHEARSAL = [
   {who: 'سعيد', role: 'farmer', text: 'نقلناه للمخزن. بعدين رحت للشارع العام عشان ادل الاسعاف.'},
   {who: 'Lena', role: 'visitor', text: 'I think he fell around 3:35 while carrying boxes, near the third row not the tank. I gave him some water.'}];
 
-const state = {simulation: true, incident: null, local: [], server: [], result: null, twin: null, shown: 'en'};
+const DEMO_MEMORY = [   // fictional, for the demo farm only
+  {kind: 'access', text: 'After rain the south track is soft sand. Cars got stuck there twice; use the north gate.', season: 'winter', approved_at: '2026-12-01', fictional: true},
+  {kind: 'hazard', text: 'In summer the workers load dates by the water tank after 11 am, in full sun.', season: 'summer', approved_at: '2026-12-01', fictional: true},
+  {kind: 'lesson', text: 'In the last rehearsal nobody said which gate the ambulance should use. Say the gate first.', season: 'winter', approved_at: '2026-12-08', fictional: true},
+  {kind: 'access', text: 'No phone signal past the third row. Walk to the shed to call.', season: null, approved_at: '2026-12-01', fictional: true}];
+const state = {simulation: true, places: [], memory: DEMO_MEMORY, incident: null, local: [], server: [], result: null, twin: null, shown: 'en'};
 const fmtNow = () => { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
 const hhmm = iso => { const d = new Date(iso); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
 // a rehearsal runs on its own fictional clock (16:10 at the farm), so "3:40" means the afternoon of the story
@@ -165,8 +171,23 @@ const statements = () => [...state.server.map(s => ({who: s.who, role: s.role, t
 
 async function shared() { try { await NASIB.init(); return NASIB.ready; } catch { return false; } }
 
+async function loadPlaces() {
+  const sel = $('#placeSel'); $('#placeL').textContent = L('Which place?', 'أي مكان؟');
+  const opts = [['demo', DEMO_TWIN.name]];
+  if (await shared()) try { state.places = (await NASIB.twinPlaces()).filter(p => (p.twin?.landmarks || []).length || (p.twin?.access || []).length); state.places.forEach(p => opts.push([p.id, p.name])); } catch {}
+  sel.innerHTML = opts.map(([v, n]) => `<option value="${v}">${esc(n)}</option>`).join('');
+  sel.onchange = choosePlace; choosePlace();
+}
+async function choosePlace() {
+  const id = $('#placeSel').value;
+  if (id === 'demo') { state.twin = DEMO_TWIN; state.placeId = null; state.memory = DEMO_MEMORY; $('#placeNote').textContent = L('Fictional farm, for rehearsals.', 'مزرعة خيالية للتدريب.'); }
+  else { const p = state.places.find(x => x.id === id); state.twin = {...p.twin, name: p.name}; state.placeId = id;
+    try { state.memory = (await NASIB.memory(id)).filter(n => n.approved); } catch { state.memory = []; }
+    $('#placeNote').textContent = L(`Access information from ${p.name}, as entered by the place.`, `معلومات الوصول من ${p.name}، مثل ما دخلها المكان.`); }
+  if (state.result) render();
+}
 async function openBoard(simulation) {
-  state.simulation = simulation; state.twin = DEMO_TWIN;
+  state.simulation = simulation; state.twin = DEMO_TWIN; loadPlaces();
   $('#v-start').classList.add('hidden'); $('#v-board').classList.remove('hidden');
   $('#banner').className = 'banner ' + (simulation ? 'sim' : 'real');
   $('#banner').innerHTML = simulation ? `<span>${L('SIMULATION · fictional rehearsal', 'تدريب · حالة خيالية')}</span><span class="mono">${esc(DEMO_TWIN.name)}</span>`
@@ -231,6 +252,7 @@ $('#run').onclick = async () => {
     const reports = st.map((s, i) => ({id: 'W' + (i + 1), who: s.who, role: s.role, text: s.text, submitted: s.submitted}));
     state.reports = reports;
     state.result = await MM.reconstruct(reports, state.twin, m, {useNli: $('#deep').checked});
+    state.lessons = await MM.relatedLessons(reports.map(r => r.text), state.memory || [], m, 3);
     $('#prog').textContent = `${L('Done in', 'خلص في')} ${state.result.ms} ms · ${state.result.clauses.length} ${L('sentences read', 'جملة')}`;
     render();
   } catch (e) { $('#prog').textContent = L('The reading models could not load here. The statements are still above, in full.', 'نماذج القراءة ما اشتغلت هنا. الكلام كامل فوق.') + ' (' + e.message + ')'; }
@@ -250,13 +272,18 @@ function render() {
     ${r.missing.length ? `<h3>${L('Still unknown', 'غير معروف للحين')}</h3>${lines.filter(l => l.k === 'missing').map(l => `<div class="ms">${esc(l.text.split(': ').slice(1).join(': '))}</div>`).join('')}` : ''}
     <h3>${L('Way in (Emergency Twin)', 'الطريق للمكان (توأم المكان)')}</h3>
     ${(state.twin?.access || []).map(a => `<div class="acc ${a.verified ? '' : 'unv'}">${esc(LANG === 'ar' ? a.ar : a.en)}<br><span class="mono">${a.verified ? L('verified by', 'تحقق منه') + ' ' + esc(a.verifiedBy) + ' · ' + esc(a.verifiedOn) : L('not verified: do not rely on it', 'مب موثّق: لا تعتمد عليه')}</span></div>`).join('')}
+    ${state.twin?.meet ? `<div class="acc">${L('Meet the ambulance at', 'ملتقى الإسعاف')}: ${esc(state.twin.meet)}</div>` : ''}${state.twin?.signal ? `<div class="acc unv">${L('Phone signal', 'التغطية')}: ${esc(state.twin.signal)}</div>` : ''}
+    ${(state.lessons || []).length ? `<h3>${L('What this place has learned (ذاكرة المكان)', 'اللي تعلّمه المكان (ذاكرة المكان)')}</h3>${state.lessons.map(n => `<div class="ms" style="border-style:solid">${esc(n.text)}<br><span class="mono">${n.kind} · ${L('approved', 'معتمد')} ${esc(String(n.approved_at || '').slice(0, 10))}${n.fictional ? ' · ' + L('fictional', 'خيالي') : ''} · ${L('related', 'صلة')} ${n.sim}</span></div>`).join('')}` : ''}
     <h3>${L('Handover', 'التسليم')}</h3>
     <div class="row"><button class="btn" id="hcopy">${L('Copy', 'انسخ')}</button><button class="btn" id="hshare">${L('Share', 'شارك')}</button>
       <label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="checkbox" id="checked"> ${L('I checked this against the statements', 'راجعته مع الكلام')}</label></div>
     <pre class="hand" id="htext" dir="auto">${esc(handText(lines))}</pre>
+    ${state.simulation && state.placeId ? `<h3>${L('Leave a lesson for this place', 'اترك درس لهالمكان')}</h3><label class="f"><span>${L('No names, no medical details. The owner approves it first.', 'بدون أسماء ولا تفاصيل طبية. المالك يوافق عليه أول.')}</span><textarea id="lesson" maxlength="400" dir="auto"></textarea></label><button class="btn" id="lessonGo" style="margin-top:8px">${L('Propose it', 'اقترحه')}</button> <span class="progress" id="lessonMsg"></span>` : ''}
     <p class="fine">${L('Every line lists the statements it came from. Times marked ≈ are approximate or estimated. Athar does not judge severity, diagnose or advise treatment.', 'كل سطر يذكر الكلام اللي طلع منه. الأوقات اللي عليها ≈ تقريبية. أثر ما يحكم على الخطورة ولا يشخّص ولا ينصح بعلاج.')}</p>`;
   $$('[data-src]').forEach(b => b.onclick = () => { listStatements([b.dataset.src]); document.getElementById('st-' + b.dataset.src.split('.')[0])?.scrollIntoView({behavior: 'smooth', block: 'center'}); });
   $('#hcopy').onclick = () => navigator.clipboard.writeText($('#htext').textContent);
+  if ($('#lessonGo')) $('#lessonGo').onclick = async () => { const t = $('#lesson').value.trim(); if (t.length < 3) return;
+    try { await NASIB.proposeMemory(state.placeId, 'lesson', t, null, 'rehearsal'); $('#lessonMsg').textContent = L('Sent to the owner for approval.', 'انرسل للمالك عشان يوافق.'); $('#lesson').value = ''; } catch (e) { $('#lessonMsg').textContent = e.message; } };
   $('#hshare').onclick = () => navigator.share ? navigator.share({text: $('#htext').textContent}).catch(() => {}) : navigator.clipboard.writeText($('#htext').textContent);
 }
 const handText = lines => [(state.simulation ? L('SIMULATION · FICTIONAL', 'تدريب · خيالي') + '\n' : '') + lines.map(l => (l.k === 'event' || l.k === 'conflict' || l.k === 'missing' || l.k === 'access' ? '- ' : '') + l.text + (l.src && l.src.length && l.k !== 'access' ? '  [' + l.src.join(', ') + ']' : '')).join('\n')].join('');

@@ -158,6 +158,10 @@ const NASIB = (() => {
     async statements(incidentId) { return must(await sb.from('incident_reports').select('*').eq('incident_id', incidentId).order('submitted_at')); },
     async closeIncident(id) { return must(await sb.from('incidents').update({closed_at: new Date().toISOString()}).eq('id', id)); },
     async twinOf(placeId) { const r = must(await sb.from('places').select('id,name,twin').eq('id', placeId).maybeSingle()); return r; },
+    async twinPlaces() { return must(await sb.from('places').select('id,name,name_ar,twin')); },
+    async memory(placeId) { return must(await sb.from('memory_notes').select('*').eq('place_id', placeId).order('created_at', {ascending: false})); },
+    async proposeMemory(place_id, kind, text, season, source = 'rehearsal') { return must(await sb.from('memory_notes').insert({place_id, kind, text, season: season || null, source}).select().single()); },
+    async approveMemory(id, ok) { return ok ? must(await sb.from('memory_notes').update({approved: true, approved_at: new Date().toISOString()}).eq('id', id).select().single()) : must(await sb.from('memory_notes').delete().eq('id', id)); },
     async saveTwin(placeId, twin) { return must(await sb.from('places').update({twin}).eq('id', placeId).select('twin').single()); },
   };
   return api;
