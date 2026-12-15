@@ -16,26 +16,54 @@
       connected = true; status(); poll(); clearInterval(timer); timer = setInterval(poll, 15000);
     } catch (e) { status(e.message); }
   }
+  // The owner's screen, after the Seal: one thing that needs them now, then four short groups by what they want to do.
+  // Every tool is still here; long explanations became one line each.
   function status(err) {
     const box = $('#nasib-host'); if (!box) return;
-    box.innerHTML = `<h2>${L('لك نصيب · requests from Athar', 'لك نصيب · طلبات من أثر')}</h2>
-      <p class="small">${err ? esc(err) : L('When a visitor here sends a moment to their family, those people can ask you for something: a box of dates, a palm to adopt, a question. You decide.', 'لما زائر هنا يرسل لحظة لأهله، يقدرون يطلبون منك شي: علبة تمر، نخلة يتبنونها، سؤال. القرار لك.')}</p>
-      ${connected ? `<div class="row" style="margin-top:10px"><button class="btn clay" id="nh-req">${L('Requests', 'الطلبات')} <span id="nh-n"></span></button><button class="btn soft" id="nh-menu">${L('What people can ask for', 'شو يقدرون يطلبون')}</button></div>
-      <div class="row" style="margin-top:10px"><button class="btn soft" id="nh-up">${L('Post a season update', 'انشر خبر الموسم')}</button><button class="btn soft" id="nh-met">${L('What Athar brought you', 'شو جاب لك أثر')}</button></div>
-      <h2 style="margin-top:22px">${L('النصف الآخر · the story at your place', 'النصف الآخر · القصة في مكانك')}</h2>
-      <p class="small">${L('Athar runs a story across Al Dhafra (fiction, labelled as fiction). If you say yes, some chapters end here: two friends come together, seal your place, and receive something only people who come in person get. You decide what you say and what, if anything, you offer.', 'أثر يدير قصة عبر الظفرة (متخيَّلة، ومكتوب عليها ذلك). إذا وافقت، تنتهي بعض الفصول عندك: صديقان يأتيان معًا، يختمان مكانك، ويستلمان شيئًا لا يناله إلا من يحضر بنفسه. أنت تقرر ماذا تقول وماذا تعرض، إن أردت.')}</p>
-      ${connected ? `<div class="row" style="margin-top:10px"><button class="btn soft" id="nh-story">${L('The story at your place', 'القصة في مكانك')} <span id="nh-ston"></span></button></div>` : ''}
-      <h2 style="margin-top:22px">${L('توأم المكان · if something happens here', 'توأم المكان · إذا صار شي هنا')}</h2>
-      <p class="small">${L('You know the fastest way in. Write it down once, so the people around can tell responders. Athar never calls 998 for anyone.', 'أنت تعرف أسرع طريق للمزرعة. اكتبه مرة، عشان اللي حولك يقولونه للمسعفين. أثر ما يتصل على 998 عن أحد.')}</p>
-      <div class="row" style="margin-top:10px"><button class="btn soft" id="nh-twin">${L('Emergency access', 'الطريق للمكان')}</button><button class="btn soft" id="nh-mem">${L('Place memory', 'ذاكرة المكان')} <span id="nh-memn"></span></button></div>` : ''}`;
-    if (!connected) return;
+    if (!connected) { box.innerHTML = `<p class="small">${err ? esc(err) : L('Connecting to Athar…', 'نتصل بأثر…')}</p>`; return; }
+    const grp = (id, title, line, buttons) => `<section class="bz-grp" id="${id}"><h2>${title}</h2><p class="small">${line}</p><div class="bz-btns">${buttons}</div></section>`;
+    box.innerHTML = `<div class="bz-next" id="nh-next" hidden></div>
+      ${grp('bz-offer', L('Requests and what you offer', 'الطلبات وما تعرضه'), L('Families of your visitors can ask you for something. You decide.', 'أهل زوارك يقدرون يطلبون منك شي. القرار لك.'),
+        `<button class="btn soft" id="nh-req">${L('Requests', 'الطلبات')} <span id="nh-n"></span></button><button class="btn soft" id="nh-menu">${L('What people can ask for', 'شو يقدرون يطلبون')}</button><button class="btn soft" id="nh-up">${L('Post a season update', 'انشر خبر الموسم')}</button><span id="bz-drop-slot"></span>`)}
+      ${grp('bz-story', L('The story at your place', 'القصة في مكانك'), L('Optional: let a chapter of Athar’s mystery end here, in your own words.', 'اختياري: خلّ فصل من لغز أثر ينتهي عندك، بكلماتك.'),
+        `<button class="btn soft" id="nh-story">${L('The story at your place', 'القصة في مكانك')} <span id="nh-ston"></span></button>`)}
+      ${grp('bz-safe', L('If something happens here', 'إذا صار شي هنا'), L('Write your way in once, so people can tell responders. Athar never calls 998 for anyone.', 'اكتب طريقك للمكان مرة، عشان الناس يقولونه للمسعفين. أثر ما يتصل على 998 عن أحد.'),
+        `<button class="btn soft" id="nh-twin">${L('Emergency access', 'الطريق للمكان')}</button><button class="btn soft" id="nh-mem">${L('Place memory', 'ذاكرة المكان')} <span id="nh-memn"></span></button>`)}
+      ${grp('bz-how', L('How it is going', 'كيف ماشية الأمور'), L('Counted from real visits and sales only.', 'محسوبة من زيارات ومبيعات حقيقية بس.'),
+        `<button class="btn soft" id="nh-met">${L('What Athar brought you', 'شو جاب لك أثر')}</button><span id="bz-more-slot"></span>`)}`;
+    // the Seal screen's own buttons move into their groups (same buttons, same handlers)
+    const drop = document.getElementById('b-drop'); if (drop) $('#bz-drop-slot').replaceWith(drop);
+    const more = $('#bz-more-slot'); ['b-log', 'b-card'].forEach(id => { const el = document.getElementById(id); if (el) more.before(el); }); more.replaceWith('');
+    $$('#v-seal > .row').forEach(r => { if (!r.children.length) r.hidden = true; });
     $('#nh-req').onclick = openRequests; $('#nh-menu').onclick = openMenu; $('#nh-up').onclick = openUpdate; $('#nh-met').onclick = openMetrics;
     $('#nh-twin').onclick = openTwin; $('#nh-mem').onclick = openMemory; $('#nh-story').onclick = openStory;
-    NASIB.storyHosts().then(l => { const h = l.find(x => x.place_id === place.id), el = $('#nh-ston'); if (el) el.textContent = h && h.on_air ? L('(on)', '(مفعّلة)') : ''; }).catch(() => {});
-    NASIB.memory(place.id).then(l => { const n = l.filter(x => !x.approved).length; const el = $('#nh-memn'); if (el) el.textContent = n ? `(${n})` : ''; }).catch(() => {});
+    nextStep();
+  }
+  // what needs the owner now: the first that applies, one button
+  async function nextStep() {
+    const el = $('#nh-next'); if (!el) return;
+    try {
+      const [asks, mem, hosts, mine] = await Promise.all([NASIB.hostAsks(place.id), NASIB.memory(place.id), NASIB.storyHosts(), NASIB.myPlaces()]);
+      const me = mine.find(x => x.id === place.id) || {}, h = hosts.find(x => x.place_id === place.id), newN = asks.filter(r => r.status === 'sent').length, memN = mem.filter(x => !x.approved).length;
+      const n = $('#nh-n'); if (n) n.textContent = newN ? `(${newN})` : '';
+      const m = $('#nh-memn'); if (m) m.textContent = memN ? `(${memN})` : '';
+      const st = $('#nh-ston'); if (st) st.textContent = h && h.on_air ? L('(on)', '(مفعّلة)') : '';
+      const twinOk = me.twin && ((me.twin.access || []).length || (me.twin.landmarks || []).length);
+      const step = newN ? [L(`${newN} new ${newN === 1 ? 'request' : 'requests'} from visitors’ families`, `${newN} طلب جديد من أهل زوارك`), L('Answer them', 'رد عليهم'), openRequests]
+        : memN ? [L('A visitor suggested a lesson for your place', 'زائر اقترح درس لمكانك'), L('Review it', 'راجعه'), openMemory]
+        : !(me.menu || []).length ? [L('Tell families what they can ask you for', 'قول للأهالي شو يقدرون يطلبون منك'), L('Add what you offer', 'أضف اللي تعرضه'), openMenu]
+        : !twinOk ? [L('Write down your way in, for emergencies', 'اكتب طريقك للمكان، للطوارئ'), L('Emergency access', 'الطريق للمكان'), openTwin]
+        : !(h && h.on_air) ? [L('Optional: let a story chapter end at your place', 'اختياري: خلّ فصل من القصة ينتهي عندك'), L('See how', 'شوف كيف'), openStory]
+        : null;
+      el.hidden = false; el.className = 'bz-next' + (step ? '' : ' calm');
+      el.innerHTML = step ? `<span class="small">${L('NEEDS YOU NOW', 'يحتاجك الحين')}</span><b>${step[0]}</b><button class="btn clay" id="nh-go">${step[1]}</button>`
+        : `<span class="small">${L('ALL CAUGHT UP', 'كل شي تمام')}</span><b>${L('Keep the Seal on screen. Visitors scan it to check in.', 'خلّ الختم على الشاشة. الزوار يمسحونه عشان يسجلون.')}</b>`;
+      if (step) $('#nh-go').onclick = step[2];
+    } catch { /* the groups below still work */ }
   }
   async function poll() {
     try { const rows = await NASIB.hostAsks(place.id), n = rows.filter(r => r.status === 'sent').length; const el = $('#nh-n'); if (el) el.textContent = n ? `(${n})` : '';
+      if (lastCount >= 0 && n !== lastCount) nextStep();
       if (lastCount >= 0 && n > lastCount) toast(L('New request from Athar', 'طلب جديد من أثر')); lastCount = n; } catch { /* next time */ }
   }
 

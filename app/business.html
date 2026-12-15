@@ -19,6 +19,15 @@
   .choice button.on{background:var(--ink);color:#fff}
   .choice button:active{transform:scale(.92,1.06)}
   [dir=rtl] h1::after{left:auto;right:0}
+  /* business app: one thing that needs the owner now, then short groups */
+  .bz-next{display:grid;gap:8px;margin:0 0 18px;padding:16px 18px;border-radius:22px;background:#fff;box-shadow:0 6px 18px rgb(120 60 10/.1);border-inline-start:6px solid var(--clay,#e2562f)}
+  .bz-next.calm{border-inline-start-color:#425D43}
+  .bz-next b{font-size:18px;line-height:1.3}
+  .bz-next .btn{width:100%}
+  .bz-grp{margin-top:22px}
+  .bz-grp h2{margin-bottom:2px}
+  .bz-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .bz-btns .btn{flex:1 1 calc(50% - 8px);min-width:140px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
