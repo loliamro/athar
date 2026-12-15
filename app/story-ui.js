@@ -9,12 +9,19 @@
   const R = STORY.ROLE;
   const LOCAL = new URLSearchParams(location.search).has('local');
   let S = {player: null, items: [], sessions: [], msgs: [], choices: [], partners: [], hosts: [], spring: null, err: null, at: 0, loading: false};
-  let open = false, aiState = null;
+  let open = false, aiState = null, changing = false;   // changing: the player asked to choose another piece
   const picked = {};   // the numbers someone chose stay chosen when the page redraws
 
   // ---------- data ----------
-  async function refresh() {
-    if (S.loading) return; S.loading = true;
+  // a refresh asked for while another runs is queued (once) and runs right after it: never dropped, never doubled
+  let running = null, queued = null;
+  function refresh() {
+    if (running) { if (!queued) queued = running.then(() => { queued = null; return refresh(); }); return queued; }
+    running = load().finally(() => { running = null; });
+    return running;
+  }
+  async function load() {
+    S.loading = true;
     try {
       await NASIB.init();
       if (!NASIB.profile) { S = {...S, player: null, err: null, at: Date.now()}; }
@@ -39,29 +46,103 @@
   const roleName = role => `<b>${L(R[role].en, R[role].ar)}</b>`;
   const fiction = () => `<span class="st-fic">${L('FICTION · THE OTHER HALF', 'قصة متخيَّلة · النصف الآخر')}</span>`;
 
-  // ---------- home: the first thing anyone sees ----------
+  // ---------- the one thing to do next ----------
+  // Athar works out where the player is and shows one headline, one line and one main action. Everything else
+  // (old papers, other people, settings) is one tap away but never competes with it.
+  const live = s => ['invited', 'active', 'solved', 'reunited'].includes(s.status);
+  const chosen = (s, k) => S.choices.find(c => c.session_id === s.id && c.key === k);
+  const ended4 = s => S.items.some(i => i.session_id === s.id && i.mine && (i.key === 'spring.place' || i.key === 'spring.apart'));
+  function next() {
+    if (!NASIB.ready && S.err) return {state: 'offline', kick: L('NO CONNECTION', 'لا يوجد اتصال'), title: L('Your story is waiting for a connection', 'قصتك تنتظر الاتصال'),
+      line: L('Everything in it is kept on the server, so nobody can read the other half. Your traces and the map still work.', 'كل ما فيها محفوظ على الخادم حتى لا يقرأ أحد النصف الآخر. آثارك والخريطة ما زالت تعمل.'), go: {label: L('Try again', 'حاول مجددًا'), act: 'retry'}};
+    if (!NASIB.profile || !S.player) {
+      const found = S.items.find(i => i.key === 'found');
+      return found ? {state: 'found', kick: L('YOU DUG SOMETHING UP', 'نبشت شيئًا'), title: L('Someone left half of a story here, and you found it', 'أحدهم ترك نصف قصة هنا، ووجدته أنت'),
+          line: L('Take a piece of your own and it becomes your story too.', 'خذ نصيبًا لك فتصبح قصتك أيضًا.'), go: {label: L('Start', 'ابدأ'), act: 'start'}}
+        : {state: 'new', kick: L('A STORY ACROSS AL DHAFRA', 'قصة عبر الظفرة'), title: L('Your first piece is waiting', 'نصيبك الأول ينتظرك'),
+          line: L('Everyone gets a different piece of the same mystery. Your friends hold the rest.', 'كل واحد يحصل على نصيب مختلف من اللغز نفسه. وأصحابك يحملون البقية.'), go: {label: L('Start', 'ابدأ'), act: 'start'}};
+    }
+    const ss = S.sessions.filter(live);
+    const inv = ss.find(s => s.status === 'invited' && !s.meA);
+    if (inv) return {state: 'invited', s: inv, kick: inv.chapter === 4 ? L('SPRING', 'الربيع') : L('THE OTHER HALF', 'النصف الآخر'),
+      title: L(`${inv.partnerName} has the other half`, `النصف الآخر مع ${inv.partnerName}`), line: L('Play together: you each get a clue the other does not have.', 'العبا معًا: كل واحد يحصل على دليل ليس عند الآخر.'),
+      go: {label: L(`Play with ${inv.partnerName}`, `العب مع ${inv.partnerName}`), act: 'accept', id: inv.id}, alt: {label: L('Not now', 'ليس الآن'), act: 'decline', id: inv.id}};
+    const act = ss.find(s => s.status === 'active');
+    if (act) {
+      const theirs = S.items.some(i => i.session_id === act.id && !i.mine);
+      const q = act.chapter === 4 ? L('Which palm did Obaid tie the key to?', 'بأي نخلة ربط عبيد المفتاح؟') : L('Where did the box sleep the first night?', 'أين نام الصندوق أول ليلة؟');
+      return {state: 'solve', s: act, kick: act.tries ? L('SOMETHING DOES NOT FIT YET', 'شيء لا يتطابق بعد') : theirs ? L(`${act.partnerName.toUpperCase()} SHOWED YOU THEIR CLUE`, `${act.partnerName} أطلعك على دليله`) : L('SOMEONE ELSE HOLDS THE MISSING PIECE', 'القطعة الناقصة مع شخص آخر'),
+        title: q, line: theirs ? L('Put the two clues together and answer.', 'ضع الدليلين معًا وأجب.') : L(`You have one clue. ${act.partnerName} has the other. Compare them.`, `معك دليل واحد. والآخر مع ${act.partnerName}. قارنا بينهما.`),
+        go: {label: theirs ? L('Answer together', 'أجيبا معًا') : L('Compare clues', 'قارن الأدلة'), act: 'open'}};
+    }
+    const sol = ss.find(s => s.chapter === 1 && s.status === 'solved');
+    if (sol && !chosen(sol, 'second')) return {state: 'reveal', s: sol, kick: L('YOU SOLVED IT', 'حللتماه'), title: L('You unlocked something only you can see', 'فتحت شيئًا لا يراه غيرك'),
+      line: L(`A second line in your clue. Show it to ${sol.partnerName}, or keep it.`, `سطر ثانٍ في دليلك. أطلع ${sol.partnerName} عليه، أو احتفظ به.`), go: {label: L('Reveal it', 'اكشفه'), act: 'open'}};
+    if (sol) return sol.place ? {state: 'visit', s: sol, kick: L('THE NEXT PART IS AT A REAL PLACE', 'الجزء التالي في مكان حقيقي'), title: L(`Meet ${sol.partnerName} at ${sol.place.name}`, `قابل ${sol.partnerName} في ${sol.place.name_ar || sol.place.name}`),
+        line: L('The owner keeps something only people who come in person receive. Both of you scan the place’s Seal.', 'عند صاحب المكان شيء لا يناله إلا من يأتي بنفسه. كلاكما يمسح ختم المكان.'), go: {label: L('See the visit', 'تفاصيل الزيارة'), act: 'open'}}
+      : {state: 'visit', s: sol, kick: L('THE NEXT PART', 'الجزء التالي'), title: L('No place has taken this chapter yet', 'لم يستقبل أي مكان هذا الفصل بعد'), line: L('You can go on from where you are.', 'يمكنكما الإكمال من مكانكما.'), go: {label: L('Go on', 'تابع'), act: 'open'}};
+    const reu = ss.find(s => s.chapter === 1 && s.status === 'reunited' && !chosen(s, 'leave'));
+    if (reu) return {state: 'decide', s: reu, kick: reu.reunion === 'together' ? L('YOU MET', 'التقيتما') : L('YOU WENT ON APART', 'أكملتما عن بُعد'),
+      title: L('Choose what happens to your half', 'اختر ماذا يحدث لنصفك'), line: L('Keep it, give it, or bury it for a stranger. Your story goes a different way each time.', 'احتفظ به، أو أعطه، أو ادفنه لغريب. قصتك تمضي في طريق مختلف كل مرة.'), go: {label: L('Choose', 'اختر'), act: 'open'}};
+    const sp4 = ss.find(s => s.chapter === 4 && (s.status === 'solved' || s.status === 'reunited') && !ended4(s));
+    if (sp4) return {state: 'visit4', s: sp4, kick: L('SPRING · THE LAST PART', 'الربيع · الجزء الأخير'), title: L('Watch a farm pollinate its palms', 'شاهد مزرعة تنبّت نخيلها'),
+      line: L('Scan the Seal at any farm where pollination has started. You can go alone, or finish from home.', 'امسح الختم في أي مزرعة بدأ فيها التنبيت. يمكنك الذهاب وحدك، أو الإنهاء من البيت.'), go: {label: L('See the visit', 'تفاصيل الزيارة'), act: 'open'}};
+    const wait = ss.find(s => s.status === 'invited' && s.meA) || ss.find(s => s.chapter === 4 && s.status === 'reunited');
+    if (wait) return {state: 'waiting', s: wait, kick: L('WAITING', 'بانتظار'), title: wait.status === 'invited' ? L(`Waiting for ${wait.partnerName}`, `بانتظار ${wait.partnerName}`) : L(`Waiting for ${wait.partnerName} to finish spring`, `بانتظار ${wait.partnerName} لينهي الربيع`),
+      line: L('Nothing is broken: the story moves when they do.', 'لا شيء معطّل: القصة تتحرّك حين يتحرّكون.'), go: {label: L('Send a reminder', 'أرسل تذكيرًا'), act: 'remind'}, alt: {label: L('Play with someone else', 'العب مع شخص آخر'), act: 'open'}};
+    const sp = S.spring;
+    if (sp && sp.open && sp.done && (sp.friends.length || sp.links.length)) {
+      const f = sp.friends[0], l = sp.links[0];
+      return {state: 'spring', kick: L('SPRING · التنبيت', 'الربيع · التنبيت'), title: L('Spring has started at a farm', 'بدأ الربيع في مزرعة'), line: L('What you did in winter comes with you.', 'ما فعلته في الشتاء يرافقك.'),
+        go: f ? {label: L(`Open spring with ${f.name}`, `افتح الربيع مع ${f.name}`), act: 'spring', id: f.id} : {label: L('Open spring with the one who found your half', 'افتح الربيع مع من وجد نصفك'), act: 'springlink', id: l.cache}};
+    }
+    const any = S.sessions.some(s => s.status === 'closed');
+    const free = S.partners.filter(x => !x.busy);
+    if (!any || free.length) return {state: 'invite', kick: L('SOMEONE ELSE HOLDS THE MISSING PIECE', 'القطعة الناقصة مع شخص آخر'), title: free.length ? L(`${free[0].name} may have the other half`, `قد يكون النصف الآخر مع ${free[0].name}`) : L('Your friends hold the other half', 'النصف الآخر مع أصحابك'),
+      line: free.length ? L('Play together: you each get a clue the other does not have.', 'العبا معًا: كل واحد يحصل على دليل ليس عند الآخر.') : L('Send one of them a link. They get a different clue, and you solve it together.', 'أرسل لأحدهم رابطًا. يحصل على دليل مختلف، وتحلّانه معًا.'),
+      go: free.length ? {label: L(`Play with ${free[0].name}`, `العب مع ${free[0].name}`), act: 'invite', id: free[0].id} : {label: L('Invite a friend', 'ادعُ صديقًا'), act: 'link'}, alt: free.length ? {label: L('Invite someone else', 'ادعُ شخصًا آخر'), act: 'link'} : null};
+    return {state: 'continue', kick: L('YOUR STORY IS CONTINUING', 'قصتك مستمرة'), title: L('The next part comes with the season', 'الجزء التالي يأتي مع الموسم'),
+      line: L('Visit a place, share what you see, or invite a friend to start their own half.', 'زر مكانًا، شارك ما تراه، أو ادعُ صديقًا ليبدأ نصفه.'), go: {label: L('Invite a friend', 'ادعُ صديقًا'), act: 'link'}, alt: {label: L('Explore places', 'استكشف الأماكن'), act: 'places'}};
+  }
+
+  // ---------- home: the story comes first, as one objective ----------
   function home() {
     const el = $('#story-home'); if (!el) return;
-    const p = S.player, fresh = S.items.filter(i => !seen()[i.id] && (i.mine || i.shared_to));
-    const latest = fresh.length ? fresh[fresh.length - 1] : S.items[S.items.length - 1];
-    const r = latest && STORY.render(latest);
-    const live = S.sessions.find(s => ['invited', 'active', 'solved', 'reunited'].includes(s.status));
-    el.innerHTML = `<article class="st-home" data-story-open>
-      <div class="st-k">${fiction()}<span class="mono">${p ? L('YOUR PIECE', 'نصيبك') : L('ACROSS AL DHAFRA', 'عبر الظفرة')}</span></div>
-      <p class="st-line ar" lang="ar">${STORY.LINE.ar}</p>
-      <p class="st-line en">${STORY.LINE.en}</p>
-      ${p ? `<div class="st-me">${band(p.role)}<span>${L('You carry', 'معك')} ${roleName(p.role)}${L('’s piece', '')}${live ? ` · ${L('a chapter with', 'فصل مع')} <b>${esc(live.partnerName)}</b>` : ''}</span></div>
-        ${r ? `<div class="st-peek ${fresh.length ? 'new' : ''}"><span class="mono">${fresh.length ? `${fresh.length} ${L('NEW', 'جديد')}` : L('LAST', 'الأخير')}</span><b>${esc(t2(r.title))}</b></div>` : ''}`
-        : `<p class="st-prem">${L('Four friends took something back one night in 1969, and split the story so nobody could ever hold all of it. One of the pieces fits you. Someone you know may hold the other half.', 'أربعة أصدقاء استرجعوا شيئًا ذات ليلة في ١٩٦٩، وقسّموا القصة حتى لا يملكها أحد كاملة. واحد من الأنصبة يناسبك. وقد يكون النصف الآخر عند شخص تعرفه.')}</p>`}
-      <span class="st-go">${p ? L('Open your story →', 'افتح قصتك ←') : L('Find your piece →', 'اعرف نصيبك ←')}</span>
+    const o = next(), fresh = S.items.filter(i => !seen()[i.id] && (i.mine || i.shared_to)).length;
+    el.innerHTML = `<article class="st-obj ${o.state}">
+      <div class="st-k">${fiction()}<span class="mono">${esc(o.kick)}${fresh ? ` · <b class="st-newn">${fresh} ${L('NEW', 'جديد')}</b>` : ''}</span></div>
+      ${o.state === 'new' ? `<p class="st-line ar" lang="ar">${STORY.LINE.ar}</p><p class="st-line en">${STORY.LINE.en}</p>` : `<h2 dir="auto">${esc(o.title)}</h2>`}
+      <p class="st-say1" dir="auto">${esc(o.state === 'new' ? o.line : o.line)}</p>
+      <div class="st-obj-acts"><button class="btn clay" data-obj-go="${o.go.act}" data-id="${o.go.id || ''}">${esc(o.go.label)}</button>${o.alt ? `<button class="st-alt" data-obj-go="${o.alt.act}" data-id="${o.alt.id || ''}">${esc(o.alt.label)}</button>` : ''}</div>
     </article>`;
+  }
+  async function doObj(a, id) {
+    if (a === 'start') return window.storyIntro ? storyIntro(1) : sheet();
+    if (a === 'retry') return refresh();
+    if (a === 'open') return sheet();
+    if (a === 'accept' || a === 'decline') { await NASIB.storyAccept(id, a === 'accept'); await refresh(); if (a === 'accept') sheet(); return; }
+    if (a === 'invite') { await NASIB.storyInvite(id); toast(L('Invitation sent. You will see when they join.', 'أُرسلت الدعوة. سترى حين ينضم.')); return refresh(); }
+    if (a === 'link') return inviteLink();
+    if (a === 'remind') return inviteLink(true);
+    if (a === 'spring') { await NASIB.springInvite(id, null); toast(L('Invitation sent', 'أُرسلت الدعوة')); return refresh(); }
+    if (a === 'springlink') { await NASIB.springInvite(null, id); toast(L('Invitation sent, without your name', 'أُرسلت الدعوة، دون اسمك')); return refresh(); }
+    if (a === 'places') { closeSheet(); return show('atlas'); }
+  }
+  // invite someone by link: opening it gives them the other half and starts the chapter at once
+  async function inviteLink(reminder) {
+    try { await NASIB.storyLooking(); } catch (e) { return toast(e.message); }
+    const url = location.origin + location.pathname + '?join=' + NASIB.profile.code + '&play=1&with=' + S.player.role;
+    const text = reminder ? L('Your half of our mystery is still waiting in Athar.', 'نصفك من لغزنا ما زال ينتظرك في أثر.') : L('I have half of a mystery set in Al Dhafra. You have the other half. Open this to see yours.', 'معي نصف لغز في الظفرة. والنصف الآخر معك. افتح هذا لترى نصفك.');
+    if (navigator.share) { try { await navigator.share({title: 'Athar', text, url}); return; } catch { /* cancelled: fall through to copy */ } }
+    try { await navigator.clipboard.writeText(text + ' ' + url); toast(L('Link copied. Send it to a friend.', 'نُسخ الرابط. أرسله لصديق.')); } catch { prompt(L('Send this link to a friend', 'أرسل هذا الرابط لصديق'), url); }
   }
 
   // ---------- my profile: a Story tab next to Posts, Buried and Stamps ----------
   function profileTab() {
     // the character sits in the profile header, under the name
     const head = $('#me-head h2');
-    if (head && !$('#me-head .st-char')) head.insertAdjacentHTML('afterend', S.player ? `<span class="st-char">${band(S.player.role)}${L('carries', 'يحمل')} ${roleName(S.player.role)}</span>` : `<button class="st-char" data-story-open>${L('No piece yet: find yours →', 'بلا نصيب بعد: اعرف نصيبك ←')}</button>`);
+    const old = $('#me-head .st-char'); if (old) old.remove();
+    if (head) head.insertAdjacentHTML('afterend', S.player ? `<span class="st-char">${band(S.player.role)}${L('carries', 'يحمل')} ${roleName(S.player.role)}</span>` : `<button class="st-char" data-story-open>${L('No piece yet: find yours →', 'بلا نصيب بعد: اعرف نصيبك ←')}</button>`);
     const el = $('#me-story'); if (!el) return;
     if (!S.player) { el.innerHTML = `<p class="fine" style="margin:14px 0">${L('You have not taken a piece of the story yet.', 'لم تأخذ نصيبك من القصة بعد.')} <button class="act" data-story-open>${L('Find your piece →', 'اعرف نصيبك ←')}</button></p>`; return; }
     const mine = S.items.filter(i => i.mine).slice().reverse();
@@ -89,8 +170,9 @@
       ${[0, 1, 2, 3].map(i => palm(86 + i * 56, i)).join('')}<path d="M4 72h292" stroke="#191919" stroke-width="2" stroke-dasharray="3 4"/></svg>`;
   }
   const tally = n => `<span class="st-tally">${Array.from({length: n}, (_, i) => (i % 5 === 4 ? '<i class="x"></i>' : '<i></i>')).join('')}</span>`;
-  function itemHTML(i, sess) {
-    const r = STORY.render(i); if (!r) return '';
+  let rendered = null;   // the papers drawn in the current focus, so the newest one is not shown twice
+  function itemHTML(i, sess, still) {   // still: a copy in the archive, read-only
+    const r = STORY.render(i); if (!r) return ''; if (rendered) rendered.add(i.id);
     const d = i.data || {}, from = !i.mine ? `<span class="st-from">${L('SHOWN TO YOU BY', 'أطلعك عليه')} ${esc(sess && sess.anon ? sess.partnerName : i.fromName)}</span>` : '';
     let body = `<p dir="auto">${esc(t2(r.body))}</p>`;
     if (r.kind === 'log') body += `<p class="st-num"><s>${d.first}</s> <span class="st-corr">${d.second}</span></p><p class="fine">${L('The first hand wrote the number struck through; another hand wrote the one beside it.', 'الخط الأول كتب الرقم المشطوب؛ ويد أخرى كتبت الرقم الذي بجانبه.')}</p>`;
@@ -101,124 +183,123 @@
     if (d.rule && i.mine) body += `<p class="st-pencil">${L(`Pencilled at the edge: “Whoever holds ${R[d.partner_role].en.toLowerCase()}’s piece: in theirs, trust ${STORY.HAND[d.rule].en}.”`, `بقلم رصاص على الحافة: «من يحمل نصيب ${R[d.partner_role].ar}: في نصيبه، صدّق ${STORY.HAND[d.rule].ar}.»`)}</p>`;
     (r.extra || []).forEach(x => { body += x.who === 'keeper' ? `<blockquote class="st-keeper"><span class="mono">${L('THE KEEPER OF THE PLACE, IN THEIR OWN WORDS', 'صاحب المكان، بكلماته')}</span><p dir="auto">${esc(x.en)}</p></blockquote>` : `<p class="st-extra">${esc(t2(x))}</p>`; });
     if (r.next) body += `<p class="st-next"><span class="mono">${L('YOUR STORY GOES ON', 'قصتك تستمر')}</span>${esc(t2(r.next))}</p>`;
-    if (r.offer && i.mine) body += `<div class="st-offer"><span>${esc(r.offer.product)}${r.offer.aed != null ? ` · ${r.offer.aed} AED` : ''}</span><button class="act" data-st-order="${i.id}">${L('Ask the place for it', 'اطلبه من المكان')}</button><small>${L('Optional. The story never needs it.', 'اختياري. القصة لا تحتاجه أبدًا.')}</small></div>`;
+    if (r.offer && i.mine && !still) body += `<div class="st-offer"><span>${esc(r.offer.product)}${r.offer.aed != null ? ` · ${r.offer.aed} AED` : ''}</span><button class="act" data-st-order="${i.id}">${L('Ask the place for it', 'اطلبه من المكان')}</button><small>${L('Optional. The story never needs it.', 'اختياري. القصة لا تحتاجه أبدًا.')}</small></div>`;
     let acts = '';
-    if (sess && i.mine && i.session_id && !i.shared_to && /^(piece\.|night\.|spring\.(sketch|names|kept|two|found|kept_line))/.test(i.key) && sess.status !== 'invited')
+    if (!still && sess && i.mine && i.session_id && !i.shared_to && /^(piece\.|night\.|spring\.(sketch|names|kept|two|found|kept_line))/.test(i.key) && sess.status !== 'invited')
       acts += `<button class="act" data-st-show="${i.id}">${L('Show this to', 'أطلع')} ${esc(sess.partnerName)}</button>`;
     if (i.mine && i.shared_to) acts += `<span class="st-shared">${L('SHOWN', 'مكشوف')}</span>`;
     return `<article class="st-doc st-${r.kind} ${!seen()[i.id] ? 'new' : ''}"><header><span class="mono">${kindLabel(r.kind)}</span>${from}</header><h4 dir="auto">${esc(t2(r.title))}</h4>${body}${acts ? `<div class="st-acts">${acts}</div>` : ''}</article>`;
   }
 
-  // ---------- the story sheet ----------
+  // ---------- the story: the current objective in focus, everything else folded away ----------
   async function sheet(redraw) {
     open = true;
     if (!redraw) openSheet(`<div data-story><p class="lead">${L('Opening your story…', 'نفتح قصتك…')}</p></div>`);
     const box = $('#sheet-in [data-story]'); if (!box) return;
-    if (!NASIB.ready) { try { await NASIB.init(); } catch { box.innerHTML = `<p class="lead">${L('The story needs a connection: everything in it is kept on the server so nobody can read the other half.', 'القصة تحتاج اتصال: كل ما فيها محفوظ على الخادم حتى لا يقرأ أحد النصف الآخر.')}</p>`; return; } }
+    if (!NASIB.ready) { try { await NASIB.init(); } catch { box.innerHTML = `<p class="lead">${L('Your story needs a connection: everything in it is kept on the server so nobody can read the other half. Try again when you are online.', 'قصتك تحتاج اتصال: كل ما فيها محفوظ على الخادم حتى لا يقرأ أحد النصف الآخر. حاول حين تتصل.')}</p><button class="btn soft" onclick="closeSheet()">${L('Close', 'إغلاق')}</button>`; return; } }
     if (!NASIB.profile) return nameFirst(box);
-    if (!S.player) return findPiece(box);
-    const p = S.player, sessions = S.sessions.filter(s => s.status !== 'declined');
-    const loose = S.items.filter(i => !i.session_id);
+    if (!S.player || changing) return findPiece(box);
+    const o = next(), s = o.s;
+    let focus = ''; rendered = new Set();
+    if (s) {
+      const its = S.items.filter(i => i.session_id === s.id), msgs = S.msgs.filter(m => m.session_id === s.id);
+      if (o.state === 'invited') focus = its.filter(i => /invite$/.test(i.key)).map(i => itemHTML(i)).join('') + objButtons(o);
+      else if (o.state === 'solve') focus = solveHTML(s, its, msgs);
+      else if (o.state === 'reveal') focus = its.filter(i => i.mine && /^second\./.test(i.key)).map(i => itemHTML(i, s)).join('') + choiceSecond(s);
+      else if (o.state === 'visit') focus = visitHTML(s) + talkHTML(s, msgs);
+      else if (o.state === 'decide') focus = its.filter(i => i.mine && /^reunion\./.test(i.key)).map(i => itemHTML(i, s)).join('') + leaveHTML(s);
+      else if (o.state === 'visit4') focus = its.filter(i => i.key === 'spring.solved' && i.mine).map(i => itemHTML(i, s)).join('') + visit4HTML(s) + talkHTML(s, msgs);
+      else if (o.state === 'waiting') focus = objButtons(o) + othersHTML();
+    } else if (o.state === 'invite' || o.state === 'continue' || o.state === 'spring') focus = objButtons(o) + othersHTML();
+    // the newest paper that is not part of the current focus, if any: "here is what happened"
+    const shown = rendered; rendered = null;
+    const latest = S.items.filter(i => (i.mine || i.shared_to) && !seen()[i.id] && !shown.has(i.id) && !/invite$/.test(i.key)).slice(-1)[0];
+    const done = S.items.filter(i => i.mine || i.shared_to);
     box.innerHTML = `
-      <div class="st-top">${fiction()}<h3>${L('You carry', 'معك')} ${roleName(p.role)}${L('’s piece', '')}</h3>${band(p.role)}
-        <p class="fine">${p.how === 'ai' ? L('Matched on your phone from what you have done in Athar', 'اختير على هاتفك مما فعلته في أثر') + (p.why ? `: <q dir="auto">${esc(p.why)}</q>` : '') : p.how === 'found' ? L('It found you: you dug it up.', 'هو وجدك: نبشته.') : L('You chose it yourself.', 'اخترته بنفسك.')}</p>
-        <p class="fine">${L('Rashid, Moza, Obaid and Hamad are invented. The places are real.', 'راشد وموزة وعبيد وحمد شخصيات متخيَّلة. والأماكن حقيقية.')}</p></div>
-      ${sessions.map(sessionHTML).join('')}
-      ${springPanel()}
-      ${partnersHTML()}
-      ${loose.length ? `<div class="st-h">${L('YOUR PAPERS', 'أوراقك')}</div>${loose.slice().reverse().map(i => itemHTML(i)).join('')}` : ''}
+      <div class="st-top">${fiction()}<span class="mono st-kick">${esc(o.kick)}</span><h3 dir="auto">${esc(o.title)}</h3><p dir="auto">${esc(o.line)}</p></div>
+      ${latest ? `<div class="st-latest">${itemHTML(latest)}</div>` : ''}
+      <div class="st-focus">${focus}</div>
       <div id="st-conn"></div>
-      <details class="st-set"><summary>${L('Your story settings', 'إعدادات قصتك')}</summary>
-        <label class="st-check"><input type="checkbox" id="st-open" ${p.open_to_friends ? 'checked' : ''}> ${L('My people can invite me into a chapter', 'أهلي وأصحابي يقدرون يدعوني لفصل')}</label>
-        <label class="st-check"><input type="checkbox" id="st-pause" ${p.paused ? 'checked' : ''}> ${L('Pause my story (nothing new arrives)', 'أوقف قصتي مؤقتًا (لا يصل شيء جديد)')}</label>
-        <button class="act" id="st-change">${L('Take a different piece', 'خذ نصيبًا آخر')}</button>
-        <button class="act" id="st-how">${L('How the game works', 'كيف تُلعب')}</button>
-        <p class="fine">${L('Your photos and notes are never put into the story. The matcher reads them on this phone only, and only the piece and the one line above are saved.', 'صورك وملاحظاتك لا تدخل القصة أبدًا. المطابِق يقرؤها على هذا الهاتف فقط، ولا يُحفظ إلا النصيب والسطر أعلاه.')}</p>
-      </details>`;
+      <details class="st-fold"><summary>${L('Story so far', 'القصة حتى الآن')} <span class="mono">${done.length}</span></summary>${archiveHTML(done)}</details>
+      <details class="st-fold"><summary>${L('Your piece', 'نصيبك')} · ${roleName(S.player.role)}</summary>${pieceHTML()}</details>`;
     wire(box);
     markSeen(S.items.map(i => i.id)); home();
     connectionsFromMoments();
   }
+  const objButtons = o => `<div class="st-obj-acts in"><button class="btn clay" data-obj-go="${o.go.act}" data-id="${o.go.id || ''}">${esc(o.go.label)}</button>${o.alt ? `<button class="st-alt" data-obj-go="${o.alt.act}" data-id="${o.alt.id || ''}">${esc(o.alt.label)}</button>` : ''}</div>`;
 
-  function springHTML(s, head, mineItems, msgs) {
-    let out = head + mineItems.filter(i => i.key !== 'spring.invite').map(i => itemHTML(i, s)).join('');
-    const ended = mineItems.some(i => i.mine && (i.key === 'spring.place' || i.key === 'spring.apart'));
-    if (s.status === 'active') out += `<div class="st-q"><span class="mono">${L('THE QUESTION YOU SHARE', 'السؤال المشترك')}</span><p>${L('Which palm did Obaid tie the key to?', 'بأي نخلة ربط عبيد المفتاح؟')}</p>
-      <p class="fine">${L('One of you has the drawing, the other has the names. Neither says it alone.', 'واحد منكما معه الرسم، والآخر معه الأسماء. ولا يقولها أيّ منهما وحده.')}</p>
-      <div class="st-palms">${Object.keys(STORY.PALM).map(k => `<button class="btn soft" data-sp-answer="${s.id}" data-palm="${k}">${esc(t2(STORY.PALM[k]))}</button>`).join('')}</div>
-      ${s.tries ? `<p class="fine">${s.tries} ${L('wrong so far. After three, you each get help reading your own paper.', 'خطأ حتى الآن. بعد ثلاث، يحصل كل واحد على مساعدة لقراءة ورقته.')}</p>` : ''}
-      ${quiet(s) ? `<button class="act" data-st-archive="${s.id}">${L('They have been quiet for two days: ask the archive for a copy', 'صامت منذ يومين: اطلب نسخة من الأرشيف')}</button>` : ''}</div>`;
-    if ((s.status === 'solved' || s.status === 'reunited') && !ended) out += `<div class="st-q st-meet"><span class="mono">${L('THE LAST PART IS AT A FARM', 'الجزء الأخير في مزرعة')}</span>
-      <p>${L('Go to a farm while it is pollinating, and seal it.', 'اذهب إلى مزرعة وقت التنبيت، واختمها.')}</p>
-      <p class="fine">${L('Any farm in Athar that says pollination has started. You can go on your own. Never in the midday heat.', 'أي مزرعة في أثر تقول إن التنبيت بدأ. يمكنك أن تذهب وحدك. وليس في حرّ الظهيرة أبدًا.')}${springFarms()}</p>
-      <div class="row2"><button class="btn soft" data-sp-end="${s.id}" data-apart="1">${L('I can’t go: finish from here', 'لا أستطيع: أُنهي من مكاني')}</button><button class="btn clay" data-sp-end="${s.id}" data-apart="0">${L('I’m at the farm: check', 'أنا في المزرعة: تحقّق')}</button></div></div>`;
-    if (s.status !== 'invited') out += talkHTML(s, msgs);
-    return `<section class="st-sess st-spring">${out}</section>`;
+  // solving: the question, your clue, their clue (or how to get it), one answer, a hint when asked
+  function solveHTML(s, its, msgs) {
+    const spring = s.chapter === 4, keyRe = spring ? /^spring\.(sketch|names|archive)$/ : /^(piece\.|archive$|hint$)/;
+    const mine = its.filter(i => i.mine && keyRe.test(i.key)), theirs = its.filter(i => !i.mine);
+    const hints = its.filter(i => i.mine && /hint$/.test(i.key));
+    let ans;
+    if (spring) ans = `<div class="st-palms">${Object.keys(STORY.PALM).map(k => `<button class="btn soft" data-sp-answer="${s.id}" data-palm="${k}">${esc(t2(STORY.PALM[k]))}</button>`).join('')}</div>`;
+    else { const pk = picked[s.id] || {}, opts = v => [2, 3, 4, 5, 6, 7, 8, 9].map(x => `<option ${x === v ? 'selected' : ''}>${x}</option>`).join('');
+      ans = `<div class="st-ans"><label>${L('Row', 'الصف')} <select id="st-row-${s.id}" data-pick="${s.id}" data-n="row">${opts(pk.row)}</select></label><label>${L('Palm', 'النخلة')} <select id="st-palm-${s.id}" data-pick="${s.id}" data-n="palm">${opts(pk.palm)}</select></label><button class="btn clay" data-st-answer="${s.id}">${L('Answer', 'أجب')}</button></div>`; }
+    return `<div class="st-step"><span class="st-n">1</span><b>${L('Your clue', 'دليلك')}</b></div>${mine.filter(i => !/hint$/.test(i.key)).map(i => itemHTML(i, s)).join('')}
+      <div class="st-step"><span class="st-n">2</span><b>${L(`${s.partnerName}’s clue`, `دليل ${s.partnerName}`)}</b></div>
+      ${theirs.length ? theirs.map(i => itemHTML(i, s)).join('') : `<p class="st-wait">${L(`Not shown yet. Ask ${s.partnerName} what their clue says, or show them yours first.`, `لم يُكشف بعد. اسأل ${s.partnerName} ماذا يقول دليله، أو أطلعه على دليلك أولًا.`)}</p>`}
+      ${talkHTML(s, msgs)}
+      <div class="st-step"><span class="st-n">3</span><b>${L('Answer together', 'أجيبا معًا')}</b></div>
+      <div class="st-q">${ans}
+        ${s.tries ? `<p class="fine">${L('Something does not fit yet. Check which number each clue says to trust.', 'شيء لا يتطابق بعد. تأكّدا أي رقم يقول كل دليل أن نصدّقه.')}</p>` : ''}
+        ${hints.map(i => itemHTML(i, s)).join('')}
+        <div class="st-acts">${hints.length ? '' : `<button class="act" data-st-hint="${s.id}">${L('Get a hint', 'اطلب تلميحًا')}</button>`}${quiet(s) ? `<button class="act" data-st-archive="${s.id}">${L(`${s.partnerName} is quiet: ask the archive for a copy`, `${s.partnerName} صامت: اطلب نسخة من الأرشيف`)}</button>` : ''}</div></div>`;
+  }
+  const choiceSecond = s => `<div class="st-q"><p>${L(`Show it to ${s.partnerName}, or keep it?`, `تُطلع ${s.partnerName} عليه، أم تحتفظ به؟`)}</p><p class="fine">${L('They will not see what you chose. It changes what each of you finds later.', 'لن يرى ما اخترت. لكنه يغيّر ما يجده كل منكما لاحقًا.')}</p>
+    <div class="row2"><button class="btn soft" data-st-choose="${s.id}" data-k="second" data-c="keep">${L('Keep it', 'احتفظ به')}</button><button class="btn clay" data-st-choose="${s.id}" data-k="second" data-c="share">${L('Show it', 'أطلعه')}</button></div></div>`;
+  // the visit: why this place, what happens there, who needs to come, what you earn, when
+  function visitHTML(s) {
+    if (!s.place) return `<div class="st-q"><button class="btn clay" data-st-apart="${s.id}">${L('Go on from where we are', 'نكمل من مكاننا')}</button></div>`;
+    const pn = L(s.place.name, s.place.name_ar || s.place.name);
+    return `<div class="st-visit">
+      <dl>
+        <dt>${L('Why here', 'لماذا هنا')}</dt><dd>${L('In the story, this is the kind of farm where the box was hidden in 1969.', 'في القصة، هذه هي المزرعة التي خُبّئ فيها الصندوق عام ١٩٦٩.')}</dd>
+        <dt>${L('What you find', 'ماذا تجد')}</dt><dd>${L('A different ending for each of you, and the owner’s own words, given only in person.', 'نهاية مختلفة لكل منكما، وكلمات صاحب المكان، لا تُعطى إلا حضوريًّا.')}</dd>
+        <dt>${L('Who comes', 'من يأتي')}</dt><dd>${L(`You and ${s.partnerName}, both scanning the Seal within two hours of each other.`, `أنت و${s.partnerName}، وكلاكما يمسح الختم خلال ساعتين من بعض.`)}</dd>
+        <dt>${L('What you earn', 'ماذا تكسب')}</dt><dd>${L('The next chapter. Scanning the Seal also earns 30 grains (once every 4 hours per place).', 'الفصل التالي. ومسح الختم يكسبك أيضًا ٣٠ حبة (مرة كل ٤ ساعات لكل مكان).')}</dd>
+        <dt>${L('When', 'متى')}</dt><dd>${L('Check the opening hours with the farm before you go. Never drive in the midday heat for this.', 'تأكّد من مواعيد المزرعة قبل أن تذهب. ولا تقد في حرّ الظهيرة لأجل هذا.')}</dd>
+      </dl>
+      <p class="st-where"><b>${esc(pn)}</b></p>
+      <div class="st-obj-acts in"><button class="btn clay" data-st-scan="1">${L('I’m there: scan the Seal', 'أنا هناك: امسح الختم')}</button><button class="st-alt" data-st-meet="${s.id}">${L(`Did ${s.partnerName} arrive?`, `هل وصل ${s.partnerName}؟`)}</button><button class="st-alt" data-st-apart="${s.id}">${L('We can’t travel: go on apart', 'لا نستطيع السفر: نكمل عن بُعد')}</button></div></div>`;
+  }
+  function visit4HTML(s) {
+    return `<div class="st-visit"><dl>
+        <dt>${L('Where', 'أين')}</dt><dd>${L('Any farm in Athar where hand pollination has started.', 'أي مزرعة في أثر بدأ فيها التنبيت.')}${springFarms()}</dd>
+        <dt>${L('Who comes', 'من يأتي')}</dt><dd>${L('Just you. Your partner finishes on their own.', 'أنت فقط. وشريكك ينهي وحده.')}</dd>
+        <dt>${L('What you earn', 'ماذا تكسب')}</dt><dd>${L('The end of spring, in the owner’s words. Scanning the Seal also earns 30 grains.', 'نهاية الربيع، بكلمات صاحب المزرعة. ومسح الختم يكسبك أيضًا ٣٠ حبة.')}</dd>
+        <dt>${L('When', 'متى')}</dt><dd>${L('Early morning is best. Never in the midday heat.', 'الصباح الباكر أفضل. وليس في حرّ الظهيرة أبدًا.')}</dd></dl>
+      <div class="st-obj-acts in"><button class="btn clay" data-st-scan="1">${L('I’m there: scan the Seal', 'أنا هناك: امسح الختم')}</button><button class="st-alt" data-sp-end="${s.id}" data-apart="0">${L('I already scanned it', 'مسحته بالفعل')}</button><button class="st-alt" data-sp-end="${s.id}" data-apart="1">${L('I can’t go: finish from here', 'لا أستطيع: أُنهي من مكاني')}</button></div></div>`;
+  }
+  const leaveHTML = s => `<div class="st-leave">${s.reunion === 'together' ? `<button class="btn soft" data-st-choose="${s.id}" data-k="leave" data-c="bury"><b>${L('Bury it here', 'ادفنه هنا')}</b><small>${L('A stranger who scans this place later may find it, and their story starts from yours', 'غريب يمسح هذا المكان لاحقًا قد يجده، فتبدأ قصته من قصتك')}</small></button>` : ''}
+    <button class="btn soft" data-st-choose="${s.id}" data-k="leave" data-c="keep"><b>${L('Keep it', 'احتفظ به')}</b><small>${L('It comes with you into spring', 'يرافقك إلى الربيع')}</small></button>
+    <button class="btn soft" data-st-choose="${s.id}" data-k="leave" data-c="give"><b>${L(`Give it to ${s.partnerName}`, `أعطه لـ${s.partnerName}`)}</b><small>${L('They will carry two pieces', 'سيحمل نصيبين')}</small></button></div>`;
+  // other people you could play with (a secondary list, under the main action)
+  function othersHTML() {
+    const free = S.partners.filter(x => !x.busy), sp = S.spring && S.spring.open && S.spring.done ? S.spring : null;
+    const rows = [...free.map(x => `<div class="st-partner"><span><b>${esc(x.name)}</b></span><button class="act" data-st-invite="${x.id}">${L('Play together', 'العبا معًا')}</button></div>`),
+      ...(sp ? sp.friends.map(x => `<div class="st-partner"><span><b>${esc(x.name)}</b> · ${L('spring', 'الربيع')}</span><button class="act" data-sp-invite="${x.id}">${L('Open spring', 'افتح الربيع')}</button></div>`) : []),
+      ...(sp ? sp.links.map(x => `<div class="st-partner"><span><b>${x.kind === 'finder' ? L('The one who dug up your half', 'من نبش نصفك') : L('The one who left the half you found', 'من ترك النصف الذي وجدته')}</b> · ${L('no names', 'بلا أسماء')}</span><button class="act" data-sp-link="${x.cache}">${L('Open spring', 'افتح الربيع')}</button></div>`) : [])];
+    return rows.length ? `<div class="st-h">${L('OR PLAY WITH', 'أو العب مع')}</div>${rows.join('')}` : '';
+  }
+  function archiveHTML(done) {
+    if (!done.length) return `<p class="fine">${L('Nothing yet.', 'لا شيء بعد.')}</p>`;
+    return done.slice().reverse().map(i => { const r = STORY.render(i); return r ? `<details class="st-arch"><summary><span class="mono">${kindLabel(r.kind)}</span>${esc(t2(r.title))}</summary>${itemHTML(i, S.sessions.find(x => x.id === i.session_id), true)}</details>` : ''; }).join('');
+  }
+  function pieceHTML() {
+    const p = S.player;
+    return `<p>${L('You carry', 'معك')} ${roleName(p.role)}${L('’s piece', '')}: ${L(R[p.role].who.en, R[p.role].who.ar)}, ${L('who knew', 'الذي عرف')} ${t2(R[p.role].knows)} ${L('and nothing else.', 'ولا شيء غيره.')}</p>
+      <p class="fine">${p.how === 'ai' ? L('Suggested on your phone from what you have done in Athar', 'اقتُرح على هاتفك مما فعلته في أثر') + (p.why ? `: <q dir="auto">${esc(p.why)}</q>` : '') : p.how === 'auto' ? L('Given to you when you started.', 'أُعطي لك حين بدأت.') : L('You chose it.', 'اخترته.')} ${L('Rashid, Moza, Obaid and Hamad are invented. The places are real.', 'راشد وموزة وعبيد وحمد شخصيات متخيَّلة. والأماكن حقيقية.')}</p>
+      <label class="st-check"><input type="checkbox" id="st-open" ${p.open_to_friends ? 'checked' : ''}> ${L('My people can invite me to play', 'أهلي وأصحابي يقدرون يدعوني للعب')}</label>
+      <label class="st-check"><input type="checkbox" id="st-pause" ${p.paused ? 'checked' : ''}> ${L('Pause my story', 'أوقف قصتي مؤقتًا')}</label>
+      <div class="st-acts"><button class="act" id="st-change">${L('Change my piece', 'غيّر نصيبي')}</button><button class="act" id="st-how">${L('How to play', 'كيف تُلعب')}</button></div>
+      <p class="fine">${L('Your photos and notes never go into the story. Athar reads them on this phone only, to suggest a piece.', 'صورك وملاحظاتك لا تدخل القصة أبدًا. أثر يقرؤها على هذا الهاتف فقط، ليقترح نصيبًا.')}</p>`;
   }
   const springFarms = () => { const l = S.hosts.filter(h => h.on_air && h.spring_open); if (!l.length) return ''; return ' ' + L('Pollinating now:', 'تنبّت الآن:') + ' ' + l.map(h => esc((S.placeNames || {})[h.place_id] || h.place_id)).join(', ') + '.'; };
-  const talkHTML = (s, msgs) => `<div class="st-talk"><span class="mono">${L('TALK IT THROUGH', 'تناقشا')}</span>${msgs.map(m => `<p class="${m.from_user === NASIB.me ? 'me' : ''}" dir="auto"><b>${m.from_user === NASIB.me ? L('You', 'أنت') : esc(s.partnerName)}</b> ${esc(m.text)}</p>`).join('')}
-      <div class="st-say"><input id="st-say-${s.id}" maxlength="400" dir="auto" placeholder="${L('Your theory, or what your paper says', 'نظريتك، أو ماذا تقول ورقتك')}"><button class="act" data-st-say="${s.id}">${L('Send', 'أرسل')}</button></div></div>`;
-
-  function sessionHTML(s) {
-    const mineItems = S.items.filter(i => i.session_id === s.id), ch = k => S.choices.find(c => c.session_id === s.id && c.key === k);
-    const msgs = S.msgs.filter(m => m.session_id === s.id);
-    const head = `<div class="st-sess-h">${band(s.myRole)}${band(s.partnerRole)}<span>${L('With', 'مع')} <b>${esc(s.partnerName)}</b> · ${L(R[s.partnerRole].en, R[s.partnerRole].ar)}</span><span class="mono">${statusLabel(s)}</span></div>`;
-    if (s.chapter === 4 && s.status !== 'invited') return springHTML(s, head, mineItems, msgs);
-    if (s.status === 'invited') return `<section class="st-sess">${head}${s.meA ? `<p class="fine">${L('Waiting for them to accept.', 'ننتظر قبوله.')}</p>` :
-      `${mineItems.filter(i => i.key === 'invite' || i.key === 'spring.invite').map(i => itemHTML(i)).join('')}<div class="row2"><button class="btn soft" data-st-accept="${s.id}" data-yes="0">${L('Not now', 'ليس الآن')}</button><button class="btn clay" data-st-accept="${s.id}" data-yes="1">${L('Open the chapter', 'افتح الفصل')}</button></div>`}</section>`;
-    let out = head;
-    const docs = mineItems.filter(i => i.key !== 'invite');
-    out += docs.map(i => itemHTML(i, s)).join('');
-    if (s.status === 'active') {
-      const pk = picked[s.id] || {}, opts = v => [2, 3, 4, 5, 6, 7, 8, 9].map(x => `<option ${x === v ? 'selected' : ''}>${x}</option>`).join('');
-      out += `<div class="st-q"><span class="mono">${L('THE QUESTION YOU SHARE', 'السؤال المشترك')}</span><p>${L('Where did the box sleep the first night?', 'أين نام الصندوق أول ليلة؟')}</p>
-        <p class="fine">${L('Your piece holds one number and the rule for reading theirs. Theirs holds the other. Neither works alone.', 'نصيبك فيه رقم واحد وقاعدة قراءة نصيبه. ونصيبه فيه الرقم الآخر. ولا يكفي أيّ منهما وحده.')}</p>
-        <div class="st-ans"><label>${L('Row', 'الصف')} <select id="st-row-${s.id}" data-pick="${s.id}" data-n="row">${opts(pk.row)}</select></label><label>${L('Palm', 'النخلة')} <select id="st-palm-${s.id}" data-pick="${s.id}" data-n="palm">${opts(pk.palm)}</select></label><button class="btn clay" data-st-answer="${s.id}">${L('Answer together', 'أجيبا معًا')}</button></div>
-        ${s.tries ? `<p class="fine">${s.tries} ${L('wrong so far. After three, you each get help reading your own piece.', 'خطأ حتى الآن. بعد ثلاث، يحصل كل واحد على مساعدة لقراءة نصيبه.')}</p>` : ''}
-        ${quiet(s) ? `<button class="act" data-st-archive="${s.id}">${L(`${s.partnerName} has been quiet for two days: ask the archive for a copy`, `${s.partnerName} صامت منذ يومين: اطلب نسخة من الأرشيف`)}</button>` : ''}</div>`;
-    }
-    if (s.status === 'solved' || s.status === 'reunited') {
-      const sec = ch('second');
-      if (!sec) out += `<div class="st-q"><span class="mono">${L('ONLY YOU CAN SEE YOUR SECOND LINE', 'أنت وحدك ترى سطرك الثاني')}</span><p>${L(`Show it to ${s.partnerName}, or keep it?`, `تُطلع ${s.partnerName} عليه، أم تحتفظ به؟`)}</p><p class="fine">${L('They will not see what you chose. They will feel it later.', 'لن يرى ما اخترت. لكنه سيشعر به لاحقًا.')}</p>
-        <div class="row2"><button class="btn soft" data-st-choose="${s.id}" data-k="second" data-c="keep">${L('Keep it', 'احتفظ به')}</button><button class="btn clay" data-st-choose="${s.id}" data-k="second" data-c="share">${L('Show it', 'أطلعه')}</button></div></div>`;
-    }
-    if (s.status === 'solved') {
-      out += s.place ? `<div class="st-q st-meet"><span class="mono">${L('THE NEXT PART IS NOT ON A SCREEN', 'الجزء التالي ليس على الشاشة')}</span><p>${L(`Meet at ${s.place.name}.`, `التقيا في ${s.place.name_ar || s.place.name}.`)}</p>
-          <p class="fine">${L('Both of you seal it with the Athar Seal, within two hours of each other. The keeper of the place has something only people who come in person receive.', 'كلاكما يختم بختم أثر، خلال ساعتين من بعض. وعند صاحب المكان شيء لا يناله إلا من يأتي بنفسه.')}</p>
-          <div class="row2"><button class="btn soft" data-st-apart="${s.id}">${L('We can’t travel: go on apart', 'لا نستطيع السفر: نكمل كلٌّ من مكانه')}</button><button class="btn clay" data-st-meet="${s.id}">${L('We’re both here: check', 'نحن هنا: تحقّق')}</button></div>
-          <p class="fine">${L('Never drive in the midday heat for this. The place and the story will wait.', 'لا تقد في حرّ الظهيرة لأجل هذا. المكان والقصة سينتظران.')}</p></div>`
-        : `<div class="st-q"><p>${L('No place has taken this chapter yet. You can go on apart.', 'لم يستقبل أي مكان هذا الفصل بعد. يمكنكما الإكمال كلٌّ من مكانه.')}</p><button class="btn clay" data-st-apart="${s.id}">${L('Go on apart', 'أكملا كلٌّ من مكانه')}</button></div>`;
-    }
-    if (s.status === 'reunited' && !ch('leave')) {
-      out += `<div class="st-q"><span class="mono">${L('WHAT DO YOU DO WITH YOUR HALF?', 'ماذا تفعل بنصفك؟')}</span>
-        <div class="st-leave">${s.reunion === 'together' ? `<button class="btn soft" data-st-choose="${s.id}" data-k="leave" data-c="bury"><b>${L('Bury it here', 'ادفنه هنا')}</b><small>${L('The next person to seal this place may dig it up, and their story starts from yours', 'أول من يختم هذا المكان قد ينبشه، فتبدأ قصته من قصتك')}</small></button>` : ''}
-        <button class="btn soft" data-st-choose="${s.id}" data-k="leave" data-c="keep"><b>${L('Keep it', 'احتفظ به')}</b><small>${L('It comes with you into spring', 'يرافقك إلى الربيع')}</small></button>
-        <button class="btn soft" data-st-choose="${s.id}" data-k="leave" data-c="give"><b>${L(`Give it to ${s.partnerName}`, `أعطه لـ${s.partnerName}`)}</b><small>${L('They will carry two pieces', 'سيحمل نصيبين')}</small></button></div></div>`;
-    }
-    if (s.status !== 'invited') out += talkHTML(s, msgs);
-    return `<section class="st-sess">${out}</section>`;
-  }
+  const talkHTML = (s, msgs) => `<div class="st-talk">${msgs.map(m => `<p class="${m.from_user === NASIB.me ? 'me' : ''}" dir="auto"><b>${m.from_user === NASIB.me ? L('You', 'أنت') : esc(s.partnerName)}</b> ${esc(m.text)}</p>`).join('')}
+      <div class="st-say"><input id="st-say-${s.id}" maxlength="400" dir="auto" placeholder="${L(`Message ${s.partnerName}`, `راسل ${s.partnerName}`)}"><button class="act" data-st-say="${s.id}">${L('Send', 'أرسل')}</button></div></div>`;
   const quiet = s => { const t = s.meA ? (s.b_last || s.created_at) : s.a_last; return Date.now() - new Date(t) > 2 * 864e5; };
-  const statusLabel = s => s.chapter === 4 ? ({invited: L('SPRING · INVITED', 'الربيع · دعوة'), active: L('SPRING · THE FOUR PALMS', 'الربيع · النخلات الأربع'), solved: L('SPRING · TO THE FARM', 'الربيع · إلى المزرعة'),
-    reunited: L('SPRING · ONE OF YOU HAS FINISHED', 'الربيع · أحدكما أنهى'), closed: L('SPRING CLOSED · STORY GOES ON', 'انتهى الربيع · القصة تستمر')}[s.status] || '') : ({invited: L('INVITED', 'دعوة'), active: L('CHAPTER 1 · TWO HALVES', 'الفصل ١ · نصفان'), solved: L('CHAPTER 2 · THE PLACE', 'الفصل ٢ · المكان'),
-    reunited: s.reunion === 'together' ? L('MET IN PERSON', 'التقيا حضوريًّا') : L('WENT ON APART', 'أكملا عن بُعد'), closed: L('CHAPTER CLOSED · STORY GOES ON', 'الفصل انتهى · القصة تستمر')}[s.status] || '');
-
-  function springPanel() {
-    const sp = S.spring; if (!sp || !sp.open) return '';
-    if (!sp.done) return `<div class="st-h">${L('SPRING · التنبيت', 'الربيع · التنبيت')}</div><p class="fine">${L('The farms are pollinating. Finish your first chapter and spring opens for you.', 'المزارع تنبّت نخيلها. أنهِ فصلك الأول ويُفتح لك الربيع.')}</p>`;
-    if (!sp.friends.length && !sp.links.length) return `<div class="st-h">${L('SPRING · التنبيت', 'الربيع · التنبيت')}</div><p class="fine">${L('Spring is open. Nobody you can open it with has finished a chapter yet.', 'الربيع مفتوح. لا أحد ممن يمكنك فتحه معهم أنهى فصلًا بعد.')}</p>`;
-    return `<div class="st-h">${L('SPRING IS OPEN · OPEN IT WITH', 'الربيع مفتوح · افتحه مع')}</div>
-      ${sp.friends.map(x => `<div class="st-partner">${band(x.role)}<span><b>${esc(x.name)}</b> · ${L(R[x.role].en, R[x.role].ar)}</span><button class="act" data-sp-invite="${x.id}">${L('Open spring', 'افتح الربيع')}</button></div>`).join('')}
-      ${sp.links.map(x => `<div class="st-partner">${band(x.role)}<span><b>${x.kind === 'finder' ? L('The one who dug up your half', 'من نبش نصفك') : L('The one who left the half you found', 'من ترك النصف الذي وجدته')}</b> · ${L('no names on either side', 'بلا أسماء من الطرفين')}</span><button class="act" data-sp-link="${x.cache}">${L('Open spring', 'افتح الربيع')}</button></div>`).join('')}`;
-  }
-  function partnersHTML() {
-    const free = S.partners.filter(x => !x.busy);
-    const hosts = S.hosts.filter(h => h.on_air);
-    if (!S.partners.length) return `<div class="st-h">${L('THE OTHER HALF', 'النصف الآخر')}</div><p class="fine">${L('Nobody in your people has taken a different piece yet. Send them Athar: when they take theirs, you can open a chapter together.', 'لا أحد من أهلك وأصحابك أخذ نصيبًا مختلفًا بعد. أرسل لهم أثر: حين يأخذون نصيبهم، تستطيعون فتح فصل معًا.')}</p>`;
-    return `<div class="st-h">${L('YOUR PEOPLE WHO HOLD A DIFFERENT PIECE', 'من أهلك وأصحابك من يحمل نصيبًا مختلفًا')}</div>
-      ${S.partners.map(x => `<div class="st-partner">${band(x.role)}<span><b>${esc(x.name)}</b> · ${L(R[x.role].en, R[x.role].ar)}</span>${x.busy ? `<span class="mono">${L('IN A CHAPTER WITH YOU', 'في فصل معك')}</span>` : `<button class="act" data-st-invite="${x.id}">${L('Open a chapter', 'افتح فصلًا')}</button>`}</div>`).join('')}
-      ${free.length && hosts.length ? `<p class="fine">${L(`${hosts.length} ${hosts.length === 1 ? 'place has' : 'places have'} said yes to the story. The chapter ends at one of them.`, `${hosts.length} من الأماكن وافق على القصة. والفصل ينتهي في واحد منها.`)}</p>` : ''}`;
-  }
 
   // ---------- before the story: a name, then a piece ----------
   function nameFirst(box) {
@@ -266,7 +347,7 @@
     $('#st-take').onclick = () => join(res.role, why, 'ai');
   }
   async function join(role, why, how) {
-    try { await NASIB.storyJoin(role, why, how); await refresh(); sheet(true); } catch (e) { toast(e.message); }
+    try { await NASIB.storyJoin(role, why, how); changing = false; await refresh(); sheet(true); } catch (e) { toast(e.message); }
   }
 
   // ---------- moments from my people that touch my story (offered, never applied) ----------
@@ -301,6 +382,8 @@
     act('[data-sp-answer]', async b => { const r = await NASIB.springAnswer(b.dataset.spAnswer, b.dataset.palm); toast(r.ok ? L('That is the palm.', 'هذه هي النخلة.') : L('Not that one. Talk it through.', 'ليست هذه. تناقشا.')); await refresh(); });
     act('[data-sp-end]', async b => { const r = await NASIB.springEnd(b.dataset.spEnd, b.dataset.apart === '1');
       if (r.ok === false) toast(L('Seal a farm where pollination has started first: tap Post, then scan its Seal.', 'اختم أولًا مزرعة بدأ فيها التنبيت: اضغط انشر، ثم امسح ختمها.')); await refresh(); });
+    act('[data-st-hint]', async b => { await NASIB.storyHint(b.dataset.stHint); await refresh(); });
+    box.querySelectorAll('[data-st-scan]').forEach(b => b.onclick = () => openScan(L('Scan the Athar Seal on the place’s screen.', 'امسح ختم أثر على شاشة المكان.')));
     act('[data-st-archive]', async b => { await NASIB.storyArchive(b.dataset.stArchive); await refresh(); });
     act('[data-st-say]', async b => { const id = b.dataset.stSay, i = $('#st-say-' + id), v = i.value.trim(); if (!v) return; await NASIB.storySay(id, v); i.value = ''; await refresh(); });
     act('[data-st-order]', async b => { const it = S.items.find(x => x.id === b.dataset.stOrder), d = it.data; await NASIB.storyOrder(d.place_id, d.product, d.aed); toast(L('Sent to the place. They will answer in Athar.', 'أُرسل للمكان. سيردّون في أثر.')); });
@@ -310,8 +393,8 @@
     box.querySelectorAll('[data-pick]').forEach(x => x.onchange = () => { (picked[x.dataset.pick] = picked[x.dataset.pick] || {})[x.dataset.n] = +x.value; });
     const o = $('#st-open'), pz = $('#st-pause'), ch = $('#st-change');
     if (o) o.onchange = pz.onchange = async () => { try { await NASIB.storySettings(o.checked, pz.checked); await refresh(); } catch (e) { toast(e.message); } };
-    if (ch) ch.onclick = () => { S.player = null; sheet(true); };
-    const how = $('#st-how'); if (how) how.onclick = () => { closeSheet(); window.storyIntro && storyIntro(1); };
+    if (ch) ch.onclick = () => { changing = true; sheet(true); };
+    const how = $('#st-how'); if (how) how.onclick = () => { closeSheet(); window.storyIntro && storyIntro('how'); };
   }
   async function meet(id) {
     const r = await NASIB.storyReunite(id, false);
@@ -342,12 +425,28 @@
     } catch { /* the Seal already worked; the story is extra */ }
   };
 
-  document.addEventListener('click', e => { if (e.target.closest('[data-story-open]')) { e.preventDefault(); sheet(); } });
+  document.addEventListener('click', async e => {
+    if (e.target.closest('[data-story-open]')) { e.preventDefault(); return sheet(); }
+    const g = e.target.closest('[data-obj-go]'); if (!g || g.disabled) return;
+    e.preventDefault(); g.disabled = true;
+    try { await doObj(g.dataset.objGo, g.dataset.id); } catch (err) { toast(err.message || String(err)); } g.disabled = false;
+  });
+  // a friend's "play with me" link, for someone who already has Athar: become friends, take a different piece if needed, start
+  async function playFromLink() {
+    const q = new URLSearchParams(location.search); if (!q.has('play') || !q.get('join') || !NASIB.profile || localStorage.getItem('athar.si.pending')) return;
+    try {
+      const f = await NASIB.addFriend(q.get('join'));
+      if (!S.player) { const others = Object.keys(R).filter(k => k !== q.get('with')); await NASIB.storyJoin(others[Math.floor(Math.random() * others.length)], null, 'auto'); }
+      await NASIB.storyPlayWith(f.id); toast(L(`You and ${f.name} each have half. Compare your clues.`, `أنت و${f.name} لكل منكما نصف. قارنا أدلتكما.`));
+    } catch (err) { if (!/own code/.test(err.message)) toast(err.message); }
+    history.replaceState(null, '', location.pathname + location.hash); await refresh();
+  }
+  window.storyPlayFromLink = playFromLink;
   // the sheet closes through the page's own closeSheet; remember that it is closed
-  const _close = window.closeSheet; window.closeSheet = function () { open = false; return _close.apply(this, arguments); };
+  const _close = window.closeSheet; window.closeSheet = function () { open = false; changing = false; return _close.apply(this, arguments); };
   const _lang = window.setLang; if (_lang) window.setLang = function () { const r = _lang.apply(this, arguments); home(); profileTab(); return r; };
   window.storyOpen = () => sheet();
   window.storyProfile = () => { const c = $('#me-head .st-char'); if (c) c.remove(); profileTab(); };
   window.storyRefresh = refresh;
-  if (typeof NASIB !== 'undefined') { NASIB.on(() => {}); refresh(); setInterval(() => { if (document.visibilityState === 'visible') refresh(); }, 20000); }
+  if (typeof NASIB !== 'undefined') { NASIB.on(() => {}); refresh().then(playFromLink); setInterval(() => { if (document.visibilityState === 'visible') refresh(); }, 20000); }
 })();

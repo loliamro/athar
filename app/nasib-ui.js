@@ -79,7 +79,7 @@
       <div class="nb-strip">${C.moments.length ? C.moments.slice(0, 12).map(m => { const n = C.asks.filter(a => a.moment_id === m.id).length;
         return `<button class="nb-m" data-moment="${m.id}">${m.url ? `<img src="${esc(m.url)}" alt="">` : `<div class="nb-w" style="background-image:url(${weaveOf('m:' + m.id)})"></div>`}
           <span class="nb-who">${m.mine ? 'YOU' : esc(m.authorName.toUpperCase())} · ${ago(m.created_at)}</span><b>${esc(m.place.name)}</b>${n ? `<i class="nb-n">${n}</i>` : ''}</button>`; }).join('')
-        : `<div class="nb-empty">No moments yet. At a place, scan its Seal and send the moment to your people. <button class="act" data-people="">Add your people →</button></div>`}</div>
+        : `<div class="nb-empty">No moments yet. At a place, scan its Seal and send the moment to your people.</div>`}</div>
       ${waiting.map(a => `<button class="nb-row nb-gold" data-buried="${a.id}"><span><b>${esc(a.fromName)} buried something for you</b><span class="mono">AT ${esc(a.place.name.toUpperCase())} · OPENS ONLY THERE</span></span><span class="mono">${C.here.includes(a.place_id) ? 'OPEN IT' : 'GO THERE'}</span></button>`).join('')}
       ${news.map(a => `<button class="nb-row" data-moment="${a.moment_id || ''}"><span><b>${esc(a.place.name)}: ${esc(a.item_name || a.text || '')}</b><span class="mono">${ST[a.status]}${a.host_note ? ' · ' + esc(a.host_note.toUpperCase()) : ''}</span></span></button>`).join('')}
       ${promises.map(a => { const other = a.from_user === meId ? a.forName : a.fromName, now = a.season === NOWS;

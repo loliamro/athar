@@ -32,12 +32,12 @@ create or replace function public.story_spring_ready() returns json language sql
     'friends', coalesce((select json_agg(json_build_object('id', p.id, 'name', p.name, 'role', sp.role))
       from friendships f join profiles p on p.id = f.b join story_players sp on sp.user_id = p.id
       where f.a = auth.uid() and story_done(p.id) and not sp.paused and sp.open_to_friends
-        and not exists (select 1 from story_sessions s where s.chapter = 4 and auth.uid() in (s.a, s.b) and p.id in (s.a, s.b) and s.status not in ('declined','closed'))), '[]'),
+        and not exists (select 1 from story_sessions s where s.chapter = 4 and auth.uid() in (s.a, s.b) and p.id in (s.a, s.b) and s.status <> 'declined')), '[]'),
     -- the stranger links: never a name, only which side of the buried half they were on
     'links', coalesce((select json_agg(json_build_object('cache', c.id, 'kind', case when c.from_user = auth.uid() then 'finder' else 'burier' end, 'role', sp.role))
       from story_caches c join story_players sp on sp.user_id = case when c.from_user = auth.uid() then c.found_by else c.from_user end
       where c.found_by is not null and auth.uid() in (c.from_user, c.found_by) and not sp.paused
-        and not exists (select 1 from story_sessions s where s.chapter = 4 and auth.uid() in (s.a, s.b) and sp.user_id in (s.a, s.b) and s.status not in ('declined','closed'))), '[]')) $$;
+        and not exists (select 1 from story_sessions s where s.chapter = 4 and auth.uid() in (s.a, s.b) and sp.user_id in (s.a, s.b) and s.status <> 'declined')), '[]')) $$;
 
 create or replace function public.story_spring_invite(friend uuid default null, via_cache uuid default null) returns uuid
 language plpgsql security definer set search_path = public as $$
@@ -58,8 +58,8 @@ begin
   end if;
   select * into them from story_players where user_id = other;
   if them.user_id is null or them.paused or (not isanon and not them.open_to_friends) then raise exception 'they are not playing right now'; end if;
-  if exists (select 1 from story_sessions where chapter = 4 and auth.uid() in (a, b) and other in (a, b) and status not in ('declined','closed'))
-    then raise exception 'you already share a spring chapter'; end if;
+  if exists (select 1 from story_sessions where chapter = 4 and auth.uid() in (a, b) and other in (a, b) and status <> 'declined')
+    then raise exception 'you have already played spring together'; end if;
   select h.place_id into pl from story_hosts h where h.on_air order by h.spring_open desc, h.updated_at desc limit 1;
   insert into story_sessions (a, b, a_role, b_role, place_id, chapter, anon, finder) values (auth.uid(), other, me.role, them.role, pl, 4, isanon, fnd) returning id into s;
   insert into story_spring_secrets values (s, (select array_agg(x order by random()) from unnest(array['tall','leaning','twin','quiet']) x), 1 + floor(random() * 4)::int);

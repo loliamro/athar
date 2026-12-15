@@ -572,6 +572,7 @@
     <header class="mast"><div class="logo"><b>athar</b><span>أثر</span></div><div class="mast-r" id="mast-r"><a class="chip-btn" href="tel:998" aria-label="Emergency: call 998" style="background:var(--v);color:#fff;font-weight:800;text-decoration:none;border-color:var(--k)">998</a><button class="chip-btn ink" id="grains" aria-label="Your pouch"><span class="mono" id="pts">0</span> grains</button></div></header>
     <span class="mono" id="issue-line" hidden></span>
     <div id="feed"></div>
+    <details class="more-ed around"><summary><span class="ar" lang="ar">حول الظفرة</span><span class="mono">AROUND AL DHAFRA · BURIED NOTES, THE TAPESTRY, EVERYTHING ELSE</span></summary>
     <div class="people-h"><span>SEALED VISITS TODAY</span><span id="people-n"></span></div>
     <div class="people" id="people"></div>
     <div class="section-h" style="margin-top:8px"><span class="ar" lang="ar">مدفون في الظفرة</span><span class="mono">TAP A PLACE</span></div>
@@ -582,6 +583,15 @@
     <div class="section-h" style="margin-top:18px"><span class="ar" lang="ar">في أثر أيضًا</span><span class="mono">ALSO IN ATHAR</span></div>
     <div class="rail" id="rail" aria-label="What Athar does"></div>
     <div class="seasonbar slim" id="seasonbar" role="button" aria-label="Season and Place Cup" style="margin-bottom:24px"></div>
+    </details>
+    <div style="height:28px"></div>
+  </section>
+
+  <!-- PEOPLE: your people and what they send you (لك نصيب). Sharing is how the pieces of the story travel. -->
+  <section class="view" id="v-people" aria-label="People">
+    <header class="mast"><div class="logo"><b>People</b><span>ناسك</span></div><div class="mast-r"><a class="chip-btn" href="tel:998" aria-label="Emergency: call 998" style="background:var(--v);color:#fff;font-weight:800;text-decoration:none;border-color:var(--k)">998</a></div></header>
+    <div id="nasib-home"></div>
+    <div style="height:28px"></div>
   </section>
 
   <!-- ATLAS: a living region -->
@@ -595,6 +605,7 @@
 
   <!-- ME: a personal publication -->
   <section class="view" id="v-me" aria-label="Me">
+    <header class="mast"><div class="logo"><b>athar</b><span>أثر</span></div><div class="mast-r"><a class="chip-btn" href="tel:998" aria-label="Emergency: call 998" style="background:var(--v);color:#fff;font-weight:800;text-decoration:none;border-color:var(--k)">998</a><button class="chip-btn ink" data-go="pouch" aria-label="Your rewards"><span class="mono" id="pts-me">0</span> grains</button></div></header>
     <div class="cover" id="me-cover" hidden></div>
     <header class="prof" id="me-head"></header>
     <div class="ptabs" role="tablist">
@@ -604,12 +615,12 @@
     <div class="ppane" id="pp-buried" hidden><div id="me-buried" style="margin:12px 18px 0"></div></div>
     <div class="ppane" id="pp-stamps" hidden><div class="stampwall" id="me-stamps"></div></div>
     <div class="ppane" id="pp-story"><div id="me-story" style="margin:0 18px"></div></div>
-    <div class="section-h"><span class="ar" lang="ar">لك نصيب</span><span class="mono">YOUR PEOPLE · YOUR ATHARS</span></div>
-    <div id="me-nasib" style="margin:0 18px"></div>
+    <div id="me-nasib" hidden></div>
     <div class="section-h"><span class="ar" lang="ar">المزيد</span><span class="mono">MORE</span></div>
     <div class="menu-list">
+      <button data-go="pouch"><span>Rewards: earn and spend grains</span><span class="ar" lang="ar">المكافآت</span></button>
+      <a href="emergency.html" class="menu-em"><span>Emergency: 998 and The Missing Minutes</span><span class="ar" lang="ar">الطوارئ</span></a>
       <button data-go="ride"><span>Ride check-in</span><span class="ar" lang="ar">تسجيل الطلعة</span></button>
-      <button data-go="pouch"><span>Pouch and rewards</span><span class="ar" lang="ar">الصرّة</span></button>
       <button data-go="oasis"><span>Oasis and your palm</span><span class="ar" lang="ar">الواحة</span></button>
       <button data-go="cup"><span>Place Cup</span><span class="ar" lang="ar">كأس الأماكن</span></button>
       <button data-go="shots"><span>Shots of the week</span><span class="ar" lang="ar">لقطات الأسبوع</span></button>
@@ -620,10 +631,10 @@
 
   <nav class="nav" aria-label="Main">
     <button class="on" data-view="walk"><b lang="ar">القصة</b>Story</button>
-    <button data-view="atlas"><b lang="ar">الأماكن</b>Places</button>
+    <button data-view="people"><b lang="ar">ناسك</b>People</button>
     <button class="trace" data-go="post" aria-label="Post"><b lang="ar">+ انشر</b>Post</button>
-    <button data-story-open><b lang="ar">أوراقي</b>Papers</button>
-    <button data-view="me"><b lang="ar">أثري</b>My Athar</button>
+    <button data-view="atlas"><b lang="ar">الأماكن</b>Places</button>
+    <button data-view="me"><b lang="ar">أثري</b>Me</button>
   </nav>
 
   <div class="sheet" id="sheet"><div class="in" id="sheet-in"></div></div>
@@ -933,7 +944,7 @@ async function stampSVG(id){if(!stampCache[id])stampCache[id]=fetch(`assets/dune
 function fillStamps(root=document){root.querySelectorAll('[data-stamp]').forEach(async el=>{if(!el.dataset.done){el.dataset.done=1;el.insertAdjacentHTML('afterbegin',await stampSVG(el.dataset.stamp))}})}
 
 function renderSeasonBar(){$('#seasonbar').innerHTML=ORDER.map(k=>`<div class="${k===NOWS?'now':''}" style="background:${SEASONS[k].hex}"><span>${SEASONS[k].name.toUpperCase()}</span><b>×${SEASONS[k].mult}</b></div>`).join('')}
-function renderPts(){$('#pts').textContent=fmt(ATHAR.balance());replay($('#grains'),'m-stamp-press');if($('#v-me').classList.contains('on'))renderMe()}
+function renderPts(){$('#pts').textContent=fmt(ATHAR.balance());if($('#pts-me'))$('#pts-me').textContent=fmt(ATHAR.balance());replay($('#grains'),'m-stamp-press');if($('#v-me').classList.contains('on'))renderMe()}
 
 // ----- WALK: a bilingual publication, not a feed of identical cards -----
 function likeBtn(id,n){const on=!!store('tlikes')[id];return `<button class="act ${on?'on':''}" data-tlike="${id}" aria-label="Like"><svg class="i"><use href="#i-heart"/></svg>${n+(on?1:0)}</button>`}
@@ -978,12 +989,6 @@ function renderFeed(){
   const t1=T('t1'),t3=T('t3'),t5=T('t5'),fort=P('fort'),farm=P('farm');
   $('#feed').innerHTML=`
     <div id="story-home"></div>
-    <div id="nasib-home"></div>
-    <a class="story" href="emergency.html?rehearse" style="display:block;margin:14px 18px 0;border:2px solid var(--k);padding:14px;text-decoration:none;background:var(--s)">
-      <div class="kicker" style="padding:0">قبل الطوارئ · THE MISSING MINUTES</div>
-      <p class="ar" lang="ar" style="font-size:30px;font-weight:700;line-height:1.3;margin-top:4px">الدقائق المفقودة</p>
-      <p style="font-weight:700;font-size:17px;line-height:1.3">When something happens at a farm, everyone knows a different piece. Rehearse putting them together, so responders get one clear picture.</p>
-      <span class="mono" style="font-size:11px;display:block;margin-top:8px">REHEARSE WITH FRIENDS · IN A REAL EMERGENCY, CALL 998 FIRST →</span></a>
     <div class="issue"><span>WHAT PEOPLE SAW TODAY · ANY OF IT COULD MATTER</span><span lang="ar">ما رآه الناس اليوم</span></div>
     ${[...mine].sort((a,b)=>b.t-a.t).slice(0,3).map(myPostHTML).join('')}
     <article class="story full">
@@ -992,22 +997,30 @@ function renderFeed(){
       <div class="head"><p class="ar" lang="ar">${esc(t1.text)}</p><p class="en">“No answer for a Moreeb sunset.” Everyone checked in safe.</p></div>
       <div class="acts">${likeBtn('t1',t1.likes)}${shareBtn(t1.text)}<button class="act" data-place-go="moreeb">Open place →</button></div>
     </article>
-    ${postHTML(T('t13'))}${postHTML(T('t11'))}
+    ${postHTML(T('t13'))}
+    <a class="story" href="emergency.html?rehearse" style="display:block;margin:14px 18px 0;border:2px solid var(--k);padding:14px;text-decoration:none;background:var(--s)">
+      <div class="kicker" style="padding:0">قبل الطوارئ · THE MISSING MINUTES</div>
+      <p class="ar" lang="ar" style="font-size:30px;font-weight:700;line-height:1.3;margin-top:4px">الدقائق المفقودة</p>
+      <p style="font-weight:700;font-size:17px;line-height:1.3">When something happens at a farm, everyone knows a different piece. Rehearse putting them together, so responders get one clear picture.</p>
+      <span class="mono" style="font-size:11px;display:block;margin-top:8px">REHEARSE WITH FRIENDS · IN A REAL EMERGENCY, CALL 998 FIRST →</span></a>
+    ${postHTML(T('t11'))}
+
+    ${postHTML(T('t10'))}
+
+    ${postHTML(T('t12'))}
+    <details class="more-ed"><summary><span class="ar" lang="ar">المزيد من الأماكن</span><span class="mono">MORE FROM THE PLACES · GOLDEN DROP · YOUR PALM · SHOT OF THE WEEK</span></summary>
     <article class="story ticket">
       <div class="kicker" style="padding:0">GOLDEN DROP · TODAY 4–5 PM</div>
       <p class="ar" lang="ar">الهبّة الذهبية</p>
       <div class="row"><p style="font-weight:700;font-size:17px;line-height:1.25;max-width:200px">+200 grains for every trace at a Liwa date farm.</p><span class="mono" style="font-size:30px">+200</span></div>
       ${byline(t5.by,'Date farms',t5.t)}
     </article>
-    ${postHTML(T('t10'))}
     <article class="story arch">
       <div class="kicker">OASIS · LIWA DATE FARMS</div>
       <img class="cut" src="${PH}dates-festival-duotone-vermilion.webp" alt="Date bunches at the Liwa Date Festival">
       <div class="head"><p class="ar" lang="ar">تبنَّ نخلة في ليوا</p><p class="en">Adopt a real palm. The farmer sends updates; you come back to harvest.</p></div>
       <div class="acts"><button class="act" data-go="oasis">See the palms →</button></div>
     </article>
-    ${postHTML(T('t12'))}
-    <details class="more-ed"><summary><span class="ar" lang="ar">المزيد من الأماكن</span><span class="mono">MORE FROM THE PLACES · TRACES · SHOT OF THE WEEK</span></summary>
     ${postHTML(T('t4'))}
     <article class="story strip">
       <div class="wv" style="background-image:url(${fort.idw})"></div>
@@ -1306,11 +1319,24 @@ function renderOasis(fresh=[]){const el=$('#otab'),adopted=store('palm').id?PALM
 }
 
 // ----- POUCH: grains and real rewards -----
-function openPouch(){const bal=ATHAR.balance(),places=REG.places.filter(p=>(p.rewards||[]).length),l=ATHAR.ledger().slice().reverse().slice(0,15);
-  openSheet(`<h3>Pouch</h3><p class="sub">${fmt(bal)} grains · spend them only in Al Dhafra</p>
-    ${places.length?places.map(p=>p.rewards.map(r=>`<div class="list-row"><div class="ico"><svg class="i"><use href="#i-gift"/></svg></div><div class="t"><b>${esc(r.name)}</b><span>${esc(p.name)}${p.verified?'':' · unverified'}</span></div><button class="btn ${bal>=r.cost?'gold':'soft'}" ${bal>=r.cost?'':'disabled'} onclick="requestReward('${p.id}','${r.id}')">${fmt(r.cost)}</button></div>`).join('')).join('')
-      :'<div class="empty">No rewards yet. Leave a trace at an Athar place and its rewards appear here.</div>'}
-    <h4>Your trail</h4>${l.length?l.map(e=>`<div class="list-row"><div class="ico"><svg class="i"><use href="#${e.type==='checkin'?'i-trace':e.type==='redeem'||e.type==='gift'?'i-gift':'i-helmet'}"/></svg></div><div class="t"><b>${e.type==='checkin'?'Trace at '+esc(e.placeName):e.type==='redeem'?esc(e.reward)+' at '+esc(e.placeName):esc(e.note||e.type)}</b><span>${new Date(e.t).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span></div><b style="color:${e.pts>=0?'var(--palm)':'var(--clay)'}">${e.pts>=0?'+':''}${e.pts}</b></div>`).join(''):'<div class="empty">Your trail is empty. Walk to a place and leave your first trace.</div>'}`)}
+function openPouch(){const bal=ATHAR.balance(),places=REG.places.filter(p=>(p.rewards||[]).length),l=ATHAR.ledger().slice().reverse().slice(0,15),ar=LANG==='ar',A=(e,a)=>ar?a:e;
+  const rows=places.flatMap(p=>p.rewards.map(r=>({p,r})));
+  openSheet(`<div class="pouch">
+    <h3>${A('Rewards','المكافآت')}</h3>
+    <p class="pouch-bal"><b class="mono">${fmt(bal)}</b> ${A('grains','حبة')}</p>
+    <p class="sub">${A('Grains are Athar’s only points. They are kept on this phone and spent only at places in Al Dhafra.','الحبات هي نقاط أثر الوحيدة. تُحفظ على هذا الهاتف وتُصرف فقط في أماكن الظفرة.')}</p>
+    <h4>${A('How you earn them','كيف تكسبها')}</h4>
+    <ul class="pouch-earn"><li><b>+30</b> ${A('Scan a place’s Athar Seal (once every 4 hours per place)','امسح ختم أثر في مكان (مرة كل ٤ ساعات لكل مكان)')}</li>
+      <li><b>+</b> ${A('A Golden Drop adds a bonus while it runs at that place','الهبّة الذهبية تضيف مكافأة أثناء وقتها في ذلك المكان')}</li>
+      <li><b>+40</b> ${A('Ride check-in with a helmet','تسجيل الطلعة مع خوذة')}</li><li><b>+20</b> ${A('Ride check-in: back on time','تسجيل الطلعة: الرجوع في الوقت')}</li></ul>
+    <p class="fine">${A('Solving the story unlocks chapters, not grains. Story and grains are separate.','حلّ القصة يفتح فصولًا، لا حبات. القصة والحبات منفصلتان.')}</p>
+    <h4>${A('Where you spend them','أين تصرفها')}</h4>
+    ${rows.length?rows.map(({p,r})=>`<div class="list-row"><div class="ico"><svg class="i"><use href="#i-gift"/></svg></div><div class="t"><b>${esc(r.name)}</b><span>${esc(p.name)}${p.verified?'':' · '+A('unverified place','مكان غير موثّق')}</span></div><button class="btn ${bal>=r.cost?'gold':'soft'}" ${bal>=r.cost?'':'disabled'} onclick="requestReward('${p.id}','${r.id}')">${fmt(r.cost)}</button></div>`).join('')
+      :`<div class="empty">${A('No place has listed a reward yet. When a place you scan offers one, it appears here.','لم يعرض أي مكان مكافأة بعد. حين يعرض مكان تمسحه مكافأة، تظهر هنا.')}</div>`}
+    <h4>${A('How to redeem','كيف تستبدل')}</h4>
+    <ol class="pouch-steps"><li>${A('Choose a reward you have enough grains for','اختر مكافأة عندك حبات تكفيها')}</li><li>${A('At the place, show them the code Athar gives you','في المكان، أرِهم الرمز الذي يعطيك إياه أثر')}</li><li>${A('They confirm, and you scan their receipt','يؤكّدون، وتمسح إيصالهم')}</li></ol>
+    <details class="st-fold"><summary>${A('Your trail','سجلّك')} <span class="mono">${l.length}</span></summary>${l.length?l.map(e=>`<div class="list-row"><div class="ico"><svg class="i"><use href="#${e.type==='checkin'?'i-trace':e.type==='redeem'||e.type==='gift'?'i-gift':'i-helmet'}"/></svg></div><div class="t"><b>${e.type==='checkin'?A('Seal at ','ختم في ')+esc(e.placeName):e.type==='redeem'?esc(e.reward)+' · '+esc(e.placeName):esc(e.note||e.type)}</b><span>${new Date(e.t).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span></div><b style="color:${e.pts>=0?'var(--palm)':'var(--clay)'}">${e.pts>=0?'+':''}${e.pts}</b></div>`).join(''):`<div class="empty">${A('Nothing yet. Scan a place’s Seal to earn your first grains.','لا شيء بعد. امسح ختم مكان لتكسب أول حباتك.')}</div>`}</details>
+    <button class="btn soft" style="width:100%;margin-top:14px" onclick="closeSheet()">${A('Close','إغلاق')}</button></div>`)}
 function requestReward(placeId,rewardId){const p=REG.places.find(x=>x.id===placeId),r=p.rewards.find(x=>x.id===rewardId),nonce=ATHAR.rid(10);
   const pend=JSON.parse(localStorage.getItem('athar.pending')||'{}');pend[nonce]={placeId,rewardId,cost:r.cost,name:r.name,place:p.name};localStorage.setItem('athar.pending',JSON.stringify(pend));
   openSheet(`<h3>${esc(r.name)}</h3><p class="lead">Show this to ${esc(p.name)}. After they confirm, scan the receipt on their screen.</p><div class="qrbox">${ATHAR.qrSvg(['ATHARR',placeId,rewardId,nonce].join('|'),300)}</div>
@@ -1547,6 +1573,12 @@ const AR={
  "WHAT PEOPLE SAW TODAY · ANY OF IT COULD MATTER":"ما رآه الناس اليوم · قد يكون لأي منه شأن",
  "SEND IT TO YOUR PEOPLE · IT MAY BE THE PIECE THEY NEED":"أرسلها لناسك · قد تكون النصيب الذي ينقصهم",
  "Papers":"أوراقي",
+ "People":"ناسك",
+ "AROUND AL DHAFRA · BURIED NOTES, THE TAPESTRY, EVERYTHING ELSE":"حول الظفرة · ملاحظات مدفونة، النسيج، وكل شيء آخر",
+ "MORE FROM THE PLACES · GOLDEN DROP · YOUR PALM · SHOT OF THE WEEK":"المزيد من الأماكن · الهبّة الذهبية · نخلتك · لقطة الأسبوع",
+ "Me":"أنا",
+ "Rewards: earn and spend grains":"المكافآت: اكسب الحبات واصرفها",
+ "Emergency: 998 and The Missing Minutes":"الطوارئ: ٩٩٨ والدقائق المفقودة",
  "Your visits":"زياراتي",
  "THE ATHAR SEAL":"ختم أثر",
  "SIGNED":"موقّع",

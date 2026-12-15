@@ -9,7 +9,7 @@ create table if not exists public.story_players (
   user_id uuid primary key default auth.uid() references public.profiles on delete cascade,
   role text not null check (role in ('navigator','weaver','farmer','falconer')),
   why text check (char_length(why) <= 400),          -- the reason shown back to the player (from the matcher on their phone)
-  how text not null default 'chosen' check (how in ('ai','chosen','found')),
+  how text not null default 'chosen' check (how in ('ai','chosen','found','auto')),
   open_to_friends boolean not null default true,     -- friends can invite me into a shared chapter
   paused boolean not null default false,             -- a paused story receives nothing new
   created_at timestamptz not null default now());
@@ -139,7 +139,7 @@ begin
   if auth.uid() is null then raise exception 'sign in first'; end if;
   if not exists (select 1 from profiles where id = auth.uid()) then raise exception 'add your name first'; end if;
   if p_role not in ('navigator','weaver','farmer','falconer') then raise exception 'unknown piece'; end if;
-  if p_how not in ('ai','chosen') then p_how := 'chosen'; end if;
+  if p_how not in ('ai','chosen','auto') then p_how := 'chosen'; end if;
   fresh := not exists (select 1 from story_players where user_id = auth.uid());
   insert into story_players (user_id, role, why, how) values (auth.uid(), p_role, left(p_why, 400), p_how)
     on conflict (user_id) do update set role = excluded.role, why = excluded.why, how = excluded.how

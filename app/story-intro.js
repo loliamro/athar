@@ -1,102 +1,109 @@
-// The opening of Athar, after the splash: the mystery first, then how it is played, your name, your character,
-// and your first move. Athar is a game played through the people you share with and the places you visit;
-// the social part is how the story travels, not a separate app with a game in it.
-// Uses the page's helpers ($, esc, toast, setLang, LANG) and NASIB; drawn in the existing .intro style.
+// The opening, after the splash. Three screens and about thirty seconds to the first clue:
+//   1. Nobody has the full story (one sentence)   2. Your name   3. Your first clue, and what to do with it.
+// A piece is given automatically (different from the friend's, if they came by a friend's link); choosing one is optional.
+// The rules are learned by playing; "How to play" is one tap away in the story.
+// Uses the page's helpers ($, esc, toast, setLang, LANG) and NASIB, drawn in the existing .intro style.
 (() => {
   const L = (en, ar) => (LANG === 'ar' ? ar : en);
   const R = STORY.ROLE;
   const EMBLEM = {navigator: 'dhow', weaver: 'sadu', farmer: 'farms', falconer: 'falcon'};   // Athar's own stamps
-  let i = 0, box = null, choice = null;
+  const Q = new URLSearchParams(location.search), viaFriend = Q.has('play') && Q.get('join');
+  let i = 0, box = null, role = null, friend = null, picking = false;
+  const t = o => L(o.en, o.ar);
 
+  const head = `<div class="logo"><b>athar</b><span>أثر</span></div>`;
   const steps = [
-    // 1 · the mystery
-    () => `<div><div class="logo"><b>athar</b><span>أثر</span></div>
-        <span class="st-fic" style="margin-top:22px">${L('FICTION · THE OTHER HALF', 'قصة متخيَّلة · النصف الآخر')}</span>
+    // 1 · curiosity
+    () => `<div>${head}<span class="st-fic" style="margin-top:22px">${L('A MYSTERY GAME · AL DHAFRA', 'لعبة لغز · الظفرة')}</span>
         <div class="giant" lang="ar" style="margin-top:6px">النصف</div><div class="wv" style="background-image:url(assets/dune/weave/weave-caravan.svg)"></div></div>
       <div><p class="ar-t" lang="ar">ما أحد عنده القصة كاملة.</p><h3>Nobody has the full story.</h3>
-        <p class="t" dir="auto">${esc(L(STORY.PREMISE.en, STORY.PREMISE.ar))}</p>
-        <p class="t" dir="auto" style="font-weight:700">${L('Fifty years later, the pieces are in Al Dhafra again, and one of them is yours.', 'بعد خمسين سنة، عادت الأنصبة إلى الظفرة، وواحد منها لك.')}</p></div>`,
-    // 2 · how it is played
-    () => `<div><div class="logo"><b>athar</b><span>أثر</span></div>${LANG === 'ar' ? '' : `<p class="ar-t" lang="ar" style="margin-top:22px;text-align:start">كيف تُلعب</p>`}<h3>${L('How it is played', 'كيف تُلعب')}</h3></div>
-      <ol class="si-how">
-        <li><b>${L('You carry one piece.', 'تحمل نصيبًا واحدًا.')}</b> ${L('A character, with things only they knew.', 'شخصية، ومعها أشياء لم يعرفها غيرها.')}</li>
-        <li><b>${L('Your people carry the others.', 'أهلك وأصحابك يحملون البقية.')}</b> ${L('Every photo you send them, every moment you share, is how the pieces travel. You solve it by talking to them.', 'كل صورة ترسلها لهم، وكل لحظة تشاركها، هي الطريقة التي تنتقل بها الأنصبة. وتحلّها بالكلام معهم.')}</li>
-        <li><b>${L('Some chapters open only at real places.', 'بعض الفصول لا تُفتح إلا في أماكن حقيقية.')}</b> ${L('A farm, a fort, a café in Al Dhafra. You scan the place’s Athar Seal to prove you are there.', 'مزرعة، حصن، مقهى في الظفرة. تمسح ختم أثر في المكان لتثبت أنك هناك.')}</li>
-        <li><b>${L('What you keep, show or bury changes someone else’s story.', 'ما تحتفظ به أو تكشفه أو تدفنه يغيّر قصة شخص آخر.')}</b> ${L('Even a stranger’s.', 'حتى قصة غريب.')}</li>
-      </ol>
-      <p class="si-safe">${L('Real emergencies are never part of the game. 998 is on every screen.', 'الطوارئ الحقيقية ليست جزءًا من اللعبة أبدًا. ٩٩٨ موجود في كل شاشة.')}</p>`,
-    // 3 · your name
-    () => `<div><div class="logo"><b>athar</b><span>أثر</span></div>${LANG === 'ar' ? '' : `<p class="ar-t" lang="ar" style="margin-top:22px;text-align:start">اسمك في القصة</p>`}<h3>${L('Your name in the story', 'اسمك في القصة')}</h3>
-        <p class="t">${L('The name your people see when you show them a piece or invite them into a chapter. No phone number, no email.', 'الاسم الذي يراه أهلك حين تُطلعهم على نصيب أو تدعوهم إلى فصل. بلا رقم هاتف، بلا بريد.')}</p></div>
-      <div><label class="field"><span>${L('Your name', 'اسمك')}</span><input id="si-name" maxlength="30" dir="auto" autocomplete="nickname" value="${esc((typeof NASIB !== 'undefined' && NASIB.profile && NASIB.profile.name) || localStorage.getItem('athar.si.name') || '')}" style="width:100%;height:56px;border:2px solid var(--k);padding:0 14px;font-size:20px;background:#fff"></label>
+        <p class="t" dir="auto" style="font-size:18px">${viaFriend ? L('A friend sent you half of a mystery. Your half is waiting.', 'صديق أرسل لك نصف لغز. ونصفك ينتظرك.')
+          : L('Everyone gets a different piece of the same mystery. Your friends hold the rest, and real places in Al Dhafra unlock what comes next.', 'كل واحد يحصل على نصيب مختلف من اللغز نفسه. أصحابك يحملون البقية، وأماكن حقيقية في الظفرة تفتح ما بعدها.')}</p></div>`,
+    // 2 · name
+    () => `<div>${head}<h3 style="margin-top:26px">${L('What should your friends call you?', 'بماذا يناديك أصحابك؟')}</h3>
+        <p class="t">${L('Only the people you play with see it. No phone number, no email.', 'لا يراه إلا من تلعب معهم. بلا رقم هاتف، بلا بريد.')}</p></div>
+      <div><input id="si-name" class="si-input" maxlength="30" dir="auto" autocomplete="nickname" aria-label="${L('Your name', 'اسمك')}" value="${esc((typeof NASIB !== 'undefined' && NASIB.profile && NASIB.profile.name) || localStorage.getItem('athar.si.name') || '')}">
         <p class="fine" id="si-name-note"></p></div>`,
-    // 4 · your character
-    () => `<div><div class="logo"><b>athar</b><span>أثر</span></div>${LANG === 'ar' ? '' : `<p class="ar-t" lang="ar" style="margin-top:18px;text-align:start">شخصيتك</p>`}<h3>${L('Choose who you carry', 'اختر من تحمل')}</h3>
-        <p class="t">${L('Each of the four knew one part of that night, and nothing else.', 'كل واحد من الأربعة عرف جزءًا من تلك الليلة، ولا شيء غيره.')}</p></div>
-      <div class="si-chars">${Object.keys(R).map(k => `<button class="si-char ${choice === k ? 'on' : ''}" data-si-char="${k}" style="--c:${R[k].col}">
-          <span class="si-em" data-stamp="${EMBLEM[k]}" aria-hidden="true"></span>
-          <span><b>${L(R[k].en, R[k].ar)}</b><small lang="ar">${R[k].ar} · ${R[k].who.ar}</small><small>${L('knew', 'عرف')} ${L(R[k].knows.en, R[k].knows.ar)}</small></span></button>`).join('')}
-        <button class="si-later ${choice === 'later' ? 'on' : ''}" data-si-char="later">${L('Let Athar choose from what I do', 'دع أثر يختار مما أفعله')}<small>${L('Once you have been somewhere, the matcher on your phone suggests one', 'بعد أن تزور مكانًا، يقترح المطابِق على هاتفك واحدًا')}</small></button></div>`,
-    // 5 · the first move
-    () => { const r = choice && R[choice];
-      return `<div><div class="logo"><b>athar</b><span>أثر</span></div>
-        ${r ? `<span class="si-em si-big" data-stamp="${EMBLEM[choice]}" aria-hidden="true"></span>${LANG === 'ar' ? '' : `<p class="ar-t" lang="ar" style="text-align:start">معك نصيب ${r.ar}</p>`}<h3>${L(`You carry ${r.en}’s piece`, `معك نصيب ${r.ar}`)}</h3>
-          <p class="t">${esc(L(STORY.T['prologue.' + choice]().body.en, STORY.T['prologue.' + choice]().body.ar))}</p>`
-          : `${LANG === 'ar' ? '' : `<p class="ar-t" lang="ar" style="margin-top:22px;text-align:start">أول خطوة</p>`}<h3>${L('Your first move', 'أول خطوة')}</h3><p class="t">${L('Go somewhere in Al Dhafra and scan its Seal, or post what you see. Athar will match a piece to you from it.', 'اذهب إلى مكان في الظفرة وامسح ختمه، أو انشر ما تراه. سيطابق لك أثر نصيبًا منه.')}</p>`}</div>
-      <div class="si-moves">
-        ${r ? `<button class="btn clay" data-si-go="story">${L('Read your first paper', 'اقرأ أول ورقة')}</button>` : ''}
-        <button class="btn ${r ? 'soft' : 'clay'}" data-si-go="people">${L('Bring in your people: one of them holds the other half', 'أدخل أهلك وأصحابك: أحدهم يحمل النصف الآخر')}</button>
-        <button class="btn soft" data-si-go="look">${L('Look around first', 'تجوّل أولًا')}</button></div>`; },
+    // 3 · the first clue, and the one thing to do with it
+    () => { const r = R[role], pr = STORY.T['prologue.' + role]();
+      return `<div>${head}
+        <article class="st-doc st-letter si-clue"><header><span class="mono">${L('YOUR FIRST CLUE', 'أول دليل لك')}</span><span class="si-em si-small" data-stamp="${EMBLEM[role]}" aria-hidden="true"></span></header>
+          <h4>${L(`You carry ${r.who.en}’s piece`, `معك نصيب ${r.who.ar}`)}</h4><p dir="auto">${esc(t(pr.body))}</p></article>
+        <p class="si-missing"><b>${L('Someone else holds the missing piece.', 'القطعة الناقصة مع شخص آخر.')}</b> ${friend ? L(`${friend.name} has it, and your chapter has started.`, `هي مع ${friend.name}، وفصلكما بدأ.`) : L('Send a friend the other half. They get a different clue, and you solve it together.', 'أرسل لصديق النصف الآخر. يحصل على دليل مختلف، وتحلّانه معًا.')}</p>
+        ${picking ? `<div class="si-pick">${Object.keys(R).map(k => `<button class="${k === role ? 'on' : ''}" data-si-role="${k}"><span class="si-em" data-stamp="${EMBLEM[k]}" aria-hidden="true"></span>${t(R[k].who)}<small>${t(R[k].knows)}</small></button>`).join('')}</div>`
+          : friend ? '' : `<button class="si-change" id="si-change">${L('Want a different piece? Choose another', 'تريد نصيبًا آخر؟ اختر غيره')}</button>`}</div>
+      <div class="si-moves">${friend ? `<button class="btn clay" data-si-go="story">${L(`Compare clues with ${friend.name}`, `قارن الأدلة مع ${friend.name}`)}</button>`
+          : `<button class="btn clay" data-si-go="invite">${L('Send the other half to a friend', 'أرسل النصف الآخر لصديق')}</button><button class="btn soft" data-si-go="look">${L('Look around first', 'تجوّل أولًا')}</button>`}</div>`; },
   ];
 
   function draw() {
-    const last = i === steps.length - 1;
     box.innerHTML = `${steps[i]()}
-      <div class="si-foot"><div class="dots">${steps.map((_, k) => `<span class="${k <= i ? 'on' : ''}"></span>`).join('')}</div>
-      ${last ? '' : `<div class="row2"><button class="btn soft" id="si-back">${i ? L('Back', 'رجوع') : L('Skip', 'تخطي')}</button><button class="btn clay" id="si-next">${L('Next', 'التالي')}</button></div>`}
+      <div class="si-foot">${i < 2 ? `<div class="dots">${[0, 1, 2].map(k => `<span class="${k <= i ? 'on' : ''}"></span>`).join('')}</div>
+        <button class="btn clay si-next" id="si-next">${i === 0 ? L('Start', 'ابدأ') : L('Get my piece', 'أعطني نصيبي')}</button>
+        ${i === 0 ? `<button class="si-skip" id="si-skip">${L('Just look around', 'تجوّل فقط')}</button>` : ''}` : ''}
       <button class="lang" id="si-lang">${LANG === 'ar' ? 'English' : 'عربي'}</button></div>`;
     box.scrollTop = 0; if (typeof fillStamps === 'function') fillStamps(box);
-    const nx = $('#si-next'), bk = $('#si-back');
-    if (bk) bk.onclick = () => (i ? (i--, draw()) : done('look'));
-    if (nx) nx.onclick = next;
+    const nx = $('#si-next'), sk = $('#si-skip'), ch = $('#si-change');
+    if (nx) nx.onclick = next; if (sk) sk.onclick = () => done('look'); if (ch) ch.onclick = () => { picking = true; draw(); };
     $('#si-lang').onclick = () => { setLang(LANG === 'ar' ? 'en' : 'ar'); draw(); };
-    box.querySelectorAll('[data-si-char]').forEach(b => b.onclick = () => { choice = b.dataset.siChar; draw(); });
+    box.querySelectorAll('[data-si-role]').forEach(b => b.onclick = () => changeRole(b.dataset.siRole));
     box.querySelectorAll('[data-si-go]').forEach(b => b.onclick = () => done(b.dataset.siGo));
-    const n = $('#si-name'); if (n) { n.onkeydown = e => { if (e.key === 'Enter') next(); }; }
+    const n = $('#si-name'); if (n) { n.onkeydown = e => { if (e.key === 'Enter') next(); }; setTimeout(() => n.focus(), 50); }
   }
 
   async function next() {
-    const nx = $('#si-next');
-    if (i === 2) {                                   // the name: saved on the server, so your people can see it
-      const v = ($('#si-name').value || '').trim(); if (!v) return toast(L('Add your name', 'أضف اسمك'));
-      localStorage.setItem('athar.si.name', v); nx.disabled = true;
-      try { await NASIB.init(); if (!NASIB.profile || NASIB.profile.name !== v) await NASIB.setName(v); }
-      catch { $('#si-name-note').textContent = L('No connection: your name is kept on this phone and saved when you are online.', 'لا يوجد اتصال: اسمك محفوظ على هذا الهاتف وسيُحفظ حين تتصل.'); }
-      nx.disabled = false;
+    if (i === 0) { i = 1; return draw(); }
+    const v = ($('#si-name').value || '').trim(); if (!v) return toast(L('Add your name', 'أضف اسمك'));
+    localStorage.setItem('athar.si.name', v);
+    const nx = $('#si-next'); nx.disabled = true; nx.textContent = L('Getting your piece…', 'نجهّز نصيبك…');
+    try {
+      await NASIB.init();
+      if (!NASIB.profile || NASIB.profile.name !== v) await NASIB.setName(v);
+      // through a friend's link: become friends, take a different piece from theirs, and start together
+      if (viaFriend) { try { friend = await NASIB.addFriend(Q.get('join')); } catch { friend = null; } }
+      const me = await NASIB.storyMe();
+      if (me.player) role = me.player.role;
+      else { const others = Object.keys(R).filter(k => !viaFriend || k !== Q.get('with')); role = others[Math.floor(Math.random() * others.length)]; await NASIB.storyJoin(role, null, 'auto'); }
+      if (friend) { try { await NASIB.storyPlayWith(friend.id); } catch (e) { toast(e.message); friend = null; } history.replaceState(null, '', location.pathname + location.hash); }
+      if (window.storyRefresh) storyRefresh();
+      i = 2; draw();
+    } catch (e) {
+      nx.disabled = false; nx.textContent = L('Get my piece', 'أعطني نصيبي');
+      $('#si-name-note').textContent = L('Could not reach Athar. Check your connection and try again, or look around first.', 'تعذّر الوصول إلى أثر. تأكّد من الاتصال وحاول مجددًا، أو تجوّل أولًا.');
     }
-    if (i === 3) {                                   // the character: joins the story on the server
-      if (!choice) return toast(L('Choose one, or let Athar choose', 'اختر واحدًا، أو دع أثر يختار'));
-      if (choice !== 'later') {
-        nx.disabled = true;
-        try { await NASIB.init(); if (!NASIB.profile) await NASIB.setName(localStorage.getItem('athar.si.name') || 'Visitor'); await NASIB.storyJoin(choice, null, 'chosen'); if (window.storyRefresh) storyRefresh(); }
-        catch (e) { nx.disabled = false; return toast(L('Could not reach Athar. Try again, or let Athar choose later.', 'تعذّر الوصول إلى أثر. حاول مجددًا، أو دع أثر يختار لاحقًا.')); }
-      }
-    }
-    i++; draw();
+  }
+  async function changeRole(k) {
+    try { await NASIB.storyJoin(k, null, 'chosen'); role = k; picking = false; if (window.storyRefresh) storyRefresh(); draw(); }
+    catch (e) { toast(e.message); }
   }
 
   function done(go) {
-    localStorage.setItem('athar.onboarded', '1');
-    box.classList.add('out'); setTimeout(() => box.remove(), 420);
+    localStorage.setItem('athar.onboarded', '1'); localStorage.removeItem('athar.si.pending');
+    const b0 = box; b0.classList.add('out'); setTimeout(() => b0.remove(), 420); box = null;
     if (window.nasibRefresh) nasibRefresh();
     if (go === 'story' && window.storyOpen) setTimeout(storyOpen, 300);
-    if (go === 'people') setTimeout(() => { const b = document.createElement('button'); b.dataset.people = ''; b.hidden = true; $('#app').appendChild(b); b.click(); b.remove(); }, 300);
+    if (go === 'invite') setTimeout(() => { const b = document.createElement('button'); b.dataset.objGo = 'link'; b.hidden = true; $('#app').appendChild(b); b.click(); b.remove(); }, 300);
   }
 
+  // at = 1 starts at the name (from the home "Start" button); 'how' shows the four rules
   window.storyIntro = (at = 0) => {
     if (box) box.remove();
     sessionStorage.setItem('athar.notif', '1');      // the festival figure waits: the story comes first
-    i = at; box = document.createElement('div'); box.className = 'intro si'; $('#app').appendChild(box); draw();
+    box = document.createElement('div'); box.className = 'intro si'; $('#app').appendChild(box);
+    if (at === 'how') return how();
+    i = at; picking = false; draw();
   };
-  if (!localStorage.getItem('athar.onboarded') && !location.hash) window.storyIntro();
+  function how() {
+    box.innerHTML = `<div>${head}<h3 style="margin-top:22px">${L('How to play', 'كيف تُلعب')}</h3></div>
+      <ol class="si-how">
+        <li><b>${L('Discover', 'اكتشف')}</b> ${L('You get a clue nobody else has.', 'تحصل على دليل ليس عند أحد غيرك.')}</li>
+        <li><b>${L('Connect', 'تواصل')}</b> ${L('A friend has the missing piece. Play together and compare.', 'صديق معه القطعة الناقصة. العبا معًا وقارنا.')}</li>
+        <li><b>${L('Solve', 'احلل')}</b> ${L('Answer one question together, then make a choice of your own.', 'أجيبا عن سؤال واحد معًا، ثم اتخذ قرارك أنت.')}</li>
+        <li><b>${L('Unlock', 'افتح')}</b> ${L('Some parts open only at real places in Al Dhafra, when you scan the place’s Athar Seal.', 'بعض الأجزاء لا تُفتح إلا في أماكن حقيقية في الظفرة، حين تمسح ختم أثر في المكان.')}</li>
+      </ol>
+      <p class="si-safe">${L('Grains are earned by scanning places and spent at local businesses. Real emergencies are never part of the game: 998 is on every screen.', 'الحبات تُكسب بمسح الأماكن وتُصرف عند المحلات المحلية. والطوارئ الحقيقية ليست جزءًا من اللعبة أبدًا: ٩٩٨ في كل شاشة.')}</p>
+      <div class="si-foot"><button class="btn clay si-next" id="si-ok">${L('Back to my story', 'ارجع لقصتي')}</button></div>`;
+    $('#si-ok').onclick = () => { const b0 = box; b0.classList.add('out'); setTimeout(() => b0.remove(), 420); box = null; };
+  }
+  if (!localStorage.getItem('athar.onboarded') && !location.hash) { if (viaFriend) localStorage.setItem('athar.si.pending', '1'); window.storyIntro(); }
 })();

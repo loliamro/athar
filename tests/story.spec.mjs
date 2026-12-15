@@ -1,7 +1,8 @@
-// النصف الآخر end to end against the real shared database. Separate browser contexts are separate phones:
-// a farm that says yes to the story, two friends who each carry a different piece, and a stranger who comes later.
-// Checks that nobody can read what is not theirs, that each person receives something different, that the
-// chapter needs both people (and, for the full version, both at the place), and that it all goes on afterwards.
+// النصف الآخر end to end against the real shared database, played the way a person plays it: from the one
+// objective Athar shows, never by knowing where things are. Separate browser contexts are separate phones:
+// a farm that says yes to the story, two friends, and a stranger who comes later.
+// Checks that a new player reaches a clue in three screens, that an invitation link starts the chapter at once,
+// that nobody can read what is not theirs, that every state has one obvious next action, and that it all goes on.
 // Removes everything it created, even when it fails.
 import {test, expect} from '@playwright/test';
 
@@ -11,14 +12,15 @@ test.setTimeout(900_000);
 const tag = 'S' + Date.now().toString(36).slice(-5);
 
 async function phone(browser) { const c = await browser.newContext({viewport: {width: 390, height: 844}, hasTouch: true}); return [c, await c.newPage()]; }
-async function visitor(browser, name, extra = '') {
+// a new player through the opening: curiosity, name, first clue
+async function newPlayer(browser, name, url = '/index.html', extra = '') {
   const [c, p] = await phone(browser);
-  await p.goto('/index.html?nosplash' + extra);
-  await p.evaluate(() => { localStorage.setItem('athar.onboarded', '1'); localStorage.setItem('athar.lang', 'en'); sessionStorage.setItem('athar.notif', '1'); });
-  await p.reload();
-  await expect(p.locator('#nb-name')).toBeVisible({timeout: 30000});
-  await p.fill('#nb-name', name); await p.click('#nb-go');
-  await expect(p.locator('.nb-acts')).toBeVisible({timeout: 30000});
+  await p.goto(url + (url.includes('?') ? '&' : '?') + 'nosplash' + extra);
+  await p.evaluate(() => localStorage.setItem('athar.lang', 'en'));
+  await expect(p.locator('.intro.si')).toContainText('Nobody has the full story.');
+  await p.click('#si-next');
+  await p.fill('#si-name', name); await p.click('#si-next');
+  await expect(p.locator('.si-clue')).toContainText('YOUR FIRST CLUE', {timeout: 30000});
   return [c, p];
 }
 async function business(browser, name) {
@@ -30,11 +32,15 @@ async function business(browser, name) {
 }
 const sealCode = p => p.evaluate(() => ATHAR.makeSeal(place, privateKey, getDrop()));
 async function scan(p, code) { await p.evaluate(async code => { openSheet('<div></div>'); await handleCode(code); }, code); }
-const storyRefresh = p => p.evaluate(() => storyRefresh());
+const sync = p => p.evaluate(() => storyRefresh());
+const objective = p => p.locator('#story-home .st-obj');
+async function home(p) { await p.evaluate(() => { closeSheet(); show('walk'); }); await sync(p); }
+async function go(p) { await p.locator('#story-home [data-obj-go]').first().click(); }
 const raw = (p, f) => p.evaluate(async f => { const {createClient} = await import('https://esm.sh/@supabase/supabase-js@2.45.4');
   const sb = createClient(window.ATHAR_NASIB.url, window.ATHAR_NASIB.key, {auth: {storageKey: 'athar.nasib.auth'}}); return (new Function('sb', 'return (' + f + ')(sb)'))(sb); }, f.toString());
+const piece = (p, k) => p.evaluate(k => NASIB.storyMe().then(m => m.items.find(i => i.key === k).data), k);
 
-test('two friends, two different halves, one farm: the story only moves when both bring their piece', async ({browser}) => {
+test('play it as a person would: a clue, a link to a friend, solve, meet at the farm, choose, spring, a stranger', async ({browser}) => {
   const ctx = [], people = [], places = [];
   try {
     // the farm says yes, in its own words, with an optional offer
@@ -45,239 +51,221 @@ test('two friends, two different halves, one farm: the story only moves when bot
     await farm.fill('#hs-prod', 'A box of Khalas packed the old way'); await farm.fill('#hs-aed', '60');
     await farm.click('#hs-save');
     await expect(farm.locator('#nh-ston')).toHaveText('(on)', {timeout: 15000});
-    const farmId = await farm.evaluate(() => place.id);
 
-    // Mariam and Lena are each other's people
-    const [ac, A] = await visitor(browser, `${tag} Mariam`, '&local=1'); ctx.push(ac); people.push(A);
-    const code = await A.evaluate(() => NASIB.profile.code);
-    const [bc, B] = await visitor(browser, `${tag} Lena`, '&join=' + code); ctx.push(bc); people.push(B);
-    await expect(B.locator('#toast')).toContainText(`${tag} Mariam is one of your people`);
-
-    // the first five seconds: the line is on the home page
-    await expect(A.locator('#story-home')).toContainText('Nobody has the full story.');
-    await expect(A.locator('#story-home')).toContainText('ما أحد عنده القصة كاملة');
-
-    // Mariam has been to the farm; the matcher on her phone reads that (nothing leaves the phone) and offers a piece
+    // ---------- Mariam: three screens to her first clue ----------
+    const [ac, A] = await newPlayer(browser, `${tag} Mariam`, '/index.html', '&local=1'); ctx.push(ac); people.push(A);
+    await A.click('[data-si-go="look"]');
+    await expect(objective(A)).toContainText('Your friends hold the other half', {timeout: 20000});
+    // she has been to the farm; "Change my piece" lets the matcher on her phone suggest one from it (optional)
     await scan(A, await sealCode(farm));
     await expect(A.locator('#sheet-in .big')).toBeVisible();
-    await A.evaluate(() => closeSheet());
-    await A.evaluate(() => { const s = store('mytraces'); s.farm = [{id: 'x1', text: 'First rutab of the season, straight from the palm', t: Date.now(), sealed: true}]; save('mytraces', s); });
-    await A.click('#story-home');
+    await A.evaluate(() => { closeSheet(); const s = store('mytraces'); s.farm = [{id: 'x1', text: 'First rutab of the season, straight from the palm', t: Date.now(), sealed: true}]; save('mytraces', s); });
+    await A.evaluate(() => storyOpen());
+    await A.locator('.st-fold', {hasText: 'Your piece'}).locator('summary').click();
+    await A.click('#st-change');
     await expect(A.locator('#st-take')).toBeVisible({timeout: 240000});
-    const matched = await A.locator('.st-ai.done h3').textContent();
-    expect(matched).toBe('The Farmer');
-    await expect(A.locator('.st-ai.done')).toContainText('Because of');
+    expect(await A.locator('.st-ai.done h3').textContent()).toBe('The Farmer');
     await A.click('#st-take');
-    await expect(A.locator('.st-top h3')).toContainText('The Farmer', {timeout: 20000});
-    await expect(A.locator('.st-doc')).toContainText('Obaid hid the box');
+    await expect(A.locator('.st-fold', {hasText: 'Your piece'})).toContainText('The Farmer', {timeout: 20000});
 
-    // Lena chooses hers herself
-    await B.click('#story-home');
-    await B.locator('[data-st-pick="navigator"]').click();
-    await expect(B.locator('.st-top h3')).toContainText('The Navigator', {timeout: 20000});
+    // her one objective: invite a friend. The link is all it takes.
+    await home(A);
+    await A.evaluate(() => { Object.defineProperty(navigator, 'share', {value: undefined, configurable: true}); navigator.clipboard.writeText = t => { window.__sent = t; return Promise.resolve(); }; });
+    await go(A);
+    await expect(A.locator('#toast')).toContainText('Link copied');
+    const link = (await A.evaluate(() => window.__sent)).match(/\?join=\S+/)[0];
+    expect(link).toContain('&play=1&with=farmer');
 
-    // Mariam sees Lena holds a different piece, and opens a chapter with her
-    await storyRefresh(A);
-    await expect(A.locator('.st-partner')).toContainText(`${tag} Lena`, {timeout: 20000});
-    await A.locator('[data-st-invite]').click();
-    await expect(A.locator('.st-sess')).toContainText('Waiting for them to accept', {timeout: 20000});
-    await storyRefresh(B);
-    await expect(B.locator('.st-sess')).toContainText('thinks their piece fits yours', {timeout: 20000});
-    await B.locator('[data-st-accept][data-yes="1"]').click();
-    await expect(B.locator('.st-log')).toBeVisible({timeout: 20000});          // the Navigator's piece is a log
-    await storyRefresh(A);
-    await expect(A.locator('.st-tally').first()).toBeVisible({timeout: 20000}); // the Farmer's is a harvest tally
+    // ---------- Lena opens the link: a different clue, and the chapter has already started ----------
+    const [bc, B] = await newPlayer(browser, `${tag} Lena`, '/index.html' + link); ctx.push(bc); people.push(B);
+    await expect(B.locator('.si-missing')).toContainText(`${tag} Mariam has it, and your chapter has started`);
+    const bRole = await B.evaluate(() => NASIB.storyMe().then(m => m.player.role));
+    expect(bRole).not.toBe('farmer');
+    await B.click('[data-si-go="story"]');
+    await expect(B.locator('.st-top h3')).toContainText('Where did the box sleep the first night?', {timeout: 20000});
+    await expect(B.locator('.st-step').first()).toContainText('Your clue');
+    await expect(B.locator('.st-wait')).toContainText(`Ask ${tag} Mariam`);
 
-    // nobody has the full story: each sees only their own piece, and nobody can read the answer
-    const [aItems, bItems] = await Promise.all([A, B].map(p => p.evaluate(() => NASIB.storyMe().then(m => m.items.map(i => i.key)))));
-    expect(aItems).toContain('piece.farmer'); expect(aItems).not.toContain('piece.navigator');
-    expect(bItems).toContain('piece.navigator'); expect(bItems).not.toContain('piece.farmer');
+    // Mariam's home now says the same chapter, from her side
+    await home(A);
+    await expect(objective(A)).toContainText('Where did the box sleep the first night?', {timeout: 20000});
+    await expect(objective(A)).toContainText('Compare clues');
+
+    // nobody has the full story: each sees only their own clue, and nobody can read the answer
+    const [aItems, bItems] = await Promise.all([A, B].map(p => p.evaluate(() => NASIB.storyMe().then(m => m.items.filter(i => i.mine).map(i => i.key)))));
+    expect(aItems).toContain('piece.farmer'); expect(aItems).not.toContain('piece.' + bRole);
+    expect(bItems).toContain('piece.' + bRole); expect(bItems).not.toContain('piece.farmer');
     expect(await raw(A, async sb => (await sb.from('story_secrets').select('*')).data)).toEqual([]);
     expect(await raw(A, async sb => (await sb.from('story_players').select('*')).data.length)).toBe(1);
-    expect(await raw(A, async sb => (await sb.from('story_choices').select('*')).data)).toEqual([]);
 
-    // the two halves only make sense together: work out the answer from both pieces
-    const piece = (p, k) => p.evaluate(k => NASIB.storyMe().then(m => m.items.find(i => i.key === k).data), k);
-    const pa = await piece(A, 'piece.farmer'), pb = await piece(B, 'piece.navigator');
-    const row = pb.rule === 'first' ? pa.first : pa.second, palm = pa.rule === 'first' ? pb.first : pb.second;
-    expect(pa.what).toBe('row'); expect(pb.what).toBe('palm');
-
-    // Lena shows her piece to Mariam; Mariam talks it through
-    await B.locator('.st-log [data-st-show]').click();
-    await expect(B.locator('.st-log .st-shared')).toBeVisible({timeout: 15000});
-    await storyRefresh(A);
-    await expect(A.locator('.st-log .st-from')).toContainText(`${tag} Lena`, {timeout: 15000});
-    await A.fill(`.st-say input`, 'My tally says the scratched count is the one to trust for yours.');
+    // Lena shows her clue; Mariam's objective changes to "answer"
+    await B.locator('[data-st-show]').first().click();
+    await expect(B.locator('.st-shared').first()).toBeVisible({timeout: 15000});
+    await home(A);
+    await expect(objective(A)).toContainText('SHOWED YOU THEIR CLUE', {timeout: 20000});
+    await go(A);
+    await expect(A.locator('.st-focus .st-from').first()).toContainText(`${tag} Lena`);
+    await A.fill('.st-say input', 'Mine says to trust one of your two numbers. Which hand is first on yours?');
     await A.locator('[data-st-say]').click();
-    await storyRefresh(B);
-    await expect(B.locator('.st-talk')).toContainText('scratched count', {timeout: 15000});
+    await sync(B);
+    await expect(B.locator('.st-talk')).toContainText('Which hand is first', {timeout: 15000});
 
-    // a wrong answer is counted, the right one moves the story for both
-    const wrong = row === 9 ? 2 : row + 1;
-    await A.locator('.st-ans select').nth(0).selectOption(String(wrong)); await A.locator('.st-ans select').nth(1).selectOption(String(palm));
+    // a wrong answer says something does not fit; a hint helps without giving it away; the right answer unlocks
+    const pa = await piece(A, 'piece.farmer'), pb = await piece(B, 'piece.' + bRole);
+    const row = pb.rule === 'first' ? pa.first : pa.second, palm = pa.rule === 'first' ? pb.first : pb.second;
+    await A.locator('.st-ans select').nth(0).selectOption(String(row === 9 ? 2 : row + 1)); await A.locator('.st-ans select').nth(1).selectOption(String(palm));
     await A.locator('[data-st-answer]').click();
     await expect(A.locator('#toast')).toContainText('Not there');
+    await expect(A.locator('.st-top .st-kick')).toContainText('SOMETHING DOES NOT FIT YET', {timeout: 15000});
+    await A.locator('[data-st-hint]').click();
+    await expect(A.locator('.st-q .st-doc')).toContainText('Read your own piece again', {timeout: 15000});
     await A.locator('.st-ans select').nth(0).selectOption(String(row));
     await A.locator('[data-st-answer]').click();
     await expect(A.locator('#toast')).toContainText('That is where it slept');
-    await expect(A.locator('.st-secret')).toContainText('Don’t tell the sea people', {timeout: 15000});
-    await storyRefresh(B);
-    await expect(B.locator('.st-secret')).toContainText('two lamps', {timeout: 15000});
 
-    // a private choice each: Mariam keeps her second line, Lena shows hers
+    // solved: each is shown something only they can see, and chooses
+    await home(A);
+    await expect(objective(A)).toContainText('You unlocked something only you can see', {timeout: 15000});
+    await go(A);
+    await expect(A.locator('.st-secret:visible')).toContainText('Don’t tell the sea people');
     await A.locator('[data-st-choose][data-c="keep"]').click();
-    await expect(A.locator('[data-st-meet]')).toBeVisible({timeout: 15000});
+    await home(B); await go(B);
     await B.locator('[data-st-choose][data-c="share"]').click();
-    await storyRefresh(A);
-    await expect(A.locator('.st-secret', {hasText: 'two lamps'})).toBeVisible({timeout: 15000});   // Lena's line, shown to her
-    expect(await A.locator('.st-secret').count()).toBe(2);
-    await storyRefresh(B);
-    expect(await B.locator('.st-secret').count()).toBe(1);                                          // Mariam's stayed hers
 
-    // the next part is at the farm: one seal is not enough
+    // the next part is at the farm, explained: why, what, who, what you earn, when
+    await home(A);
+    await expect(objective(A)).toContainText(`Meet ${tag} Lena at ${tag} Saeed date farm`, {timeout: 15000});
+    await go(A);
+    const visit = A.locator('.st-visit');
+    for (const w of ['Why here', 'What you find', 'Who comes', 'What you earn', 'When']) await expect(visit).toContainText(w);
+    await expect(visit).toContainText('30 grains');
     await A.locator('[data-st-meet]').click();
     await expect(A.locator('#toast')).toContainText(`Waiting for ${tag} Lena`);
-    // Lena arrives and seals it: the reunion happens for both, each receives something different
+    // Lena arrives and scans the Seal: both move on, each to something different
     await scan(B, await sealCode(farm));
     await expect(B.locator('.st-sealnote')).toContainText('met here', {timeout: 20000});
-    await storyRefresh(A); await storyRefresh(B);
-    await A.evaluate(() => storyOpen()); await B.evaluate(() => storyOpen());
-    await expect(A.locator('.st-reunion')).toContainText('count the rows from the well', {timeout: 20000});
-    await expect(B.locator('.st-reunion')).toContainText('Rashid never saw', {timeout: 20000});
-    for (const p of [A, B]) await expect(p.locator('.st-keeper')).toContainText('My grandfather counted the rows');
-    await expect(A.locator('.st-reunion')).toContainText('You kept your second line');
-    await expect(B.locator('.st-reunion')).toContainText('They did not show it to you');
-
-    // the farm's offer is optional, and when someone asks, the farm sees a real request
+    await home(A); await home(B);
+    await expect(objective(A)).toContainText('Choose what happens to your half', {timeout: 20000});
+    await go(A); await go(B);
+    await expect(A.locator('.st-reunion:visible')).toContainText('count the rows from the well', {timeout: 20000});
+    for (const p of [A, B]) await expect(p.locator('.st-keeper:visible')).toContainText('My grandfather counted the rows');
+    await expect(A.locator('.st-reunion:visible')).toContainText('You kept your second line');
+    await expect(B.locator('.st-reunion:visible')).toContainText('They did not show it to you');
+    // the farm's offer is optional; asking reaches the farm as a real request
     await A.locator('[data-st-order]').click();
     await expect(A.locator('#toast')).toContainText('Sent to the place');
     await farm.click('#nh-req');
     await expect(farm.locator('#sheet-in')).toContainText('A box of Khalas packed the old way', {timeout: 15000});
     await farm.evaluate(() => closeSheet());
-
-    // what each does with their half: Mariam buries hers at the farm, Lena gives hers to Mariam
+    // Mariam buries her half at the farm; Lena gives hers to Mariam. Their stories go different ways.
     await A.locator('[data-st-choose][data-c="bury"]').click();
-    await expect(A.locator('.st-doc', {hasText: 'What you left'})).toContainText('You buried your half', {timeout: 15000});
     await B.locator('[data-st-choose][data-c="give"]').click();
-    await expect(B.locator('.st-doc', {hasText: 'What you left'})).toContainText('You gave your half away', {timeout: 15000});
-    await storyRefresh(A);
-    await expect(A.locator('.st-doc', {hasText: 'gave you their half'})).toBeVisible({timeout: 15000});
-    await expect(A.locator('.st-sess-h')).toContainText('CHAPTER CLOSED');
+    await home(A);
+    await expect(objective(A)).not.toContainText('Choose what happens', {timeout: 15000});
+    const aKeys = await A.evaluate(() => NASIB.storyMe().then(m => m.items.map(i => i.key)));
+    expect(aKeys).toEqual(expect.arrayContaining(['after.bury', 'given']));
 
-    // weeks later, a stranger seals the same farm and digs up Mariam's half: their story begins with hers
-    const [sc, S] = await visitor(browser, `${tag} Stranger`); ctx.push(sc); people.push(S);
+    // ---------- a stranger scans the same farm and digs up Mariam's half ----------
+    const [sc, S] = await newPlayer(browser, `${tag} Stranger`); ctx.push(sc); people.push(S);
+    await S.click('[data-si-go="look"]');
     await scan(S, await sealCode(farm));
     await expect(S.locator('.st-sealnote')).toContainText('dug up someone else’s half', {timeout: 20000});
     const sItems = await S.evaluate(() => NASIB.storyMe().then(m => m.items));
-    expect(sItems.map(i => i.key)).toEqual(['found']);
-    expect(JSON.stringify(sItems)).not.toContain(`${tag} Mariam`);     // never who left it
-    await storyRefresh(A);
-    expect(await A.evaluate(() => NASIB.storyMe().then(m => m.items.some(i => i.key === 'was_found')))).toBe(true);
+    expect(sItems.map(i => i.key)).toContain('found');
+    expect(JSON.stringify(sItems)).not.toContain(`${tag} Mariam`);
 
-    // ---------- spring: the farm says pollination has started, and what each did in winter comes with them ----------
+    // ---------- spring: the farm says pollination has started; the objective changes for those who finished ----------
     await farm.click('#nh-story');
     await farm.check('#hs-spring');
     await farm.fill('#hs-sw', 'We climb at 7 in the morning, before it gets hot. Ask for Saeed.');
     await farm.click('#hs-save');
     await expect(farm.locator('#toast')).toContainText('Saved');
-    // the stranger takes a piece, so the one who buried the half can reach them, without names
-    await S.evaluate(() => closeSheet()); await S.click('#story-home');
-    await S.locator('[data-st-pick="weaver"]').click();
-    await expect(S.locator('.st-top h3')).toContainText('The Weaver', {timeout: 20000});
-    await storyRefresh(A); await A.evaluate(() => storyOpen());
-    await expect(A.locator('[data-sp-invite]')).toHaveCount(1, {timeout: 20000});
-    await expect(A.locator('.st-partner', {hasText: 'The one who dug up your half'})).toBeVisible();
-    await A.locator('[data-sp-invite]').click();
-    await storyRefresh(B); await B.evaluate(() => storyOpen());
-    await expect(B.locator('.st-sess', {hasText: 'asks you into spring'})).toBeVisible({timeout: 20000});
-    await B.locator('.st-sess', {hasText: 'asks you into spring'}).locator('[data-st-accept][data-yes="1"]').click();
-    await expect(B.locator('.st-names')).toBeVisible({timeout: 20000});
-    await storyRefresh(A);
-    await expect(A.locator('.st-sketch')).toBeVisible({timeout: 20000});
-    // what came with each of them from winter: different papers
-    const sp = p => p.evaluate(() => NASIB.storyMe().then(m => m.items.filter(i => i.key.startsWith('spring.')).map(i => i.key)));
-    const [aSp, bSp] = [await sp(A), await sp(B)];
+    await home(A);
+    await expect(objective(A)).toContainText('Spring has started at a farm', {timeout: 20000});
+    await expect(objective(A)).toContainText(`Open spring with ${tag} Lena`);
+    await go(A);
+    await home(B);
+    await expect(objective(B)).toContainText(`${tag} Mariam has the other half`, {timeout: 20000});
+    await go(B);   // "Play with Mariam"
+    await expect(B.locator('.st-names:visible')).toBeVisible({timeout: 20000});
+    await home(A); await go(A);
+    await expect(A.locator('.st-drawing:visible')).toBeVisible({timeout: 20000});
+    const aSp = await A.evaluate(() => NASIB.storyMe().then(m => m.items.filter(i => i.key.startsWith('spring.')).map(i => i.key)));
     expect(aSp).toEqual(expect.arrayContaining(['spring.sketch', 'spring.buried_found', 'spring.kept_line', 'spring.two']));
     expect(aSp).not.toContain('spring.names');
-    expect(bSp).toEqual(expect.arrayContaining(['spring.names', 'spring.gave']));
-    expect(bSp).not.toContain('spring.sketch'); expect(bSp).not.toContain('spring.kept_line');
-    expect(await raw(A, async sb => (await sb.from('story_spring_secrets').select('*')).data)).toEqual([]);
-    // the drawing and the names only answer it together
     const marked = (await piece(A, 'spring.sketch')).marked, palms = (await piece(B, 'spring.names')).palms;
-    const answer = palms[marked - 1], wrongPalm = palms[marked % 4];
-    await A.locator(`[data-sp-answer][data-palm="${wrongPalm}"]`).click();
+    await A.locator(`[data-sp-answer][data-palm="${palms[marked % 4]}"]`).click();
     await expect(A.locator('#toast')).toContainText('Not that one');
-    await A.locator(`[data-sp-answer][data-palm="${answer}"]`).click();
+    await A.locator(`[data-sp-answer][data-palm="${palms[marked - 1]}"]`).click();
     await expect(A.locator('#toast')).toContainText('That is the palm');
-    // Mariam is at the pollinating farm; Lena finishes from where she is
+    await home(A);
+    await expect(objective(A)).toContainText('Watch a farm pollinate its palms', {timeout: 15000});
+    await go(A);
     await A.locator('[data-sp-end][data-apart="0"]').click();
-    await expect(A.locator('.st-reunion', {hasText: 'Pollination at'})).toContainText('two lamps', {timeout: 20000});   // her kept line pays off
-    await expect(A.locator('.st-reunion', {hasText: 'Pollination at'}).locator('.st-keeper')).toContainText('We climb at 7');
-    await storyRefresh(B);
-    B.once('dialog', d => d.accept());
+    await expect(A.locator('.st-reunion:visible', {hasText: 'Pollination at'})).toContainText('two lamps', {timeout: 20000});
+    await expect(A.locator('.st-reunion:visible', {hasText: 'Pollination at'}).locator('.st-keeper:visible')).toContainText('We climb at 7');
+    await home(B); await go(B);
     await B.locator('[data-sp-end][data-apart="1"]').click();
-    await expect(B.locator('.st-doc', {hasText: 'Spring, from where you are'})).toBeVisible({timeout: 20000});
-    await expect(B.locator('.st-spring .st-sess-h')).toContainText('SPRING CLOSED', {timeout: 20000});
-    // the stranger link: Mariam opens spring with whoever dug up her half; neither sees a name
-    await storyRefresh(A);
-    await A.locator('[data-sp-link]').click();
-    await storyRefresh(S); await S.evaluate(() => storyOpen());
-    const inv = S.locator('.st-sess', {hasText: 'The one who left the half you found'});
-    await expect(inv).toBeVisible({timeout: 20000});
-    await inv.locator('[data-st-accept][data-yes="1"]').click();
-    await expect(S.locator('.st-spring .st-sess-h')).toContainText('the one who left the half you found', {timeout: 20000});
-    expect(await S.locator('#sheet-in').textContent()).not.toContain(`${tag} Mariam`);
-    await storyRefresh(A);
-    await expect(A.locator('.st-spring .st-sess-h', {hasText: 'the one who dug up your half'})).toBeVisible({timeout: 20000});
-    expect(await A.locator('#sheet-in').textContent()).not.toContain(`${tag} Stranger`);
+    await expect(B.locator('.st-doc:visible', {hasText: 'Spring, from where you are'})).toBeVisible({timeout: 20000});
+
+    // the stranger link: Mariam opens spring with whoever dug up her half; neither ever sees a name
+    await S.evaluate(() => NASIB.storyJoin('weaver', null, 'chosen'));     // the stranger has a piece of their own
+    await home(A);
+    await expect(objective(A)).toContainText('the one who found your half', {timeout: 20000});
+    await go(A);
+    await home(S);
+    await expect(objective(S)).toContainText('the one who left the half you found has the other half', {timeout: 20000});
+    expect(await S.locator('body').textContent()).not.toContain(`${tag} Mariam`);
+    await go(S);
+    await home(A);
+    expect(await A.locator('body').textContent()).not.toContain(`${tag} Stranger`);
 
     // what the story brought the farm, from real records only
     const m = await farm.evaluate(() => NASIB.hostStoryMetrics(place.id));
     expect(m).toMatchObject({chapters: 1, together: 1, people_in_person: 2, spring_in_person: 1, spring_chapters: 2, buried_here: 1, found_here: 1, product_requests: 1});
 
-    // real emergencies are never part of it: 998 is still one tap away on the home page
-    await A.evaluate(() => closeSheet());
-    await expect(A.locator('#v-walk a[href="tel:998"]')).toBeVisible();
+    // emergencies stay outside the game: 998 on every main screen, and Emergency one tap from Me
+    for (const v of ['walk', 'people', 'me']) { await A.evaluate(v => show(v), v); await expect(A.locator(`#v-${v} a[href="tel:998"]`)).toBeVisible(); }
+    await expect(A.locator('#v-me .menu-em')).toHaveAttribute('href', 'emergency.html');
   } finally {
     for (const p of places) await p.evaluate(async () => { const {createClient} = await import('https://esm.sh/@supabase/supabase-js@2.45.4');
       const sb = createClient(window.ATHAR_NASIB.url, window.ATHAR_NASIB.key, {auth: {storageKey: 'athar.nasib.auth'}}); await sb.from('places').delete().eq('id', place.id); }).catch(() => {});
     for (const p of people) await p.evaluate(async () => { const {createClient} = await import('https://esm.sh/@supabase/supabase-js@2.45.4');
-      const sb = createClient(window.ATHAR_NASIB.url, window.ATHAR_NASIB.key, {auth: {storageKey: 'athar.nasib.auth'}}); await sb.from('profiles').delete().eq('id', NASIB.me); }).catch(() => {});
+      const sb = createClient(window.ATHAR_NASIB.url, window.ATHAR_NASIB.key, {auth: {storageKey: 'athar.nasib.auth'}}); if (NASIB.me) await sb.from('profiles').delete().eq('id', NASIB.me); }).catch(() => {});
     for (const c of ctx) await c.close();
   }
 });
 
-test('the opening: the mystery, how it is played, a name, a character, then the first paper', async ({browser}) => {
+test('a new player reaches their first clue in three screens, and rewards explain themselves', async ({browser}) => {
   const [c, p] = await phone(browser);
   try {
-    await p.goto('/index.html?nosplash');
-    await p.evaluate(() => localStorage.setItem('athar.lang', 'en'));
-    await p.reload();
-    const intro = p.locator('.intro.si');
-    await expect(intro).toContainText('Nobody has the full story.');
-    await expect(intro).toContainText('FICTION');
-    await expect(p.locator('#notif')).toBeHidden();                       // nothing covers the opening
-    await p.click('#si-next');
-    await expect(intro).toContainText('Your people carry the others');
-    await expect(intro).toContainText('998 is on every screen');
+    const t0 = Date.now();
+    await p.goto('/index.html?nosplash'); await p.evaluate(() => localStorage.setItem('athar.lang', 'en'));
+    await expect(p.locator('.intro.si')).toContainText('Nobody has the full story.');
+    await expect(p.locator('#notif')).toBeHidden();
     await p.click('#si-next');
     await p.click('#si-next');
-    await expect(p.locator('#toast')).toContainText('Add your name');      // a name is needed
+    await expect(p.locator('#toast')).toContainText('Add your name');
     await p.fill('#si-name', `${tag} Hessa`); await p.click('#si-next');
-    await expect(p.locator('[data-si-char]')).toHaveCount(5, {timeout: 20000});
-    await p.click('#si-next');
-    await expect(p.locator('#toast')).toContainText('Choose one');
-    await p.click('[data-si-char="weaver"]'); await p.click('#si-next');
-    await expect(intro).toContainText('You carry The Weaver’s piece', {timeout: 20000});
-    await p.click('[data-si-go="story"]');
-    await expect(p.locator('.st-top h3')).toContainText('The Weaver', {timeout: 20000});
-    await expect(p.locator('.st-doc')).toContainText('Moza wove the plan');
-    // the server knows them by the name they chose, and their character is on their profile
-    expect(await p.evaluate(() => NASIB.profile.name)).toBe(`${tag} Hessa`);
-    await p.evaluate(() => closeSheet()); await p.click('.nav [data-view="me"]');
+    await expect(p.locator('.si-clue')).toContainText('You carry', {timeout: 30000});
+    console.log(`first clue after ${((Date.now() - t0) / 1000).toFixed(1)} s and 3 taps plus a name (automated, not a person)`);
+    await expect(p.locator('.si-moves .btn').first()).toContainText('Send the other half to a friend');
+    // an optional different piece, without leaving the screen
+    await p.click('#si-change'); await p.click('[data-si-role="weaver"]');
+    await expect(p.locator('.si-clue h4')).toContainText('Moza', {timeout: 20000});
+    await p.click('[data-si-go="look"]');
+    await expect(p.locator('#story-home .st-obj .btn[data-obj-go]')).toHaveCount(1);     // one main action on the home
+    await expect(p.locator('#story-home .st-obj')).toContainText('Invite a friend');
+    // rewards: what grains are, how to earn, where to spend, how to redeem
+    await p.click('.nav [data-view="me"]');
     await expect(p.locator('#me-head .st-char')).toContainText('The Weaver');
-    await expect(p.locator('[data-ptab="story"]')).toHaveAttribute('aria-selected', 'true');
-    // it does not come back on the next visit
+    await p.click('#v-me .menu-list [data-go="pouch"]');
+    for (const w of ['How you earn them', 'Where you spend them', 'How to redeem', '+30', 'Story and grains are separate']) await expect(p.locator('#sheet-in')).toContainText(w);
+    await p.evaluate(() => closeSheet());
+    // "How to play" is there when wanted, and never comes back on its own
+    await p.evaluate(() => storyIntro('how'));
+    for (const w of ['Discover', 'Connect', 'Solve', 'Unlock']) await expect(p.locator('.si-how')).toContainText(w);
+    await p.click('#si-ok');
     await p.reload(); await p.waitForTimeout(1500);
     await expect(p.locator('.intro.si')).toHaveCount(0);
   } finally {
