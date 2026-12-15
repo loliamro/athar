@@ -257,3 +257,18 @@ export function handover(r, reports, twin, lang = 'en') {
   for (const k of r.missing) lines.push({k: 'missing', text: `${L('Unknown', 'غير معروف')}: ${MISSING_TXT[k][ar ? 1 : 0]}`, src: []});
   return lines;
 }
+
+// ---------- voice: Whisper base (Apache-2.0), loaded only when someone records a statement ----------
+export const WHISPER = 'onnx-community/whisper-base';
+let asr = null;
+export async function transcribe(blob, {local = false, onProgress} = {}) {
+  const T = await import(TJS);
+  if (local) { T.env.localModelPath = '/models-local/'; T.env.allowLocalModels = true; T.env.allowRemoteModels = false; T.env.backends.onnx.wasm.wasmPaths = location.origin + '/models-local/ort/'; }
+  if (!asr) asr = await T.pipeline('automatic-speech-recognition', WHISPER, {dtype: 'q8', progress_callback: p => onProgress && p.status === 'progress' && onProgress(p.file, p.progress)});
+  const ac = new (window.AudioContext || window.webkitAudioContext)({sampleRate: 16000});
+  const pcm = (await ac.decodeAudioData(await blob.arrayBuffer())).getChannelData(0);
+  ac.close();
+  const t0 = performance.now();
+  const out = await asr(pcm, {task: 'transcribe', chunk_length_s: 30, stride_length_s: 5});   // the language is detected (Arabic or English)
+  return {text: String(out.text || '').trim(), ms: Math.round(performance.now() - t0)};
+}

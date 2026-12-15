@@ -150,6 +150,15 @@ const NASIB = (() => {
     async hostAnswer(id, status, note, sale) { const r = must(await sb.rpc('host_answer', {ask: id, new_status: status, note: note || null, sale: sale ?? null})); emit(); return r; },
     async postUpdate(place_id, kind, text, ends_at) { const r = must(await sb.from('updates').insert({place_id, kind, text, ends_at: ends_at || null}).select().single()); emit(); return r; },
     async metrics(placeId) { return must(await sb.rpc('host_metrics', {p: placeId})); },
+
+    // ---------- emergency coordination (statements are never public; see supabase/emergency.sql) ----------
+    async openIncident(simulation, place_id) { return must(await sb.from('incidents').insert({simulation, place_id: place_id || null}).select().single()); },
+    async addStatement(code, who, role, text) { return must(await sb.rpc('add_statement', {incident_code: code, who, role, words: text})); },
+    async incidentInfo(code) { return must(await sb.rpc('incident_info', {incident_code: code})); },
+    async statements(incidentId) { return must(await sb.from('incident_reports').select('*').eq('incident_id', incidentId).order('submitted_at')); },
+    async closeIncident(id) { return must(await sb.from('incidents').update({closed_at: new Date().toISOString()}).eq('id', id)); },
+    async twinOf(placeId) { const r = must(await sb.from('places').select('id,name,twin').eq('id', placeId).maybeSingle()); return r; },
+    async saveTwin(placeId, twin) { return must(await sb.from('places').update({twin}).eq('id', placeId).select('twin').single()); },
   };
   return api;
 })();

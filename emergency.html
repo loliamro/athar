@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Missing Minutes · الدقائق المفقودة · Athar</title>
+<meta name="theme-color" content="#F5EFE3">
+<link rel="icon" href="assets/brand/athar-app-icon.svg">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<script src="app/nasib-config.js"></script>
+<script src="app/nasib.js"></script>
+<style>
+  /* Athar tokens (index.html). Emergency screens: same identity, larger type, more contrast, nothing decorative in the way. */
+  :root{--v:#ED432B;--u:#2538D9;--s:#F3C43D;--i:#F5EFE3;--k:#191919;--d:#425D43;--k2:#4a4540;
+    --ar:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;--arui:"IBM Plex Sans Arabic","Bricolage Grotesque",sans-serif;--en:"Bricolage Grotesque","IBM Plex Sans Arabic",sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-font-smoothing:antialiased;background:var(--i)}
+  body{font-family:var(--en);color:var(--k);background:var(--i);min-height:100dvh;font-size:17px;line-height:1.5}
+  [dir=rtl] body{font-family:var(--arui)}
+  button,input,textarea,select{font:inherit;color:inherit}
+  button{cursor:pointer;background:none;border:0;text-align:inherit}
+  :focus-visible{outline:3px solid var(--u);outline-offset:2px}
+  [lang=ar]{font-family:var(--ar)}
+  .mono{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+  [dir=rtl] .mono{font-family:var(--arui);letter-spacing:0;text-transform:none;font-size:13px}
+  main{max-width:680px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 18px 60px}
+  .top{display:flex;align-items:center;gap:8px;min-height:52px;border-bottom:2px solid var(--k);padding-bottom:10px}
+  .brand{display:flex;align-items:baseline;gap:8px;margin-inline-end:auto;text-decoration:none}
+  .brand b{font-family:var(--ar);font-size:28px;color:var(--v)}
+  .brand span{font-weight:800;font-size:20px}
+  .chip{min-height:44px;padding:0 12px;border:2px solid var(--k);background:#fff;font-size:15px}
+  .call{min-height:48px;padding:0 16px;background:var(--v);color:#fff;font-weight:800;font-size:18px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:2px solid var(--k)}
+  .call.big{width:100%;min-height:68px;justify-content:center;font-size:24px;margin:18px 0 6px}
+  h1{font-size:clamp(30px,8vw,46px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin-top:22px}
+  h1 .ar{display:block;font-family:var(--ar);font-weight:600;font-size:1.05em;color:var(--v);line-height:1.3}
+  .lead{margin-top:12px;font-size:18px}
+  .lead b{font-weight:700}
+  .fine{font-size:14px;color:var(--k2);margin-top:8px}
+  .modes{display:grid;gap:10px;margin-top:18px}
+  .mode{display:block;width:100%;padding:16px;border:2px solid var(--k);background:#fff}
+  .mode b{display:block;font-size:20px}.mode span{color:var(--k2);font-size:15px}
+  .mode.sim{background:var(--s)}
+  .banner{margin-top:14px;padding:10px 14px;border:2px solid var(--k);font-weight:800;display:flex;justify-content:space-between;gap:10px;align-items:center}
+  .banner.sim{background:var(--s)}.banner.real{background:var(--v);color:#fff}
+  .panel{margin-top:16px;border:2px solid var(--k);background:#fff;padding:14px}
+  .panel h2{font-size:19px;margin-bottom:6px}
+  .code{font-family:var(--mono);font-size:30px;letter-spacing:.25em;font-weight:700}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .btn{min-height:48px;padding:0 16px;border:2px solid var(--k);background:#fff;font-weight:700}
+  .btn.ink{background:var(--k);color:var(--i)}.btn.v{background:var(--v);color:#fff}.btn.u{background:var(--u);color:#fff}
+  .btn:disabled{opacity:.45;cursor:default}
+  label.f{display:grid;gap:4px;margin-top:10px;font-size:14px;color:var(--k2)}
+  label.f input,label.f textarea,label.f select{border:2px solid var(--k);background:#fff;padding:10px;font-size:17px;color:var(--k)}
+  label.f textarea{min-height:96px;resize:vertical}
+  .st{padding:10px 0;border-bottom:1px solid #d8cfbf}
+  .st .mono{color:var(--k2)}
+  .st p{margin-top:2px}
+  .st.hl{background:#fff3c4}
+  .progress{margin-top:12px;font-family:var(--mono);font-size:12px}
+  .bar{height:6px;background:#e6ddcc;margin-top:4px}.bar i{display:block;height:100%;background:var(--u);width:0}
+  .res h3{font-size:16px;margin:16px 0 6px;padding-bottom:4px;border-bottom:2px solid var(--k)}
+  .ev{display:grid;grid-template-columns:70px 1fr;gap:4px 10px;padding:8px 0;border-bottom:1px solid #d8cfbf}
+  .ev .t{font-family:var(--mono);font-weight:700}
+  .ev .t.approx{color:var(--k2)}
+  .src{display:inline-block;margin:4px 4px 0 0;padding:1px 6px;border:1.5px solid var(--k);font-family:var(--mono);font-size:11px;background:#fff}
+  .tag{display:inline-block;padding:1px 6px;font-size:12px;margin-inline-start:6px;background:#e6ddcc}
+  .tag.neg{background:var(--k);color:var(--i)}
+  .cf{padding:8px 10px;margin:6px 0;border:2px solid var(--v);background:#fff}
+  .ms{padding:6px 10px;margin:6px 0;border:2px dashed var(--k)}
+  .acc{padding:8px 10px;margin:6px 0;border:2px solid var(--d);color:var(--d);background:#fff}
+  .acc.unv{border-style:dashed;color:var(--k2);border-color:var(--k2)}
+  pre.hand{white-space:pre-wrap;font-family:var(--mono);font-size:13px;background:#fff;border:2px solid var(--k);padding:12px;margin-top:8px}
+  .hidden{display:none!important}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a class="brand" href="index.html"><b>أثر</b><span>athar</span></a>
+    <button class="chip" id="lang">عربي</button>
+    <a class="call" href="tel:998" aria-label="Call 998, ambulance">998</a></div>
+
+  <!-- start -->
+  <section id="v-start">
+    <h1><span class="ar" lang="ar">الدقائق المفقودة</span><span data-t="title">The Missing Minutes</span></h1>
+    <a class="call big" href="tel:998" data-t="callBig">Call 998 first</a>
+    <p class="fine" data-t="callNote">Athar never calls for you, never decides how serious it is, and never gives medical advice. It works after the call, and without it.</p>
+    <p class="lead" data-t="lead">In the minutes before help arrives, everyone around knows a different piece: where it happened, what came first, what was already done, which gate a car can use. <b>Athar puts those pieces in order</b>: one timeline with each witness's own words behind it, where they disagree, what nobody knows yet, and the farm's verified way in.</p>
+    <div class="modes">
+      <button class="mode" id="go-real"><b data-t="realB">Collect what people saw</b><span data-t="realS">For a real incident, after calling 998. Statements stay private to you and the witnesses.</span></button>
+      <button class="mode sim" id="go-sim"><b data-t="simB">Rehearse at a farm (قبل الطوارئ)</b><span data-t="simS">A fictional emergency at the demo farm. Practise with friends what to tell responders.</span></button>
+    </div>
+    <p class="fine" data-t="models">The reading is done by open-source models running on this phone (multilingual-e5-small, MIT; Whisper base for voice, Apache-2.0). The first run downloads about 120 MB.</p>
+  </section>
+
+  <!-- the board: statements and the reconstruction -->
+  <section id="v-board" class="hidden">
+    <div class="banner" id="banner"></div>
+    <div class="panel" id="share"></div>
+    <div class="panel">
+      <h2 data-t="stH">What people saw</h2>
+      <div id="stList"></div>
+      <label class="f"><span data-t="who">Name (optional)</span><input id="st-who" maxlength="40" dir="auto"></label>
+      <label class="f"><span data-t="role">Who they are</span><select id="st-role"></select></label>
+      <label class="f"><span data-t="what">What they saw, in their own words (Arabic or English)</span><textarea id="st-text" maxlength="2000" dir="auto"></textarea></label>
+      <div class="row" style="margin-top:10px"><button class="btn" id="st-rec" data-t="rec">Record voice</button><button class="btn ink" id="st-add" data-t="add">Add statement</button></div>
+      <p class="progress" id="st-msg" aria-live="polite"></p>
+      <button class="btn" id="st-demo" style="margin-top:10px" data-t="demo">Load the rehearsal statements</button>
+    </div>
+    <div class="row" style="margin-top:16px"><button class="btn v" id="run" data-t="run">Put it in order</button>
+      <label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="checkbox" id="deep"> <span data-t="deep">Deep check for contradictions (+340 MB)</span></label></div>
+    <div class="progress" id="prog" aria-live="polite"></div>
+    <div class="res" id="res"></div>
+  </section>
+
+  <!-- a witness adding from their own phone -->
+  <section id="v-add" class="hidden">
+    <div class="banner" id="addBanner"></div>
+    <h1><span class="ar" lang="ar">شو شفت؟</span><span data-t="addH">What did you see?</span></h1>
+    <p class="lead" data-t="addLead">Write it the way you would say it. Times, places, what was done. Only the person coordinating can read it.</p>
+    <label class="f"><span data-t="who">Name (optional)</span><input id="ad-who" maxlength="40" dir="auto"></label>
+    <label class="f"><span data-t="role">Who they are</span><select id="ad-role"></select></label>
+    <label class="f"><span data-t="what">What they saw, in their own words (Arabic or English)</span><textarea id="ad-text" maxlength="2000" dir="auto"></textarea></label>
+    <div class="row" style="margin-top:10px"><button class="btn" id="ad-rec" data-t="rec">Record voice</button><button class="btn ink" id="ad-send" data-t="send">Send to the coordinator</button></div>
+    <p class="progress" id="ad-msg" aria-live="polite"></p>
+  </section>
+</main>
+<script type="module">
+import * as MM from './app/emergency/mm.js';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const q = new URLSearchParams(location.search), local = q.has('local');
+let LANG = localStorage.getItem('athar.lang') || 'en';
+const AR = {title: 'الدقائق المفقودة', callBig: 'اتصل على 998 أول', callNote: 'أثر ما يتصل عنك، وما يحكم على خطورة الحالة، وما يعطي نصيحة طبية. يشتغل بعد الاتصال، ومن دونه.',
+  lead: 'في الدقايق قبل ما توصل المساعدة، كل واحد حولك يعرف قطعة: وين صار، شو صار أول، شو انسوى، أي بوابة تدخل منها السيارة. <b>أثر يرتّب هالقطع</b>: خط زمني واحد وراه كلام كل شاهد، وين يختلفون، شو اللي ما حد يعرفه للحين، والطريق الموثّق للمزرعة.',
+  realB: 'اجمع اللي شافوه الناس', realS: 'لحالة حقيقية، بعد الاتصال على 998. الكلام يبقى خاص بينك وبين الشهود.', simB: 'تدرّب في مزرعة (قبل الطوارئ)', simS: 'حالة خيالية في المزرعة التجريبية. تدرّب مع ربعك شو تقولون للمسعفين.',
+  models: 'القراءة تسويها نماذج مفتوحة المصدر على تلفونك. أول مرة تنزل حوالي ١٢٠ ميجا.', stH: 'اللي شافوه الناس', who: 'الاسم (اختياري)', role: 'منو هو', what: 'شو شاف، بكلامه (عربي أو إنجليزي)',
+  rec: 'سجّل صوت', add: 'أضف الكلام', demo: 'حمّل كلام التدريب', run: 'رتّبها', deep: 'فحص أعمق للتناقض (+٣٤٠ ميجا)', addH: 'شو شفت؟', addLead: 'اكتبه مثل ما تقوله. أوقات، أماكن، شو انسوى. ما يقراه إلا اللي ينسّق.', send: 'أرسله للمنسّق'};
+const EN = Object.fromEntries($$('[data-t]').map(e => [e.dataset.t, e.innerHTML]));
+const T = k => (LANG === 'ar' ? AR[k] : EN[k]) ?? k, L = (e, a) => (LANG === 'ar' ? a : e);
+const ROLES = [['visitor', 'Visitor', 'زائر'], ['farmer', 'Farmer or owner', 'المزارع أو المالك'], ['worker', 'Worker', 'عامل'], ['family', 'Family', 'أهل'], ['other', 'Other', 'غيره']];
+function applyLang() {
+  document.documentElement.lang = LANG; document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+  $$('[data-t]').forEach(e => e.innerHTML = T(e.dataset.t)); $('#lang').textContent = LANG === 'ar' ? 'EN' : 'عربي';
+  for (const id of ['#st-role', '#ad-role']) { const v = $(id).value; $(id).innerHTML = ROLES.map(([k, e, a]) => `<option value="${k}">${L(e, a)}</option>`).join(''); if (v) $(id).value = v; }
+  if (state.result) render();
+}
+$('#lang').onclick = () => { LANG = LANG === 'ar' ? 'en' : 'ar'; localStorage.setItem('athar.lang', LANG); applyLang(); };
+
+// ---------- the demo farm's Emergency Twin (fictional, for rehearsals) ----------
+const DEMO = await (await fetch('lab/mm-eval/scenarios.json')).json();
+const DEMO_TWIN = DEMO.twin;
+const REHEARSAL = [
+  {who: 'Mariam', role: 'visitor', text: 'I found the farmer lying near the water tank at 3:40. He was not answering when I called his name. I called 998 at 3:43.'},
+  {who: 'سعيد', role: 'farmer', text: 'نقلناه للمخزن. بعدين رحت للشارع العام عشان ادل الاسعاف.'},
+  {who: 'Lena', role: 'visitor', text: 'I think he fell around 3:35 while carrying boxes, near the third row not the tank. I gave him some water.'}];
+
+const state = {simulation: true, incident: null, local: [], server: [], result: null, twin: null, shown: 'en'};
+const fmtNow = () => { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+const hhmm = iso => { const d = new Date(iso); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+// a rehearsal runs on its own fictional clock (16:10 at the farm), so "3:40" means the afternoon of the story
+const SIM_NOW = '16:10';
+const statements = () => [...state.server.map(s => ({who: s.who, role: s.role, text: s.text, submitted: state.simulation ? SIM_NOW : hhmm(s.submitted_at), shared: true})),
+  ...state.local.map(s => ({...s, submitted: state.simulation ? SIM_NOW : s.submitted}))];
+
+async function shared() { try { await NASIB.init(); return NASIB.ready; } catch { return false; } }
+
+async function openBoard(simulation) {
+  state.simulation = simulation; state.twin = DEMO_TWIN;
+  $('#v-start').classList.add('hidden'); $('#v-board').classList.remove('hidden');
+  $('#banner').className = 'banner ' + (simulation ? 'sim' : 'real');
+  $('#banner').innerHTML = simulation ? `<span>${L('SIMULATION · fictional rehearsal', 'تدريب · حالة خيالية')}</span><span class="mono">${esc(DEMO_TWIN.name)}</span>`
+    : `<span>${L('REAL INCIDENT · 998 comes first', 'حالة حقيقية · 998 أول')}</span><a class="call" href="tel:998">998</a>`;
+  $('#st-demo').classList.toggle('hidden', !simulation);
+  $('#share').innerHTML = `<p class="fine">${L('Connecting so witnesses can add from their own phones…', 'نتصل عشان الشهود يضيفون من تلفوناتهم…')}</p>`;
+  if (await shared()) {
+    try { state.incident = await NASIB.openIncident(simulation, null);
+      const link = location.origin + location.pathname + '?add=' + state.incident.code;
+      $('#share').innerHTML = `<h2>${L('Other witnesses add from their own phone', 'الشهود الثانيين يضيفون من تلفوناتهم')}</h2><div class="code">${state.incident.code}</div>
+        <div class="row" style="margin-top:8px"><button class="btn" id="cp">${L('Copy link', 'انسخ الرابط')}</button><button class="btn" id="sh">${L('Send link', 'أرسل الرابط')}</button></div>
+        <p class="fine">${L('Only you can read their statements. They cannot read each other\'s.', 'ما يقرا كلامهم إلا أنت. هم ما يقرون كلام بعض.')}</p>`;
+      $('#cp').onclick = () => navigator.clipboard.writeText(link).then(() => msg('#st-msg', L('Link copied', 'انتسخ الرابط')));
+      $('#sh').onclick = () => navigator.share ? navigator.share({text: L('Add what you saw: ', 'أضف اللي شفته: ') + state.incident.code, url: link}).catch(() => {}) : navigator.clipboard.writeText(link);
+      setInterval(pull, 5000);
+    } catch (e) { $('#share').innerHTML = `<p class="fine">${esc(e.message)}</p>`; }
+  } else $('#share').innerHTML = `<p class="fine">${L('No connection: statements stay on this phone. Everything else still works.', 'ما في اتصال: الكلام يبقى على هالتلفون. الباقي يشتغل.')}</p>`;
+  listStatements();
+}
+async function pull() { if (!state.incident) return; try { const s = await NASIB.statements(state.incident.id); if (s.length !== state.server.length) { state.server = s; listStatements(); } } catch {} }
+const msg = (sel, t) => { $(sel).textContent = t; };
+function listStatements(hl = []) {
+  const st = statements();
+  $('#stList').innerHTML = st.length ? st.map((s, i) => `<div class="st ${hl.some(h => h.startsWith('W' + (i + 1) + '.')) ? 'hl' : ''}" id="st-W${i + 1}"><span class="mono">W${i + 1} · ${esc(s.who || '')} · ${esc(ROLES.find(r => r[0] === s.role)?.[LANG === 'ar' ? 2 : 1] || s.role)} · ${s.submitted}${s.shared ? '' : ' · ' + L('this phone', 'هالتلفون')}</span><p dir="auto">${esc(s.text)}</p></div>`).join('')
+    : `<p class="fine">${L('No statements yet.', 'ما في كلام للحين.')}</p>`;
+}
+async function addStatement(who, role, text) {
+  text = text.trim(); if (!text) return;
+  if (state.incident) { await NASIB.addStatement(state.incident.code, who, role, text); await pull(); }
+  else { state.local.push({who, role, text, submitted: fmtNow()}); listStatements(); }
+}
+$('#st-add').onclick = async () => { try { await addStatement($('#st-who').value.trim(), $('#st-role').value, $('#st-text').value); $('#st-text').value = ''; $('#st-who').value = ''; msg('#st-msg', L('Added', 'انضاف')); } catch (e) { msg('#st-msg', e.message); } };
+$('#st-demo').onclick = async () => { $('#st-demo').disabled = true; for (const s of REHEARSAL) await addStatement(s.who, s.role, s.text); msg('#st-msg', L('Three fictional witnesses added', 'انضاف ثلاث شهود خياليين')); };
+
+// ---------- voice ----------
+function recorder(btn, target, status) {
+  let rec = null, chunks = [];
+  btn.onclick = async () => {
+    if (rec) { rec.stop(); return; }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({audio: true}); chunks = [];
+      rec = new MediaRecorder(stream); rec.ondataavailable = e => chunks.push(e.data);
+      rec.onstop = async () => { stream.getTracks().forEach(t => t.stop()); rec = null; btn.textContent = T('rec');
+        msg(status, L('Turning the voice into text on this phone…', 'نحوّل الصوت لكلام على هالتلفون…'));
+        try { const r = await MM.transcribe(new Blob(chunks, {type: chunks[0]?.type || 'audio/webm'}), {local, onProgress: (f, p) => msg(status, `${L('Downloading the voice model', 'ننزل نموذج الصوت')} ${Math.round(p || 0)}%`)});
+          $(target).value = ($(target).value + ' ' + r.text).trim(); msg(status, L('Check the text, then add it.', 'راجع الكلام، بعدين أضفه.')); }
+        catch (e) { msg(status, L('Voice could not be read here. Type it instead.', 'ما قدرنا نقرا الصوت. اكتبه.')); }
+      };
+      rec.start(); btn.textContent = L('Stop', 'وقّف'); msg(status, L('Recording…', 'نسجّل…'));
+    } catch { msg(status, L('The microphone is not available. Type it instead.', 'المايك مب متوفر. اكتبه.')); }
+  };
+}
+recorder($('#st-rec'), '#st-text', '#st-msg'); recorder($('#ad-rec'), '#ad-text', '#ad-msg');
+
+// ---------- put it in order ----------
+$('#run').onclick = async () => {
+  const st = statements(); if (!st.length) return msg('#prog', L('Add at least one statement.', 'أضف كلام واحد على الأقل.'));
+  $('#run').disabled = true;
+  try {
+    const m = await MM.loadModels({local, nli: $('#deep').checked, onProgress: (f, p) => $('#prog').innerHTML = `${L('Downloading the reading models (once)', 'ننزل نماذج القراءة (مرة وحدة)')} · ${esc(String(f).split('/').pop())}<div class="bar"><i style="width:${Math.round(p || 0)}%"></i></div>`});
+    $('#prog').textContent = L('Reading the statements on this phone…', 'نقرا الكلام على هالتلفون…');
+    const reports = st.map((s, i) => ({id: 'W' + (i + 1), who: s.who, role: s.role, text: s.text, submitted: s.submitted}));
+    state.reports = reports;
+    state.result = await MM.reconstruct(reports, state.twin, m, {useNli: $('#deep').checked});
+    $('#prog').textContent = `${L('Done in', 'خلص في')} ${state.result.ms} ms · ${state.result.clauses.length} ${L('sentences read', 'جملة')}`;
+    render();
+  } catch (e) { $('#prog').textContent = L('The reading models could not load here. The statements are still above, in full.', 'نماذج القراءة ما اشتغلت هنا. الكلام كامل فوق.') + ' (' + e.message + ')'; }
+  $('#run').disabled = false;
+};
+function render() {
+  const r = state.result, lines = MM.handover(r, state.reports, state.twin, LANG);
+  const lm = id => { const l = state.twin?.landmarks?.find(x => x.id === id); return l ? (LANG === 'ar' ? l.names.find(n => /[؀-ۿ]/.test(n)) : l.names[0]) : id; };
+  const srcs = ids => ids.map(id => `<button class="src" data-src="${id}" title="${esc(r.clauses.find(c => c.id === id)?.text || '')}">${id}</button>`).join('');
+  $('#res').innerHTML = `
+    <h3>${L('Timeline', 'الخط الزمني')}</h3>
+    ${r.timeline.map(e => `<div class="ev"><span class="t ${e.time && e.time.certainty !== 'stated' ? 'approx' : ''}">${e.time ? (e.time.certainty === 'stated' ? '' : '≈') + MM.fmtMin(e.time.min) : '?'}</span>
+      <div><b>${e.negated ? `<span class="tag neg">${L('NOT', 'ما')}</span> ` : ''}${esc(LANG === 'ar' ? MM.TYPES[e.type].ar : MM.TYPES[e.type].en)}</b>${e.landmarks.length ? ' · ' + e.landmarks.map(lm).join(' / ') : ''}
+        ${[...new Set(e.sources.map(s => s.certainty))].filter(c => c !== 'direct').map(c => `<span class="tag">${c === 'hearsay' ? L('heard from others', 'سمعه من غيره') : L('assumed', 'ظن')}</span>`).join('')}
+        ${e.sources.length > 1 ? `<span class="tag">${e.sources.length} ${L('witnesses agree', 'شهود متفقين')}</span>` : ''}<br>${srcs(e.sources.map(s => s.id))}</div></div>`).join('') || `<p class="fine">${L('No events recognised. Read the statements above.', 'ما تعرّفنا على أحداث. اقرا الكلام فوق.')}</p>`}
+    ${r.conflicts.length ? `<h3>${L('Where witnesses disagree (not resolved by Athar)', 'وين الشهود مختلفين (أثر ما يحسمها)')}</h3>${lines.filter(l => l.k === 'conflict').map(l => `<div class="cf">${esc(l.text)}<br>${srcs(l.src)}</div>`).join('')}` : ''}
+    ${r.missing.length ? `<h3>${L('Still unknown', 'غير معروف للحين')}</h3>${lines.filter(l => l.k === 'missing').map(l => `<div class="ms">${esc(l.text.split(': ').slice(1).join(': '))}</div>`).join('')}` : ''}
+    <h3>${L('Way in (Emergency Twin)', 'الطريق للمكان (توأم المكان)')}</h3>
+    ${(state.twin?.access || []).map(a => `<div class="acc ${a.verified ? '' : 'unv'}">${esc(LANG === 'ar' ? a.ar : a.en)}<br><span class="mono">${a.verified ? L('verified by', 'تحقق منه') + ' ' + esc(a.verifiedBy) + ' · ' + esc(a.verifiedOn) : L('not verified: do not rely on it', 'مب موثّق: لا تعتمد عليه')}</span></div>`).join('')}
+    <h3>${L('Handover', 'التسليم')}</h3>
+    <div class="row"><button class="btn" id="hcopy">${L('Copy', 'انسخ')}</button><button class="btn" id="hshare">${L('Share', 'شارك')}</button>
+      <label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="checkbox" id="checked"> ${L('I checked this against the statements', 'راجعته مع الكلام')}</label></div>
+    <pre class="hand" id="htext" dir="auto">${esc(handText(lines))}</pre>
+    <p class="fine">${L('Every line lists the statements it came from. Times marked ≈ are approximate or estimated. Athar does not judge severity, diagnose or advise treatment.', 'كل سطر يذكر الكلام اللي طلع منه. الأوقات اللي عليها ≈ تقريبية. أثر ما يحكم على الخطورة ولا يشخّص ولا ينصح بعلاج.')}</p>`;
+  $$('[data-src]').forEach(b => b.onclick = () => { listStatements([b.dataset.src]); document.getElementById('st-' + b.dataset.src.split('.')[0])?.scrollIntoView({behavior: 'smooth', block: 'center'}); });
+  $('#hcopy').onclick = () => navigator.clipboard.writeText($('#htext').textContent);
+  $('#hshare').onclick = () => navigator.share ? navigator.share({text: $('#htext').textContent}).catch(() => {}) : navigator.clipboard.writeText($('#htext').textContent);
+}
+const handText = lines => [(state.simulation ? L('SIMULATION · FICTIONAL', 'تدريب · خيالي') + '\n' : '') + lines.map(l => (l.k === 'event' || l.k === 'conflict' || l.k === 'missing' || l.k === 'access' ? '- ' : '') + l.text + (l.src && l.src.length && l.k !== 'access' ? '  [' + l.src.join(', ') + ']' : '')).join('\n')].join('');
+
+// ---------- a witness, from their own phone ----------
+async function witnessMode(code) {
+  $('#v-start').classList.add('hidden'); $('#v-add').classList.remove('hidden');
+  if (!(await shared())) { $('#addBanner').className = 'banner real'; $('#addBanner').textContent = L('No connection. Tell the coordinator directly.', 'ما في اتصال. قول للمنسّق مباشرة.'); return; }
+  try { const info = await NASIB.incidentInfo(code);
+    if (!info || !info.open) { $('#addBanner').className = 'banner real'; $('#addBanner').textContent = L('This code is not open.', 'هالكود مب مفتوح.'); $('#ad-send').disabled = true; return; }
+    $('#addBanner').className = 'banner ' + (info.simulation ? 'sim' : 'real');
+    $('#addBanner').innerHTML = info.simulation ? L('SIMULATION · fictional rehearsal', 'تدريب · حالة خيالية') : `<span>${L('REAL INCIDENT · if nobody has called, call 998 now', 'حالة حقيقية · إذا محد اتصل، اتصل على 998 الحين')}</span><a class="call" href="tel:998">998</a>`;
+  } catch (e) { $('#ad-msg').textContent = e.message; }
+  $('#ad-send').onclick = async () => { const t = $('#ad-text').value.trim(); if (!t) return;
+    try { await NASIB.addStatement(code, $('#ad-who').value.trim(), $('#ad-role').value, t); $('#ad-text').value = ''; $('#ad-msg').textContent = L('Sent. Only the coordinator can read it. Add more if you remember more.', 'انرسل. ما يقراه إلا المنسّق. أضف إذا تذكرت شي.'); }
+    catch (e) { $('#ad-msg').textContent = e.message; } };
+}
+
+$('#go-real').onclick = () => openBoard(false);
+$('#go-sim').onclick = () => openBoard(true);
+applyLang();
+if (q.get('add')) witnessMode(q.get('add'));
+else if (q.has('rehearse')) openBoard(true);
+</script>
+</body>
+</html>

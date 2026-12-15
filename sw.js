@@ -1,8 +1,8 @@
 // Athar service worker: keeps the app working on weak desert signal.
 // App files: network first, fall back to the saved copy. Photos, fonts and libraries: saved copy first.
-const CACHE = 'athar-v16';
+const CACHE = 'athar-v17';
 const CORE = [
-  './', 'index.html', 'classic.html', 'dune.html', 'manifest.webmanifest', 'assets/fonts/fonts.css', 'assets/dune/motion.css',
+  './', 'index.html', 'emergency.html', 'app/emergency/mm.js', 'lab/mm-eval/scenarios.json', 'classic.html', 'dune.html', 'manifest.webmanifest', 'assets/fonts/fonts.css', 'assets/dune/motion.css',
   'app/core.js', 'app/nasib.js', 'app/nasib-ui.js', 'app/nasib-host.js', 'app/nasib-config.js', 'app/nasib.css', 'app/places.json', 'app/business.html', 'app/app.css',
   'assets/brand/athar-app-icon.svg', 'assets/icons-app/icon-192.png',
   'team/amr.png', 'team/mohammad.jpg', 'team/mousa.png'
