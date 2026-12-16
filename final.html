@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Athar · أثر · Final submission</title>
+<meta name="description" content="Athar: a mystery you solve with a friend across the real places of Al Dhafra. Demo video, live app and how to try it.">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+  :root{
+    --v:#ED432B;--u:#2538D9;--s:#F3C43D;--i:#F5EFE3;--k:#191919;--d:#425D43;
+    --soft:#bdb6ab;--rule:#3a3733;
+    --ar:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;
+    --en:"Bricolage Grotesque","IBM Plex Sans Arabic",sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  ::selection{background:var(--v);color:#fff}
+  html{scrollbar-color:#4a4540 var(--k)}
+  body{background:var(--k);color:var(--i);font-family:var(--en);line-height:1.55;padding:40px 20px 70px}
+  .wrap{max-width:1040px;margin:0 auto}
+  .hair{height:5px;background:linear-gradient(90deg,var(--v) 0 33.3%,var(--s) 33.3% 66.6%,var(--u) 66.6% 100%);margin-bottom:40px}
+  .logo{font-weight:800;font-size:34px;letter-spacing:-.04em}
+  .logo span{font-family:var(--ar);color:var(--v)}
+  h1{font-weight:800;font-size:clamp(34px,6vw,68px);letter-spacing:-.035em;line-height:1.02;margin:26px 0 6px;text-wrap:balance}
+  h1 .p{color:var(--v)}
+  .ar-line{font-family:var(--ar);font-size:clamp(22px,3.2vw,34px);color:#d8d1c5;direction:rtl;text-align:left}
+  .lede{max-width:62ch;font-size:19px;color:var(--soft);margin:22px 0 34px}
+  .lede b{color:var(--i);font-weight:700}
+
+  .film{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+  video{width:100%;border-radius:12px;background:#000;display:block;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+  .cap{font-family:var(--mono);font-size:12.5px;color:#9d968b;letter-spacing:.02em}
+
+  .row{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 8px}
+  a.btn{font-weight:700;font-size:16px;text-decoration:none;padding:14px 24px;border-radius:999px;transition:background .2s,border-color .2s,color .2s}
+  a.go{background:var(--v);color:#fff}
+  a.go:hover{background:#d63a24}
+  a.soft{color:var(--i);border:2px solid var(--rule)}
+  a.soft:hover{border-color:var(--i)}
+  a:focus-visible{outline:3px solid var(--s);outline-offset:3px}
+
+  section{border-top:1px solid var(--rule);margin-top:56px;padding-top:30px}
+  h2{font-weight:800;font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;margin-bottom:6px}
+  h2 .ar{font-family:var(--ar);font-weight:500;color:var(--s);font-size:.8em;margin-inline-start:10px}
+  .sub{color:var(--soft);max-width:62ch;margin-bottom:22px}
+
+  ol.steps{list-style:none;counter-reset:s;display:grid;gap:0}
+  ol.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;gap:6px 14px;padding:16px 0;border-bottom:1px solid #2a2826}
+  ol.steps li::before{content:counter(s);font-family:var(--ar);font-size:30px;line-height:1;color:var(--v)}
+  ol.steps p{max-width:64ch}
+  ol.steps q{quotes:"“" "”";color:var(--i);font-weight:700}
+  .route{font-weight:800;font-size:19px;margin:28px 0 4px}
+  .route:first-of-type{margin-top:0}
+  .route small{font-family:var(--mono);font-weight:400;font-size:12.5px;color:#9d968b;margin-inline-start:8px}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .two h3{font-size:17px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+  .two h3 i{display:inline-block;width:12px;height:12px;border-radius:50%}
+  .two ul{list-style:none}
+  .two li{padding:10px 0;border-bottom:1px solid #2a2826;color:#ddd6ca;max-width:56ch}
+  .two li b{color:var(--i)}
+
+  .more{display:flex;flex-wrap:wrap;gap:8px 26px}
+  .more a{color:var(--i);text-underline-offset:4px;text-decoration-color:var(--v);text-decoration-thickness:2px;font-weight:600}
+  .meta{font-family:var(--mono);font-size:12.5px;color:#9d968b;line-height:2;margin-top:56px;border-top:1px solid var(--rule);padding-top:22px}
+  .meta b{color:var(--i);font-weight:500}
+  @media (max-width:720px){.two{grid-template-columns:1fr;gap:24px} body{padding-top:28px} .lede{font-size:17px}}
+  @media (prefers-reduced-motion:reduce){a.btn{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="hair" aria-hidden="true"></div>
+  <div class="logo">athar <span lang="ar">أثر</span></div>
+
+  <h1>Nobody has the full story<span class="p">.</span></h1>
+  <p class="ar-line" lang="ar">ما أحد عنده القصة كاملة</p>
+  <p class="lede">A mystery you solve <b>with a friend</b>, across the real places of Al Dhafra. Each of you holds half of the evidence, you name the culprit together, and the ending opens only when you both stand at a farm.</p>
+
+  <div class="film">
+    <video controls preload="metadata" playsinline poster="assets/final-poster.jpg">
+      <source src="athar-demo.mp4" type="video/mp4">
+      Your browser can't play this video. <a href="athar-demo.mp4">Download it here</a>.
+    </video>
+    <p class="cap">2 min 42 s, recorded on the live site and database: two players on two phones, and a temporary test farm (deleted afterwards). The taps were played by a script. Music: “Ibn Al-Noor”, Kevin MacLeod (incompetech.com), CC BY 4.0.</p>
+  </div>
+
+  <div class="row">
+    <a class="btn go" href="index.html">Open the live app</a>
+    <a class="btn soft" href="https://github.com/loliamro/athar">GitHub repository</a>
+  </div>
+
+  <section id="try">
+    <h2>Try it yourself <span class="ar" lang="ar">جرّبها</span></h2>
+    <p class="sub">The case needs two people. If you are alone, use a normal window and a private window: each is a different player.</p>
+
+    <p class="route">Quick route <small>one device · about 5 minutes</small></p>
+    <ol class="steps">
+      <li><p>Open <a href="index.html" style="color:inherit">loliamro.github.io/athar</a> and type a name. Your first clue appears.</p></li>
+      <li><p>Tap <q>Send the other half to a friend</q>. Open that link in a private window, or send it to someone. The second player gets the other half, and the case starts for both.</p></li>
+      <li><p>In each window, open the case and tap <q>Show my evidence</q>. The line-up crosses out the suspects who have an alibi.</p></li>
+      <li><p>One suspect is left. Tap <q>Accuse</q>. A wrong guess tells you whose evidence clears that person, never who did it.</p></li>
+      <li><p>The ending is at a farm. Without one, tap <q>We can’t travel: go on apart</q> to finish from where you are.</p></li>
+    </ol>
+
+    <p class="route">With a farm <small>a third screen · about 10 minutes</small></p>
+    <ol class="steps">
+      <li><p>On a laptop or tablet, open the <a href="app/business.html" style="color:inherit">farm app</a>, type a name with the word Test in it, and switch on the story at your place. Its screen now shows a live Seal.</p></li>
+      <li><p>On the first phone, scroll the home to The Athar Seal, tap <q>Scan a Seal</q> and point the camera at the farm’s screen. Do this before you send the invitation, so the case ends at your test farm.</p></li>
+      <li><p>Solve the case as above, then scan the Seal from both phones within two hours. Each player gets a different ending, with the owner’s words.</p></li>
+    </ol>
+  </section>
+
+  <section id="honest">
+    <h2>What is real, and what is not yet <span class="ar" lang="ar">بصراحة</span></h2>
+    <div class="two">
+      <div>
+        <h3><i style="background:var(--d)"></i>Working on the live site</h3>
+        <ul>
+          <li><b>The case:</b> five suspects; the culprit is drawn for each pair and kept on the server, so neither phone can read it.</li>
+          <li><b>The Athar Seal:</b> a signed code that changes every 30 seconds, checked by the server.</li>
+          <li><b>The farm app:</b> the owner’s words, a voice welcome, offers with a price and a time, and counts from real records only.</li>
+          <li><b>On-phone AI:</b> open-source models (multilingual-e5-small, whisper-base) running in the browser.</li>
+          <li><b>63 automated tests</b> that play the whole game as separate phones on the live database.</li>
+        </ul>
+      </div>
+      <div>
+        <h3><i style="background:var(--v)"></i>Simulated or not done</h3>
+        <ul>
+          <li><b>No real farm has joined yet.</b> The farm stage runs on a clearly labelled “Demo farm · Liwa”, a simulation.</li>
+          <li>The community posts on the home feed are <b>examples written by the team</b>.</li>
+          <li>The companion and the desert identities are <b>rule-based, not AI</b>.</li>
+          <li>Two people outside the team tried an earlier version at the Liwa Festival. <b>The current version has not yet been tested by new players.</b></li>
+          <li>The Arabic text still needs a native read.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="more">
+    <h2>Also in Athar</h2>
+    <p class="sub">The Missing Minutes is separate from the game: 998 comes first, and it never diagnoses.</p>
+    <div class="more">
+      <a href="emergency.html">The Missing Minutes</a>
+      <a href="app/business.html">The farm app</a>
+      <a href="trailer.html">90-second trailer (staged fiction)</a>
+      <a href="milestone3.html">Milestone 3 film</a>
+    </div>
+  </section>
+
+  <div class="meta">
+    Tatweer Hackathon Edition 2 · Track 2: Community · Team SDG<br>
+    Amro Kamal Jallad · Mohammad Abu Zahra · Mousa Herzallah<br>
+    <b>loliamro.github.io/athar</b>
+  </div>
+</main>
+</body>
+</html>

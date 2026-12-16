@@ -1,11 +1,11 @@
 ATHAR (أثر): WHAT IT IS, WHAT IT DOES, AND WHAT IS NOT DONE YET
-Team SDG · Tatweer Hackathon Edition 2, Track 2 (Community) · state on 16 December 2026
+Team SDG · Tatweer Hackathon Edition 2, Track 2 (Community) · state on 16 December 2026 (updated for the whodunit, round 2)
 Live: https://loliamro.github.io/athar/
 
 ==============================================================================
 1. IN ONE PARAGRAPH
 ==============================================================================
-Athar is a mystery game you play with your friends through a social app, set in the real places of Al Dhafra. Its idea is one line: "Nobody has the full story" (ما أحد عنده القصة كاملة). Each player gets a different half of the same invented 1969 mystery. A friend holds the other half. Together you solve it, and the next part opens only when you go to a real farm in Al Dhafra and scan its Athar Seal. Around the game is a small social app (photos, friends, moments, rewards in "grains" spent at local businesses), an app for farms and businesses, and a separate emergency tool, The Missing Minutes, that turns what witnesses saw into one clear account for paramedics.
+Athar is a mystery game you play with your friends through a social app, set in the real places of Al Dhafra. Its idea is one line: "Nobody has the full story" (ما أحد عنده القصة كاملة). Each player gets a different half of the same invented mystery: who took the star charts? A friend holds the other half of the evidence. Together you find the culprit, and the next part opens only when you go to a real farm in Al Dhafra and scan its Athar Seal. Around the game is a small social app (photos, friends, moments, rewards in "grains" spent at local businesses), an app for farms and businesses, and a separate emergency tool, The Missing Minutes, that turns what witnesses saw into one clear account for paramedics.
 
 ==============================================================================
 2. THE MYSTERY GAME (النصف الآخر · THE OTHER HALF)
@@ -19,23 +19,23 @@ Starting (about three screens)
 - Screen 3: your first clue.
 - Your half is given automatically. You can choose another, or let the AI on your phone suggest one from what you have done in Athar.
 
-Episode 1: where was the box hidden?
-- You invite a friend with a link. Opening it gives them a different half and starts the chapter for both of you at once.
-- Your half holds one number, the ROW. Your friend's half holds the other, the PALM. Each number is between 2 and 9, random for every pair, and stored only on the server. Neither player's phone can read the answer.
-- Each clue has its own form: a ship's log (a written number), a sadu strip (count the diamonds), a harvest tally (count the marks) or a cassette (the phone reads it aloud).
-- Each clue says plainly: "Your number is the row. [Friend] has the palm."
-- You can show your clue to your friend, message each other, and tap "Put the halves together". Sand blows across the screen and the two clues appear side by side.
-- You answer row + palm together.
-  - A wrong answer says something does not fit.
-  - A hint is available on request. After three wrong answers, both of you get a hint automatically.
-  - If your friend says nothing for two days, an "archive" gives you a copy of their number, so you are never stuck.
-- When you solve it, a short explanation of what you found appears.
-- Then each of you sees a hidden line that only you can see, and chooses to show it or keep it. The other person is not told what you chose, but it changes what each of you reads later.
+Episode 1: who took the star charts? (a whodunit, spring 1970)
+- The box the four friends hid has been dug up and the star charts are gone. Five people knew where it was: Rashid, Moza, Obaid, Hamad and a foreign collector. Each has a motive.
+- You invite a friend with a link. Opening it gives them a different half and starts the case for both of you at once.
+- The culprit is drawn at random for every pair and kept only on the server. Neither phone can read it.
+- Your half holds evidence that gives alibis to two suspects (a ship's register, a wedding invitation, a clinic note, a falconry log or a port record). Your friend's half clears two others. Only together is one person left.
+- "Show my evidence" shares all of yours in one tap. "Put the halves together" plays a sand effect and lays both halves side by side.
+- The line-up crosses out each suspect as an alibi comes in. There is no Accuse button until both halves are in. You accuse together.
+  - A wrong accusation says whose evidence clears that person, never who did it.
+  - A hint is available on request. If your friend says nothing for two days, an "archive" gives you a copy of their evidence, so you are never stuck.
+  - "Ask the companion" answers five questions from the case as it stands (what happened, what you know, what is missing, who can help, what you will unlock). It is rule-based, not AI, and never names the culprit.
+- Each culprit has their own explanation. Then each of you sees a hidden line that only you can see, and chooses to show it or keep it. The other person is not told what you chose, but it changes what each of you reads later.
 
 The farm visit (the physical part)
 - The next part happens at a real farm that has switched the story on in its business app. Athar picks a participating farm that one of you has visited in the last 30 days, or else the least busy one.
 - Both of you scan the farm's Athar Seal within two hours of each other.
-- Each of you then gets a different ending, plus the farm owner's own words, which are only given in person.
+- Each of you then gets a different ending that says where it happened, plus the farm owner's own words and, if the owner recorded one, their voice welcome. Both are only given to people who came in person (checked on the server).
+- The farm's offers appear with a price and a time, and "Ask to book" reaches the owner.
 - If you cannot travel, you can finish "apart", without what the farm gives.
 - You decide what to do with your half: keep it, give it to your friend (who then holds two), or bury it at the farm.
 - A buried half can be dug up by a stranger who later scans the same farm. Their story starts from yours. You learn that it was found, never by whom.
@@ -75,7 +75,9 @@ What the screens show
   HONEST NOTE: these posts are saved only on your own phone. Other people do not see them. The way to send photos to friends on other phones is the لك نصيب moment, below.
 - Profile:
   - your own picture (kept only on your phone), the name your friends see (saved to the server), and a bio (on your phone);
-  - tabs: Posts (with your buried notes), Mysteries (active and solved), Clues, and Stamps with your grains.
+  - tabs: Posts (with your buried notes), Mysteries (active and solved, with your traces as a chain: visitors before you, you, visitors after you), Clues, and Stamps with your grains.
+- What the Sand Remembers (ما يتذكّره الرمل): a full-screen desert film made only from your real activity (your photos, places, partner and traces), skipping any scene with no real data. It ends with a desert identity (such as الرحّال or الحارس) chosen by clear rules, not AI, and explained with your own facts, and a poster you can share. The music is synthesised in the browser and starts only after a tap.
+- When a stranger finds a half you buried, your home opens with "Something you left behind has changed someone's story".
 - لك نصيب (a piece of here):
   - after scanning a place's Seal, you send that moment (photo and words) to friends you have added by code or link; it is stored privately on the server;
   - friends far away can act on it: pick something from the farm's list, send the farmer a request, ask to adopt a palm, bury a surprise that opens only when they stand there, or promise to come back together in a season;
@@ -105,7 +107,7 @@ What the screens show
 - Under it:
   - one "needs you now" card (new requests, a lesson to review, what you offer, your way in for emergencies, the story switch);
   - four short groups: requests and what you offer, the story at your place, if something happens here, and how it is going.
-- Owners decide whether the story ends at their place, write their own words for visitors, set an optional product and price, and switch on spring pollination.
+- Owners decide whether the story ends at their place, write their own words for visitors, record a voice welcome of up to a minute, list optional products and bookable experiences with a price and a time, and switch on spring pollination.
 - Counts come only from real records: verified visits, requests, and sales the owner marks as paid.
 - A clearly labelled "Demo farm · Liwa" is set up on the live site so the demo and testers can play the farm visit. It has no location, so it can be scanned anywhere. It is not a real farm.
 
@@ -151,11 +153,11 @@ What the screens show
 ==============================================================================
 9. WHAT IS NOT DONE OR NOT PROVEN (be honest with judges)
 ==============================================================================
-- No person new to Athar has played it yet. The kit for testing with at least two real people is in docs/TESTER-KIT.md.
+- Two people from outside the team (two brothers at the Liwa Festival) tried an earlier version for Milestone 3. Nobody new has played the current whodunit yet. The kit for testing with real people is in docs/TESTER-KIT.md.
 - No real farm or business has joined. Only the labelled Demo farm.
 - No clinician has reviewed the emergency feature.
 - The Arabic text needs review by a native speaker.
-- Only two episodes are written (winter and spring).
+- Only two episodes are written (the whodunit and spring). Summer and autumn are not.
+- The companion and the desert identities are rule-based, not AI. Clues are not adapted to each player by AI.
 - Feed posts are examples, + Share posts stay on your own phone, and grains are kept on the phone.
-- One test (لك نصيب) failed once in two runs, because an older screen update could overwrite a newer one. A fix is written on this computer but not yet tested or published.
 - The judge-panel scores in docs/COMPETITION.md are our own estimates, not results.
