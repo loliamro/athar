@@ -64,7 +64,44 @@ A previous Claude chat built most of this. Continue from where it stopped. Ask m
 - Business app: Seal + Scan a reward, one "needs you now" card, groups: requests and offers (with prices and times), the story at your place (switch, words, voice welcome, spring), emergency access (Twin) and place memory, how it is going (real counts).
 - Emergency: The Missing Minutes (witness statements → on-phone AI timeline with sources, conflicts, unknowns, verified way in, handover), rehearsal mode, place memory, 998 everywhere.
 
-==================== 6. WHAT IS LEFT (ask me which first) ====================
+==================== 6. HOW WE WORK (keep building exactly the same way) ====================
+
+SKILLS AND TOOLS WE USED (use the same ones)
+- impeccable (Claude Code skill, installed at C:\Users\Erics\.claude\skills\impeccable): for any design, redesign, polish, audit or new screen. Load it with the Skill tool before UI work. Athar's identity and the simplicity rule win over any default style of the skill.
+- webapp-testing / Playwright with Microsoft Edge (channel 'msedge'): every feature is checked by looking at real screenshots, not by assuming.
+- Built-in browser pane (mcp__Claude_Browser__*) or Playwright scripts for screenshots at phone size (390 x 844).
+- frontend-design skill is also installed; we did not need it. Do not install new third-party skills before the deadline (risk of breaking things); if you think one is needed, ask me first and check its licence and contents.
+- Do NOT use the claude-api skill or any paid AI API: the team chose open-source models that run in the browser (transformers.js). Keep AI on the phone.
+
+THE LOOP FOR EVERY CHANGE (this is how the previous chat worked)
+1. Keep a short plan with the task-list tool and update it as you go.
+2. Back up first for anything big (backup/<name> branch, pushed).
+3. Read the code you are changing (grep/sed for the exact lines; the files are large).
+4. Make the change. For edits with many lines, or text containing ".remove()", write a small Python patch script in the scratchpad that does exact string replacements and asserts each old string occurs once, then run it. Check JS syntax after: node -e "new Function(require('fs').readFileSync('E:/Athar/app/story-ui.js','utf8'))"
+5. Look at it: a throwaway Playwright script (scripts/_something.mjs, deleted after use) that opens http://127.0.0.1:8765, plays the flow, saves screenshots to the scratchpad, and deletes any profiles it created. Read the screenshots. Check English AND Arabic (localStorage athar.lang = 'ar').
+6. Update or add the real tests in tests/ for the new behaviour (tests describe what a person does). Never weaken a test to make it pass; if a test fails, find out whether it is the app or the test, and say which.
+7. Run the story tests, then the full suite. Report the real numbers.
+8. Commit as Amr Jallad (one clear commit message describing what a player or owner gets), push, wait for Pages to build, confirm the live site has it.
+9. Tell me plainly: what changed, how to see it, what is not done, what is simulated.
+
+CODE PATTERNS ALREADY IN PLACE (follow them)
+- Every visible string is bilingual. In story files use L('English', 'عربي'); story words live in app/story-text.js as {en, ar}. In index.html, English strings are translated by the AR dictionary (search for "const AR=" or an existing entry like "Stamps":"الطوابع") plus RULES; add new strings there. Arabic is right-to-left; check it.
+- The game's "one thing to do next" is decided by next() in app/story-ui.js (states: new, found, invited, solve, reveal, visit, decide, share, visit4, waiting, spring, invite, continue, offline). New game states go there, with a title, a line and ONE primary action (go) and at most one or two quiet alternatives.
+- Server rules are Postgres security-definer functions with row-level security (see supabase/story*.sql). Answers and other players' private items never leave the server. New rules go in a new or existing supabase/*.sql file, re-runnable, applied with .private/run-sql.sh, and committed.
+- The client talks to the server only through app/nasib.js (add a method there for each new function).
+- Actions use data-* attributes handled in wire() or the document click handler in story-ui.js.
+- New CSS is appended to app/story.css. Watch for class-name collisions with index.html (we were bitten by "story", "poster", "draw", "thumbs"): prefix new classes (st-, cs-, rw-, ev-, ci-, di-, tr-).
+- When adding a new file the app needs offline, add it to the list in sw.js and bump CACHE (currently 'athar-v24').
+- Tests that write to the live database use separate browser contexts as separate phones, tag names with a random prefix, and always delete the profiles/places they made in a finally block.
+
+WHAT THE USER (Amr) EXPECTS
+- Do the work, do not just suggest. Finish, test, publish.
+- Short, clear answers; tables when he asks for an overview; plain paragraphs when he asks for text to paste. He often asks "is it done / is it live?": answer exactly, with what is and is not live.
+- He sometimes sends a long brief mid-task: finish or safely pause the current step, then follow the new brief.
+- Never claim something works without having seen it work. If time is short, say what was not tested.
+- Deadlines are tight: publish working increments often rather than one big change at the end.
+
+==================== 7. WHAT IS LEFT (ask me which first) ====================
 1. FINAL SUBMISSION (required by 19 Dec): help me write the "Your project" text (≤2,000 characters, honest: say the farm stage uses a labelled demo farm as a simulation), decide the MVP link (milestone3.html or a new final page with video + live link + "how to try it" steps), and check everything the judges will open.
 2. A demo video recorded on the real live app (Playwright recordVideo works here; trailer.html can also be recorded at 9:16).
 3. Real testers on the CURRENT version (I run the sessions with docs/TESTER-KIT.md; you help write results honestly into docs/feedback/).
