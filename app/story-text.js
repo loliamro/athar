@@ -18,6 +18,28 @@ const STORY = (() => {
   const EN_N = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
 
   const LINE = {en: 'Nobody has the full story.', ar: 'ما أحد عنده القصة كاملة.'};
+  // Episode 1 is a case: who took the star charts? Five suspects, each with a motive. Fiction.
+  const SUSPECTS = {
+    1: {name: {en: 'Rashid', ar: 'راشد'}, who: {en: 'the navigator', ar: 'الملّاح'}, col: '#2538D9', motive: {en: 'Owed money to a boat captain.', ar: 'كان مدينًا لقبطان مركب.'}},
+    2: {name: {en: 'Moza', ar: 'موزة'}, who: {en: 'the weaver', ar: 'الحائكة'}, col: '#ED432B', motive: {en: 'Wanted the stars for her weaving.', ar: 'أرادت النجوم لنسيجها.'}},
+    3: {name: {en: 'Obaid', ar: 'عبيد'}, who: {en: 'the farmer', ar: 'المزارع'}, col: '#425D43', motive: {en: 'The box was on his land. He was afraid.', ar: 'الصندوق كان في أرضه. وكان خائفًا.'}},
+    4: {name: {en: 'Hamad', ar: 'حمد'}, who: {en: 'the falconer', ar: 'الصقّار'}, col: '#F3C43D', motive: {en: 'Wanted to buy a new falcon.', ar: 'أراد شراء صقر جديد.'}},
+    5: {name: {en: 'The collector', ar: 'جامع التحف'}, who: {en: 'the buyer from the boat', ar: 'المشتري من المركب'}, col: '#191919', motive: {en: 'Came back for what he had paid for.', ar: 'عاد لأخذ ما دفع ثمنه.'}},
+  };
+  const ALIBI = {
+    1: {title: {en: 'Ship’s register, March 1970', ar: 'سجل المركب، مارس ١٩٧٠'}, body: {en: 'Rashid was at sea off Delma all month. Twelve sailors signed it.', ar: 'راشد كان في البحر قرب دلما طوال الشهر. ووقّع على ذلك اثنا عشر بحّارًا.'}},
+    2: {title: {en: 'A wedding invitation', ar: 'دعوة عرس'}, body: {en: 'Moza wove the wedding tent in Abu Dhabi that week. The whole family saw her.', ar: 'موزة نسجت خيمة العرس في أبوظبي ذلك الأسبوع. ورآها أهل العرس كلهم.'}},
+    3: {title: {en: 'A clinic note', ar: 'ورقة من العيادة'}, body: {en: 'Obaid broke his leg in February. He could not walk to the palms.', ar: 'عبيد كسر ساقه في فبراير. ولم يكن يستطيع المشي إلى النخيل.'}},
+    4: {title: {en: 'A falconry log', ar: 'سجل القنص'}, body: {en: 'Hamad was hunting in the Empty Quarter for a month, with ten witnesses.', ar: 'حمد كان يقنص في الربع الخالي شهرًا كاملًا، ومعه عشرة شهود.'}},
+    5: {title: {en: 'A port record', ar: 'سجل الميناء'}, body: {en: 'The collector’s boat left the Gulf in January and never came back.', ar: 'مركب جامع التحف غادر الخليج في يناير ولم يعد.'}},
+  };
+  const WHY = {
+    1: {en: 'Rashid’s register has a three-day gap. He sailed back at night, dug up the box and sold one chart to pay the captain. He never told the others.', ar: 'في سجل راشد فجوة ثلاثة أيام. عاد ليلًا، ونبش الصندوق، وباع خريطة واحدة ليدفع للقبطان. ولم يخبر الآخرين أبدًا.'},
+    2: {en: 'Moza took the charts to copy the stars into her weaving, meaning to bring them back. The stars are still in old sadu today. The charts never came back.', ar: 'موزة أخذت الخرائط لتنسخ النجوم في نسيجها، وكانت تنوي إعادتها. النجوم ما زالت في السدو القديم حتى اليوم. والخرائط لم تعد أبدًا.'},
+    3: {en: 'Obaid moved the box himself, afraid someone would find it on his land. He buried it again, deeper, and told no one. Until now.', ar: 'عبيد نقل الصندوق بنفسه، خوفًا من أن يجده أحد في أرضه. ودفنه مرة أخرى، أعمق، ولم يخبر أحدًا. حتى الآن.'},
+    4: {en: 'Hamad traded one chart for a falcon, then regretted it for the rest of his life. He spent years trying to buy it back.', ar: 'حمد بادل خريطة بصقر، ثم ندم على ذلك طوال حياته. وقضى سنين يحاول شراءها من جديد.'},
+    5: {en: 'The collector’s boat left, but he did not. He stayed in Mirfa under another name and waited a year to take back what he had paid for.', ar: 'مركب جامع التحف غادر، لكنه لم يغادر. بقي في المرفأ باسم آخر، وانتظر سنة ليأخذ ما دفع ثمنه.'},
+  };
   const PREMISE = {
     en: 'Liwa, winter 1969. Four friends hid a brass box of star charts so it could never be sold. Each of them kept one part of the secret. Nobody kept the whole.',
     ar: 'ليوا، شتاء ١٩٦٩. أربعة أصدقاء خبّأوا صندوقًا نحاسيًا فيه خرائط نجوم حتى لا يُباع أبدًا. كل واحد احتفظ بجزء من السر. ولم يحتفظ أحد بالسر كاملًا.'};
@@ -25,6 +47,13 @@ const STORY = (() => {
   const other = d => (d.what === 'row' ? WHAT.palm : WHAT.row);
 
   const T = {
+    // ---------- Episode 1: the case ----------
+    'case.brief': d => ({kind: 'case', title: {en: 'Spring 1970: the box is empty', ar: 'ربيع ١٩٧٠: الصندوق فارغ'},
+      body: {en: 'Someone dug up the box under the palms and took the star charts. Five people knew where it was. Your evidence clears some of them. Your friend’s clears others. Together, find who is left.',
+             ar: 'أحدهم نبش الصندوق تحت النخيل وأخذ خرائط النجوم. خمسة أشخاص كانوا يعرفون مكانه. أدلتك تبرّئ بعضهم. وأدلة صاحبك تبرّئ غيرهم. معًا، اعرفا من بقي.'}}),
+    ...Object.fromEntries([1, 2, 3, 4, 5].map(n => ['ev.' + n, d => ({kind: 'evidence', title: ALIBI[n].title, body: ALIBI[n].body, clears: n})])),
+    'case.solved': d => ({kind: 'letter', title: {en: `It was ${SUSPECTS[d.culprit].name.en}`, ar: `الفاعل: ${SUSPECTS[d.culprit].name.ar}`}, body: WHY[d.culprit],
+      next: {en: 'The next part is at the farm where it happened.', ar: 'الجزء التالي في المزرعة التي حدث فيها ذلك.'}}),
     // ---------- first clue: who you are, in two sentences ----------
     'prologue.navigator': d => ({kind: 'letter', title: {en: 'You hold Rashid’s half', ar: 'معك نصف راشد'},
       body: {en: 'Rashid brought the box ashore at Mirfa in 1969. He knew one number of its hiding place, never the other.', ar: 'راشد أوصل الصندوق إلى شاطئ المرفأ عام ١٩٦٩. كان يعرف رقمًا واحدًا من مكان إخفائه، ولم يعرف الآخر أبدًا.'}}),
@@ -38,7 +67,7 @@ const STORY = (() => {
     'invite': d => ({kind: 'note', title: {en: `${d.from} has the other half`, ar: `النصف الآخر مع ${d.from}`},
       body: {en: 'Play together: you each get a number the other does not have.', ar: 'العبا معًا: كل واحد يحصل على رقم ليس عند الآخر.'}}),
     'joined': d => ({kind: 'note', title: {en: `${d.name} joined with the other half`, ar: `${d.name} انضم بالنصف الآخر`},
-      body: {en: 'You each have one number now. Put them together.', ar: 'كل واحد معه رقم الآن. اجمعا الرقمين.'}}),
+      body: {en: 'You each hold different evidence. Show yours, see theirs, and find who is left.', ar: 'كل واحد معه أدلة مختلفة. أطلعه على أدلتك، وانظر إلى أدلته، واعرفا من بقي.'}}),
     'declined': d => ({kind: 'note', title: {en: `${d.name} can’t play this now`, ar: `${d.name} لا يستطيع اللعب الآن`},
       body: {en: 'Ask someone else to hold the other half.', ar: 'اطلب من شخص آخر أن يحمل النصف الآخر.'}}),
 
@@ -56,10 +85,12 @@ const STORY = (() => {
     'night.navigator': d => null, 'night.weaver': d => null, 'night.farmer': d => null, 'night.falconer': d => null,
 
     'hint': d => ({kind: 'note', title: {en: 'Hint', ar: 'تلميح'},
-      body: d.what ? {en: `Your clue is ${WHAT[d.what].en}. Your friend’s clue is ${other(d).en}. Put both numbers in the answer.`, ar: `دليلك هو ${WHAT[d.what].ar}. ودليل صاحبك هو ${other(d).ar}. ضع الرقمين في الجواب.`}
+      body: d.case ? {en: 'Look at the suspect list: whoever is not cleared by your evidence or your friend’s is the one. If someone is still not cleared, ask your friend to show you their evidence.', ar: 'انظر إلى قائمة المشتبه بهم: من لم تبرّئه أدلتك ولا أدلة صاحبك هو الفاعل. وإن بقي أكثر من واحد، اطلب من صاحبك أن يُطلعك على أدلته.'}
+        : d.what ? {en: `Your clue is ${WHAT[d.what].en}. Your friend’s clue is ${other(d).en}. Put both numbers in the answer.`, ar: `دليلك هو ${WHAT[d.what].ar}. ودليل صاحبك هو ${other(d).ar}. ضع الرقمين في الجواب.`}
         : {en: `In your piece, trust ${HAND[d.own].en}.`, ar: `في نصيبك، صدّق ${HAND[d.own].ar}.`}}),
     'archive': d => ({kind: 'note', title: {en: 'From the archive', ar: 'من الأرشيف'},
-      body: {en: `Your friend went quiet, so here is their number: ${WHAT[d.what].en} ${d.value}.`, ar: `صاحبك صمت، فهذا رقمه: ${WHAT[d.what].ar} ${d.value}.`}}),
+      body: d.suspects ? {en: 'Your friend went quiet, so here is what their evidence clears: ' + d.suspects.map(n => SUSPECTS[n].name.en).join(' and ') + '.', ar: 'صاحبك صمت، فهذا ما تبرّئه أدلته: ' + d.suspects.map(n => SUSPECTS[n].name.ar).join(' و') + '.'} :
+      {en: `Your friend went quiet, so here is their number: ${WHAT[d.what].en} ${d.value}.`, ar: `صاحبك صمت، فهذا رقمه: ${WHAT[d.what].ar} ${d.value}.`}}),
 
     // ---------- solved: what you found, explained ----------
     ...Object.fromEntries(Object.keys(ROLE).map(k => ['solved.' + k, d => ({kind: 'letter', title: {en: `Found: row ${d.row}, palm ${d.palm}`, ar: `وجدتماه: الصف ${d.row}، النخلة ${d.palm}`},
@@ -146,5 +177,5 @@ const STORY = (() => {
   }
 
   function render(item) { const f = T[item.key]; const r = f && f(item.data || {}); return r ? {...r, key: item.key} : null; }
-  return {ROLE, PALM, WHAT, HAND, LINE, PREMISE, T, render, EN_N, AR_N, val};
+  return {SUSPECTS, ALIBI, WHY, ROLE, PALM, WHAT, HAND, LINE, PREMISE, T, render, EN_N, AR_N, val};
 })();

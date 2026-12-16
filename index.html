@@ -1116,7 +1116,8 @@ function renderProfile(){
   $('#me-head').innerHTML=`<button class="pav" id="me-pic" aria-label="Change your picture" style="background-image:url(${weaveOf('me:'+(localStorage.getItem('athar.me')||'visitor'))})"></button>
     <div><h2 dir="auto">${esc(name)}</h2><span class="mono">@${esc(name.toLowerCase().split(' ').join(''))} · AL DHAFRA</span>${bio?`<p class="pbio" dir="auto">${esc(bio)}</p>`:`<span class="mono">${SEASONS[NOWS].name.toUpperCase()} · ${places.size} PLACES SEALED</span>`}</div>
     <div class="pstats"><div><b>${posts.length}</b><span>posts</span></div><div><b>${places.size}</b><span>places</span></div><div><b>${fmt(ATHAR.balance())}</b><span>grains</span></div><div><b>${got.size}</b><span>stamps</span></div></div>
-    <div class="pacts"><button class="v" data-go="post">+ Share</button><button id="me-edit">Edit profile</button></div>`;
+    <div class="pacts"><button class="v" data-go="post">+ Share</button><button id="me-edit">Edit profile</button></div>
+    <button class="rw-open" data-rewind><span lang="ar">ما يتذكّره الرمل</span><b>What the sand remembers</b><small>A short film of your journey</small></button>`;
   ATHAR.kvGet('me.avatar').then(b=>{if(b&&$('#me-pic'))$('#me-pic').style.backgroundImage=`url(${URL.createObjectURL(b)})`}).catch(()=>{});
   $('#me-pic').onclick=$('#me-edit').onclick=editProfile;if($('#pp-grains'))$('#pp-grains').textContent=fmt(ATHAR.balance());
   $('#me-posts').innerHTML=posts.length?posts.map(p=>`<button data-mypost="${p.id}" aria-label="${esc(p.text||'Photo')}, ${esc(placeName(p.place))}">${p.photo?`<img data-blob="${p.id}" alt="">`:`<div class="ptext" style="background-image:url(${weaveOf('t:'+p.id)})"><span dir="auto">${esc((p.text||'').slice(0,60))}</span></div>`}<span class="pl ${p.sealed===false?'ns':''}">${esc(p.place==='dhafra'?'Al Dhafra':placeName(p.place))}</span></button>`).join('')
@@ -1446,6 +1447,8 @@ const AR={
  "Posts":"المنشورات",
  "Stamps":"الطوابع",
  "Story":"القصة",
+ "What the sand remembers":"ما يتذكّره الرمل",
+ "A short film of your journey":"فيلم قصير عن رحلتك",
  "Mysteries":"ألغازي",
  "Clues":"الأدلة",
  "Edit profile":"عدّل ملفك",
@@ -1887,6 +1890,7 @@ function showIntro(){let i=0;const box=document.createElement('div');box.classNa
 <script src="app/story-text.js"></script>
 <script src="app/story-ui.js"></script>
 <script src="app/story-intro.js"></script>
+<script src="app/rewind.js"></script>
 <script>NASIB.init().catch(()=>{}).finally(()=>{window.nasibHome&&nasibHome()});</script>
 </body>
 </html>

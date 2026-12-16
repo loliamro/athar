@@ -72,10 +72,12 @@
     const act = ss.find(s => s.status === 'active');
     if (act) {
       const theirs = S.items.some(i => i.session_id === act.id && !i.mine);
-      const q = act.chapter === 4 ? L('Which palm did Obaid tie the key to?', 'بأي نخلة ربط عبيد المفتاح؟') : L('Where did the box sleep the first night?', 'أين نام الصندوق أول ليلة؟');
+      const isCase = S.items.some(i => i.session_id === act.id && i.key === 'case.brief');
+      const q = act.chapter === 4 ? L('Which palm did Obaid tie the key to?', 'بأي نخلة ربط عبيد المفتاح؟') : isCase ? L('Who took the star charts?', 'من أخذ خرائط النجوم؟') : L('Where did the box sleep the first night?', 'أين نام الصندوق أول ليلة؟');
       return {state: 'solve', s: act, kick: act.tries ? L('SOMETHING DOES NOT FIT YET', 'شيء لا يتطابق بعد') : theirs ? L(`${act.partnerName.toUpperCase()} SHOWED YOU THEIR CLUE`, `${act.partnerName} أطلعك على دليله`) : L('SOMEONE ELSE HOLDS THE MISSING PIECE', 'القطعة الناقصة مع شخص آخر'),
-        title: q, line: theirs ? L('Put the two clues together and answer.', 'ضع الدليلين معًا وأجب.') : L(`You have one clue. ${act.partnerName} has the other. Compare them.`, `معك دليل واحد. والآخر مع ${act.partnerName}. قارنا بينهما.`),
-        go: {label: theirs ? L('Answer together', 'أجيبا معًا') : L('Compare clues', 'قارن الأدلة'), act: 'open'}};
+        title: q, line: isCase ? (theirs ? L('Cross out everyone with an alibi. Accuse who is left.', 'اشطب كل من له عذر. واتّهم من بقي.') : L(`Your evidence clears two suspects. ${act.partnerName}’s clears two others.`, `أدلتك تبرّئ مشتبهَين اثنين. وأدلة ${act.partnerName} تبرّئ اثنين آخرين.`))
+          : theirs ? L('Put the two clues together and answer.', 'ضع الدليلين معًا وأجب.') : L(`You have one clue. ${act.partnerName} has the other. Compare them.`, `معك دليل واحد. والآخر مع ${act.partnerName}. قارنا بينهما.`),
+        go: {label: isCase ? (theirs ? L('Find who did it', 'اعرف الفاعل') : L('Open the case', 'افتح القضية')) : theirs ? L('Answer together', 'أجيبا معًا') : L('Compare clues', 'قارن الأدلة'), act: 'open'}};
     }
     const sol = ss.find(s => s.chapter === 1 && s.status === 'solved');
     if (sol && !chosen(sol, 'second')) return {state: 'reveal', s: sol, kick: L('YOU SOLVED IT', 'حللتماه'), title: L('You unlocked something only you can see', 'فتحت شيئًا لا يراه غيرك'),
@@ -89,7 +91,7 @@
     const toShare = S.sessions.find(s => !sharedEp(s.id) && ((s.chapter === 1 && chosen(s, 'leave')) || (s.chapter === 4 && ended4(s))));
     if (toShare) return {state: 'share', s: toShare, kick: L('SHARE', 'شارك'), title: L('Share what you found', 'شارك ما وجدته'),
       line: L('A photo or a few words from this chapter, for your circle. Your friends see the moment, never the clues.', 'صورة أو كلمات من هذا الفصل، لدائرتك. أصحابك يرون اللحظة، لا الأدلة.'),
-      go: {label: L('Share a moment', 'شارك لحظة'), act: 'share', id: toShare.id}, alt: {label: L('Not now', 'ليس الآن'), act: 'noshare', id: toShare.id}};
+      go: {label: L('Share a moment', 'شارك لحظة'), act: 'share', id: toShare.id}, alt: {label: L('Not now', 'ليس الآن'), act: 'noshare', id: toShare.id}, alt2: {label: L('Watch what the sand remembers', 'شاهد ما يتذكّره الرمل'), act: 'rewind'}};
     const sp4 = ss.find(s => s.chapter === 4 && (s.status === 'solved' || s.status === 'reunited') && !ended4(s));
     if (sp4) return {state: 'visit4', s: sp4, kick: L('SPRING · THE LAST PART', 'الربيع · الجزء الأخير'), title: L('Watch a farm pollinate its palms', 'شاهد مزرعة تنبّت نخيلها'),
       line: L('Scan the Seal at any farm where pollination has started. You can go alone, or finish from home.', 'امسح الختم في أي مزرعة بدأ فيها التنبيت. يمكنك الذهاب وحدك، أو الإنهاء من البيت.'), go: {label: L('See the visit', 'تفاصيل الزيارة'), act: 'open'}};
@@ -143,7 +145,7 @@
   }
   // what I found, and what my friends found (titles only; the papers are on the Evidence board)
   function foundLines(o) {
-    const mine = S.items.filter(i => i.mine && /^(prologue|piece|night|second|spring\.(sketch|names|kept|two|found|kept_line)|found)/.test(i.key)).slice(-2);
+    const mine = S.items.filter(i => i.mine && /^(ev\.|case\.solved|prologue|piece|night|second|spring\.(sketch|names|kept|two|found|kept_line)|found)/.test(i.key)).slice(-2);
     const theirs = S.items.filter(i => !i.mine).slice(-2);
     const li = (i, who) => { const r = STORY.render(i); return r ? `<button class="st-fl" data-view-go="evidence"><b>${esc(t2(r.title))}</b><span class="mono">${who}</span></button>` : ''; };
     if (!mine.length && !theirs.length) return '';
@@ -155,13 +157,14 @@
   function home() {
     const el = $('#story-home'); if (!el) return;
     const o = next(), fresh = S.items.filter(i => !seen()[i.id] && (i.mine || i.shared_to)).length;
-    const ep = episode(o);
-    el.innerHTML = `<article class="st-obj ${o.state}">
+    const ep = episode(o), echo = S.items.find(i => i.mine && i.key === 'was_found' && !seen()[i.id]);
+    el.innerHTML = `${echo ? `<button class="st-echo" data-echo="${echo.id}"><span class="mono">${L('YOUR TRACE TRAVELLED', 'أثرك سافر')}</span><b>${L('Something you left behind has changed someone’s story.', 'شيء تركته خلفك غيّر قصة شخص آخر.')}</b><small>${esc(t2(STORY.render(echo).body))} ${L('You will never know who. They will never know you.', 'لن تعرف من هو. ولن يعرفك.')}</small></button>` : ''}
+    <article class="st-obj ${o.state}">
       <div class="st-k"><span class="st-fic">${L(`EPISODE ${ep.n} · FICTION`, `الحلقة ${ep.n} · قصة متخيَّلة`)}</span><span class="mono">${esc(o.kick)}${fresh ? ` · <b class="st-newn">${fresh} ${L('NEW', 'جديد')}</b>` : ''}</span></div>
       ${o.state === 'new' ? '' : `<p class="st-ep" dir="auto">${esc(ep.title)}</p>${stepsLine(ep.step)}`}
       ${o.state === 'new' ? `<p class="st-line ar" lang="ar">${STORY.LINE.ar}</p><p class="st-line en">${STORY.LINE.en}</p>` : `<h2 dir="auto">${esc(o.title)}</h2>`}
       <p class="st-say1" dir="auto">${esc(o.state === 'new' ? o.line : o.line)}</p>
-      <div class="st-obj-acts"><button class="btn clay" data-obj-go="${o.go.act}" data-id="${o.go.id || ''}">${esc(o.go.label)}</button>${o.alt ? `<button class="st-alt" data-obj-go="${o.alt.act}" data-id="${o.alt.id || ''}">${esc(o.alt.label)}</button>` : ''}</div>
+      <div class="st-obj-acts"><button class="btn clay" data-obj-go="${o.go.act}" data-id="${o.go.id || ''}">${esc(o.go.label)}</button>${o.alt ? `<button class="st-alt" data-obj-go="${o.alt.act}" data-id="${o.alt.id || ''}">${esc(o.alt.label)}</button>` : ''}${o.alt2 ? `<button class="st-alt" data-obj-go="${o.alt2.act}">${esc(o.alt2.label)}</button>` : ''}</div>
       ${unlocks(o)}${whyDhafra(o)}
     </article>${foundLines(o)}`;
     evidence(); circle(); discoveries();
@@ -171,7 +174,7 @@
     const el = $('#evidence'); if (!el) return;
     if (!S.player) { el.innerHTML = `<p class="ev-empty">${L('Your clues will be pinned here. Start the story to receive your first.', 'أدلتك ستُثبَّت هنا. ابدأ القصة لتستلم أولها.')}</p><button class="btn clay" data-obj-go="start">${L('Start', 'ابدأ')}</button>`; return; }
     const o = next(), cur = o.s;
-    const keep = i => /^(prologue|piece|night|second|solved|spring\.(letter|sketch|names|kept|two|found|kept_line|gave|solved)|found|given|archive|hint)/.test(i.key);
+    const keep = i => /^(case|ev\.|prologue|piece|night|second|solved|spring\.(letter|sketch|names|kept|two|found|kept_line|gave|solved)|found|given|archive|hint)/.test(i.key);
     const mine = S.items.filter(i => i.mine && keep(i)).reverse(), theirs = S.items.filter(i => !i.mine).reverse();
     const pin = (i, k) => { const r = STORY.render(i); return r ? `<button class="ev-pin" data-ev="${i.id}" style="--r:${(k % 2 ? 1.6 : -1.4)}deg"><i class="tape"></i><span class="mono">${kindLabel(r.kind)}</span><b dir="auto">${esc(t2(r.title))}</b>${!i.mine ? `<small>${esc(i.fromName)}</small>` : ''}</button>` : ''; };
     const missing = cur && ['solve', 'invited'].includes(o.state) && !theirs.some(i => i.session_id === cur.id)
@@ -227,6 +230,7 @@
     if (a === 'places') { closeSheet(); return show('atlas'); }
     if (a === 'share') { markShared(id); closeSheet(); home(); return openPost(); }
     if (a === 'noshare') { markShared(id); return refresh(); }
+    if (a === 'rewind') { closeSheet(); return window.athaRewind && athaRewind(); }
   }
   // invite someone by link: opening it gives them the other half and starts the chapter at once
   async function inviteLink(reminder) {
@@ -257,11 +261,17 @@
     const ss = S.sessions.filter(s => s.status !== 'declined'), now = ss.filter(live), done = ss.filter(s => s.status === 'closed');
     const ep = s => s.chapter === 4 ? L('Episode 2 · The key in the pollen', 'الحلقة ٢ · المفتاح في الطلع') : L('Episode 1 · The box that slept among the palms', 'الحلقة ١ · الصندوق الذي نام بين النخيل');
     const row = (s, open) => `<button class="my-row ${open ? 'now' : ''}" data-obj-go="open"><span class="mono">${esc(ep(s))}</span><b>${L('With', 'مع')} ${esc(s.partnerName)}</b><small>${open ? esc(ciStatus(s)) : s.reunion === 'together' ? L('Solved · met at the farm', 'حُلّ · التقيتما في المزرعة') : L('Solved', 'حُلّ')}</small></button>`;
-    el.innerHTML = `<div class="ev-h"><span class="mono">${L('INVESTIGATING NOW', 'قيد التحقيق')}</span><span class="mono">${now.length}</span></div>${now.map(s => row(s, true)).join('') || `<p class="fine" style="margin:8px 0">${L('Nothing open. Your next step is on the Story tab.', 'لا شيء مفتوح. خطوتك التالية في تبويب القصة.')}</p>`}
+    const got = S.items.filter(i => i.mine && i.key === 'found').length, left = S.items.filter(i => i.mine && i.key === 'after.bury').length, changed = S.items.filter(i => i.mine && i.key === 'was_found').length;
+    const chain = `<div class="tr-chain" aria-label="${L('Your traces', 'آثارك')}">
+      <div><b class="mono">${got}</b><span>${L('found from visitors before you', 'وجدتها من زوار قبلك')}</span></div><i aria-hidden="true"></i>
+      <div class="me"><b class="mono">${L('YOU', 'أنت')}</b><span>${L('in Al Dhafra', 'في الظفرة')}</span></div><i aria-hidden="true"></i>
+      <div><b class="mono">${left}</b><span>${L('left for visitors after you', 'تركتها لزوار بعدك')}</span></div></div>
+      <p class="tr-line">${changed ? L(`Your traces have changed ${changed} ${changed === 1 ? 'stranger’s story' : 'strangers’ stories'}.`, `آثارك غيّرت قصة ${changed} من الغرباء.`) : left ? L('Your buried half is waiting for someone.', 'نصفك المدفون ينتظر أحدًا.') : L('Bury your half at a farm, and your story can travel to someone you will never meet.', 'ادفن نصفك في مزرعة، وقد تسافر قصتك إلى شخص لن تقابله أبدًا.')}</p>`;
+    el.innerHTML = `<div class="ev-h"><span class="mono">${L('YOUR TRACES', 'آثارك')}</span></div>${chain}<div class="ev-h"><span class="mono">${L('INVESTIGATING NOW', 'قيد التحقيق')}</span><span class="mono">${now.length}</span></div>${now.map(s => row(s, true)).join('') || `<p class="fine" style="margin:8px 0">${L('Nothing open. Your next step is on the Story tab.', 'لا شيء مفتوح. خطوتك التالية في تبويب القصة.')}</p>`}
       <div class="ev-h"><span class="mono">${L('SOLVED', 'محلولة')}</span><span class="mono">${done.length}</span></div>${done.map(s => row(s, false)).join('') || `<p class="fine" style="margin:8px 0">${L('None yet.', 'لا شيء بعد.')}</p>`}`;
   }
   const kindLabel = k => ({letter: L('LETTER', 'رسالة'), log: L('LOG', 'دفتر'), sadu: L('SADU', 'سدو'), tally: L('TALLY', 'حساب'), voice: L('CASSETTE', 'شريط'),
-    witness: L('WITNESS', 'شاهد'), sketch: L('DRAWING', 'رسم'), names: L('NAMES', 'أسماء'), secret: L('ONLY YOU', 'لك وحدك'), reunion: L('IN PERSON', 'حضوريًّا'), note: L('NOTE', 'ملاحظة')}[k] || '');
+    witness: L('WITNESS', 'شاهد'), evidence: L('EVIDENCE', 'دليل'), case: L('THE CASE', 'القضية'), sketch: L('DRAWING', 'رسم'), names: L('NAMES', 'أسماء'), secret: L('ONLY YOU', 'لك وحدك'), reunion: L('IN PERSON', 'حضوريًّا'), note: L('NOTE', 'ملاحظة')}[k] || '');
 
   // ---------- the evidence: each kind looks like what it is ----------
   function saduSVG(a, b) {
@@ -294,6 +304,7 @@
     if (d.what && /^piece\./.test(i.key) && !still) body += `<p class="st-means">${i.mine ? L(`Your number is <b>${STORY.WHAT[d.what].en}</b>. ${sess ? esc(sess.partnerName) : L('Your friend', 'صاحبك')} has <b>${STORY.WHAT[d.what === 'row' ? 'palm' : 'row'].en}</b>.`, `رقمك هو <b>${STORY.WHAT[d.what].ar}</b>. و<b>${STORY.WHAT[d.what === 'row' ? 'palm' : 'row'].ar}</b> مع ${sess ? esc(sess.partnerName) : 'صاحبك'}.`)
       : L(`This number is <b>${STORY.WHAT[d.what].en}</b>.`, `هذا الرقم هو <b>${STORY.WHAT[d.what].ar}</b>.`)}</p>`;
     if (r.kind === 'sketch') body += sketchSVG(d.marked);
+    if (r.kind === 'evidence') body += `<p class="ev-stamp">${L('ALIBI FOR', 'عذر لـ')} ${esc(t2(STORY.SUSPECTS[r.clears].name)).toUpperCase()}</p>`;
     if (r.kind === 'voice') body += `<button class="act" data-st-voice="${i.id}">▶ ${L('Play the cassette', 'شغّل الشريط')}</button><p class="fine">${L('Your phone reads it aloud. The cassette is part of the fiction.', 'هاتفك يقرؤه بصوت عالٍ. الشريط جزء من القصة المتخيَّلة.')}</p>`;
     if (d.rule && i.mine) body += `<p class="st-pencil">${L(`Pencilled at the edge: “Whoever holds ${R[d.partner_role].en.toLowerCase()}’s piece: in theirs, trust ${STORY.HAND[d.rule].en}.”`, `بقلم رصاص على الحافة: «من يحمل نصيب ${R[d.partner_role].ar}: في نصيبه، صدّق ${STORY.HAND[d.rule].ar}.»`)}</p>`;
     (r.extra || []).forEach(x => { body += x.who === 'keeper' ? `<blockquote class="st-keeper"><span class="mono">${L('THE KEEPER OF THE PLACE, IN THEIR OWN WORDS', 'صاحب المكان، بكلماته')}</span><p dir="auto">${esc(x.en)}</p></blockquote>` : `<p class="st-extra">${esc(t2(x))}</p>`; });
@@ -344,7 +355,41 @@
   const objButtons = o => `<div class="st-obj-acts in"><button class="btn clay" data-obj-go="${o.go.act}" data-id="${o.go.id || ''}">${esc(o.go.label)}</button>${o.alt ? `<button class="st-alt" data-obj-go="${o.alt.act}" data-id="${o.alt.id || ''}">${esc(o.alt.label)}</button>` : ''}</div>`;
 
   // solving: the question, your clue, their clue (or how to get it), one answer, a hint when asked
+  // ---------- the case: who took the star charts? ----------
+  const SUS = STORY.SUSPECTS;
+  const sname = n => t2(SUS[n].name);
+  function caseHTML(s, its, msgs) {
+    const brief = its.find(i => i.key === 'case.brief');
+    const myEv = its.filter(i => i.mine && /^ev\./.test(i.key)), theirEv = its.filter(i => !i.mine && /^ev\./.test(i.key));
+    const arch = its.find(i => i.mine && i.key === 'archive' && i.data && i.data.suspects);
+    const cleared = {};
+    myEv.forEach(i => cleared[i.data.suspect] = 'you');
+    theirEv.forEach(i => cleared[i.data.suspect] = 'friend');
+    if (arch) arch.data.suspects.forEach(n => cleared[n] = cleared[n] || 'friend');
+    const left = [1, 2, 3, 4, 5].filter(n => !cleared[n]), unshown = myEv.filter(i => !i.shared_to).length;
+    const hints = its.filter(i => i.mine && i.key === 'hint'), both = theirEv.length > 0 || !!arch;
+    if (rendered) its.filter(i => i.key === 'case.brief' || i.key === 'joined' || i.key === 'invite').forEach(i => rendered.add(i.id));
+    const lineup = [1, 2, 3, 4, 5].map(n => { const c = cleared[n];
+      return `<div class="cs-sus ${c ? 'cleared' : 'open'}" style="--c:${SUS[n].col}"><span class="cs-face" aria-hidden="true">${sname(n).replace(/^(The |ال)/, '').charAt(0)}</span>
+        <span class="cs-who"><b>${esc(sname(n))}</b><small>${esc(t2(SUS[n].who))} · ${esc(t2(SUS[n].motive))}</small>
+        <em>${c === 'you' ? L('Cleared by your evidence', 'برّأته أدلتك') : c === 'friend' ? L(`Cleared by ${s.partnerName}’s evidence`, `برّأته أدلة ${s.partnerName}`) : L('No alibi yet', 'لا عذر بعد')}</em></span>
+        ${c || !both ? '' : `<button class="act cs-acc" data-accuse="${s.id}" data-who="${n}">${L('Accuse', 'اتّهم')}</button>`}</div>`; }).join('');
+    const status = theirEv.length || arch ? (left.length === 1 ? L(`Only ${sname(left[0])} has no alibi.`, `${sname(left[0])} وحده بلا عذر.`) : L(`${left.length} suspects have no alibi.`, `${left.length} مشتبهين بلا عذر.`))
+      : L(`${s.partnerName} holds the other two alibis. Ask to see them.`, `البقية مع ${s.partnerName}: عذران آخران. اطلب أن تراهما.`);
+    return `${brief ? `<p class="cs-brief" dir="auto">${esc(t2(STORY.render(brief).body))}</p>` : ''}
+      <p class="st-missing">${esc(status)}</p>
+      <div class="cs-line" data-cs-line="${s.id}">${lineup}</div>
+      <div class="st-step"><span class="st-n">1</span><b>${L('Your evidence', 'أدلتك')}</b></div>
+      <div class="cs-ev">${myEv.map(i => itemHTML(i, s, true)).join('')}</div>
+      ${unshown ? `<button class="btn clay cs-show" data-show-all="${s.id}">${L(`Show my evidence to ${s.partnerName}`, `أطلع ${s.partnerName} على أدلتي`)}</button>` : `<p class="st-shared">${L(`${s.partnerName} can see your evidence.`, `${s.partnerName} يرى أدلتك.`)}</p>`}
+      <div class="st-step"><span class="st-n">2</span><b>${L(`${s.partnerName}’s evidence`, `أدلة ${s.partnerName}`)}</b></div>
+      ${theirEv.length ? `<div class="cs-ev">${theirEv.map(i => itemHTML(i, s, true)).join('')}</div>` : `<p class="st-wait">${L(`Not shown yet. Ask ${s.partnerName} to tap “Show my evidence”.`, `لم تُكشف بعد. اطلب من ${s.partnerName} أن يضغط «أطلع على أدلتي».`)}</p>`}
+      ${talkHTML(s, msgs)}
+      <div class="st-q">${hints.map(i => itemHTML(i, s)).join('')}
+        <div class="st-acts">${hints.length ? '' : `<button class="act" data-st-hint="${s.id}">${L('Get a hint', 'اطلب تلميحًا')}</button>`}${quiet(s) ? `<button class="act" data-st-archive="${s.id}">${L(`${s.partnerName} is quiet: ask the archive for a copy`, `${s.partnerName} صامت: اطلب نسخة من الأرشيف`)}</button>` : ''}</div></div>`;
+  }
   function solveHTML(s, its, msgs) {
+    if (s.chapter === 1 && its.some(i => i.key === 'case.brief')) return caseHTML(s, its, msgs);
     const spring = s.chapter === 4, keyRe = spring ? /^spring\.(sketch|names|archive)$/ : /^(piece\.|archive$|hint$)/;
     const mine = its.filter(i => i.mine && keyRe.test(i.key)), theirs = its.filter(i => !i.mine);
     const hints = its.filter(i => i.mine && /hint$/.test(i.key));
@@ -399,7 +444,7 @@
     const pn = L(s.place.name, s.place.name_ar || s.place.name);
     return `<div class="st-visit">
       <dl>
-        <dt>${L('Why here', 'لماذا هنا')}</dt><dd>${L('In the story, this is the kind of farm where the box was hidden in 1969.', 'في القصة، هذه هي المزرعة التي خُبّئ فيها الصندوق عام ١٩٦٩.')}</dd>
+        <dt>${L('Why here', 'لماذا هنا')}</dt><dd>${(() => { const sv = S.items.find(i => i.session_id === s.id && i.key === 'case.solved'); return sv ? L(`In the story, this is where ${t2(STORY.SUSPECTS[sv.data.culprit].name)} dug up the box in 1970.`, `في القصة، هنا نبش ${t2(STORY.SUSPECTS[sv.data.culprit].name)} الصندوق عام ١٩٧٠.`) : L('In the story, this is the kind of farm where the box was hidden in 1969.', 'في القصة، هذه هي المزرعة التي خُبّئ فيها الصندوق عام ١٩٦٩.'); })()}</dd>
         <dt>${L('What you find', 'ماذا تجد')}</dt><dd>${L('A different ending for each of you, and the owner’s own words, given only in person.', 'نهاية مختلفة لكل منكما، وكلمات صاحب المكان، لا تُعطى إلا حضوريًّا.')}</dd>
         <dt>${L('Who comes', 'من يأتي')}</dt><dd>${L(`You and ${s.partnerName}, both scanning the Seal within two hours of each other.`, `أنت و${s.partnerName}، وكلاكما يمسح الختم خلال ساعتين من بعض.`)}</dd>
         <dt>${L('What you earn', 'ماذا تكسب')}</dt><dd>${L('The next chapter. Scanning the Seal also earns 30 grains (once every 4 hours per place).', 'الفصل التالي. ومسح الختم يكسبك أيضًا ٣٠ حبة (مرة كل ٤ ساعات لكل مكان).')}</dd>
@@ -527,6 +572,13 @@
     act('[data-sp-end]', async b => { const r = await NASIB.springEnd(b.dataset.spEnd, b.dataset.apart === '1');
       if (r.ok === false) toast(L('Seal a farm where pollination has started first: tap Post, then scan its Seal.', 'اختم أولًا مزرعة بدأ فيها التنبيت: اضغط انشر، ثم امسح ختمها.')); await refresh(); });
     box.querySelectorAll('[data-st-join-go]').forEach(b => b.onclick = () => { const id = b.dataset.stJoinGo; b.disabled = true; sand(b.closest('.st-join'), () => { joined[id] = true; sheet(true); }); });
+    act('[data-accuse]', async b => { const n = +b.dataset.who, s = S.sessions.find(x => x.id === b.dataset.accuse);
+      if (!confirm(L(`Accuse ${sname(n)}?`, `تتّهم ${sname(n)}؟`))) return;
+      const r = await NASIB.storyAccuse(b.dataset.accuse, n);
+      if (r.ok) { const line = $('#sheet-in [data-cs-line]'); if (line) await new Promise(ok => sand(line, ok)); toast(L(`It was ${sname(n)}.`, `الفاعل: ${sname(n)}.`)); }
+      else toast(r.cleared_by === 'you' ? L(`${sname(n)} has an alibi in your own evidence.`, `${sname(n)} له عذر في أدلتك أنت.`) : L(`${s.partnerName}’s evidence clears ${sname(n)}. Ask to see it.`, `أدلة ${s.partnerName} تبرّئ ${sname(n)}. اطلب أن تراها.`));
+      await refresh(); });
+    act('[data-show-all]', async b => { await NASIB.storyShowAll(b.dataset.showAll); toast(L('Shown', 'تم الإطلاع')); await refresh(); });
     act('[data-st-hint]', async b => { await NASIB.storyHint(b.dataset.stHint); await refresh(); });
     box.querySelectorAll('[data-st-scan]').forEach(b => b.onclick = () => openScan(L('Scan the Athar Seal on the place’s screen.', 'امسح ختم أثر على شاشة المكان.')));
     act('[data-st-archive]', async b => { await NASIB.storyArchive(b.dataset.stArchive); await refresh(); });
@@ -572,6 +624,8 @@
 
   document.addEventListener('click', async e => {
     if (e.target.closest('[data-story-open]')) { e.preventDefault(); return sheet(); }
+    if (e.target.closest('[data-rewind]')) { e.preventDefault(); return window.athaRewind && athaRewind(); }
+    const eb = e.target.closest('[data-echo]'); if (eb) { markSeen([eb.dataset.echo]); home(); return show('me'), setTimeout(() => { const t = $('[data-ptab="myst"]'); if (t) t.click(); }, 50); }
     const vg = e.target.closest('[data-view-go]'); if (vg) { e.preventDefault(); closeSheet(); return show(vg.dataset.viewGo); }
     const ev = e.target.closest('[data-ev]'); if (ev) { e.preventDefault(); return openPaper(ev.dataset.ev); }
     const es = e.target.closest('[data-ev-say]'); if (es) { e.preventDefault(); const v = ($('#ev-say').value || '').trim(); if (!v) return; try { await NASIB.storySay(es.dataset.evSay, v); await refresh(); } catch (err) { toast(err.message); } return; }

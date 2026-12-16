@@ -83,61 +83,56 @@ test('play it as a person would: a clue, a link to a friend, solve, meet at the 
     const bRole = await B.evaluate(() => NASIB.storyMe().then(m => m.player.role));
     expect(bRole).not.toBe('farmer');
     await B.click('[data-si-go="story"]');
-    await expect(B.locator('.st-top h3')).toContainText('Where did the box sleep the first night?', {timeout: 20000});
-    await expect(B.locator('.st-step').first()).toContainText('Your clue');
-    await expect(B.locator('.st-wait')).toContainText(`Ask ${tag} Mariam`);
-    await expect(B.locator('.st-means').first()).toContainText('Your number is the palm');
-    await expect(B.locator('.st-missing')).toContainText(`Missing: the row. ${tag} Mariam has it.`);
+    // the case: who took the star charts? Lena's evidence clears two suspects; Mariam's clears two others
+    await expect(B.locator('.st-top h3')).toContainText('Who took the star charts?', {timeout: 20000});
+    await expect(B.locator('.cs-sus')).toHaveCount(5);
+    await expect(B.locator('.st-missing')).toContainText(`${tag} Mariam holds the other two alibis`);
+    await expect(B.locator('.cs-sus.cleared')).toHaveCount(2);
+    await expect(B.locator('[data-accuse]')).toHaveCount(0);          // no guessing before both halves are in
 
-    // Mariam's home now says the same chapter, from her side
+    // Mariam's home now says the same case, from her side
     await home(A);
-    await expect(objective(A)).toContainText('Where did the box sleep the first night?', {timeout: 20000});
-    await expect(objective(A)).toContainText('Compare clues');
+    await expect(objective(A)).toContainText('Who took the star charts?', {timeout: 20000});
+    await expect(objective(A)).toContainText('Open the case');
     await expect(objective(A).locator('.st-steps .now')).toHaveText('Investigate');
-    await expect(objective(A)).toContainText('The box that slept among the palms');
 
-    // nobody has the full story: each sees only their own clue, and nobody can read the answer
-    const [aItems, bItems] = await Promise.all([A, B].map(p => p.evaluate(() => NASIB.storyMe().then(m => m.items.filter(i => i.mine).map(i => i.key)))));
-    expect(aItems).toContain('piece.farmer'); expect(aItems).not.toContain('piece.' + bRole);
-    expect(bItems).toContain('piece.' + bRole); expect(bItems).not.toContain('piece.farmer');
+    // nobody has the full story: each holds different evidence, and nobody can read who did it
+    const evOf = p => p.evaluate(() => NASIB.storyMe().then(m => m.items.filter(i => i.mine && i.key.startsWith('ev.')).map(i => i.data.suspect)));
+    const [aEv, bEv] = [await evOf(A), await evOf(B)];
+    expect(aEv.length).toBe(2); expect(bEv.length).toBe(2);
+    expect(aEv.filter(x => bEv.includes(x))).toEqual([]);
     expect(await raw(A, async sb => (await sb.from('story_secrets').select('*')).data)).toEqual([]);
     expect(await raw(A, async sb => (await sb.from('story_players').select('*')).data.length)).toBe(1);
+    const culprit = [1, 2, 3, 4, 5].find(n => !aEv.includes(n) && !bEv.includes(n));
 
-    // Lena shows her clue; Mariam's objective changes to "answer"
-    await B.locator('[data-st-show]').first().click();
-    await expect(B.locator('.st-shared').first()).toBeVisible({timeout: 15000});
+    // Lena shows all her evidence in one tap; Mariam's line-up leaves one suspect
+    await B.locator('[data-show-all]').click();
     await home(A);
     await expect(objective(A)).toContainText('SHOWED YOU THEIR CLUE', {timeout: 20000});
+    await expect(objective(A)).toContainText('Find who did it');
     await go(A);
-    await expect(A.locator('.st-focus .st-from').first()).toContainText(`${tag} Lena`);
-    await A.locator('[data-st-join-go]').click();
-    await expect(A.locator('.st-joined')).toContainText('THE TWO HALVES, TOGETHER', {timeout: 10000});
-    await expect(A.locator('.st-joined')).toContainText('ROW'); await expect(A.locator('.st-joined')).toContainText('PALM');
+    await expect(A.locator('.cs-sus.open')).toHaveCount(1, {timeout: 15000});
+    await expect(A.locator('.st-missing')).toContainText('has no alibi');
     await A.evaluate(() => { closeSheet(); show('evidence'); });
-    await expect(A.locator('#evidence .ev-pin').first()).toBeVisible();
-    await expect(A.locator('#evidence')).toContainText('SHOWN TO YOU BY FRIENDS');
     await expect(A.locator('#evidence .ev-pin small').first()).toContainText(`${tag} Lena`);
-    await expect(A.locator('#evidence .ev-q')).toContainText('Where did the box sleep');
+    await expect(A.locator('#evidence .ev-q')).toContainText('Who took the star charts?');
     await A.locator('#evidence .ev-q').click();
-    await A.fill('#sheet-in .st-say input', 'Mine says to trust one of your two numbers. Which hand is first on yours?');
+    await A.fill('#sheet-in .st-say input', 'Only one of them has no alibi. Shall we accuse?');
     await A.locator('[data-st-say]').click();
     await sync(B);
-    await expect(B.locator('.st-talk')).toContainText('Which hand is first', {timeout: 15000});
+    await expect(B.locator('.st-talk')).toContainText('Shall we accuse', {timeout: 15000});
 
-    // a wrong answer says something does not fit; a hint helps without giving it away; the right answer unlocks
-    const pa = await piece(A, 'piece.farmer'), pb = await piece(B, 'piece.' + bRole);
-    // one number each, said plainly: Mariam's half is the row, Lena's half is the palm
-    expect(pa.what).toBe('row'); expect(pb.what).toBe('palm');
-    const row = pa.value, palm = pb.value;
-    await A.locator('.st-ans select').nth(0).selectOption(String(row === 9 ? 2 : row + 1)); await A.locator('.st-ans select').nth(1).selectOption(String(palm));
-    await A.locator('[data-st-answer]').click();
-    await expect(A.locator('#toast')).toContainText('Not there');
-    await expect(A.locator('.st-top .st-kick')).toContainText('SOMETHING DOES NOT FIT YET', {timeout: 15000});
+    // a wrong accusation says whose evidence clears that suspect; a hint helps; the right one solves it
+    const wrong = await A.evaluate(([id, n]) => NASIB.storyAccuse(id, n), [await A.evaluate(() => NASIB.storyMe().then(m => m.sessions[0].id)), aEv[0]]);
+    expect(wrong).toMatchObject({ok: false, cleared_by: 'you'});
+    await sync(A);
     await A.locator('[data-st-hint]').click();
-    await expect(A.locator('.st-q .st-doc')).toContainText('Your clue is the row', {timeout: 15000});
-    await A.locator('.st-ans select').nth(0).selectOption(String(row));
-    await A.locator('[data-st-answer]').click();
-    await expect(A.locator('#toast')).toContainText('That is where it slept');
+    await expect(A.locator('.st-q .st-doc')).toContainText('suspect list', {timeout: 15000});
+    A.once('dialog', d => d.accept());
+    await A.locator(`[data-accuse][data-who="${culprit}"]`).click();
+    await expect(A.locator('#toast')).toContainText('It was', {timeout: 15000});
+    const solved = await A.evaluate(() => NASIB.storyMe().then(m => m.items.find(i => i.key === 'case.solved')));
+    expect(solved.data.culprit).toBe(culprit);
 
     // solved: each is shown something only they can see, and chooses
     await home(A);
@@ -311,6 +306,18 @@ test('a new player reaches their first clue in three screens, and rewards explai
     await p.click('[data-ptab="myst"]'); await expect(p.locator('#me-myst')).toContainText('INVESTIGATING NOW');
     await p.click('[data-ptab="story"]'); await expect(p.locator('#me-story')).toContainText('The Weaver');
     await p.click('[data-ptab="posts"]');
+    // What the sand remembers: a film of real activity only, no sound until asked, ending in a poster
+    await p.click('[data-rewind]');
+    await expect(p.locator('#rw-go')).toBeVisible({timeout: 30000});
+    await p.click('#rw-quiet');
+    await expect(p.locator('.rw-name')).toHaveText(`${tag} Hessa K`, {timeout: 10000});
+    await p.click('#rw-skip');
+    await expect(p.locator('.rw-cap')).toContainText('1 moment you kept');                 // the one photo shared above
+    for (let i = 0; i < 6 && !(await p.locator('#rw-poster').count()); i++) await p.click('#rw-skip');
+    await expect(p.locator('#rw-poster')).toBeVisible();
+    await expect(p.locator('#rw-share')).toBeVisible();
+    await p.click('#rw-x');
+    await expect(p.locator('.rw')).toHaveCount(0);
     // rewards: what grains are, how to earn, where to spend, how to redeem (already on Me)
     await expect(p.locator('#me-head .st-char')).toContainText('The Weaver');
     await p.click('#v-me .menu-list [data-go="pouch"]');

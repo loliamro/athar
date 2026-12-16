@@ -191,6 +191,8 @@ const NASIB = (() => {
     async storyArchive(s) { const r = must(await sb.rpc('story_archive', {s})); emit(); return r; },
     async storyDig(place) { const r = must(await sb.rpc('story_dig', {at_place: place})); emit(); return r; },
     async storySay(session_id, text) { const r = must(await sb.from('story_msgs').insert({session_id, text}).select().single()); emit(); return r; },
+    async storyAccuse(s, who) { const r = must(await sb.rpc('story_accuse', {s, who})); emit(); return r; },
+    async storyShowAll(s) { const r = must(await sb.rpc('story_show_all', {s})); emit(); return r; },
     async storyLooking() { return must(await sb.rpc('story_looking')); },
     async storyPlayWith(friend) { const r = must(await sb.rpc('story_play_with', {friend})); emit(); return r; },
     async storyHint(s) { const r = must(await sb.rpc('story_hint', {s})); emit(); return r; },
