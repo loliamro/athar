@@ -135,7 +135,7 @@
       continue: [['story', L('the next season’s chapter', 'فصل الموسم القادم')]],
     }[o.state] || [];
     const lab = {story: L('STORY', 'القصة'), grains: L('GRAINS', 'الحبات'), host: L('FROM THE HOST', 'من المضيف')};
-    return u.length ? `<p class="st-unl"><span class="mono">${L('UNLOCKS', 'يفتح')}</span>${u.map(([k, t]) => `<span class="st-u ${k}"><b class="mono">${lab[k]}</b> ${esc(t)}</span>`).join('')}</p>` : '';
+    return u.length ? `<p class="st-unl"><span class="mono">${L('UNLOCKS', 'يفتح')}</span>${u.map(([k, t]) => `<span class="st-u u-${k}"><b class="mono">${lab[k]}</b> ${esc(t)}</span>`).join('')}</p>` : '';
   }
   function whyDhafra(o) {
     const s = o.s;
@@ -343,7 +343,7 @@
     const shown = rendered; rendered = null;
     // a refresh never folds away what the player opened (Story so far, Your piece, the companion)
     const wasOpen = [...box.querySelectorAll('details.st-fold, details.cs-comp, details.cs-q')].map(d => d.open);
-    const latest = S.items.filter(i => (i.mine || i.shared_to) && !seen()[i.id] && !shown.has(i.id) && !/invite$/.test(i.key)).slice(-1)[0];
+    const latest = S.items.filter(i => (i.mine || i.shared_to) && !seen()[i.id] && !shown.has(i.id) && !/invite$|^prologue\./.test(i.key)).slice(-1)[0];   // your first letter is in Story so far, not on top of a case
     const done = S.items.filter(i => i.mine || i.shared_to);
     box.innerHTML = `
       <div class="st-top">${fiction()}<span class="mono st-kick">${esc(o.kick)}</span><h3 dir="auto">${esc(o.title)}</h3><p dir="auto">${esc(o.line)}</p></div>

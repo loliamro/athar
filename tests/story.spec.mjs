@@ -164,9 +164,9 @@ test('play it as a person would: a clue, a link to a friend, solve, meet at the 
     // the next part is at the farm, explained: why, what, who, what you earn, when
     await home(A);
     await expect(objective(A)).toContainText(`Meet ${tag} Lena at ${tag} Saeed date farm`, {timeout: 15000});
-    await expect(objective(A).locator('.st-u.story')).toContainText('a different ending for each of you');
-    await expect(objective(A).locator('.st-u.grains')).toContainText('+30');
-    await expect(objective(A).locator('.st-u.host')).toContainText('A box of Khalas packed the old way');
+    await expect(objective(A).locator('.st-u.u-story')).toContainText('a different ending for each of you');
+    await expect(objective(A).locator('.st-u.u-grains')).toContainText('+30');
+    await expect(objective(A).locator('.st-u.u-host')).toContainText('A box of Khalas packed the old way');
     await expect(objective(A).locator('.st-why')).toContainText(`${tag} Saeed date farm`);
     await A.evaluate(() => show('atlas'));
     await expect(A.locator('#discover .di-card.next')).toContainText('YOUR NEXT CHAPTER IS HERE');
