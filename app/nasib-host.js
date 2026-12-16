@@ -91,7 +91,7 @@
   function openMenu() {
     const c = cfg(), menu = c.menu || [];
     const row = (i = {}) => `<div class="row nh-item" style="margin-top:8px;flex-wrap:wrap"><input data-k="name" value="${esc(i.name || '')}" placeholder="${L('e.g. 1 kg Khalas dates', 'مثلاً: ١ كيلو خلاص')}" dir="auto" style="flex:2;min-width:150px">
-      <input data-k="aed" value="${i.aed ?? ''}" inputmode="decimal" placeholder="AED" style="flex:1;min-width:70px"><select data-k="kind" style="flex:1;min-width:110px"><option value="product" ${i.kind !== 'adopt' && i.kind !== 'experience' ? 'selected' : ''}>${L('Product', 'منتج')}</option><option value="experience" ${i.kind === 'experience' ? 'selected' : ''}>${L('Experience', 'تجربة')}</option><option value="adopt" ${i.kind === 'adopt' ? 'selected' : ''}>${L('Palm to adopt', 'نخلة للتبني')}</option></select></div>`;
+      <input data-k="aed" value="${i.aed ?? ''}" inputmode="decimal" placeholder="AED" style="flex:1;min-width:70px"><input data-k="when" value="${esc(i.when || '')}" dir="auto" placeholder="${L('When? e.g. Fri–Sat, 7–10 am', 'متى؟ مثلاً: الجمعة–السبت، ٧–١٠ الصبح')}" style="flex:2;min-width:150px"><select data-k="kind" style="flex:1;min-width:110px"><option value="product" ${i.kind !== 'adopt' && i.kind !== 'experience' ? 'selected' : ''}>${L('Product', 'منتج')}</option><option value="experience" ${i.kind === 'experience' ? 'selected' : ''}>${L('Experience', 'تجربة')}</option><option value="adopt" ${i.kind === 'adopt' ? 'selected' : ''}>${L('Palm to adopt', 'نخلة للتبني')}</option></select></div>`;
     openSheet(`<h1>${L('What people can ask for', 'شو يقدرون يطلبون')}</h1><p class="lead">${L('Your visitors\' families pick from this. Nothing is paid in the app: you accept, then they pay you when it is handed over.', 'أهل زوارك يختارون من هذي. ما في دفع في التطبيق: توافق، وبعدين يدفعون لك عند التسليم.')}</p>
       <label class="field"><span>${L('Name in Arabic', 'الاسم بالعربي')}</span><input id="nh-ar" dir="rtl" value="${esc(c.name_ar || '')}"></label>
       <label class="field"><span>${L('Area', 'المنطقة')}</span><select id="nh-reg">${REGIONS.map(([k, e, a]) => `<option value="${k}" ${k === (c.region || 'liwa') ? 'selected' : ''}>${L(e, a)}</option>`).join('')}</select></label>
@@ -100,7 +100,7 @@
       <div class="row" style="margin-top:16px"><button class="btn soft" onclick="closeSheet()">${L('Cancel', 'إلغاء')}</button><button class="btn clay" id="nh-save">${L('Save', 'احفظ')}</button></div>`);
     $('#nh-add').onclick = () => $('#nh-items').insertAdjacentHTML('beforeend', row());
     $('#nh-save').onclick = async () => {
-      const items = $$('.nh-item').map((r, k) => ({id: 'i' + (k + 1), name: r.querySelector('[data-k=name]').value.trim(), aed: +r.querySelector('[data-k=aed]').value || null, kind: r.querySelector('[data-k=kind]').value})).filter(i => i.name);
+      const items = $$('.nh-item').map((r, k) => ({id: 'i' + (k + 1), name: r.querySelector('[data-k=name]').value.trim(), aed: +r.querySelector('[data-k=aed]').value || null, kind: r.querySelector('[data-k=kind]').value, when: r.querySelector('[data-k=when]').value.trim()})).filter(i => i.name);
       saveCfg({...cfg(), menu: items, name_ar: $('#nh-ar').value.trim(), region: $('#nh-reg').value});
       closeSheet(); await connect(); toast(L('Saved', 'انحفظ'));
     };
@@ -134,6 +134,10 @@
       <label class="field" style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="hs-on" ${h.on_air ? 'checked' : ''} style="width:22px;height:22px"><span style="margin:0;font-size:15px">${L('Yes, chapters can end at my place', 'نعم، الفصول تقدر تنتهي في مكاني')}</span></label>
       <label class="field"><span>${L('What you tell people who come in person (your own words, a story of the place, a welcome)', 'ماذا تقول لمن يأتي بنفسه (بكلماتك، حكاية عن المكان، ترحيب)')}</span><textarea id="hs-frag" maxlength="400" dir="auto" rows="3" placeholder="${L('My grandfather counted the rows from the well too. Ask me to show you.', 'جدي كان يعد الصفوف من البئر بعد. اسألوني أوريكم.')}">${esc(h.fragment || '')}</textarea></label>
       <label class="field"><span>${L('Something you offer them, if you want (optional; the story never needs it)', 'شي تعرضه عليهم إذا تبغى (اختياري؛ القصة ما تحتاجه)')}</span><input id="hs-prod" maxlength="80" dir="auto" value="${esc(h.product || '')}" placeholder="${L('A box of Khalas packed the old way', 'علبة خلاص مرصوصة على الطريقة القديمة')}"></label>
+      <h2 style="margin-top:16px">${L('Your voice welcome', 'ترحيبك بصوتك')}</h2>
+      <p class="small">${L('Up to a minute, in your own voice. Only people who come to your place in person can hear it.', 'لحد دقيقة، بصوتك. ما يسمعه إلا اللي يجي مكانك بنفسه.')}</p>
+      <div class="row" style="margin-top:8px"><button class="btn soft" id="hv-rec" type="button">${L('Record', 'سجّل')}</button><button class="btn soft" id="hv-play" type="button" hidden>${L('Listen', 'اسمع')}</button><button class="btn soft" id="hv-del" type="button" hidden>${L('Remove', 'احذف')}</button></div>
+      <p class="small" id="hv-st"></p>
       <h2 style="margin-top:16px">${L('Spring: التنبيت', 'الربيع: التنبيت')}</h2>
       <label class="field" style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="hs-spring" ${h.spring_open ? 'checked' : ''} style="width:22px;height:22px"><span style="margin:0;font-size:15px">${L('Hand pollination has started here: people can come and watch', 'التنبيت بدأ عندنا: الناس يقدرون يجون يشوفون')}</span></label>
       <label class="field"><span>${L('What you tell people who come to watch (your own words)', 'شو تقول للي يجي يشوف (بكلماتك)')}</span><textarea id="hs-sw" maxlength="400" dir="auto" rows="2" placeholder="${L('We climb at 7 in the morning, before it gets hot. Ask for Saeed.', 'نطلع النخل الساعة ٧ الصبح قبل الحر. اسألوا عن سعيد.')}">${esc(h.spring_words || '')}</textarea></label>
@@ -141,6 +145,22 @@
         <label class="field" style="flex:1"><span>${L('Pairs per day, at most', 'عدد الأزواج في اليوم، كحد أقصى')}</span><input id="hs-per" type="number" min="1" max="200" value="${h.per_day || 10}"></label></div>
       <div class="row"><button class="btn soft" onclick="closeSheet()">${L('Close', 'سكّر')}</button><button class="btn clay" id="hs-save">${L('Save', 'احفظ')}</button></div>
       ${m ? `<h2 style="margin-top:20px">${L('What the story brought you', 'شو جابت لك القصة')}</h2><div class="list">${line(m.chapters, 'chapters set at your place', 'فصل عندك')}${line(m.people_in_person, 'people who came in person for it', 'شخص جاء بنفسه')}${line(m.spring_in_person || 0, 'came in spring to watch the pollination', 'جاءوا في الربيع يشوفون التنبيت')}${line(m.buried_here, 'halves buried here for the next visitor', 'نصف مدفون هنا للزائر القادم')}${line(m.product_requests, 'requests for what you offer', 'طلب لما تعرضه')}${line('AED ' + m.product_sales_aed, 'of those, marked paid by you', 'منها، سجلتها مدفوعة')}</div>` : ''}`);
+    // the voice welcome: recorded here, kept on the server, played only to people who came in person
+    let rec = null, chunks = [], audio = null;
+    const vst = t => { const e = $('#hv-st'); if (e) e.textContent = t; };
+    NASIB.hostHasVoice(place.id).then(has => { if (has) { vst(L('Your welcome is saved.', 'ترحيبك محفوظ.')); $('#hv-del').hidden = false; } }).catch(() => {});
+    $('#hv-rec').onclick = async () => {
+      if (rec && rec.state === 'recording') { rec.stop(); return; }
+      try { const st = await navigator.mediaDevices.getUserMedia({audio: true}); chunks = []; rec = new MediaRecorder(st);
+        rec.ondataavailable = e => chunks.push(e.data);
+        rec.onstop = async () => { st.getTracks().forEach(t => t.stop()); const b = new Blob(chunks, {type: rec.mimeType || 'audio/webm'});
+          audio = await new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(b); });
+          $('#hv-rec').textContent = L('Record again', 'سجّل من جديد'); $('#hv-play').hidden = false; vst(L('Saving…', 'نحفظ…'));
+          try { await NASIB.hostSetVoice(place.id, audio); vst(L('Saved. Visitors who come in person will hear it.', 'انحفظ. اللي يجون بنفسهم بيسمعونه.')); $('#hv-del').hidden = false; } catch (e) { vst(e.message); } };
+        rec.start(); $('#hv-rec').textContent = L('Stop', 'وقّف'); vst(L('Recording… up to a minute', 'نسجّل… لحد دقيقة')); setTimeout(() => rec && rec.state === 'recording' && rec.stop(), 60000);
+      } catch { vst(L('This device cannot record here. Allow the microphone and try again.', 'هذا الجهاز ما يقدر يسجّل. اسمح بالمايكروفون وحاول مرة ثانية.')); } };
+    $('#hv-play').onclick = () => audio && new Audio(audio).play();
+    $('#hv-del').onclick = async () => { await NASIB.hostSetVoice(place.id, ''); audio = null; $('#hv-del').hidden = true; $('#hv-play').hidden = true; vst(L('Removed.', 'انحذف.')); };
     $('#hs-save').onclick = async () => {
       const aed = $('#hs-aed').value === '' ? null : +$('#hs-aed').value;
       try { await NASIB.hostStory(place.id, {on_air: $('#hs-on').checked, spring_open: $('#hs-spring').checked, spring_words: $('#hs-sw').value.trim(), fragment: $('#hs-frag').value.trim(), product: $('#hs-prod').value.trim(), product_aed: aed, per_day: +$('#hs-per').value || 10});

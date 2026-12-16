@@ -9,7 +9,7 @@ import {test, expect} from '@playwright/test';
 test.describe.configure({mode: 'serial'});
 test.beforeEach(({}, info) => test.skip(info.project.name !== 'phone-390', 'runs once: it writes to the shared database'));
 test.setTimeout(900_000);
-test.use({actionTimeout: 15000});   // a tap that cannot happen fails in 15 s instead of waiting for the whole test
+test.use({actionTimeout: 15000, launchOptions: {args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream']}});   // a fake microphone for the farm's voice welcome   // a tap that cannot happen fails in 15 s instead of waiting for the whole test
 const tag = 'S' + Date.now().toString(36).slice(-5);
 
 async function phone(browser) { const c = await browser.newContext({viewport: {width: 390, height: 844}, hasTouch: true}); return [c, await c.newPage()]; }
@@ -52,6 +52,18 @@ test('play it as a person would: a clue, a link to a friend, solve, meet at the 
     await farm.fill('#hs-prod', 'A box of Khalas packed the old way'); await farm.fill('#hs-aed', '60');
     await farm.click('#hs-save');
     await expect(farm.locator('#nh-ston')).toHaveText('(on)', {timeout: 15000});
+    const farmId = await farm.evaluate(() => place.id);
+    // the farmer as host: a voice welcome, and an experience with a price and a time
+    await farm.click('#nh-story');
+    await farm.click('#hv-rec'); await farm.waitForTimeout(1500); await farm.click('#hv-rec');
+    await expect(farm.locator('#hv-st')).toContainText('Saved', {timeout: 20000});
+    await farm.evaluate(() => closeSheet());
+    await farm.click('#nh-menu');
+    const it = farm.locator('.nh-item').first();
+    await it.locator('[data-k=name]').fill('Morning at the palms with the farmer'); await it.locator('[data-k=aed]').fill('60');
+    await it.locator('[data-k=when]').fill('Fri–Sat, 7–10 am'); await it.locator('[data-k=kind]').selectOption('experience');
+    await farm.click('#nh-save');
+    await expect(farm.locator('#toast')).toContainText('Saved');
 
     // ---------- Mariam: three screens to her first clue ----------
     const [ac, A] = await newPlayer(browser, `${tag} Mariam`, '/index.html', '&local=1'); ctx.push(ac); people.push(A);
@@ -112,6 +124,12 @@ test('play it as a person would: a clue, a link to a friend, solve, meet at the 
     await expect(objective(A)).toContainText('Find who did it');
     await go(A);
     await expect(A.locator('.cs-sus.open')).toHaveCount(1, {timeout: 15000});
+    // the companion reads the case as it stands, and never names who did it
+    await A.locator('.cs-comp > summary').click();
+    await A.locator('.cs-q').nth(2).locator('summary').click();
+    await expect(A.locator('.cs-q').nth(2)).toContainText('Nothing. One person has no alibi');
+    await A.locator('.cs-q').nth(1).locator('summary').click();
+    await expect(A.locator('.cs-q').nth(1)).toContainText('Your evidence gives');
     await expect(A.locator('.st-missing')).toContainText('has no alibi');
     await A.evaluate(() => { closeSheet(); show('evidence'); });
     await expect(A.locator('#evidence .ev-pin small').first()).toContainText(`${tag} Lena`);
@@ -166,6 +184,14 @@ test('play it as a person would: a clue, a link to a friend, solve, meet at the 
     await expect(objective(A)).toContainText('Choose what happens to your half', {timeout: 20000});
     await go(A); await go(B);
     await expect(A.locator('.st-reunion:visible')).toContainText('Count the rows from the well', {timeout: 20000});
+    // the owner's voice welcome: only for people who came in person
+    expect(await A.evaluate(p => NASIB.storyVoice(p), farmId)).toMatch(/^data:audio/);
+    await expect(A.locator('.hv-play:visible').first()).toBeVisible();
+    // an experience can be booked from Discover, and the farm receives the request
+    await A.evaluate(() => { closeSheet(); show('atlas'); });
+    await A.locator(`[data-book="${farmId}"]`).first().click();
+    await expect(A.locator('#toast')).toContainText('Sent', {timeout: 15000});
+    await A.evaluate(() => show('walk')); await go(A);
     for (const p of [A, B]) await expect(p.locator('.st-keeper:visible')).toContainText('My grandfather counted the rows');
     await expect(A.locator('.st-reunion:visible')).toContainText('You kept your second line');
     await expect(B.locator('.st-reunion:visible')).toContainText('They did not show it to you');

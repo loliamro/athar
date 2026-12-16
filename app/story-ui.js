@@ -30,8 +30,8 @@
         const [partners, hosts, spring] = await Promise.all([me.player ? NASIB.storyPartners().catch(() => []) : [], NASIB.storyHosts().catch(() => []), me.player ? NASIB.springReady().catch(() => null) : null]);
         // a spring chapter between strangers never shows a name: only which side of the buried half they were on
         me.sessions.forEach(x => { if (x.anon) x.partnerName = x.finder === x.partner ? L('the one who dug up your half', 'من نبش نصفك') : L('the one who left the half you found', 'من ترك النصف الذي وجدته'); });
-        const pn = Object.fromEntries((await NASIB.places().catch(() => [])).map(x => [x.id, L(x.name, x.name_ar || x.name)]));
-        S = {...S, ...me, partners, hosts, spring, placeNames: pn, err: null, at: Date.now()};
+        const all = await NASIB.places().catch(() => []), pn = Object.fromEntries(all.map(x => [x.id, L(x.name, x.name_ar || x.name)]));
+        S = {...S, ...me, partners, hosts, spring, placeNames: pn, placeMenus: Object.fromEntries(all.map(x => [x.id, x.menu || []])), err: null, at: Date.now()};
       }
     } catch (e) { S.err = e.message || String(e); }
     S.loading = false; draw();
@@ -213,7 +213,8 @@
       <ul><li><b class="mono">${L('STORY', 'القصة')}</b> ${h.spring_open ? L('the end of spring, watching the palms pollinated by hand', 'نهاية الربيع، ومشاهدة النخيل تُنبَّت باليد') : L('a different ending for each of the two who come', 'نهاية مختلفة لكل من الاثنين القادمين')}</li>
         <li><b class="mono">${L('GRAINS', 'الحبات')}</b> ${L('+30 for scanning the Seal', '+٣٠ لمسح الختم')}</li>
         ${h.product ? `<li><b class="mono">${L('FROM THE HOST', 'من المضيف')}</b> ${esc(h.product)}${h.product_aed != null ? ` · ${h.product_aed} AED` : ''} <small>${L('(optional)', '(اختياري)')}</small></li>` : ''}
-        ${h.fragment || h.spring_words ? `<li><b class="mono">${L('THE HOST', 'المضيف')}</b> ${L('has words for people who come in person', 'عنده كلمات لمن يأتي بنفسه')}</li>` : ''}</ul>
+        ${h.fragment || h.spring_words ? `<li><b class="mono">${L('THE HOST', 'المضيف')}</b> ${L('welcomes people who come in person', 'يرحّب بمن يأتي بنفسه')}</li>` : ''}</ul>
+      ${(S.placeMenus && S.placeMenus[h.place_id] || []).filter(m => m.name).slice(0, 4).map(m => `<div class="di-exp"><span><b dir="auto">${esc(m.name)}</b><small>${m.aed != null ? esc(m.aed) + ' AED' : ''}${m.when ? ` · ${esc(m.when)}` : ''}</small></span><button class="act" data-book="${esc(h.place_id)}" data-item="${esc(m.id || '')}">${m.kind === 'experience' ? L('Ask to book', 'اطلب الحجز') : L('Ask for it', 'اطلبه')}</button></div>`).join('')}
     </article>`).join('');
   }
 
@@ -309,6 +310,7 @@
     if (d.rule && i.mine) body += `<p class="st-pencil">${L(`Pencilled at the edge: “Whoever holds ${R[d.partner_role].en.toLowerCase()}’s piece: in theirs, trust ${STORY.HAND[d.rule].en}.”`, `بقلم رصاص على الحافة: «من يحمل نصيب ${R[d.partner_role].ar}: في نصيبه، صدّق ${STORY.HAND[d.rule].ar}.»`)}</p>`;
     (r.extra || []).forEach(x => { body += x.who === 'keeper' ? `<blockquote class="st-keeper"><span class="mono">${L('THE KEEPER OF THE PLACE, IN THEIR OWN WORDS', 'صاحب المكان، بكلماته')}</span><p dir="auto">${esc(x.en)}</p></blockquote>` : `<p class="st-extra">${esc(t2(x))}</p>`; });
     if (r.next) body += `<p class="st-next"><span class="mono">${L('YOUR STORY GOES ON', 'قصتك تستمر')}</span>${esc(t2(r.next))}</p>`;
+    if (/^(reunion\.(?!apart)|spring\.place)/.test(i.key) && i.mine && !still && (d.place_id || (sess && sess.place_id))) body += `<button class="act hv-play" data-voice="${esc(d.place_id || sess.place_id)}">▶ ${L('Hear the owner’s welcome', 'اسمع ترحيب صاحب المكان')}</button>`;
     if (r.offer && i.mine && !still) body += `<div class="st-offer"><span>${esc(r.offer.product)}${r.offer.aed != null ? ` · ${r.offer.aed} AED` : ''}</span><button class="act" data-st-order="${i.id}">${L('Ask the place for it', 'اطلبه من المكان')}</button><small>${L('Optional. The story never needs it.', 'اختياري. القصة لا تحتاجه أبدًا.')}</small></div>`;
     let acts = '';
     if (!still && sess && i.mine && i.session_id && !i.shared_to && /^(piece\.|night\.|spring\.(sketch|names|kept|two|found|kept_line))/.test(i.key) && sess.status !== 'invited')
@@ -339,6 +341,8 @@
     } else if (o.state === 'invite' || o.state === 'continue' || o.state === 'spring') focus = objButtons(o) + othersHTML();
     // the newest paper that is not part of the current focus, if any: "here is what happened"
     const shown = rendered; rendered = null;
+    // a refresh never folds away what the player opened (Story so far, Your piece, the companion)
+    const wasOpen = [...box.querySelectorAll('details.st-fold, details.cs-comp, details.cs-q')].map(d => d.open);
     const latest = S.items.filter(i => (i.mine || i.shared_to) && !seen()[i.id] && !shown.has(i.id) && !/invite$/.test(i.key)).slice(-1)[0];
     const done = S.items.filter(i => i.mine || i.shared_to);
     box.innerHTML = `
@@ -348,6 +352,7 @@
       <div id="st-conn"></div>
       <details class="st-fold"><summary>${L('Story so far', 'القصة حتى الآن')} <span class="mono">${done.length}</span></summary>${archiveHTML(done)}</details>
       <details class="st-fold"><summary>${L('Your piece', 'نصيبك')} · ${roleName(S.player.role)}</summary>${pieceHTML()}</details>`;
+    [...box.querySelectorAll('details.st-fold, details.cs-comp, details.cs-q')].forEach((d, k) => { if (wasOpen[k]) d.open = true; });
     wire(box);
     markSeen(S.items.map(i => i.id)); home();
     connectionsFromMoments();
@@ -378,6 +383,7 @@
       : L(`${s.partnerName} holds the other two alibis. Ask to see them.`, `البقية مع ${s.partnerName}: عذران آخران. اطلب أن تراهما.`);
     return `${brief ? `<p class="cs-brief" dir="auto">${esc(t2(STORY.render(brief).body))}</p>` : ''}
       <p class="st-missing">${esc(status)}</p>
+      ${companion(s, myEv, theirEv, cleared, left, both)}
       <div class="cs-line" data-cs-line="${s.id}">${lineup}</div>
       <div class="st-step"><span class="st-n">1</span><b>${L('Your evidence', 'أدلتك')}</b></div>
       <div class="cs-ev">${myEv.map(i => itemHTML(i, s, true)).join('')}</div>
@@ -387,6 +393,22 @@
       ${talkHTML(s, msgs)}
       <div class="st-q">${hints.map(i => itemHTML(i, s)).join('')}
         <div class="st-acts">${hints.length ? '' : `<button class="act" data-st-hint="${s.id}">${L('Get a hint', 'اطلب تلميحًا')}</button>`}${quiet(s) ? `<button class="act" data-st-archive="${s.id}">${L(`${s.partnerName} is quiet: ask the archive for a copy`, `${s.partnerName} صامت: اطلب نسخة من الأرشيف`)}</button>` : ''}</div></div>`;
+  }
+  // the companion: five questions a player may have, answered from the case as it stands right now
+  function companion(s, myEv, theirEv, cleared, left, both) {
+    const names = ns => ns.map(sname).join(L(' and ', ' و'));
+    const mineN = myEv.map(i => i.data.suspect), theirN = Object.keys(cleared).map(Number).filter(n => cleared[n] === 'friend');
+    const place = s.place ? L(s.place.name, s.place.name_ar || s.place.name) : L('a participating farm', 'مزرعة مشاركة');
+    const qa = [
+      [L('What happened?', 'ماذا حدث؟'), L('In spring 1970, someone dug up the hidden box and took the star charts. Five people knew where it was.', 'في ربيع ١٩٧٠، نبش أحدهم الصندوق المخبّأ وأخذ خرائط النجوم. خمسة أشخاص كانوا يعرفون مكانه.')],
+      [L('What do I know?', 'ماذا أعرف؟'), L(`Your evidence gives ${names(mineN)} an alibi.${theirN.length ? ` ${s.partnerName}’s gives ${names(theirN)} one.` : ''}`, `أدلتك تعطي ${names(mineN)} عذرًا.${theirN.length ? ` وأدلة ${s.partnerName} تعطي ${names(theirN)} عذرًا.` : ''}`)],
+      [L('What’s missing?', 'ماذا ينقص؟'), !both ? L(`${s.partnerName}’s two alibis. Until you see them, three people are still possible.`, `عذرا ${s.partnerName}. حتى تراهما، يبقى ثلاثة محتملين.`)
+        : left.length === 1 ? L('Nothing. One person has no alibi. Accuse them together.', 'لا شيء. شخص واحد بلا عذر. اتّهماه معًا.') : L(`${left.length} people still have no alibi. Check the evidence again.`, `${left.length} ما زالوا بلا عذر. راجعا الأدلة.`)],
+      [L('Who can help?', 'من يستطيع المساعدة؟'), quiet(s) ? L(`${s.partnerName} has been quiet for two days. The archive can give you a copy of their evidence.`, `${s.partnerName} صامت منذ يومين. الأرشيف يستطيع أن يعطيك نسخة من أدلته.`)
+        : L(`${s.partnerName}. They hold the other half of the evidence. Send them a message below.`, `${s.partnerName}. معه النصف الآخر من الأدلة. أرسل له رسالة بالأسفل.`)],
+      [L('What will I unlock?', 'ماذا سأفتح؟'), L(`The next chapter, at ${place}: a different ending for each of you, the owner’s welcome, and +30 grains when you scan its Seal.`, `الفصل التالي، في ${place}: نهاية مختلفة لكل منكما، وترحيب صاحب المكان، و+٣٠ حبة حين تمسح ختمه.`)],
+    ];
+    return `<details class="cs-comp"><summary><span lang="ar">الرفيق</span> ${L('Ask the companion', 'اسأل الرفيق')}</summary>${qa.map(([q, a]) => `<details class="cs-q"><summary>${esc(q)}</summary><p dir="auto">${esc(a)}</p></details>`).join('')}</details>`;
   }
   function solveHTML(s, its, msgs) {
     if (s.chapter === 1 && its.some(i => i.key === 'case.brief')) return caseHTML(s, its, msgs);
@@ -624,6 +646,9 @@
 
   document.addEventListener('click', async e => {
     if (e.target.closest('[data-story-open]')) { e.preventDefault(); return sheet(); }
+    const vp = e.target.closest('[data-voice]'); if (vp) { e.preventDefault(); try { const a = await NASIB.storyVoice(vp.dataset.voice); if (a) new Audio(a).play(); else toast(L('The owner has not recorded a welcome yet.', 'صاحب المكان لم يسجّل ترحيبًا بعد.')); } catch (err) { toast(err.message); } return; }
+    const bk = e.target.closest('[data-book]'); if (bk) { e.preventDefault(); const m = (S.placeMenus[bk.dataset.book] || []).find(x => x.id === bk.dataset.item); if (!m) return;
+      try { await NASIB.ask({place_id: bk.dataset.book, kind: 'request', item_id: m.id, item_name: m.name, aed: m.aed ?? null, qty: 1, text: m.kind === 'experience' ? 'Booking request from Athar' : 'Request from Athar'}); toast(L('Sent. The place will answer in Athar.', 'أُرسل. سيردّ المكان في أثر.')); } catch (err) { toast(err.message); } return; }
     if (e.target.closest('[data-rewind]')) { e.preventDefault(); return window.athaRewind && athaRewind(); }
     const eb = e.target.closest('[data-echo]'); if (eb) { markSeen([eb.dataset.echo]); home(); return show('me'), setTimeout(() => { const t = $('[data-ptab="myst"]'); if (t) t.click(); }, 50); }
     const vg = e.target.closest('[data-view-go]'); if (vg) { e.preventDefault(); closeSheet(); return show(vg.dataset.viewGo); }
