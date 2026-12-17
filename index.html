@@ -533,6 +533,32 @@
   .pview img{width:100%;max-height:60vh;object-fit:cover;border:2px solid var(--k)}
   .pview p.t{font-size:19px;font-weight:700;margin:10px 0 4px;line-height:1.35}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  /* Athar fills the whole window at every size (the phone mock-up and side text are gone).
+     position:fixed + inset:0 follows the visible viewport on iOS and Android, with or without the address bar;
+     safe areas keep the masthead clear of the notch and the tabs clear of the home indicator. */
+  html,body{height:100%}
+  body{display:block;padding:0;gap:0;background:var(--i);min-height:100vh;min-height:100dvh;overflow:hidden}
+  .side{display:none}
+  .device{position:fixed;inset:0;width:auto;height:auto;border-radius:0;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left);background:var(--i);box-shadow:none}
+  .app{width:100%;height:100%;border-radius:0}
+  :root{--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom);--col:600px}
+  .view{top:var(--sat);bottom:calc(74px + var(--sab))}
+  .nav{height:calc(74px + var(--sab));padding-bottom:var(--sab)}
+  .intro{padding-top:calc(26px + var(--sat));padding-bottom:calc(24px + var(--sab))}
+  .sheet .in{padding-bottom:calc(30px + var(--sab));max-height:calc(92% - var(--sat))}
+  .toast{top:calc(12px + var(--sat))}
+  /* wide windows (tablets, laptops, phones on their side): one readable column, full-bleed ground */
+  @media (min-width:700px){
+    .view,.intro{padding-inline:max(0px,calc((100% - var(--col))/2))}
+    .nav{padding-inline:max(0px,calc((100% - var(--col))/2))}
+    .nav button:first-child{border-inline-start:1px solid rgb(25 25 25/.25)}
+    .sheet{justify-content:center}
+    .sheet .in{width:min(100%,var(--col))}
+    .toast{max-width:calc(var(--col) - 24px);margin-inline:auto}
+  }
+  /* short windows (phones on their side): a slimmer tab bar */
+  @media (max-height:500px){.view{bottom:calc(56px + var(--sab))}.nav{height:calc(56px + var(--sab))}.nav button b{font-size:14px}
+    .intro,.intro.si{overflow-y:auto;justify-content:flex-start}.intro .giant{font-size:84px}.si-foot{margin-top:18px}}
 </style>
 </head>
 <body>
@@ -1021,8 +1047,9 @@ function renderFeed(){
   const mine=Object.entries(store('mytraces')).flatMap(([pid,l])=>l.filter(t=>Date.now()-t.t<24*H).map(t=>({...t,place:pid,by:'me'})));
   const all=[...mine,...TRACES].sort((a,b)=>b.t-a.t);
   const t1=T('t1'),t3=T('t3'),t5=T('t5'),fort=P('fort'),farm=P('farm');
+  const keep=$('#story-home')?$('#story-home').innerHTML:'';   // a feed redraw never blanks the current episode
   $('#feed').innerHTML=`
-    <div id="story-home"></div>
+    <div id="story-home">${keep}</div>
     <div class="issue"><span>WHAT PEOPLE SAW TODAY · ANY OF IT COULD MATTER</span><span lang="ar">ما رآه الناس اليوم</span></div>
     ${[...mine].sort((a,b)=>b.t-a.t).slice(0,3).map(myPostHTML).join('')}
     <article class="story full">
