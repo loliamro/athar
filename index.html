@@ -19,6 +19,8 @@
 <link rel="stylesheet" href="app/nasib.css">
 <link rel="stylesheet" href="app/story.css">
 <script src="app/filters.js"></script>
+<script src="app/stamps.js"></script>
+<script src="app/camera.js"></script>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/dune/motion.css">
 <style>
@@ -902,6 +904,9 @@ function openPost(){
   $('#po-dig').onclick=()=>openScan();
   $('#po-bury').onclick=()=>openScan('Scan the Athar Seal on the place\'s screen, then choose Bury a note.');
   $('#po-go').onclick=savePost}
+// from the story camera: the finished picture (filter and stamp already in it) goes straight into a post
+function openPostWith(img,pid){openPost();CAP.img=img;CAP.filter='original';$('#cap-pick').hidden=true;$('#cap-pick').style.display='none';$('#cap-prev').hidden=false;$('#cap-f').style.display='none';$('#cap-re').style.display='none';capDraw();
+  const o=$('#po-place');if(pid&&o.querySelector(`option[value="${pid}"]`)){o.value=pid;o.onchange()}}
 // the preview: the chosen filter at full size; the thumbnails are the same filters, small
 function capDraw(){const cv=$('#cap-cv'),out=ATHAR_FILTERS.render(CAP.img,CAP.filter,1080);cv.width=out.width;cv.height=out.height;cv.getContext('2d').drawImage(out,0,0)}
 function capThumbs(){$('#cap-f').innerHTML=Object.keys(ATHAR_FILTERS.NAMES).map(k=>`<button type="button" role="radio" aria-checked="${k===CAP.filter}" data-f="${k}" class="${k===CAP.filter?'on':''}"><canvas></canvas><span>${LANG==='ar'?ATHAR_FILTERS.NAMES[k][1]:ATHAR_FILTERS.NAMES[k][0]}</span></button>`).join('');
@@ -1226,7 +1231,7 @@ function renderMe(){renderMyBuried();renderProfile();if(window.storyProfile)stor
 function show(v){$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('.nav [data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
   if(v==='atlas')renderAtlas();if(v==='me')renderMe();if(v==='walk')renderFeed()}
 $$('[data-view]').forEach(b=>b.onclick=()=>show(b.dataset.view));
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g||e.target.closest('.sheet'))return;({post:openPost,trace:()=>openScan(),oasis:()=>openOasis('palm'),ride:openRide,pouch:openPouch,cup:openCup,shots:openShotPicker})[g.dataset.go]()});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g||e.target.closest('.sheet'))return;({post:()=>window.openCamera?openCamera():openPost(),trace:()=>openScan(),oasis:()=>openOasis('palm'),ride:openRide,pouch:openPouch,cup:openCup,shots:openShotPicker})[g.dataset.go]()});
 $('#seasonbar').onclick=openCup;
 
 // ===== SHEETS =====
@@ -1907,7 +1912,7 @@ function trNode(n){const raw=n.nodeValue,t=raw.trim();if(!t)return;
   else if(ORIG.has(n)){n.nodeValue=ORIG.get(n);ORIG.delete(n)}else{const e=EN_OF.get(t);if(e)n.nodeValue=raw.replace(t,e)}}
 function trAttr(el){['placeholder','aria-label'].forEach(a=>{const v=el.getAttribute(a);if(!v)return;const k='data-en-'+a;
   if(LANG==='ar'){const o=trText(v);if(o){el.setAttribute(k,v);el.setAttribute(a,o)}}else if(el.hasAttribute(k)){el.setAttribute(a,el.getAttribute(k));el.removeAttribute(k)}})}
-function translate(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest('.pc p,.print p,script,style,svg,.byline b,.side,.app [lang=ar],.nav,.menu-list,.giant')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+function translate(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest('.pc p,.print p,script,style,svg,.byline b,.side,.app [lang=ar],.nav,.menu-list,.giant,[translate=no]')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
   let n;while(n=w.nextNode())trNode(n);if(root.querySelectorAll)root.querySelectorAll('[placeholder],[aria-label]').forEach(trAttr)}
 function setLang(l,persist=true){LANG=l;if(persist)localStorage.setItem('athar.lang',l);document.documentElement.lang=l;$('#app').dir=l==='ar'?'rtl':'ltr';$('#langbtn').textContent=l==='ar'?'EN':'عربي';translate($('#app'))}
 $('#grains').insertAdjacentHTML('beforebegin','<button class="chip-btn" id="langbtn" aria-label="Language">عربي</button>');

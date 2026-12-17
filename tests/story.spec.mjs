@@ -306,16 +306,17 @@ test('a new player reaches their first clue in three screens, and rewards explai
     await p.click('[data-si-go="look"]');
     await expect(p.locator('#story-home .st-obj .btn[data-obj-go]')).toHaveCount(1);     // one main action on the home
     await expect(p.locator('#story-home .st-obj')).toContainText('Invite a friend');
-    // share: a photo from the gallery, the Red filter really changes it, words, and it is on the profile
+    // share: the story camera, a photo from the gallery, the Red filter really changes it, then words, and it is on the profile
     await p.click('.nav [data-go="post"]');
-    await p.setInputFiles('#cap-lib', 'assets/photo-plain/palm-grove.jpg');
-    await expect(p.locator('#cap-f [data-f]')).toHaveCount(5);
-    const avg = () => p.evaluate(() => { const c = document.getElementById('cap-cv'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let r = 0, g = 0, b = 0;
+    await p.setInputFiles('#cm-lib', 'assets/photo-plain/palm-grove.jpg');
+    await expect(p.locator('#cm-f [data-f]')).toHaveCount(5);
+    const avg = () => p.evaluate(() => { const d = ATHAR_CAM.compose().getContext('2d').getImageData(40, 900, 300, 300).data; let r = 0, g = 0, b = 0;
       for (let i = 0; i < d.length; i += 4 * 97) { r += d[i]; g += d[i + 1]; b += d[i + 2]; } return [r, g, b]; });
     const before = await avg();
-    await p.click('#cap-f [data-f="red"]');
+    await p.click('#cm-f [data-f="red"]');
     const after = await avg();
     expect(after[0] / after[1]).toBeGreaterThan(before[0] / before[1] * 1.15);        // the photograph is redrawn in vermilion
+    await p.click('#cm-post');
     await p.fill('#po-text', `${tag} the oasis from the dune`); await p.click('#po-go');
     await expect(p.locator('#toast')).toContainText('Shared');
     // the profile: posts first; edit name, bio and picture

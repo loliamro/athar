@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Athar · location stamps</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+  body{margin:0;background:#F5EFE3;font-family:"Bricolage Grotesque",sans-serif;color:#191919;padding:28px}
+  h1{font-size:28px;margin:0 0 6px} p{margin:0 0 22px;font-family:"IBM Plex Mono",monospace;font-size:12px}
+  .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px}
+  .s{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
+  .s h2{grid-column:1/-1;font-size:15px;margin:0;border-top:2px solid #191919;padding-top:8px}
+  .s canvas{width:100%;height:auto}
+  .dark{background:#2a2a2a url(../assets/photo-plain/moreeb.jpg) center/cover;padding:10px}
+</style></head><body>
+<h1>Athar location stamps</h1><p>A: perforated editorial stamp · B: round seal · second row: light ink over a photograph</p>
+<div class="g" id="g"></div>
+<script src="../app/stamps.js"></script>
+<script>
+ATHAR_STAMPS.fonts().then(() => {
+  const g = document.getElementById('g');
+  for (const p of ATHAR_STAMPS.PLACES) {
+    const s = document.createElement('div'); s.className = 's'; s.innerHTML = `<h2>${p.en} · ${p.ar}</h2>`;
+    for (const [v, ink] of [['a', 'dark'], ['b', 'dark'], ['a', 'light'], ['b', 'light']]) {
+      const c = ATHAR_STAMPS.draw(p.id, v, {ink}); const w = document.createElement('div'); if (ink === 'light') w.className = 'dark'; w.appendChild(c); s.appendChild(w);
+    }
+    g.appendChild(s);
+  }
+  document.body.dataset.ready = 1;
+});
+</script></body></html>
