@@ -319,7 +319,9 @@ test('a new player reaches their first clue in three screens, and rewards explai
     await p.fill('#po-text', `${tag} the oasis from the dune`); await p.click('#po-go');
     await expect(p.locator('#toast')).toContainText('Shared');
     // the profile: posts first; edit name, bio and picture
-    await p.click('#v-walk .me-chip');
+    // the masthead shows a round picture: initials until there is a photo
+    await expect(p.locator('#v-walk .me-av i')).toHaveText(/^\S{1,2}$/);
+    await p.click('#v-walk .me-av');
     await expect(p.locator('#me-posts [data-mypost]')).toHaveCount(1);
     await p.click('#me-edit');
     await p.fill('#pe-name', `${tag} Hessa K`); await p.fill('#pe-bio', 'Weekends in Liwa.');
@@ -328,6 +330,7 @@ test('a new player reaches their first clue in three screens, and rewards explai
     await expect(p.locator('#me-head h2')).toHaveText(`${tag} Hessa K`, {timeout: 15000});
     await expect(p.locator('#me-head .pbio')).toHaveText('Weekends in Liwa.');
     await expect(p.locator('#me-pic')).toHaveAttribute('style', /blob:/, {timeout: 10000});
+    for (const v of ['walk', 'evidence', 'people', 'atlas']) await expect(p.locator(`#v-${v} .me-av`)).toHaveClass(/\bph\b/);   // the photo, in every masthead
     expect(await p.evaluate(() => NASIB.profile.name)).toBe(`${tag} Hessa K`);
     await p.click('[data-ptab="myst"]'); await expect(p.locator('#me-myst')).toContainText('INVESTIGATING NOW');
     await p.click('[data-ptab="story"]'); await expect(p.locator('#me-story')).toContainText('The Weaver');

@@ -559,6 +559,19 @@
   /* short windows (phones on their side): a slimmer tab bar */
   @media (max-height:500px){.view{bottom:calc(56px + var(--sab))}.nav{height:calc(56px + var(--sab))}.nav button b{font-size:14px}
     .intro,.intro.si{overflow-y:auto;justify-content:flex-start}.intro .giant{font-size:84px}.si-foot{margin-top:18px}}
+  /* your profile picture in every masthead: your photo, or your initials in Athar's ink */
+  .me-av{width:38px;height:38px;border-radius:50%;flex:none;padding:0;position:relative;background:var(--v) center/cover no-repeat;box-shadow:0 0 0 2px var(--k);display:grid;place-items:center;transition:transform .35s var(--whip)}
+  .me-av:active{transform:scale(.94)}
+  .me-av i{font-style:normal;font-family:var(--en);font-weight:800;font-size:15px;letter-spacing:-.02em;color:var(--i);line-height:1}
+  .me-av i[lang=ar]{font-family:var(--ar);font-size:17px}
+  .me-av.ph i{display:none}
+  .me-av::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px dashed rgb(25 25 25/.35);pointer-events:none}
+  .pav,.pav.big{border-radius:50%}
+  .crop{display:grid;justify-items:center;gap:10px;margin:6px 0 14px}
+  .crop-c{width:220px;height:220px;border-radius:50%;overflow:hidden;position:relative;touch-action:none;cursor:grab;box-shadow:0 0 0 3px var(--k);background:#e4dccd}
+  .crop-c img{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;-webkit-user-drag:none;pointer-events:none;max-width:none}
+  .crop input[type=range]{width:220px;accent-color:var(--v)}
+  .crop small{font-family:var(--mono);font-size:11px;color:var(--k2)}
 </style>
 </head>
 <body>
@@ -596,7 +609,7 @@
 
   <!-- WALK: the feed as a bilingual publication -->
   <section class="view on" id="v-walk" aria-label="Feed">
-    <header class="mast"><div class="logo"><b>athar</b><span>أثر</span></div><div class="mast-r" id="mast-r"><a class="chip-btn" href="tel:998" aria-label="Emergency: call 998" style="background:var(--v);color:#fff;font-weight:800;text-decoration:none;border-color:var(--k)">998</a><button class="chip-btn me-chip" data-view-go="me" aria-label="Me">Me</button><button class="chip-btn ink" id="grains" aria-label="Your pouch"><span class="mono" id="pts">0</span> grains</button></div></header>
+    <header class="mast"><div class="logo"><b>athar</b><span>أثر</span></div><div class="mast-r" id="mast-r"><a class="chip-btn" href="tel:998" aria-label="Emergency: call 998" style="background:var(--v);color:#fff;font-weight:800;text-decoration:none;border-color:var(--k)">998</a><button class="me-av" data-view-go="me" aria-label="Your profile"><i></i></button><button class="chip-btn ink" id="grains" aria-label="Your pouch"><span class="mono" id="pts">0</span> grains</button></div></header>
     <span class="mono" id="issue-line" hidden></span>
     <div id="feed"></div>
     <div id="nasib-tapestry"></div>
@@ -616,14 +629,14 @@
 
   <!-- EVIDENCE: every clue you hold, what friends showed you, what is missing, your theories -->
   <section class="view" id="v-evidence" aria-label="Evidence">
-    <header class="mast"><div class="logo"><b>Evidence</b><span>الأدلة</span></div><div class="mast-r"><a class="chip-btn" href="tel:998" aria-label="Emergency: call 998" style="background:var(--v);color:#fff;font-weight:800;text-decoration:none;border-color:var(--k)">998</a><button class="chip-btn me-chip" data-view-go="me" aria-label="Me">Me</button></div></header>
+    <header class="mast"><div class="logo"><b>Evidence</b><span>الأدلة</span></div><div class="mast-r"><a class="chip-btn" href="tel:998" aria-label="Emergency: call 998" style="background:var(--v);color:#fff;font-weight:800;text-decoration:none;border-color:var(--k)">998</a><button class="me-av" data-view-go="me" aria-label="Your profile"><i></i></button></div></header>
     <div id="evidence" class="sec-pad"></div>
     <div style="height:28px"></div>
   </section>
 
   <!-- PEOPLE: your people and what they send you (لك نصيب). Sharing is how the pieces of the story travel. -->
   <section class="view" id="v-people" aria-label="People">
-    <header class="mast"><div class="logo"><b>Circle</b><span>دائرتك</span></div><div class="mast-r"><a class="chip-btn" href="tel:998" aria-label="Emergency: call 998" style="background:var(--v);color:#fff;font-weight:800;text-decoration:none;border-color:var(--k)">998</a><button class="chip-btn me-chip" data-view-go="me" aria-label="Me">Me</button></div></header>
+    <header class="mast"><div class="logo"><b>Circle</b><span>دائرتك</span></div><div class="mast-r"><a class="chip-btn" href="tel:998" aria-label="Emergency: call 998" style="background:var(--v);color:#fff;font-weight:800;text-decoration:none;border-color:var(--k)">998</a><button class="me-av" data-view-go="me" aria-label="Your profile"><i></i></button></div></header>
     <div id="circle" class="sec-pad"></div>
     <div class="section-h" style="margin-top:18px"><span class="ar" lang="ar">لحظات</span><span class="mono">MOMENTS FROM YOUR CIRCLE</span></div>
     <div id="nasib-home"></div>
@@ -632,7 +645,7 @@
 
   <!-- ATLAS: a living region -->
   <section class="view" id="v-atlas" aria-label="Atlas">
-    <header class="mast"><div class="logo"><b>Discoveries</b><span>اكتشافات</span></div><div class="mast-r"><a class="chip-btn" href="tel:998" aria-label="Emergency: call 998" style="background:var(--v);color:#fff;font-weight:800;text-decoration:none;border-color:var(--k)">998</a><button class="chip-btn me-chip" data-view-go="me" aria-label="Me">Me</button></div></header>
+    <header class="mast"><div class="logo"><b>Discoveries</b><span>اكتشافات</span></div><div class="mast-r"><a class="chip-btn" href="tel:998" aria-label="Emergency: call 998" style="background:var(--v);color:#fff;font-weight:800;text-decoration:none;border-color:var(--k)">998</a><button class="me-av" data-view-go="me" aria-label="Your profile"><i></i></button></div></header>
     <div class="section-h" style="margin-top:4px"><span class="ar" lang="ar">ينتظرك في الظفرة</span><span class="mono">WAITING ACROSS AL DHAFRA</span></div>
     <div id="discover" class="sec-pad"></div>
     <div class="section-h" style="margin-top:18px"><span class="ar" lang="ar">الخريطة</span><span class="mono">THE MAP · 5 PLACES</span></div>
@@ -1156,19 +1169,42 @@ function renderProfile(){
 function editProfile(){const name=(typeof NASIB!=='undefined'&&NASIB.profile&&NASIB.profile.name)||'';
   openSheet(`<h3>Edit profile</h3>
     <div class="ped"><span class="pav big" id="pe-av" style="background-image:url(${weaveOf('me:'+(localStorage.getItem('athar.me')||'visitor'))})"></span>
-      <label class="act"><input type="file" accept="image/*" id="pe-pic" hidden>Change picture</label><button class="act" id="pe-nopic" type="button">Use the woven picture</button></div>
+      <label class="act"><input type="file" accept="image/*" id="pe-pic" hidden>Change picture</label><button class="act" id="pe-nopic" type="button">Use my initials</button></div><div id="pe-crop"></div>
     <p class="fine">Your picture stays on this phone.</p>
     <label class="field"><span>Name your friends see</span><input id="pe-name" maxlength="30" dir="auto" value="${esc(name)}"></label>
     <label class="field"><span>Bio</span><textarea id="pe-bio" maxlength="120" rows="2" dir="auto" placeholder="A line about you">${esc(localStorage.getItem('athar.bio')||'')}</textarea></label>
     <div class="row2"><button class="btn soft" onclick="closeSheet()">Cancel</button><button class="btn clay" id="pe-save">Save</button></div>`);
   let pic=null,clear=false;ATHAR.kvGet('me.avatar').then(b=>{if(b)$('#pe-av').style.backgroundImage=`url(${URL.createObjectURL(b)})`}).catch(()=>{});
-  $('#pe-pic').onchange=async e=>{const f=e.target.files[0];if(!f)return;pic=await shrinkTo(f,480);clear=false;$('#pe-av').style.backgroundImage=`url(${URL.createObjectURL(pic)})`};
-  $('#pe-nopic').onclick=()=>{pic=null;clear=true;$('#pe-av').style.backgroundImage=`url(${weaveOf('me:'+(localStorage.getItem('athar.me')||'visitor'))})`};
+  let crop=null;
+  $('#pe-pic').onchange=async e=>{const f=e.target.files[0];if(!f)return;clear=false;crop=await cropper($('#pe-crop'),f);$('#pe-av').style.display='none'};
+  $('#pe-nopic').onclick=()=>{pic=null;crop=null;clear=true;$('#pe-crop').innerHTML='';$('#pe-av').style.display='';$('#pe-av').style.backgroundImage=`url(${weaveOf('me:'+(localStorage.getItem('athar.me')||'visitor'))})`};
   $('#pe-save').onclick=async()=>{const n=$('#pe-name').value.trim();
-    if(pic)await ATHAR.kvSet('me.avatar',pic);if(clear)await ATHAR.kvSet('me.avatar',null);
+    if(crop)pic=await crop();if(pic)await ATHAR.kvSet('me.avatar',pic);if(clear)await ATHAR.kvSet('me.avatar',null);
     localStorage.setItem('athar.bio',$('#pe-bio').value.trim());
     if(n&&typeof NASIB!=='undefined'&&(!NASIB.profile||NASIB.profile.name!==n)){try{await NASIB.init();await NASIB.setName(n)}catch(e){toast(e.message);return}}
-    closeSheet();renderMe();toast('Saved')}}
+    closeSheet();renderMe();paintMe();toast('Saved')}}
+function meInitials(){const n=((typeof NASIB!=='undefined'&&NASIB.profile&&NASIB.profile.name)||'').trim();
+  if(!n)return {t:'أ',ar:true};const w=n.split(/\s+/).filter(Boolean),t=(w[0][0]+(w[1]?w[1][0]:'')).toUpperCase();return {t,ar:/[\u0600-\u06ff]/.test(t)}}
+let meAvURL=null;
+async function paintMe(){let b=null;try{b=await ATHAR.kvGet('me.avatar')}catch{}
+  if(meAvURL){URL.revokeObjectURL(meAvURL);meAvURL=null}if(b)meAvURL=URL.createObjectURL(b);
+  const ini=meInitials();
+  $$('.me-av').forEach(el=>{el.classList.toggle('ph',!!meAvURL);el.style.backgroundImage=meAvURL?`url(${meAvURL})`:'';
+    const i=el.querySelector('i');i.textContent=ini.t;ini.ar?i.setAttribute('lang','ar'):i.removeAttribute('lang')})}
+window.paintMe=paintMe;
+// a round crop you can drag and zoom; returns a 480 x 480 JPEG
+function cropper(host,file){return new Promise(ok=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{
+  const D=220,base=Math.max(D/img.width,D/img.height);let z=1,x=0,y=0;
+  host.innerHTML=`<div class="crop"><div class="crop-c" id="cr-c"></div><input type="range" id="cr-z" min="1" max="3" step="0.01" value="1" aria-label="Zoom"><small>Drag to move · slide to zoom</small></div>`;
+  const c=host.querySelector('#cr-c');c.appendChild(img);
+  const fit=()=>{const s=base*z,w=img.width*s,h=img.height*s;x=Math.min(0,Math.max(D-w,x));y=Math.min(0,Math.max(D-h,y));img.style.transform=`translate(${x}px,${y}px) scale(${s})`};
+  x=(D-img.width*base)/2;y=(D-img.height*base)/2;fit();
+  let drag=null;c.onpointerdown=e=>{drag={px:e.clientX,py:e.clientY,x,y};c.setPointerCapture(e.pointerId)};
+  c.onpointermove=e=>{if(!drag)return;x=drag.x+e.clientX-drag.px;y=drag.y+e.clientY-drag.py;fit()};
+  c.onpointerup=c.onpointercancel=()=>drag=null;
+  host.querySelector('#cr-z').oninput=e=>{const nz=+e.target.value,cx=(D/2-x)/(base*z),cy=(D/2-y)/(base*z);z=nz;x=D/2-cx*base*z;y=D/2-cy*base*z;fit()};
+  ok(()=>new Promise(done=>{const O=480,k=O/D,cv=document.createElement('canvas');cv.width=cv.height=O;const g=cv.getContext('2d');
+    g.drawImage(img,x*k,y*k,img.width*base*z*k,img.height*base*z*k);cv.toBlob(b=>{URL.revokeObjectURL(url);done(b)},'image/jpeg',.88)}))};img.src=url})}
 function shrinkTo(file,side){return new Promise(ok=>{const img=new Image();img.onload=()=>{const s=Math.min(1,side/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>ok(b),'image/jpeg',.85);URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(file)})}
 function openMyPost(id){const p=myPosts().find(x=>x.id===id);if(!p)return;const where=p.place==='dhafra'?'Al Dhafra':placeName(p.place),age=Date.now()-p.t;
   openSheet(`<div class="pview">${p.photo?`<img data-blob="${p.id}" alt="">`:''}<p class="t" dir="auto">${esc(p.text||'')}</p>
@@ -1464,7 +1500,7 @@ setInterval(tickRide,1000);
 
 // ===== BOOT =====
 $('#grains').onclick=openPouch;
-(async()=>{renderSeasonBar();renderFeed();renderPts();
+(async()=>{renderSeasonBar();renderFeed();renderPts();paintMe();if(typeof NASIB!=='undefined'){NASIB.on(()=>paintMe());NASIB.init().catch(()=>{})}
   REG=await ATHAR.registry();if(getRide())openRide();
   const deep={'#cup':openCup,'#oasis':()=>openOasis('palm'),'#collection':()=>openOasis('collection'),'#family':()=>openOasis('family'),'#place':()=>openPlace('fort'),'#shots':()=>openPlace('moreeb','shots'),'#jar':()=>openPlace('farm','jar'),'#atlas':()=>show('atlas'),'#me':()=>show('me'),'#ride':openRide}[location.hash];if(deep)deep();
   if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})})();
@@ -1473,7 +1509,7 @@ $('#grains').onclick=openPouch;
 // ===== ARABIC / ENGLISH (Arabic drafted by the team, needs a native check). Posts people write stay in their own language. =====
 const AR={
  "Posts":"المنشورات",
- "Stamps":"الطوابع",
+ "Stamps":"الطوابع","Use my initials":"استخدم حروف اسمي","Drag to move · slide to zoom":"اسحب للتحريك · مرّر للتكبير","Your profile":"ملفك",
  "Story":"القصة",
  "What the sand remembers":"ما يتذكّره الرمل",
  "A short film of your journey":"فيلم قصير عن رحلتك",
