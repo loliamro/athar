@@ -97,9 +97,12 @@ test('play it as a person would: a clue, a link to a friend, solve, meet at the 
     await B.click('[data-si-go="story"]');
     // the case: who took the star charts? Lena's evidence clears two suspects; Mariam's clears two others
     await expect(B.locator('.st-top h3')).toContainText('Who took the star charts?', {timeout: 20000});
-    await expect(B.locator('.cs-sus')).toHaveCount(5);
-    await expect(B.locator('.st-missing')).toContainText(`${tag} Mariam holds the other two alibis`);
-    await expect(B.locator('.cs-sus.cleared')).toHaveCount(2);
+    await expect(B.locator('.cs-scene')).toContainText('The box under the palms is empty');   // one scene, one sentence
+    await expect(B.locator('.cs-p')).toHaveCount(5);
+    await expect(B.locator('.cs-goal')).toContainText(`${tag} Mariam holds the other two`);
+    await expect(B.locator('.cs-p.cleared')).toHaveCount(2);
+    await expect(B.locator('.cs-do .btn')).toHaveCount(1);                                        // one main action
+    await expect(B.locator('.cs-do .btn')).toContainText(`Show my evidence to ${tag} Mariam`);
     await expect(B.locator('[data-accuse]')).toHaveCount(0);          // no guessing before both halves are in
 
     // Mariam's home now says the same case, from her side
@@ -118,23 +121,30 @@ test('play it as a person would: a clue, a link to a friend, solve, meet at the 
     const culprit = [1, 2, 3, 4, 5].find(n => !aEv.includes(n) && !bEv.includes(n));
 
     // Lena shows all her evidence in one tap; Mariam's line-up leaves one suspect
-    await B.locator('[data-show-all]').click();
+    await B.locator('.cs-do [data-show-all]').click();
     await home(A);
     await expect(objective(A)).toContainText('SHOWED YOU THEIR CLUE', {timeout: 20000});
     await expect(objective(A)).toContainText('Find who did it');
     await go(A);
-    await expect(A.locator('.cs-sus.open')).toHaveCount(1, {timeout: 15000});
+    await expect(A.locator('.cs-p.open')).toHaveCount(1, {timeout: 15000});
+    await expect(A.locator('.cs-do [data-accuse]')).toHaveCount(1);                               // the one left is the action
+    // tapping a face shows that person, and only that person
+    await A.locator('.cs-p.cleared').first().click();
+    await expect(A.locator('[data-cs-card]:visible')).toHaveCount(1);
+    await expect(A.locator('[data-cs-card]:visible')).toContainText('clears them');
     // the companion reads the case as it stands, and never names who did it
+    await A.locator('.cs-more > summary').click();
     await A.locator('.cs-comp > summary').click();
     await A.locator('.cs-q').nth(2).locator('summary').click();
     await expect(A.locator('.cs-q').nth(2)).toContainText('Nothing. One person has no alibi');
     await A.locator('.cs-q').nth(1).locator('summary').click();
     await expect(A.locator('.cs-q').nth(1)).toContainText('Your evidence gives');
-    await expect(A.locator('.st-missing')).toContainText('has no alibi');
+    await expect(A.locator('.cs-goal')).toContainText('has no alibi');
     await A.evaluate(() => { closeSheet(); show('evidence'); });
     await expect(A.locator('#evidence .ev-pin small').first()).toContainText(`${tag} Lena`);
     await expect(A.locator('#evidence .ev-q')).toContainText('Who took the star charts?');
     await A.locator('#evidence .ev-q').click();
+    if (!await A.locator('#sheet-in .cs-more').evaluate(d => d.open)) await A.locator('#sheet-in .cs-more > summary').click();   // talk lives in the fold
     await A.fill('#sheet-in .st-say input', 'Only one of them has no alibi. Shall we accuse?');
     await A.locator('[data-st-say]').click();
     await sync(B);
@@ -147,7 +157,8 @@ test('play it as a person would: a clue, a link to a friend, solve, meet at the 
     await A.locator('[data-st-hint]').click();
     await expect(A.locator('.st-q .st-doc')).toContainText('suspect list', {timeout: 15000});
     A.once('dialog', d => d.accept());
-    await A.locator(`[data-accuse][data-who="${culprit}"]`).click();
+    await expect(A.locator('.cs-do [data-accuse]')).toHaveAttribute('data-who', String(culprit));
+    await A.locator('.cs-do [data-accuse]').click();
     await expect(A.locator('#toast')).toContainText('It was', {timeout: 15000});
     const solved = await A.evaluate(() => NASIB.storyMe().then(m => m.items.find(i => i.key === 'case.solved')));
     expect(solved.data.culprit).toBe(culprit);

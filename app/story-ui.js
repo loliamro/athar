@@ -342,7 +342,7 @@
     // the newest paper that is not part of the current focus, if any: "here is what happened"
     const shown = rendered; rendered = null;
     // a refresh never folds away what the player opened (Story so far, Your piece, the companion)
-    const wasOpen = [...box.querySelectorAll('details.st-fold, details.cs-comp, details.cs-q')].map(d => d.open);
+    const wasOpen = [...box.querySelectorAll('details.st-fold, details.cs-comp, details.cs-q, details.cs-more')].map(d => d.open);
     const latest = S.items.filter(i => (i.mine || i.shared_to) && !seen()[i.id] && !shown.has(i.id) && !/invite$|^prologue\./.test(i.key)).slice(-1)[0];   // your first letter is in Story so far, not on top of a case
     const done = S.items.filter(i => i.mine || i.shared_to);
     box.innerHTML = `
@@ -352,7 +352,8 @@
       <div id="st-conn"></div>
       <details class="st-fold"><summary>${L('Story so far', 'القصة حتى الآن')} <span class="mono">${done.length}</span></summary>${archiveHTML(done)}</details>
       <details class="st-fold"><summary>${L('Your piece', 'نصيبك')} · ${roleName(S.player.role)}</summary>${pieceHTML()}</details>`;
-    [...box.querySelectorAll('details.st-fold, details.cs-comp, details.cs-q')].forEach((d, k) => { if (wasOpen[k]) d.open = true; });
+    [...box.querySelectorAll('details.st-fold, details.cs-comp, details.cs-q, details.cs-more')].forEach((d, k) => { if (wasOpen[k]) d.open = true; });
+    box.classList.toggle('cs-mode', !!box.querySelector('.cs-scene'));
     wire(box);
     markSeen(S.items.map(i => i.id)); home();
     connectionsFromMoments();
@@ -363,6 +364,25 @@
   // ---------- the case: who took the star charts? ----------
   const SUS = STORY.SUSPECTS;
   const sname = n => t2(SUS[n].name);
+  // the night of the case, drawn: palms, stars, the dug ground and the empty box
+  const CASE_SCENE = `<svg class="cs-night" viewBox="0 0 390 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="390" height="250" fill="#141a3a"/><circle cx="318" cy="52" r="22" fill="#F5EFE3"/><circle cx="310" cy="46" r="20" fill="#141a3a"/>
+    ${[[40, 30], [92, 54], [150, 22], [204, 44], [256, 18], [350, 110], [24, 92], [118, 96], [278, 84], [180, 76]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 1.2 : 2}" fill="#F5EFE3" opacity="${i % 2 ? .6 : .95}"/>`).join('')}
+    <path d="M0 196 C80 168 160 178 220 190 C280 202 340 186 390 172 V250 H0Z" fill="#2a2418"/>
+    ${[[52, 200, 118, -6], [106, 192, 92, 8], [338, 190, 110, -4], [300, 196, 70, 6]].map(([x, y, h, l]) => `<g stroke="#0b0d1c" stroke-width="5" fill="none" stroke-linecap="round"><path d="M${x} ${y} Q${x + l} ${y - h / 2} ${x + l} ${y - h}"/>${[-2.7, -2.2, -1.6, -1.1, -.5, -3.0, .1].map(t => `<path d="M${x + l} ${y - h} q${Math.cos(t) * h * .3} ${Math.sin(t) * h * .3 - 6} ${Math.cos(t) * h * .55} ${Math.sin(t) * h * .3 + h * .2 * Math.abs(Math.cos(t))}"/>`).join('')}</g>`).join('')}
+    <ellipse cx="206" cy="214" rx="64" ry="13" fill="#0e0c08"/><path d="M146 210 l10 -14 h100 l10 14" fill="#3b3121"/>
+    <g transform="translate(184 186)"><rect x="0" y="12" width="46" height="24" fill="#8a5a2b" stroke="#0e0c08" stroke-width="2"/><path d="M0 12 L-8 -10 L38 -10 L46 12Z" fill="#ED432B" stroke="#0e0c08" stroke-width="2"/><rect x="4" y="16" width="38" height="8" fill="#0e0c08"/></g>
+    <path d="M150 224 q20 -6 34 2 M232 226 q14 -8 30 -2" stroke="#5b4a2e" stroke-width="3" fill="none"/>
+  </svg>`;
+  // illustrated portraits: headwear and the tool of their trade, never a face copied from anyone
+  const PORTRAIT = {
+    1: `<path d="M20 80 Q50 58 80 80Z" fill="#191919"/><circle cx="50" cy="42" r="15" fill="#c98f62"/><path d="M33 40 Q50 18 67 40 L70 62 Q50 50 30 62Z" fill="#F5EFE3"/><path d="M36 38 Q50 30 64 38" stroke="#191919" stroke-width="3" fill="none"/><g stroke="#F3C43D" stroke-width="2.2"><path d="M74 18 l4 8 l-8 -4 l8 0 l-8 4z"/></g>`,
+    2: `<path d="M18 82 Q50 54 82 82Z" fill="#191919"/><path d="M30 64 Q28 26 50 22 Q72 26 70 64 Q50 56 30 64Z" fill="#191919"/><circle cx="50" cy="44" r="12" fill="#b98055"/><path d="M40 40 h20 v6 h-20z" fill="#b08a2e"/><g stroke="#F5EFE3" stroke-width="2"><path d="M14 30 h16 M14 36 h16 M14 42 h16"/></g><path d="M14 30 l8 6 l-8 6" stroke="#F3C43D" stroke-width="2" fill="none"/>`,
+    3: `<path d="M20 82 Q50 58 80 82Z" fill="#F5EFE3"/><circle cx="50" cy="44" r="14" fill="#a8744a"/><path d="M34 42 Q50 22 66 42 L68 58 Q50 48 32 58Z" fill="#F5EFE3"/><path d="M36 40 Q50 33 64 40" stroke="#191919" stroke-width="3" fill="none"/><path d="M78 80 Q80 50 84 30" stroke="#F3C43D" stroke-width="3" fill="none"/>${[0, 1, 2, 3].map(k => `<path d="M83 ${36 + k * 9} l-10 -4 M83 ${36 + k * 9} l9 -5" stroke="#F3C43D" stroke-width="2"/>`).join('')}`,
+    4: `<path d="M18 82 Q50 58 82 82Z" fill="#F5EFE3"/><circle cx="46" cy="44" r="14" fill="#b98055"/><path d="M30 42 Q46 22 62 42 L64 58 Q46 48 28 58Z" fill="#F5EFE3"/><path d="M32 40 Q46 33 60 40" stroke="#191919" stroke-width="3" fill="none"/><path d="M70 62 h18 v14 h-18z" fill="#8a5a2b"/><path d="M74 62 Q72 44 80 40 Q88 38 88 46 L84 50 Q86 58 80 62Z" fill="#191919"/><circle cx="83" cy="44" r="1.6" fill="#F3C43D"/>`,
+    5: `<path d="M16 82 Q50 56 84 82Z" fill="#3a3733"/><path d="M42 66 l8 10 l8 -10" fill="#F5EFE3"/><circle cx="50" cy="46" r="14" fill="#e0b48f"/><path d="M28 34 h44 l-4 -4 h-36z" fill="#191919"/><path d="M36 30 q14 -16 28 0z" fill="#191919"/><circle cx="44" cy="46" r="4" stroke="#191919" stroke-width="1.6" fill="none"/><circle cx="56" cy="46" r="4" stroke="#191919" stroke-width="1.6" fill="none"/>`,
+  };
+  const portrait = n => `<svg viewBox="0 0 100 84" aria-hidden="true"><rect width="100" height="84" fill="${SUS[n].col}"/>${PORTRAIT[n]}</svg>`;
   function caseHTML(s, its, msgs) {
     const brief = its.find(i => i.key === 'case.brief');
     const myEv = its.filter(i => i.mine && /^ev\./.test(i.key)), theirEv = its.filter(i => !i.mine && /^ev\./.test(i.key));
@@ -372,27 +392,38 @@
     theirEv.forEach(i => cleared[i.data.suspect] = 'friend');
     if (arch) arch.data.suspects.forEach(n => cleared[n] = cleared[n] || 'friend');
     const left = [1, 2, 3, 4, 5].filter(n => !cleared[n]), unshown = myEv.filter(i => !i.shared_to).length;
-    const hints = its.filter(i => i.mine && i.key === 'hint'), both = theirEv.length > 0 || !!arch;
-    if (rendered) its.filter(i => i.key === 'case.brief' || i.key === 'joined' || i.key === 'invite').forEach(i => rendered.add(i.id));
+    const hints = its.filter(i => i.mine && i.key === 'hint'), both = theirEv.length > 0 || !!arch, P = esc(s.partnerName);
+    if (rendered) its.filter(i => /^ev\./.test(i.key) || i.key === 'case.brief' || i.key === 'joined' || i.key === 'invite').forEach(i => rendered.add(i.id));
+    // one objective and one action, decided by where the two of you are
+    const goal = both ? (left.length === 1 ? L(`Only ${sname(left[0])} has no alibi.`, `${sname(left[0])} وحده بلا عذر.`) : L(`${left.length} people have no alibi. Tap one to look closer.`, `${left.length} بلا عذر. اضغط على أحدهم لتنظر عن قرب.`))
+      : unshown ? L(`You hold two alibis. ${s.partnerName} holds the other two.`, `معك عذران. ومع ${s.partnerName} العذران الآخران.`)
+      : L(`Your alibis are with ${s.partnerName}. Now you need theirs.`, `أعذارك وصلت إلى ${s.partnerName}. الآن تحتاج أعذاره.`);
+    const main = both && left.length === 1 ? `<button class="btn clay cs-main" data-accuse="${s.id}" data-who="${left[0]}">${L(`Accuse ${sname(left[0])}`, `اتّهم ${sname(left[0])}`)}</button>`
+      : unshown ? `<button class="btn clay cs-main" data-show-all="${s.id}">${L(`Show my evidence to ${s.partnerName}`, `أطلع ${s.partnerName} على أدلتي`)}</button>`
+      : !both ? `<button class="btn soft cs-main" data-cs-talk="${s.id}">${L(`Ask ${s.partnerName} for theirs`, `اطلب أدلة ${s.partnerName}`)}</button>` : '';
     const lineup = [1, 2, 3, 4, 5].map(n => { const c = cleared[n];
-      return `<div class="cs-sus ${c ? 'cleared' : 'open'}" style="--c:${SUS[n].col}"><span class="cs-face" aria-hidden="true">${sname(n).replace(/^(The |ال)/, '').charAt(0)}</span>
-        <span class="cs-who"><b>${esc(sname(n))}</b><small>${esc(t2(SUS[n].who))} · ${esc(t2(SUS[n].motive))}</small>
-        <em>${c === 'you' ? L('Cleared by your evidence', 'برّأته أدلتك') : c === 'friend' ? L(`Cleared by ${s.partnerName}’s evidence`, `برّأته أدلة ${s.partnerName}`) : L('No alibi yet', 'لا عذر بعد')}</em></span>
-        ${c || !both ? '' : `<button class="act cs-acc" data-accuse="${s.id}" data-who="${n}">${L('Accuse', 'اتّهم')}</button>`}</div>`; }).join('');
-    const status = theirEv.length || arch ? (left.length === 1 ? L(`Only ${sname(left[0])} has no alibi.`, `${sname(left[0])} وحده بلا عذر.`) : L(`${left.length} suspects have no alibi.`, `${left.length} مشتبهين بلا عذر.`))
-      : L(`${s.partnerName} holds the other two alibis. Ask to see them.`, `البقية مع ${s.partnerName}: عذران آخران. اطلب أن تراهما.`);
-    return `${brief ? `<p class="cs-brief" dir="auto">${esc(t2(STORY.render(brief).body))}</p>` : ''}
-      <p class="st-missing">${esc(status)}</p>
-      ${companion(s, myEv, theirEv, cleared, left, both)}
+      return `<button class="cs-p ${c ? 'cleared' : 'open'}${both && !c && left.length === 1 ? ' last' : ''}" data-cs-pick="${n}" aria-label="${esc(sname(n))}, ${esc(t2(SUS[n].who))}">
+        <span class="cs-port">${portrait(n)}${c ? `<i class="cs-alibi">${L('ALIBI', 'عذر')}</i>` : ''}</span><b>${esc(sname(n).replace(/^The /, ''))}</b></button>`; }).join('');
+    const pick = n => { const c = cleared[n];
+      return `<div class="cs-pick" data-cs-card="${n}" hidden><b>${esc(sname(n))}</b><span class="mono">${esc(t2(SUS[n].who))}</span><p dir="auto">${esc(t2(SUS[n].motive))}</p>
+        <p class="cs-by">${c === 'you' ? L('Your evidence clears them.', 'أدلتك تبرّئه.') : c === 'friend' ? L(`${s.partnerName}’s evidence clears them.`, `أدلة ${s.partnerName} تبرّئه.`) : L('No alibi yet.', 'لا عذر بعد.')}</p>
+        ${!c && both ? `<button class="act" data-accuse="${s.id}" data-who="${n}">${L('Accuse', 'اتّهم')}</button>` : ''}</div>`; };
+    const slip = (i, whose) => { const r = STORY.render(i); return `<details class="cs-slip ${whose}"><summary><span class="mono">${whose === 'mine' ? L('YOURS', 'لك') : P}</span><b dir="auto">${esc(t2(r.title))}</b><i>${L('Alibi for', 'عذر لـ')} ${esc(sname(i.data.suspect))}</i></summary><p dir="auto">${esc(t2(r.body))}</p></details>`; };
+    const missing = both ? '' : `<div class="cs-slip gone"><span class="mono">${P}</span><b>?</b><i>${L('Two alibis you have not seen', 'عذران لم ترهما')}</i></div>`.repeat(2);
+    return `<section class="cs-scene">${CASE_SCENE}<div class="cs-cap"><span class="mono">${L('SPRING 1970 · FICTION', 'ربيع ١٩٧٠ · قصة متخيَّلة')}</span>
+        <h3>${L('Who took the star charts?', 'من أخذ خرائط النجوم؟')}</h3><p>${L('The box under the palms is empty. Five people knew where it was.', 'الصندوق تحت النخيل فارغ. خمسة كانوا يعرفون مكانه.')}</p></div></section>
+      <p class="cs-goal" dir="auto">${goal}</p>
       <div class="cs-line" data-cs-line="${s.id}">${lineup}</div>
-      <div class="st-step"><span class="st-n">1</span><b>${L('Your evidence', 'أدلتك')}</b></div>
-      <div class="cs-ev">${myEv.map(i => itemHTML(i, s, true)).join('')}</div>
-      ${unshown ? `<button class="btn clay cs-show" data-show-all="${s.id}">${L(`Show my evidence to ${s.partnerName}`, `أطلع ${s.partnerName} على أدلتي`)}</button>` : `<p class="st-shared">${L(`${s.partnerName} can see your evidence.`, `${s.partnerName} يرى أدلتك.`)}</p>`}
-      <div class="st-step"><span class="st-n">2</span><b>${L(`${s.partnerName}’s evidence`, `أدلة ${s.partnerName}`)}</b></div>
-      ${theirEv.length ? `<div class="cs-ev">${theirEv.map(i => itemHTML(i, s, true)).join('')}</div>` : `<p class="st-wait">${L(`Not shown yet. Ask ${s.partnerName} to tap “Show my evidence”.`, `لم تُكشف بعد. اطلب من ${s.partnerName} أن يضغط «أطلع على أدلتي».`)}</p>`}
-      ${talkHTML(s, msgs)}
-      <div class="st-q">${hints.map(i => itemHTML(i, s)).join('')}
-        <div class="st-acts">${hints.length ? '' : `<button class="act" data-st-hint="${s.id}">${L('Get a hint', 'اطلب تلميحًا')}</button>`}${quiet(s) ? `<button class="act" data-st-archive="${s.id}">${L(`${s.partnerName} is quiet: ask the archive for a copy`, `${s.partnerName} صامت: اطلب نسخة من الأرشيف`)}</button>` : ''}</div></div>`;
+      ${[1, 2, 3, 4, 5].map(pick).join('')}
+      ${main ? `<div class="cs-do">${main}</div>` : ''}
+      <div class="cs-tray"><span class="mono cs-tl">${L('THE EVIDENCE · TAP TO READ', 'الأدلة · اضغط لتقرأ')}</span>${myEv.map(i => slip(i, 'mine')).join('')}${theirEv.map(i => slip(i, 'theirs')).join('')}${missing}</div>
+      ${both && unshown ? `<button class="st-alt cs-also" data-show-all="${s.id}">${L(`Also show ${s.partnerName} your evidence`, `أطلع ${s.partnerName} على أدلتك أيضًا`)}</button>` : ''}
+      <details class="cs-more" ${hints.length || msgs.length ? 'open' : ''}><summary>${L('Talk, hints and the companion', 'الحديث والتلميحات والرفيق')}</summary>
+        ${companion(s, myEv, theirEv, cleared, left, both)}
+        ${talkHTML(s, msgs)}
+        <div class="st-q">${hints.map(i => itemHTML(i, s)).join('')}
+          <div class="st-acts">${hints.length ? '' : `<button class="act" data-st-hint="${s.id}">${L('Get a hint', 'اطلب تلميحًا')}</button>`}${quiet(s) ? `<button class="act" data-st-archive="${s.id}">${L(`${s.partnerName} is quiet: ask the archive for a copy`, `${s.partnerName} صامت: اطلب نسخة من الأرشيف`)}</button>` : ''}</div></div>
+      </details>`;
   }
   // the companion: five questions a player may have, answered from the case as it stands right now
   function companion(s, myEv, theirEv, cleared, left, both) {
@@ -578,6 +609,10 @@
   // ---------- actions ----------
   function wire(box) {
     const act = (sel, f) => box.querySelectorAll(sel).forEach(b => b.onclick = async () => { b.disabled = true; try { await f(b); } catch (e) { toast(e.message); } b.disabled = false; });
+    box.querySelectorAll('[data-cs-pick]').forEach(b => b.onclick = () => { const n = b.dataset.csPick, open = !b.classList.contains('on');
+      box.querySelectorAll('[data-cs-pick]').forEach(x => x.classList.toggle('on', open && x === b));
+      box.querySelectorAll('[data-cs-card]').forEach(c => c.hidden = !(open && c.dataset.csCard === n)); });
+    box.querySelectorAll('[data-cs-talk]').forEach(b => b.onclick = () => { const m = box.querySelector('.cs-more'); if (m) { m.open = true; const i = m.querySelector('.st-say input'); if (i) { i.focus(); i.scrollIntoView({block: 'center', behavior: 'smooth'}); } } });
     act('[data-st-accept]', async b => { await NASIB.storyAccept(b.dataset.stAccept, b.dataset.yes === '1'); await refresh(); });
     act('[data-st-invite]', async b => { await NASIB.storyInvite(b.dataset.stInvite); toast(L('Invitation sent', 'أُرسلت الدعوة')); await refresh(); });
     act('[data-st-show]', async b => { await NASIB.storyShow(b.dataset.stShow); toast(L('Shown', 'تم الإطلاع')); await refresh(); });

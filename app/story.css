@@ -465,3 +465,50 @@ button.pav{cursor:pointer;background-size:cover;background-position:center}
 .cm-plist button.on span{color:var(--v)}
 .cm-plist button.on span::before{content:"";display:inline-block;width:8px;height:8px;background:var(--v);margin-inline-end:8px;vertical-align:middle}
 @media (min-width:700px){.cm-edit,.cm-shoot{padding-inline:max(0px,calc((100% - 600px)/2))}.cm-places{padding-inline:max(18px,calc((100% - 600px)/2))}}
+
+/* ---------- the case as one scene: who took the star charts? ---------- */
+.cs-mode>.st-top,.cs-mode>.st-latest{display:none}
+.cs-scene{position:relative;margin:-22px -18px 0;color:var(--i);background:#141a3a}
+.cs-night{display:block;width:100%;height:200px}
+.cs-cap{padding:12px 18px 16px;background:#1d180f}
+.cs-cap .mono{font-size:10.5px;letter-spacing:.12em;color:var(--s)}
+.cs-cap h3{font-weight:800;font-size:29px;letter-spacing:-.03em;line-height:1.02;margin:4px 0 6px;color:var(--i)}
+.cs-cap p{font-size:15px;line-height:1.4;color:#e6dfd2;max-width:34ch}
+.cs-goal{font-weight:800;font-size:20px;letter-spacing:-.015em;line-height:1.2;margin:18px 0 12px}
+.cs-line{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-items:end;padding-bottom:10px;border-bottom:2px solid var(--k);background:repeating-linear-gradient(0deg,transparent 0 15px,rgb(25 25 25/.08) 15px 16px)}
+.cs-p{display:grid;gap:5px;justify-items:center;text-align:center;font-size:12px;font-weight:800}
+.cs-port{position:relative;display:block;width:100%;aspect-ratio:100/84;overflow:hidden;outline:2px solid var(--k);outline-offset:-2px;transition:filter .4s,opacity .4s,transform .3s var(--out)}
+.cs-port svg{display:block;width:100%;height:100%}
+.cs-p.cleared .cs-port{filter:grayscale(1) contrast(.9);opacity:.5}
+.cs-p.cleared b{text-decoration:line-through;text-decoration-color:var(--v);text-decoration-thickness:2px;opacity:.6}
+.cs-alibi{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-14deg);font-style:normal;font-family:var(--mono);font-weight:700;font-size:10px;letter-spacing:.1em;color:var(--v);border:2px solid var(--v);padding:2px 4px;background:rgb(245 239 227/.85)}
+.cs-p.last .cs-port{outline:3px solid var(--v);transform:translateY(-6px);animation:cs-last 1.6s var(--out) 1}
+@keyframes cs-last{0%{transform:translateY(0)}40%{transform:translateY(-10px)}100%{transform:translateY(-6px)}}
+.cs-p.on .cs-port{outline:3px solid var(--u)}
+.cs-pick[hidden]{display:none}
+.cs-pick{padding:12px 0 4px;border-bottom:1px solid rgb(25 25 25/.2);display:grid;gap:3px}
+.cs-pick b{font-size:18px;font-weight:800}
+.cs-pick .mono{font-size:11px;color:var(--k2)}
+.cs-pick p{font-size:15px;line-height:1.45}
+.cs-pick .cs-by{font-family:var(--mono);font-size:12px;color:var(--d)}
+.cs-pick .act{justify-self:start;margin-top:6px}
+.cs-do{margin:16px 0 6px}
+.cs-do .btn{width:100%}
+.cs-tray{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.cs-tl{grid-column:1/-1;font-size:10.5px;letter-spacing:.1em;color:var(--k2)}
+.cs-slip{background:#fffaf0;border:1.5px solid var(--k);padding:10px 10px 12px;box-shadow:0 6px 14px rgb(25 25 25/.12);transform:rotate(-1.2deg);align-self:start}
+.cs-slip:nth-of-type(even){transform:rotate(1.4deg)}
+.cs-slip[open]{grid-column:1/-1;transform:none}
+.cs-slip summary{list-style:none;cursor:pointer;display:grid;gap:4px}
+.cs-slip summary::-webkit-details-marker{display:none}
+.cs-slip .mono{font-size:9.5px;letter-spacing:.1em;color:var(--k2);text-transform:uppercase}
+.cs-slip b{font-size:14px;line-height:1.25}
+.cs-slip i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--d);border-top:1px dashed rgb(25 25 25/.3);padding-top:5px}
+.cs-slip p{font-size:15px;line-height:1.5;margin-top:8px}
+.cs-slip.theirs{background:#eef0fb}
+.cs-slip.gone{background:transparent;border-style:dashed;box-shadow:none;display:grid;gap:4px;opacity:.75}
+.cs-slip.gone b{font-family:var(--ar);font-size:30px;line-height:1;color:var(--u)}
+.cs-also{margin-top:10px}
+.cs-more{margin-top:22px;border-top:2px solid var(--k)}
+.cs-more>summary{padding:14px 0;font-weight:800;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.cs-p.last .cs-port{animation:none}}
