@@ -11,7 +11,7 @@
   // the five places of the posts map, as stamps
   const FROM_PLACE = {fort: 'liwa', moreeb: 'moreeb', farm: 'date-farms', falcon: 'madinat-zayed', mirfa: 'mirfa'};
   const TO_PLACE = Object.fromEntries(Object.entries(FROM_PLACE).map(([a, b]) => [b, a]));
-  let S = null;   // the state of the open camera
+  let S = null, S_here = null;   // the state of the open camera; the stamp of the place you just sealed
 
   // ---------- the photograph: where its subject is (a light saliency map: where the detail and contrast are) ----------
   function focus(img) {
@@ -171,7 +171,7 @@
     const box = $('#cm-places');
     box.innerHTML = `<div class="cm-ph"><b>${L('Where are you?', 'أين أنت؟')}</b><button id="cm-near">${L('Suggest from my location', 'اقترح من موقعي')}</button></div>
       <p class="cm-note">${L('This is a tag for your picture. Only scanning a place’s Seal counts as a visit.', 'هذا وسم لصورتك. فقط مسح ختم المكان يُحسب زيارة.')}</p>
-      <div class="cm-plist">${ATHAR_STAMPS.PLACES.map(p => `<button data-cm-p="${p.id}" class="${p.id === S.place ? 'on' : ''}"><b lang="ar">${esc(p.ar)}</b><span>${esc(p.en)}</span></button>`).join('')}</div>`;
+      <div class="cm-plist">${S_here && ATHAR_STAMPS.byId[S_here] ? `<button data-cm-p="${S_here}" class="${S_here === S.place ? 'on' : ''}"><b class="cm-here">${L('WHERE YOU SCANNED', 'حيث مسحت')}</b><span>${esc(ATHAR_STAMPS.byId[S_here].en)}</span></button>` : ''}${ATHAR_STAMPS.PLACES.map(p => `<button data-cm-p="${p.id}" class="${p.id === S.place ? 'on' : ''}"><b lang="ar">${esc(p.ar)}</b><span>${esc(p.en)}</span></button>`).join('')}</div>`;
     box.hidden = false;
     box.querySelectorAll('[data-cm-p]').forEach(b => b.onclick = () => { setPlace(b.dataset.cmP); box.hidden = true; });
     $('#cm-near').onclick = () => {
@@ -244,7 +244,9 @@
   function open(o = {}) {
     if (S) close();
     const sealed = typeof sealedPlaceNow === 'function' ? sealedPlaceNow() : null;
-    S = {place: o.place || (sealed && FROM_PLACE[sealed.id]) || 'dhafra', variant: 'a', ink: 'light', filter: 'original', amount: 1, sel: false, st: {w: 360, r: 0, op: 1}, addTo: o.addTo || null};
+    const here = window.NASIB_HERE;   // set when a Seal was just checked by the server at a participating place
+    if (here && here.id && window.ATHAR_STAMPS && !FROM_PLACE[here.id]) S_here = ATHAR_STAMPS.business(here.id, here.name, /farm|مزرع|نخل/i.test(here.name) ? 'farm' : 'shop').id;
+    S = {place: o.place || S_here || (sealed && FROM_PLACE[sealed.id]) || 'dhafra', variant: 'a', ink: 'light', filter: 'original', amount: 1, sel: false, st: {w: 360, r: 0, op: 1}, addTo: o.addTo || null};
     S.el = shell(); S.cv = $('#cm-cv'); setPlace(S.place); wire(); draw();
     $('#cm-trace').innerHTML = S.addTo ? L('Add my side', 'أضف زاويتي') : `${L('Fading Trace', 'أثر عابر')} <span class="mono">24 ${L('H', 'س')}</span>`;
     $('#cm-trace').onclick = publishPanel;
@@ -271,6 +273,7 @@
     startVideo().then(ok => { if (!ok && S) S.el.classList.add('nolive'); });
   }
   function close() { if (!S) return; S_stop(); S.el.parentNode && S.el.parentNode.removeChild(S.el); S = null; }
+  window.ATHAR_FOCUS = focus;   // where a photograph's subject is (also used by the film)
   window.openCamera = open;
   window.ATHAR_CAM = {open, close, compose: () => { const out = document.createElement('canvas'); out.width = W; out.height = H; return compose(out, false); }, get state() { return S; }};
 })();

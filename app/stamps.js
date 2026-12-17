@@ -213,6 +213,8 @@
       g.save(); g.globalCompositeOperation = 'destination-out'; g.fillRect(c - tw / 2 - 26, by - s * .92, tw + 52, s * 1.2); g.restore();
       g.fillStyle = ink; g.fillText(p.ar, c, by); g.direction = 'ltr';
     }
+    else { g.textAlign = 'center'; const s = fitText(g, p.en, '800 %px "Bricolage Grotesque"', 520, 72), tw = g.measureText(p.en).width, by = c + 230;
+      g.save(); g.globalCompositeOperation = 'destination-out'; g.fillRect(c - tw / 2 - 24, by - s * .9, tw + 48, s * 1.15); g.restore(); g.fillStyle = ink; g.fillText(p.en, c, by); }
     g.font = '700 30px "Reem Kufi"'; g.textAlign = 'center'; g.fillStyle = acc; g.fillText('أثر · athar', c, c + 300);
     wear(g, S, S, hash(p.id + 'b'));
     return cv;

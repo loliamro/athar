@@ -18,6 +18,23 @@
   }
   // The owner's screen, after the Seal: one thing that needs them now, then four short groups by what they want to do.
   // Every tool is still here; long explanations became one line each.
+  // your place's own stamp: visitors who scan your Seal can put it on their photograph and share it
+  // the stamp drawer and Athar's fonts load only when asked for, so the Seal screen starts as fast as before
+  const loadStamps = () => window.ATHAR_STAMPS ? Promise.resolve() : new Promise((ok, no) => {
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '../assets/fonts/fonts.css'; document.head.appendChild(l);
+    const s = document.createElement('script'); s.src = 'stamps.js'; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  async function openStamp() {
+    try { await loadStamps(); } catch { return toast(L('Could not load the stamp. Check the connection.', 'ما قدرنا نحمّل الختم. تأكد من الاتصال.')); }
+    await ATHAR_STAMPS.fonts();
+    const p = ATHAR_STAMPS.business(place.id, place.name, /farm|مزرع|نخل/i.test(place.name + ' ' + (place.type || '')) ? 'farm' : 'shop');
+    openSheet(`<h1>${L('Your stamp', 'ختم مكانك')}</h1>
+      <p class="small">${L('Visitors who scan your Seal find this stamp first in Athar’s camera, and put it on the photos they share. Athar draws it from your name; it is not a logo or an endorsement.', 'الزوار اللي يمسحون ختمك يلقون هذا الختم أول شي في كاميرا أثر، ويحطونه على الصور اللي يشاركونها. أثر يرسمه من اسم مكانك؛ مو شعار ولا اعتماد رسمي.')}</p>
+      <div class="bz-stamps"><figure><canvas id="bs-a"></canvas><button class="btn soft" data-bs="a">${L('Save as PNG', 'احفظ PNG')}</button></figure><figure><canvas id="bs-b"></canvas><button class="btn soft" data-bs="b">${L('Save as PNG', 'احفظ PNG')}</button></figure></div>
+      <button class="btn" onclick="closeSheet()">${L('Done', 'تم')}</button>`);
+    for (const v of ['a', 'b']) { const st = ATHAR_STAMPS.draw(p.id, v, {ink: 'dark'}), c = document.getElementById('bs-' + v); c.width = st.width; c.height = st.height; c.getContext('2d').drawImage(st, 0, 0); }
+    document.querySelectorAll('[data-bs]').forEach(b => b.onclick = () => document.getElementById('bs-' + b.dataset.bs).toBlob(bl => {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = `athar-stamp-${b.dataset.bs}.png`; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 1000); }, 'image/png'));
+  }
   function status(err) {
     const box = $('#nasib-host'); if (!box) return;
     if (!connected) { box.innerHTML = `<p class="small">${err ? esc(err) : L('Connecting to Athar…', 'نتصل بأثر…')}</p>`; return; }
@@ -26,7 +43,7 @@
       ${grp('bz-offer', L('Requests and what you offer', 'الطلبات وما تعرضه'), L('Families of your visitors can ask you for something. You decide.', 'أهل زوارك يقدرون يطلبون منك شي. القرار لك.'),
         `<button class="btn soft" id="nh-req">${L('Requests', 'الطلبات')} <span id="nh-n"></span></button><button class="btn soft" id="nh-menu">${L('What people can ask for', 'شو يقدرون يطلبون')}</button><button class="btn soft" id="nh-up">${L('Post a season update', 'انشر خبر الموسم')}</button><span id="bz-drop-slot"></span>`)}
       ${grp('bz-story', L('The story at your place', 'القصة في مكانك'), L('Optional: let a chapter of Athar’s mystery end here, in your own words.', 'اختياري: خلّ فصل من لغز أثر ينتهي عندك، بكلماتك.'),
-        `<button class="btn soft" id="nh-story">${L('The story at your place', 'القصة في مكانك')} <span id="nh-ston"></span></button>`)}
+        `<button class="btn soft" id="nh-story">${L('The story at your place', 'القصة في مكانك')} <span id="nh-ston"></span></button><button class="btn soft" id="nh-stamp">${L('Your stamp', 'ختم مكانك')}</button>`)}
       ${grp('bz-safe', L('If something happens here', 'إذا صار شي هنا'), L('Write your way in once, so people can tell responders. Athar never calls 998 for anyone.', 'اكتب طريقك للمكان مرة، عشان الناس يقولونه للمسعفين. أثر ما يتصل على 998 عن أحد.'),
         `<button class="btn soft" id="nh-twin">${L('Emergency access', 'الطريق للمكان')}</button><button class="btn soft" id="nh-mem">${L('Place memory', 'ذاكرة المكان')} <span id="nh-memn"></span></button>`)}
       ${grp('bz-how', L('How it is going', 'كيف ماشية الأمور'), L('Counted from real visits and sales only.', 'محسوبة من زيارات ومبيعات حقيقية بس.'),
@@ -36,7 +53,7 @@
     const more = $('#bz-more-slot'); ['b-log', 'b-card'].forEach(id => { const el = document.getElementById(id); if (el) more.before(el); }); more.replaceWith('');
     $$('#v-seal > .row').forEach(r => { if (!r.children.length) r.hidden = true; });
     $('#nh-req').onclick = openRequests; $('#nh-menu').onclick = openMenu; $('#nh-up').onclick = openUpdate; $('#nh-met').onclick = openMetrics;
-    $('#nh-twin').onclick = openTwin; $('#nh-mem').onclick = openMemory; $('#nh-story').onclick = openStory;
+    $('#nh-twin').onclick = openTwin; $('#nh-mem').onclick = openMemory; $('#nh-story').onclick = openStory; $('#nh-stamp').onclick = openStamp;
     nextStep();
   }
   // what needs the owner now: the first that applies, one button
