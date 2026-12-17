@@ -36,6 +36,10 @@
     try {
       await NASIB.init();
       if (NASIB.profile) {
+        // your own stories are your photographs too
+        try { for (const t of (await NASIB.traceList()).filter(t => t.mine).slice(0, Math.max(0, 6 - f.photos.length))) { const full = await NASIB.traceGet(t.id); if (!full || !full.image) continue;
+          const img = new Image(); img.src = full.image; await img.decode().catch(() => {}); const fo = window.ATHAR_FOCUS && img.naturalWidth ? ATHAR_FOCUS(img) : {fx: .5, fy: .5};
+          f.photos.push({url: full.image, text: full.caption || '', shape: img.naturalHeight > img.naturalWidth * 1.1 ? 'tall' : 'wide', pos: `${Math.round(fo.fx * 100)}% ${Math.round(fo.fy * 100)}%`}); } } catch {}
         const [visits, me, moments, asks, places] = await Promise.all([NASIB.visits(), NASIB.storyMe(), NASIB.moments(), NASIB.asks(), NASIB.places()]);
         const vc = {}; visits.forEach(v => { vc[v.place_id] = (vc[v.place_id] || 0) + 1; f.seasons.add(v.season); });
         const top = Object.entries(vc).sort((a, b) => b[1] - a[1])[0];
@@ -148,7 +152,7 @@
     x.fillStyle = '#F5EFE3'; x.font = '800 84px "Bricolage Grotesque", sans-serif'; x.fillText(f.name.slice(0, 18), 70, 940);
     x.fillStyle = '#ED432B'; x.font = '700 120px "Reem Kufi", sans-serif'; x.textAlign = 'right'; x.fillText(id ? id.ar : 'البداية', W - 70, 1090); x.textAlign = 'left';
     x.fillStyle = '#F5EFE3'; x.font = '700 46px "Bricolage Grotesque", sans-serif'; x.fillText(id ? id.en : L('Your story has just begun', 'قصتك بدأت للتو'), 70, 1090);
-    const lines = [f.fav && L(`Kept returning to ${f.fav.name}`, `عاد إلى ${f.fav.name}`), f.solved && L(`${f.solved} mysteries solved`, `${f.solved} ألغاز حُلّت`), f.changed && L(`Changed ${f.changed} strangers’ stories`, `غيّر قصص ${f.changed} غرباء`), f.buried && L(`${f.buried} traces left behind`, `${f.buried} آثار تركها`)].filter(Boolean).slice(0, 3);
+    const lines = [f.fav && L(`Kept returning to ${f.fav.name}`, `عاد إلى ${f.fav.name}`), f.solved && L(f.solved === 1 ? 'Solved a mystery with a friend' : `${f.solved} mysteries solved`, `${f.solved} ألغاز حُلّت`), f.changed && L(f.changed === 1 ? 'Changed a stranger’s story' : `Changed ${f.changed} strangers’ stories`, `غيّر قصص ${f.changed} غرباء`), f.buried && L(`${f.buried} traces left behind`, `${f.buried} آثار تركها`)].filter(Boolean).slice(0, 3);
     x.font = '500 34px "IBM Plex Mono", monospace'; x.fillStyle = '#F5EFE3'; lines.forEach((t, i) => x.fillText('· ' + t, 70, 1170 + i * 50));
     x.fillStyle = '#F5EFE3'; x.font = '800 44px "Bricolage Grotesque", sans-serif'; x.fillText('athar', 70, 1310); x.fillStyle = '#ED432B'; x.font = '700 50px "Reem Kufi", sans-serif'; x.fillText('أثر', 205, 1310);
     x.fillStyle = 'rgba(245,239,227,.6)'; x.font = '400 24px "IBM Plex Mono", monospace'; x.textAlign = 'right'; x.fillText(L('Nobody has the full story.', 'ما أحد عنده القصة كاملة.'), W - 70, 1310); x.textAlign = 'left';

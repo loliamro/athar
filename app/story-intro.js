@@ -40,10 +40,12 @@
     box.innerHTML = `${steps[i]()}
       <div class="si-foot">${i < 2 ? `<div class="dots">${[0, 1, 2].map(k => `<span class="${k <= i ? 'on' : ''}"></span>`).join('')}</div>
         <button class="btn clay si-next" id="si-next">${i === 0 ? L('Start', 'ابدأ') : L('Get my piece', 'أعطني نصيبي')}</button>
+        ${i === 0 && !(window.ATHAR_DEMO && ATHAR_DEMO.on) ? `<button class="btn soft si-demo" id="si-demo">${L('Try the interactive demo', 'جرّب التجربة التفاعلية')}</button>` : ''}
         ${i === 0 ? `<button class="si-skip" id="si-skip">${L('Just look around', 'تجوّل فقط')}</button>` : ''}` : ''}
       <button class="lang" id="si-lang">${LANG === 'ar' ? 'English' : 'عربي'}</button></div>`;
     box.scrollTop = 0; if (typeof fillStamps === 'function') fillStamps(box);
     const nx = $('#si-next'), sk = $('#si-skip'), ch = $('#si-change');
+    const dm = $('#si-demo'); if (dm) dm.onclick = () => ATHAR_DEMO.enter(LANG);
     if (nx) nx.onclick = next; if (sk) sk.onclick = () => done('look'); if (ch) ch.onclick = () => { picking = true; draw(); };
     $('#si-lang').onclick = () => { setLang(LANG === 'ar' ? 'en' : 'ar'); draw(); };
     box.querySelectorAll('[data-si-role]').forEach(b => b.onclick = () => changeRole(b.dataset.siRole));

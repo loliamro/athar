@@ -123,6 +123,7 @@
         <label class="cm-lib"><input type="file" accept="image/*" id="cm-lib" hidden><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg><span>${L('Gallery', 'المعرض')}</span></label>
         <button class="cm-shut" id="cm-shut" aria-label="${L('Take the photo', 'التقط الصورة')}"><i></i></button>
         <label class="cm-lib" id="cm-native"><input type="file" accept="image/*" capture="environment" id="cm-cam" hidden><svg viewBox="0 0 24 24"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>${L('Camera', 'الكاميرا')}</span></label>
+        ${window.ATHAR_DEMO && ATHAR_DEMO.on ? `<button class="cm-words" id="cm-demo">${L('Use a demo photo', 'استخدم صورة تجريبية')}</button>` : ''}
         <button class="cm-words" id="cm-words">${L('Words only', 'كلمات فقط')}</button>
       </div>
       <div class="cm-edit" id="cm-edit" hidden>
@@ -253,6 +254,7 @@
     if (S.addTo) { $('#cm-post').hidden = true; }
     $('#cm-x').onclick = close;
     $('#cm-words').onclick = () => { close(); if (window.openPost) openPost(); };
+    if ($('#cm-demo')) $('#cm-demo').onclick = () => { const img = new Image(); img.onload = () => useImage(img, 'demo-palms'); img.src = 'assets/photo-plain/palm-grove.jpg'; };
     $('#cm-place').onclick = openPlaces;
     $('#cm-lib').onchange = e => fromFile(e.target.files[0]);
     $('#cm-cam').onchange = e => fromFile(e.target.files[0]);
