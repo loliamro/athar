@@ -41,18 +41,11 @@
     render();
     for (const t of list.slice(0, 12)) if (!pics[t.id]) NASIB.traceGet(t.id).then(full => { if (full) { pics[t.id] = full.image; render(); } }).catch(() => {});
   }
+  // the community opens with Athar's own headline, then the row of stories (app/stories.js)
   function render() {
     const el = $('#tr-strip'); if (!el) return;
-    const live = list.filter(t => new Date(t.expires_at) > Date.now()), kept = list.filter(t => t.kept_with);
-    el.innerHTML = `<div class="tr-head"><span class="mono">${L('FADING TRACES · 24 H', 'آثار عابرة · ٢٤ ساعة')}</span><span lang="ar">أثر عابر</span></div>
-      <div class="tr-row">
-        <button class="tr-tile tr-new" data-tr-new><span class="tr-plus">+</span><b>${L('Your trace', 'أثرك')}</b><small>${L('fades in a day', 'يتلاشى في يوم')}</small></button>
-        ${live.map(t => `<button class="tr-tile${t.mine ? ' mine' : ''}" data-tr-open="${t.id}" style="--age:${ageOf(t).toFixed(2)}">
-          <span class="tr-pic">${pics[t.id] ? `<img src="${pics[t.id]}" alt="">` : ''}<i class="tr-sand"></i>${t.adds ? `<em>${t.mine ? L(`+${t.adds} side`, `+${t.adds} زاوية`) : L('2 sides', 'زاويتان')}</em>` : ''}</span>
-          <b>${esc(t.mine ? L('You', 'أنت') : (t.name || L('A friend', 'صديق')))}</b><small>${esc(left(t))}</small></button>`).join('')}
-        ${kept.map(t => `<button class="tr-tile kept" data-tr-open="${t.id}"><span class="tr-pic">${pics[t.id] ? `<img src="${pics[t.id]}" alt="">` : ''}</span><b>${L('Kept', 'محفوظ')}</b><small>${L('for you two', 'لكما')}</small></button>`).join('')}
-      </div>
-      ${live.length ? '' : `<p class="tr-none">${L('Nothing here yet. A trace is a picture for your friends that the sand takes back tomorrow.', 'لا شيء بعد. الأثر صورة لأصحابك يستعيدها الرمل غدًا.')}</p>`}`;
+    if (!el.querySelector('.cx-head')) el.innerHTML = `<header class="cx-head"><h2 lang="ar">شو صاير؟</h2><p>${L('What’s happening in Al Dhafra', 'شو صاير في الظفرة')}<span class="mono">${L('STORIES · 24 H', 'قصص · ٢٤ ساعة')}</span></p></header><div class="sr-box"></div>`;
+    if (window.ATHAR_STORIES) ATHAR_STORIES.row(el.querySelector('.sr-box'), list, pics);
   }
   // one handler for the strip, so a redraw of the home never loses it
   document.addEventListener('click', e => {
@@ -110,8 +103,8 @@
   async function addSide(id, canvas, cap) { await NASIB.traceAdd(id, small(canvas), cap || ''); await refresh(); }
   async function friends() { try { await NASIB.init(); return await NASIB.friends(); } catch { return []; } }
 
-  window.ATHAR_TRACES = {refresh, open, post, addSide, friends, sand, get list() { return list; }};
+  window.ATHAR_TRACES = {refresh, open, post, addSide, friends, sand, paint: render, pic: id => pics[id], get list() { return list; }};
   // keep the strip fresh: on start, when the server is ready, and as the sand moves
   if (ready()) { NASIB.on(() => { if ($('#tr-strip') && !$('#tr-strip').children.length) refresh(); }); }
-  setTimeout(refresh, 1500); setInterval(() => { if (document.visibilityState === 'visible') refresh(); }, 120000);
+  setTimeout(render, 300); setTimeout(refresh, 1500); setInterval(() => { if (document.visibilityState === 'visible') refresh(); }, 120000);
 })();

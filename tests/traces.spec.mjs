@@ -29,10 +29,11 @@ test('a trace for friends only, sand that comes in, a second side, and a memory 
     const code = await A.evaluate(() => NASIB.profile.code);
     await B.evaluate(code => NASIB.addFriend(code), code);
 
-    // Noura: the strip on her home invites a trace; the camera makes it
+    // Noura: her own circle comes first in the stories row; before she posts, it opens the camera
     await A.evaluate(() => ATHAR_TRACES.refresh());
-    await expect(A.locator('#tr-strip [data-tr-new]')).toBeVisible();
-    await A.click('#tr-strip [data-tr-new]');
+    await expect(A.locator('#tr-strip .sr-c').first()).toHaveAttribute('data-sr', 'me');
+    await expect(A.locator('#tr-strip .sr-c').first()).toContainText('Your story');
+    await A.click('#tr-strip [data-sr="me"]');
     await shoot(A, 'assets/photo-plain/moreeb.jpg');
     await expect(A.locator('#cm-trace')).toContainText('Fading Trace');
     await A.click('#cm-trace');
@@ -40,21 +41,23 @@ test('a trace for friends only, sand that comes in, a second side, and a memory 
     await A.fill('#cm-cap', `${tag} the dune at five`);
     await A.click('#cm-pgo');
     await expect(A.locator('#toast')).toContainText('The sand takes it back tomorrow', {timeout: 20000});
-    await expect(A.locator('#tr-strip .tr-tile.mine')).toHaveCount(1, {timeout: 15000});
+    await expect(A.locator('#tr-strip .sr-c.mine.new')).toHaveCount(1, {timeout: 15000});        // her ring is lit
     const tid = await A.evaluate(() => ATHAR_TRACES.list.find(t => t.mine).id);
     const left = await A.evaluate(() => (new Date(ATHAR_TRACES.list.find(t => t.mine).expires_at) - Date.now()) / 36e5);
     expect(left).toBeGreaterThan(23.5); expect(left).toBeLessThanOrEqual(24);         // the server set 24 hours
 
     // Salem, her friend, sees it; sand gathers at the edges and a button clears it
+    const aId = await A.evaluate(() => NASIB.me);
     await B.evaluate(() => ATHAR_TRACES.refresh());
-    await expect(B.locator(`#tr-strip [data-tr-open="${tid}"]`)).toBeVisible({timeout: 15000});
-    await B.click(`#tr-strip [data-tr-open="${tid}"]`);
-    await expect(B.locator('.tr-view')).toContainText(`${tag} the dune at five`);
-    const sandAt = await B.evaluate(() => { const c = document.querySelector('.tr-cover'), g = c.getContext('2d'); return [g.getImageData(2, Math.round(c.height / 2), 1, 1).data[3], g.getImageData(Math.round(c.width / 2), Math.round(c.height / 2), 1, 1).data[3]]; });
+    await expect(B.locator(`#tr-strip [data-sr="u:${aId}"]`)).toBeVisible({timeout: 15000});
+    await B.click(`#tr-strip [data-sr="u:${aId}"]`);
+    await expect(B.locator('.sv')).toContainText(`${tag} the dune at five`);
+    await expect(B.locator('.sv-who')).toContainText(`${tag} Noura`);
+    await B.waitForFunction(() => { const c = document.querySelector('.sv-sand'); return c && c.width > 0; });
+    const sandAt = await B.evaluate(() => { const c = document.querySelector('.sv-sand'), g = c.getContext('2d'); return [g.getImageData(2, Math.round(c.height / 2), 1, 1).data[3], g.getImageData(Math.round(c.width / 2), Math.round(c.height / 2), 1, 1).data[3]]; });
     expect(sandAt[0]).toBeGreaterThan(0); expect(sandAt[1]).toBe(0);                  // sand at the edge, the picture clear in the middle
-    await B.click('[data-tr-clear]');
     // he adds his side
-    await B.click('[data-tr-side]');
+    await B.click('[data-sv-side]');
     await shoot(B, 'assets/photo-plain/palm-grove.jpg');
     await expect(B.locator('#cm-trace')).toHaveText('Add my side');
     await B.click('#cm-trace'); await B.fill('#cm-cap', 'the same evening, from the farm'); await B.click('#cm-pgo');
@@ -67,13 +70,18 @@ test('a trace for friends only, sand that comes in, a second side, and a memory 
 
     // two sides, one picture; both choose to keep it
     await A.evaluate(() => ATHAR_TRACES.refresh());
-    await A.click(`#tr-strip [data-tr-open="${tid}"]`);
+    await expect(A.locator('#tr-strip .sr-c.mine')).toBeVisible();
+    await A.waitForFunction(tid => (ATHAR_TRACES.list.find(t => t.id === tid) || {}).adds === 1, tid);
+    await A.click('#tr-strip [data-sr="me"]');
+    await A.click('[data-sv-open]');
     await expect(A.locator('.tr-stage.two img')).toHaveCount(2);
     await expect(A.locator('.tr-view')).toContainText('the same evening, from the farm');
     await A.click('[data-tr-keep]');
     await expect(A.locator('#toast')).toContainText('If they keep it too, it stays');
     await B.evaluate(() => ATHAR_TRACES.refresh());
-    await B.click(`#tr-strip [data-tr-open="${tid}"]`);
+    await B.waitForFunction(tid => (ATHAR_TRACES.list.find(t => t.id === tid) || {}).adds === 1, tid);
+    await B.click(`#tr-strip [data-sr="u:${aId}"]`);
+    await B.click('[data-sv-open]');
     await B.click('[data-tr-keep]');
     await expect(B.locator('#toast')).toContainText('Kept for the two of you');
     expect(await A.evaluate(tid => NASIB.traceGet(tid).then(t => !!t.kept_with), tid)).toBe(true);
