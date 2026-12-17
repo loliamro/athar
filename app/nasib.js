@@ -196,6 +196,13 @@ const NASIB = (() => {
     async storyVoice(p) { return must(await sb.rpc('story_voice', {p})); },
     async storyAccuse(s, who) { const r = must(await sb.rpc('story_accuse', {s, who})); emit(); return r; },
     async storyShowAll(s) { const r = must(await sb.rpc('story_show_all', {s})); emit(); return r; },
+    // Fading Traces: 24 hours, enforced on the server (supabase/traces.sql)
+    async tracePost(img, cap, tag, sess, who) { await init(); return must(await sb.rpc('trace_post', {img, cap, tag, sess: sess || null, who: who && who.length ? who : null})); },
+    async traceList() { await init(); return must(await sb.rpc('trace_list')) || []; },
+    async traceGet(tid) { return must(await sb.rpc('trace_get', {tid})); },
+    async traceAdd(tid, img, cap) { return must(await sb.rpc('trace_add', {tid, img, cap})); },
+    async traceKeep(aid) { return must(await sb.rpc('trace_keep', {aid})); },
+    async traceDelete(id) { must(await sb.from('traces').delete().eq('id', id)); },
     async storyLooking() { return must(await sb.rpc('story_looking')); },
     async storyPlayWith(friend) { const r = must(await sb.rpc('story_play_with', {friend})); emit(); return r; },
     async storyHint(s) { const r = must(await sb.rpc('story_hint', {s})); emit(); return r; },

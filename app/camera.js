@@ -135,13 +135,14 @@
         <div class="cm-row cm-filters" id="cm-f" role="radiogroup" aria-label="${L('Filter', 'الفلتر')}"></div>
         <label class="cm-amt" id="cm-amt" hidden><span class="mono">${L('STRENGTH', 'القوة')}</span><input type="range" id="cm-amount" min="0.2" max="1" step="0.01" value="1"></label>
         <div class="cm-acts">
-          <button id="cm-re">${L('Retake', 'أعد')}</button>
           <button id="cm-save">${L('Save', 'احفظ')}</button>
           <button id="cm-share">${L('Share', 'شارك')}</button>
-          <button class="cm-main" id="cm-post">${L('Post', 'انشر')}</button>
+          <button id="cm-post">${L('Post', 'انشر')}</button>
         </div>
-        <button class="cm-png" id="cm-png">${L('Save the stamp alone (PNG)', 'احفظ الختم وحده (PNG)')}</button>
+        <button class="cm-trace" id="cm-trace"></button>
+        <div class="cm-links"><button id="cm-re">${L('Retake', 'أعد')}</button><button id="cm-png">${L('Save the stamp alone (PNG)', 'احفظ الختم وحده (PNG)')}</button></div>
       </div>
+      <div class="cm-pub" id="cm-pub" hidden></div>
       <div class="cm-places" id="cm-places" hidden></div>`;
     $('.app').appendChild(el); return el;
   }
@@ -211,11 +212,43 @@
     download(blob, name); toast(L('Saved to your device. Share it from your photos.', 'حُفظت في جهازك. شاركها من صورك.'));
   }
 
+  // a Fading Trace: who sees it, a line, part of my mystery or not; or your side of a friend's trace
+  async function publishPanel() {
+    const box = $('#cm-pub'), add = S.addTo, ep = !add && window.storyEpisodeNow ? storyEpisodeNow() : null;
+    box.innerHTML = `<div class="cm-pin"><b>${add ? L('Your side of their trace', 'زاويتك من أثرهم') : L('A trace for your friends', 'أثر لأصحابك')}</b>
+      <p class="cm-note">${add ? L('It fades with theirs, unless you both choose to keep it.', 'يتلاشى مع أثرهم، إلا إن اخترتما حفظه.') : L('The sand takes it back in 24 hours. Only your friends see it.', 'يستعيده الرمل بعد ٢٤ ساعة. لا يراه إلا أصحابك.')}</p>
+      <input id="cm-cap" maxlength="200" dir="auto" placeholder="${L('A line about it (optional)', 'سطر عنه (اختياري)')}">
+      ${add ? '' : `<div class="cm-aud" role="radiogroup"><button class="on" data-aud="all" role="radio" aria-checked="true">${L('All my friends', 'كل أصحابي')}</button><button data-aud="pick" role="radio" aria-checked="false">${L('Choose friends', 'اختر أصحابًا')}</button></div><div class="cm-fr" id="cm-fr" hidden></div>
+      ${ep ? `<label class="cm-myst"><input type="checkbox" id="cm-myst"> ${L('Part of my mystery', 'جزء من لغزي')}: <b>${esc(ep)}</b></label>` : ''}`}
+      <div class="cm-pacts"><button id="cm-pback">${L('Back', 'رجوع')}</button><button class="cm-main" id="cm-pgo">${add ? L('Add my side', 'أضف زاويتي') : L('Leave the trace', 'اترك الأثر')}</button></div></div>`;
+    box.hidden = false;
+    let aud = 'all';
+    box.querySelectorAll('[data-aud]').forEach(b => b.onclick = async () => { aud = b.dataset.aud; box.querySelectorAll('[data-aud]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b); });
+      const fr = $('#cm-fr'); fr.hidden = aud !== 'pick';
+      if (aud === 'pick' && !fr.children.length) { const fs = await ATHAR_TRACES.friends(); fr.innerHTML = fs.length ? fs.map(f => `<label><input type="checkbox" value="${f.id}"> ${esc(f.name || L('A friend', 'صديق'))}</label>`).join('') : `<p class="cm-note">${L('Add friends first, from Circle.', 'أضف أصحابًا أولًا، من دائرتك.')}</p>`; } });
+    $('#cm-pback').onclick = () => { box.hidden = true; };
+    $('#cm-pgo').onclick = async () => {
+      const b = $('#cm-pgo'); b.disabled = true; const out = document.createElement('canvas'); out.width = W; out.height = H; compose(out, false);
+      try {
+        if (add) { await ATHAR_TRACES.addSide(add, out, $('#cm-cap').value); toast(L('Your side is on their trace.', 'زاويتك على أثرهم.')); }
+        else {
+          const who = aud === 'pick' ? [...box.querySelectorAll('#cm-fr input:checked')].map(i => i.value) : null;
+          if (aud === 'pick' && !who.length) { b.disabled = false; return toast(L('Choose at least one friend.', 'اختر صديقًا واحدًا على الأقل.')); }
+          await ATHAR_TRACES.post(out, {cap: $('#cm-cap').value, tag: S.place, who, mystery: $('#cm-myst') && $('#cm-myst').checked});
+          toast(L('Your trace is out. The sand takes it back tomorrow.', 'أثرك خرج. يستعيده الرمل غدًا.'));
+        }
+        close(); if (window.show) show('walk');
+      } catch (e) { b.disabled = false; toast(e.message); }
+    };
+  }
   function open(o = {}) {
     if (S) close();
     const sealed = typeof sealedPlaceNow === 'function' ? sealedPlaceNow() : null;
-    S = {place: o.place || (sealed && FROM_PLACE[sealed.id]) || 'dhafra', variant: 'a', ink: 'light', filter: 'original', amount: 1, sel: false, st: {w: 360, r: 0, op: 1}};
+    S = {place: o.place || (sealed && FROM_PLACE[sealed.id]) || 'dhafra', variant: 'a', ink: 'light', filter: 'original', amount: 1, sel: false, st: {w: 360, r: 0, op: 1}, addTo: o.addTo || null};
     S.el = shell(); S.cv = $('#cm-cv'); setPlace(S.place); wire(); draw();
+    $('#cm-trace').innerHTML = S.addTo ? L('Add my side', 'أضف زاويتي') : `${L('Fading Trace', 'أثر عابر')} <span class="mono">24 ${L('H', 'س')}</span>`;
+    $('#cm-trace').onclick = publishPanel;
+    if (S.addTo) { $('#cm-post').hidden = true; }
     $('#cm-x').onclick = close;
     $('#cm-words').onclick = () => { close(); if (window.openPost) openPost(); };
     $('#cm-place').onclick = openPlaces;

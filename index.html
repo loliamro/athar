@@ -1065,9 +1065,10 @@ function renderFeed(){
   const mine=Object.entries(store('mytraces')).flatMap(([pid,l])=>l.filter(t=>Date.now()-t.t<24*H).map(t=>({...t,place:pid,by:'me'})));
   const all=[...mine,...TRACES].sort((a,b)=>b.t-a.t);
   const t1=T('t1'),t3=T('t3'),t5=T('t5'),fort=P('fort'),farm=P('farm');
-  const keep=$('#story-home')?$('#story-home').innerHTML:'';   // a feed redraw never blanks the current episode
+  const keep=$('#story-home')?$('#story-home').innerHTML:'',keepTr=$('#tr-strip')?$('#tr-strip').innerHTML:'';   // a feed redraw never blanks the episode or the traces
   $('#feed').innerHTML=`
     <div id="story-home">${keep}</div>
+    <div id="tr-strip">${keepTr}</div>
     <div class="issue"><span>WHAT PEOPLE SAW TODAY · ANY OF IT COULD MATTER</span><span lang="ar">ما رآه الناس اليوم</span></div>
     ${[...mine].sort((a,b)=>b.t-a.t).slice(0,3).map(myPostHTML).join('')}
     <article class="story full">
@@ -1958,6 +1959,7 @@ function showIntro(){let i=0;const box=document.createElement('div');box.classNa
 <script src="app/nasib-ui.js"></script>
 <script src="app/story-text.js"></script>
 <script src="app/story-ui.js"></script>
+<script src="app/traces.js"></script>
 <script src="app/story-intro.js"></script>
 <script src="app/rewind.js"></script>
 <script>NASIB.init().catch(()=>{}).finally(()=>{window.nasibHome&&nasibHome()});</script>
