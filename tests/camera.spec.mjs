@@ -10,6 +10,8 @@ async function inside(page, lang = 'en') {
   await page.reload();
   await page.click('#si-skip');
   await page.click('.nav [data-go="post"]');
+  await expect(page.locator('#cr-story')).toContainText(lang === 'ar' ? 'القصة' : 'Story');   // Create asks: story or post
+  await page.click('#cr-post');
   await expect(page.locator('.cm')).toBeVisible();
 }
 // average colour of a region of the finished 1080 x 1920 picture
@@ -20,6 +22,8 @@ test('a photo becomes a 9:16 picture with a real filter and the place stamp, the
   await inside(page);
   await expect(page.locator('.cm a[href="tel:998"]')).toBeVisible();                      // emergency stays one tap away
   await page.setInputFiles('#cm-lib', 'assets/photo-plain/palm-grove.jpg');
+  await expect(page.locator('.cm-tools [data-tool]')).toHaveCount(3);                       // filter, stamp, words: one open at a time
+  await page.click('[data-tool="filter"]');
   await expect(page.locator('#cm-f [data-f]')).toHaveCount(5);
   await expect(page.locator('#cm-stamps [data-cm-v]')).toHaveCount(3);                  // two stamp designs and none
   expect(await page.evaluate(() => { const c = ATHAR_CAM.compose(); return [c.width, c.height]; })).toEqual([1080, 1920]);
@@ -34,12 +38,13 @@ test('a photo becomes a 9:16 picture with a real filter and the place stamp, the
   await page.click('#cm-f [data-f="red"]');
   const photoAfter = await avg(page, 40, 900, 300, 300);
   expect(photoAfter[0] / photoAfter[1]).toBeGreaterThan(photoBefore[0] / photoBefore[1] * 1.15);
-  await page.click('#cm-stamps [data-cm-v="none"]');
+  await page.click('[data-tool="stamp"]'); await page.click('#cm-stamps [data-cm-v="none"]');
   const noStamp = await avg(page, ...box);
   await page.click('#cm-stamps [data-cm-v="a"]');
   expect(Math.abs(noStamp[0] - stampWithA[0]) + Math.abs(noStamp[1] - stampWithA[1])).toBeGreaterThan(8);   // the stamp is really there
 
   // strength of the filter
+  await page.click('[data-tool="filter"]');
   await page.locator('#cm-amount').fill('0.3');
   const softer = await avg(page, 40, 900, 300, 300);
   expect(softer[0] / softer[1]).toBeLessThan(photoAfter[0] / photoAfter[1]);
@@ -64,7 +69,8 @@ test('a photo becomes a 9:16 picture with a real filter and the place stamp, the
   expect(png).toEqual({w: 1000, corner: 0});
 
   // post it: the finished picture goes into a post at the matching place
-  await page.click('#cm-post');
+  await expect(page.locator('#cm-go')).toHaveText('Publish post');
+  await page.click('#cm-go');
   await expect(page.locator('.cm')).toHaveCount(0);
   await expect(page.locator('#cap-cv')).toBeVisible();
   await expect(page.locator('#po-place')).toHaveValue('mirfa');

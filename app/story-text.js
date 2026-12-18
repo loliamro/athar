@@ -55,13 +55,13 @@ const STORY = (() => {
     'case.solved': d => ({kind: 'letter', title: {en: `It was ${SUSPECTS[d.culprit].name.en}`, ar: `الفاعل: ${SUSPECTS[d.culprit].name.ar}`}, body: WHY[d.culprit],
       next: {en: 'The next part is at the farm where it happened.', ar: 'الجزء التالي في المزرعة التي حدث فيها ذلك.'}}),
     // ---------- first clue: who you are, in two sentences ----------
-    'prologue.navigator': d => ({kind: 'letter', title: {en: 'You hold Rashid’s half', ar: 'معك نصف راشد'},
+    'prologue.navigator': d => ({kind: 'letter', title: {en: 'Your half: Rashid’s testimony', ar: 'نصفك: شهادة راشد'},
       body: {en: 'Rashid brought the box ashore at Mirfa in 1969. In spring 1970 it was found dug up and empty. He is one of five suspects.', ar: 'راشد أوصل الصندوق إلى شاطئ المرفأ عام ١٩٦٩. وفي ربيع ١٩٧٠ وُجد منبوشًا وفارغًا. وهو واحد من خمسة مشتبه بهم.'}}),
-    'prologue.weaver': d => ({kind: 'letter', title: {en: 'You hold Moza’s half', ar: 'معك نصف موزة'},
+    'prologue.weaver': d => ({kind: 'letter', title: {en: 'Your half: Moza’s testimony', ar: 'نصفك: شهادة موزة'},
       body: {en: 'Moza wove the secret into a sadu strip in 1969. In spring 1970 the box was found empty. She is one of five suspects.', ar: 'موزة نسجت السر في شريط سدو عام ١٩٦٩. وفي ربيع ١٩٧٠ وُجد الصندوق فارغًا. وهي واحدة من خمسة مشتبه بهم.'}}),
-    'prologue.farmer': d => ({kind: 'letter', title: {en: 'You hold Obaid’s half', ar: 'معك نصف عبيد'},
+    'prologue.farmer': d => ({kind: 'letter', title: {en: 'Your half: Obaid’s testimony', ar: 'نصفك: شهادة عبيد'},
       body: {en: 'Obaid hid the box among his palms in 1969. In spring 1970 it was found empty, on his own land. He is one of five suspects.', ar: 'عبيد خبّأ الصندوق بين نخيله عام ١٩٦٩. وفي ربيع ١٩٧٠ وُجد فارغًا، في أرضه هو. وهو واحد من خمسة مشتبه بهم.'}}),
-    'prologue.falconer': d => ({kind: 'letter', title: {en: 'You hold Hamad’s half', ar: 'معك نصف حمد'},
+    'prologue.falconer': d => ({kind: 'letter', title: {en: 'Your half: Hamad’s testimony', ar: 'نصفك: شهادة حمد'},
       body: {en: 'Hamad watched the hiding from the dunes in 1969. In spring 1970 the box was found empty. He is one of five suspects.', ar: 'حمد شاهد الإخفاء من الكثبان عام ١٩٦٩. وفي ربيع ١٩٧٠ وُجد الصندوق فارغًا. وهو واحد من خمسة مشتبه بهم.'}}),
 
     'invite': d => ({kind: 'note', title: {en: `${d.from} has the other half`, ar: `النصف الآخر مع ${d.from}`},

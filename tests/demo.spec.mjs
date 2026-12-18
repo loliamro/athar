@@ -31,7 +31,7 @@ test('the whole journey in demo mode, with nothing sent to the real database', a
   await page.click('#tr-strip [data-sr="me"]');
   await page.click('#cm-demo');
   await expect(page.locator('#cm-edit')).toBeVisible();
-  await page.click('#cm-trace'); await page.click('#cm-pgo');
+  await page.click('#cm-go');
   await expect(page.locator('#tr-strip .sr-c.mine.new')).toHaveCount(1, {timeout: 15000});
 
   // 4-6. the case: invite, a scripted friend joins, evidence shown both ways

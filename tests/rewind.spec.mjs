@@ -23,8 +23,8 @@ test('a year of real activity is offered once, can wait, and plays as a film wit
     await expect(A.locator('.rw-offer')).toHaveCount(0);
     // a real year: two photographs and one Seal really scanned
     for (const ph of ['falcon.jpg', 'moreeb.jpg']) {
-      await A.click('.nav [data-go="post"]'); await A.setInputFiles('#cm-lib', 'assets/photo-plain/' + ph);
-      await A.click('#cm-post'); await A.fill('#po-text', 'A moment'); await A.click('#po-go');
+      await A.click('.nav [data-go="post"]'); await A.click('#cr-post'); await A.setInputFiles('#cm-lib', 'assets/photo-plain/' + ph);
+      await A.click('#cm-go'); await A.fill('#po-text', 'A moment'); await A.click('#po-go');
       await expect(A.locator('#toast')).toContainText('Shared');
     }
     const code = await farm.evaluate(() => ATHAR.makeSeal(place, privateKey, getDrop()));

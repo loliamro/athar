@@ -42,9 +42,19 @@
     return t / n;
   }
   // a balanced place for the stamp: the quietest corner inside the safe area for sharing
+  // the part of the frame you can actually see on this screen, between the top bar and the controls
+  function visibleBand() {
+    let top = SAFE_TOP, bot = H - SAFE_BOT;
+    try { const r = S.cv.getBoundingClientRect(), k = H / r.height, t = S.el.querySelector('.cm-top').getBoundingClientRect().bottom,
+      e = S.el.querySelector('.cm-tools'), eb = e && e.offsetParent ? e.getBoundingClientRect().top : r.bottom;
+      top = Math.max(top, (t - r.top) * k + 30); bot = Math.min(bot, (eb - r.top) * k - 30); } catch {}
+    return bot - top > 300 ? [top, bot] : [SAFE_TOP, H - SAFE_BOT];
+  }
   function suggest() {
-    const sw = S.st.w, sh = sw * S.stamp.height / S.stamp.width, m = 70, opts = [
-      [m + sw / 2, SAFE_TOP + sh / 2], [W - m - sw / 2, SAFE_TOP + sh / 2], [m + sw / 2, H - SAFE_BOT - sh / 2], [W - m - sw / 2, H - SAFE_BOT - sh / 2]];
+    const [y0, y1] = visibleBand();
+    let sw = S.st.w; const ratio = S.stamp.height / S.stamp.width; if (sw * ratio > (y1 - y0) * .8) sw = S.st.w = (y1 - y0) * .8 / ratio;
+    const sh = sw * ratio, m = 70, opts = [
+      [m + sw / 2, y0 + sh / 2], [W - m - sw / 2, y0 + sh / 2], [m + sw / 2, y1 - sh / 2], [W - m - sw / 2, y1 - sh / 2]];
     let best = opts[3], bv = 1e9;
     opts.forEach(([x, y], i) => { const v = busy(x - sw / 2, y - sh / 2, sw, sh) * (i === 3 ? .9 : 1); if (v < bv) { bv = v; best = [x, y]; } });
     S.st.x = best[0]; S.st.y = best[1]; S.st.r = -0.06;
@@ -96,7 +106,7 @@
         S.st.w = Math.min(W * .95, Math.max(140, start.st.w * d / start.d)); S.st.r = start.st.r + ang - start.ang; draw(); return;
       }
       const [x, y] = toStage(e);
-      if (start.on) { S.st.x = Math.min(W, Math.max(0, start.st.x + x - start.x)); S.st.y = Math.min(H, Math.max(0, start.st.y + y - start.y)); }
+      if (start.on) { const [y0, y1] = visibleBand(); S.st.x = Math.min(W - 40, Math.max(40, start.st.x + x - start.x)); S.st.y = Math.min(y1, Math.max(y0, start.st.y + y - start.y)); }   // never dragged out of sight
       else { S.ph.x = clampX(start.ph.x + x - start.x); S.ph.y = clampY(start.ph.y + y - start.y); }
       draw();
     });
@@ -105,7 +115,12 @@
     // a mouse wheel or trackpad resizes the selected stamp on a computer
     S.cv.addEventListener('wheel', e => { if (!S.sel) return; e.preventDefault(); S.st.w = Math.min(W * .95, Math.max(140, S.st.w * (1 - e.deltaY / 600))); draw(); }, {passive: false});
   }
-  function setSel(on) { S.sel = !!on && S.variant !== 'none'; $('#cm-adj').hidden = !S.sel; draw(); }
+  function setSel(on) { S.sel = !!on && S.variant !== 'none'; $('#cm-adj').hidden = !S.sel; if (S.sel && S.tool !== 'stamp') tool('stamp'); draw(); }
+  // one tool open at a time; tapping it again closes it
+  function tool(t) { S.tool = S.tool === t ? null : t; ['filter', 'stamp', 'cap'].forEach(k => { $('#cm-p-' + k).hidden = S.tool !== k; });
+    S.el.querySelectorAll('[data-tool]').forEach(b => { b.classList.toggle('on', b.dataset.tool === S.tool); b.setAttribute('aria-selected', b.dataset.tool === S.tool); }); }
+  function mode(m) { S.mode = m; S.el.querySelectorAll('[data-mode]').forEach(b => { b.classList.toggle('on', b.dataset.mode === m); b.setAttribute('aria-checked', b.dataset.mode === m); });
+    $('#cm-go').textContent = S.addTo ? L('Add my side', 'أضف زاويتي') : m === 'post' ? L('Publish post', 'انشر المنشور') : L('Share story', 'شارك القصة'); }
 
   // ---------- the screen ----------
   function placeName(id) { const p = ATHAR_STAMPS.byId[id]; return p ? (AR() && p.ar ? p.ar : p.en) : ''; }
@@ -122,28 +137,44 @@
       <div class="cm-shoot" id="cm-shoot">
         <label class="cm-lib"><input type="file" accept="image/*" id="cm-lib" hidden><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg><span>${L('Gallery', 'المعرض')}</span></label>
         <button class="cm-shut" id="cm-shut" aria-label="${L('Take the photo', 'التقط الصورة')}"><i></i></button>
-        <label class="cm-lib" id="cm-native"><input type="file" accept="image/*" capture="environment" id="cm-cam" hidden><svg viewBox="0 0 24 24"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>${L('Camera', 'الكاميرا')}</span></label>
+        <button class="cm-lib" id="cm-flip"><svg viewBox="0 0 24 24"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><path d="M9 13a3 3 0 0 1 5.2-2M15 13a3 3 0 0 1-5.2 2"/></svg><span>${L('Flip', 'اقلب')}</span></button>
+        <input type="file" accept="image/*" capture="environment" id="cm-cam" hidden>
         ${window.ATHAR_DEMO && ATHAR_DEMO.on ? `<button class="cm-words" id="cm-demo">${L('Use a demo photo', 'استخدم صورة تجريبية')}</button>` : ''}
-        <button class="cm-words" id="cm-words">${L('Words only', 'كلمات فقط')}</button>
       </div>
       <div class="cm-edit" id="cm-edit" hidden>
-        <div class="cm-adj" id="cm-adj" hidden>
-          <button id="cm-ink">${L('Light ink', 'حبر فاتح')}</button>
-          <label><span class="mono">${L('INK', 'الحبر')}</span><input type="range" id="cm-op" min="0.35" max="1" step="0.01" value="1" aria-label="${L('Stamp opacity', 'شفافية الختم')}"></label>
-          <button id="cm-reset">${L('Reset', 'إعادة')}</button>
+        <div class="cm-panel" id="cm-p-filter" hidden>
+          <div class="cm-row cm-filters" id="cm-f" role="radiogroup" aria-label="${L('Filter', 'الفلتر')}"></div>
+          <label class="cm-amt" id="cm-amt" hidden><span class="mono">${L('STRENGTH', 'القوة')}</span><input type="range" id="cm-amount" min="0.2" max="1" step="0.01" value="1"></label>
         </div>
-        <div class="cm-row" id="cm-stamps" role="radiogroup" aria-label="${L('Stamp', 'الختم')}"></div>
-        <div class="cm-row cm-filters" id="cm-f" role="radiogroup" aria-label="${L('Filter', 'الفلتر')}"></div>
-        <label class="cm-amt" id="cm-amt" hidden><span class="mono">${L('STRENGTH', 'القوة')}</span><input type="range" id="cm-amount" min="0.2" max="1" step="0.01" value="1"></label>
-        <div class="cm-acts">
-          <button id="cm-save">${L('Save', 'احفظ')}</button>
-          <button id="cm-share">${L('Share', 'شارك')}</button>
-          <button id="cm-post">${L('Post', 'انشر')}</button>
+        <div class="cm-panel" id="cm-p-stamp" hidden>
+          <div class="cm-row" id="cm-stamps" role="radiogroup" aria-label="${L('Stamp', 'الختم')}"></div>
+          <div class="cm-adj" id="cm-adj" hidden>
+            <button id="cm-ink">${L('Light ink', 'حبر فاتح')}</button>
+            <label><span class="mono">${L('INK', 'الحبر')}</span><input type="range" id="cm-op" min="0.35" max="1" step="0.01" value="1" aria-label="${L('Stamp opacity', 'شفافية الختم')}"></label>
+            <button id="cm-reset">${L('Reset', 'إعادة')}</button>
+          </div>
         </div>
-        <button class="cm-trace" id="cm-trace"></button>
-        <div class="cm-links"><button id="cm-re">${L('Retake', 'أعد')}</button><button id="cm-png">${L('Save the stamp alone (PNG)', 'احفظ الختم وحده (PNG)')}</button></div>
+        <div class="cm-panel" id="cm-p-cap" hidden>
+          <input id="cm-cap" maxlength="200" dir="auto" placeholder="${L('A line about it (optional)', 'سطر عنه (اختياري)')}">
+          <label class="cm-myst" id="cm-myst-l" hidden><input type="checkbox" id="cm-myst"> <span></span></label>
+        </div>
+        <div class="cm-tools" role="tablist">
+          <button data-tool="filter" role="tab">${L('Filter', 'فلتر')}</button><button data-tool="stamp" role="tab">${L('Stamp', 'ختم')}</button><button data-tool="cap" role="tab">${L('Words', 'كلمات')}</button>
+        </div>
+        <div class="cm-go">
+          <div class="cm-mode" id="cm-mode" role="radiogroup"><button data-mode="story" role="radio">${L('Story · 24 h', 'قصة · ٢٤ س')}</button><button data-mode="post" role="radio">${L('Post', 'منشور')}</button></div>
+          <button class="cm-main" id="cm-go"></button>
+          <button class="cm-more-b" id="cm-more-b" aria-label="${L('More', 'المزيد')}"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+        </div>
       </div>
-      <div class="cm-pub" id="cm-pub" hidden></div>
+      <div class="cm-more" id="cm-more" hidden><div class="cm-pin">
+        <button id="cm-re">${L('Retake', 'أعد التصوير')}</button>
+        <button id="cm-save">${L('Save the photo', 'احفظ الصورة')}</button>
+        <button id="cm-share">${L('Share outside Athar', 'شارك خارج أثر')}</button>
+        <button id="cm-png">${L('Save the stamp alone (PNG)', 'احفظ الختم وحده (PNG)')}</button>
+        <button id="cm-aud-b">${L('Who sees my story', 'من يرى قصتي')}: <b id="cm-aud-n">${L('all my friends', 'كل أصحابي')}</b></button>
+        <div class="cm-fr" id="cm-fr" hidden></div>
+        <button class="cm-close-more" id="cm-more-x">${L('Done', 'تم')}</button></div></div>
       <div class="cm-places" id="cm-places" hidden></div>`;
     $('.app').appendChild(el); return el;
   }
@@ -186,7 +217,7 @@
   }
   async function startVideo() {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return false;
-    try { S.stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'environment', width: {ideal: 1920}, height: {ideal: 1080}}, audio: false}); }
+    try { S.stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: S.facing || 'environment', width: {ideal: 1920}, height: {ideal: 1080}}, audio: false}); }
     catch { return false; }
     if (!S) { S_stop(); return false; }
     const v = $('#cm-v'); v.srcObject = S.stream; await v.play().catch(() => {}); S.el.classList.add('live'); return true;
@@ -196,7 +227,7 @@
     S_stop(); S.el.classList.remove('live'); S.img = img; S.src = src; S.fkey = null; S.filter = 'original'; S.amount = 1;
     S.foc = focus(img); fitPhoto(); S.st = {x: null, y: null, w: 360, r: 0, op: 1}; S.variant = 'a'; stampCanvas(); suggest();
     $('#cm-shoot').hidden = true; $('#cm-edit').hidden = false; $('#cm-empty').hidden = true; $('#cm-amt').hidden = true;
-    renderFilters(); renderStamps(); setSel(false); draw();
+    renderFilters(); renderStamps(); tool(null); suggest(); setSel(false); draw();
   }
   function fromFile(f) { if (!f) return; const img = new Image(); img.onload = () => useImage(img, f.name + f.size); img.src = URL.createObjectURL(f); }
   function snap() {
@@ -213,53 +244,53 @@
     download(blob, name); toast(L('Saved to your device. Share it from your photos.', 'حُفظت في جهازك. شاركها من صورك.'));
   }
 
-  // a Fading Trace: who sees it, a line, part of my mystery or not; or your side of a friend's trace
-  async function publishPanel() {
-    const box = $('#cm-pub'), add = S.addTo, ep = !add && window.storyEpisodeNow ? storyEpisodeNow() : null;
-    box.innerHTML = `<div class="cm-pin"><b>${add ? L('Your side of their trace', 'زاويتك من أثرهم') : L('A trace for your friends', 'أثر لأصحابك')}</b>
-      <p class="cm-note">${add ? L('It fades with theirs, unless you both choose to keep it.', 'يتلاشى مع أثرهم، إلا إن اخترتما حفظه.') : L('The sand takes it back in 24 hours. Only your friends see it.', 'يستعيده الرمل بعد ٢٤ ساعة. لا يراه إلا أصحابك.')}</p>
-      <input id="cm-cap" maxlength="200" dir="auto" placeholder="${L('A line about it (optional)', 'سطر عنه (اختياري)')}">
-      ${add ? '' : `<div class="cm-aud" role="radiogroup"><button class="on" data-aud="all" role="radio" aria-checked="true">${L('All my friends', 'كل أصحابي')}</button><button data-aud="pick" role="radio" aria-checked="false">${L('Choose friends', 'اختر أصحابًا')}</button></div><div class="cm-fr" id="cm-fr" hidden></div>
-      ${ep ? `<label class="cm-myst"><input type="checkbox" id="cm-myst"> ${L('Part of my mystery', 'جزء من لغزي')}: <b>${esc(ep)}</b></label>` : ''}`}
-      <div class="cm-pacts"><button id="cm-pback">${L('Back', 'رجوع')}</button><button class="cm-main" id="cm-pgo">${add ? L('Add my side', 'أضف زاويتي') : L('Leave the trace', 'اترك الأثر')}</button></div></div>`;
-    box.hidden = false;
-    let aud = 'all';
-    box.querySelectorAll('[data-aud]').forEach(b => b.onclick = async () => { aud = b.dataset.aud; box.querySelectorAll('[data-aud]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b); });
-      const fr = $('#cm-fr'); fr.hidden = aud !== 'pick';
-      if (aud === 'pick' && !fr.children.length) { const fs = await ATHAR_TRACES.friends(); fr.innerHTML = fs.length ? fs.map(f => `<label><input type="checkbox" value="${f.id}"> ${esc(f.name || L('A friend', 'صديق'))}</label>`).join('') : `<p class="cm-note">${L('Add friends first, from Circle.', 'أضف أصحابًا أولًا، من دائرتك.')}</p>`; } });
-    $('#cm-pback').onclick = () => { box.hidden = true; };
-    $('#cm-pgo').onclick = async () => {
-      const b = $('#cm-pgo'); b.disabled = true; const out = document.createElement('canvas'); out.width = W; out.height = H; compose(out, false);
-      try {
-        if (add) { await ATHAR_TRACES.addSide(add, out, $('#cm-cap').value); toast(L('Your side is on their trace.', 'زاويتك على أثرهم.')); }
-        else {
-          const who = aud === 'pick' ? [...box.querySelectorAll('#cm-fr input:checked')].map(i => i.value) : null;
-          if (aud === 'pick' && !who.length) { b.disabled = false; return toast(L('Choose at least one friend.', 'اختر صديقًا واحدًا على الأقل.')); }
-          await ATHAR_TRACES.post(out, {cap: $('#cm-cap').value, tag: S.place, who, mystery: $('#cm-myst') && $('#cm-myst').checked});
-          toast(L('Your trace is out. The sand takes it back tomorrow.', 'أثرك خرج. يستعيده الرمل غدًا.'));
-        }
-        close(); if (window.show) show('walk');
-      } catch (e) { b.disabled = false; toast(e.message); }
-    };
+  // publishing: a story goes out at once to your friends (or the ones chosen under More); a post opens with your words
+  async function publish() {
+    const b = $('#cm-go'); b.disabled = true; const out = document.createElement('canvas'); out.width = W; out.height = H; compose(out, false);
+    const cap = $('#cm-cap').value;
+    try {
+      if (S.addTo) { await ATHAR_TRACES.addSide(S.addTo, out, cap); toast(L('Your side is on their story.', 'زاويتك على قصتهم.')); }
+      else if (S.mode === 'post') { const blob = await new Promise(ok => out.toBlob(ok, 'image/jpeg', .92)), img = new Image(), place = TO_PLACE[S.place] || 'dhafra';
+        img.onload = () => { close(); if (window.openPostWith) openPostWith(img, place, cap); }; img.src = URL.createObjectURL(blob); return; }
+      else { if (S.who && !S.who.length) { b.disabled = false; return toast(L('Choose at least one friend under More.', 'اختر صديقًا واحدًا على الأقل من «المزيد».')); }
+        await ATHAR_TRACES.post(out, {cap, tag: S.place, who: S.who || null, mystery: $('#cm-myst').checked});
+        toast(L('Your story is out. The sand takes it back tomorrow.', 'قصتك خرجت. يستعيدها الرمل غدًا.')); }
+      close(); if (window.show) show('walk');
+    } catch (e) { b.disabled = false; toast(e.message); }
+  }
+  async function pickFriends() {
+    const fr = $('#cm-fr'); fr.hidden = !fr.hidden; if (fr.hidden) return;
+    const fs = await ATHAR_TRACES.friends();
+    fr.innerHTML = fs.length ? `<label><input type="radio" name="cm-aud" value="all" ${S.who ? '' : 'checked'}> ${L('All my friends', 'كل أصحابي')}</label>` + fs.map(f => `<label><input type="checkbox" value="${f.id}" ${S.who && S.who.includes(f.id) ? 'checked' : ''}> ${esc(f.name || L('A friend', 'صديق'))}</label>`).join('')
+      : `<p class="cm-note">${L('Add friends first, from Circle.', 'أضف أصحابًا أولًا، من دائرتك.')}</p>`;
+    fr.onchange = () => { const ids = [...fr.querySelectorAll('input[type=checkbox]:checked')].map(i => i.value), all = fr.querySelector('input[value=all]');
+      if (all && all.checked && ids.length) all.checked = false; S.who = ids.length ? ids : null; if (all && !ids.length) all.checked = true;
+      $('#cm-aud-n').textContent = S.who ? L(`${ids.length} chosen`, `${ids.length} مختارين`) : L('all my friends', 'كل أصحابي'); };
   }
   function open(o = {}) {
     if (S) close();
     const sealed = typeof sealedPlaceNow === 'function' ? sealedPlaceNow() : null;
     const here = window.NASIB_HERE;   // set when a Seal was just checked by the server at a participating place
     if (here && here.id && window.ATHAR_STAMPS && !FROM_PLACE[here.id]) S_here = ATHAR_STAMPS.business(here.id, here.name, /farm|مزرع|نخل/i.test(here.name) ? 'farm' : 'shop').id;
-    S = {place: o.place || S_here || (sealed && FROM_PLACE[sealed.id]) || 'dhafra', variant: 'a', ink: 'light', filter: 'original', amount: 1, sel: false, st: {w: 360, r: 0, op: 1}, addTo: o.addTo || null};
+    S = {place: o.place || S_here || (sealed && FROM_PLACE[sealed.id]) || 'dhafra', variant: 'a', ink: 'light', filter: 'original', amount: 1, sel: false, st: {w: 360, r: 0, op: 1}, addTo: o.addTo || null, who: null, tool: null, facing: 'environment'};
     S.el = shell(); S.cv = $('#cm-cv'); setPlace(S.place); wire(); draw();
-    $('#cm-trace').innerHTML = S.addTo ? L('Add my side', 'أضف زاويتي') : `${L('Fading Trace', 'أثر عابر')} <span class="mono">24 ${L('H', 'س')}</span>`;
-    $('#cm-trace').onclick = publishPanel;
-    if (S.addTo) { $('#cm-post').hidden = true; }
+    mode(o.mode === 'post' ? 'post' : 'story'); if (S.addTo) $('#cm-mode').hidden = true;
+    S.el.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => mode(b.dataset.mode));
+    S.el.querySelectorAll('[data-tool]').forEach(b => b.onclick = () => tool(b.dataset.tool));
+    $('#cm-go').onclick = publish;
+    const ep = !S.addTo && window.storyEpisodeNow ? storyEpisodeNow() : null;
+    if (ep) { $('#cm-myst-l').hidden = false; $('#cm-myst-l span').textContent = L(`Part of my investigation: ${ep}`, `جزء من تحقيقي: ${ep}`); }
+    $('#cm-more-b').onclick = () => { $('#cm-more').hidden = false; $('#cm-aud-b').hidden = S.mode !== 'story' || !!S.addTo; };
+    $('#cm-more-x').onclick = () => { $('#cm-more').hidden = true; };
+    $('#cm-aud-b').onclick = pickFriends;
+    $('#cm-flip').onclick = () => { S.facing = S.facing === 'environment' ? 'user' : 'environment'; S_stop(); startVideo(); };
     $('#cm-x').onclick = close;
-    $('#cm-words').onclick = () => { close(); if (window.openPost) openPost(); };
     if ($('#cm-demo')) $('#cm-demo').onclick = () => { const img = new Image(); img.onload = () => useImage(img, 'demo-palms'); img.src = 'assets/photo-plain/palm-grove.jpg'; };
     $('#cm-place').onclick = openPlaces;
     $('#cm-lib').onchange = e => fromFile(e.target.files[0]);
     $('#cm-cam').onchange = e => fromFile(e.target.files[0]);
     $('#cm-shut').onclick = () => S.stream ? snap() : $('#cm-cam').click();
-    $('#cm-re').onclick = () => { S.img = null; $('#cm-edit').hidden = true; $('#cm-shoot').hidden = false; $('#cm-empty').hidden = false; draw(); startVideo(); };
+    $('#cm-re').onclick = () => { $('#cm-more').hidden = true; S.img = null; $('#cm-edit').hidden = true; $('#cm-shoot').hidden = false; $('#cm-empty').hidden = false; draw(); startVideo(); };
     $('#cm-amount').oninput = e => { S.amount = +e.target.value; draw(); };
     $('#cm-op').oninput = e => { S.st.op = +e.target.value; draw(); };
     $('#cm-ink').onclick = () => { S.ink = S.ink === 'light' ? 'dark' : 'light'; $('#cm-ink').textContent = S.ink === 'light' ? L('Dark ink', 'حبر داكن') : L('Light ink', 'حبر فاتح'); stampCanvas(); draw(); };
@@ -268,10 +299,6 @@
     $('#cm-save').onclick = async () => { download(await exportPic(), fileName('jpg')); toast(L('Saved', 'حُفظت')); };
     $('#cm-share').onclick = async () => share(await exportPic(), fileName('jpg'));
     $('#cm-png').onclick = async () => { const st = ATHAR_STAMPS.draw(S.place, S.variant === 'none' ? 'a' : S.variant, {ink: S.ink}); share(await blobOf(st, 'image/png'), fileName('png')); };
-    $('#cm-post').onclick = async () => {
-      const blob = await exportPic(), img = new Image(), place = TO_PLACE[S.place] || 'dhafra';
-      img.onload = () => { close(); if (window.openPostWith) openPostWith(img, place); }; img.src = URL.createObjectURL(blob);
-    };
     startVideo().then(ok => { if (!ok && S) S.el.classList.add('nolive'); });
   }
   function close() { if (!S) return; S_stop(); S.el.parentNode && S.el.parentNode.removeChild(S.el); S = null; }

@@ -615,6 +615,37 @@
     <header class="mast"><div class="logo"><b>athar</b><span>أثر</span></div><div class="mast-r" id="mast-r"><a class="chip-btn" href="tel:998" aria-label="Emergency: call 998" style="background:var(--v);color:#fff;font-weight:800;text-decoration:none;border-color:var(--k)">998</a><button class="me-av" data-view-go="me" aria-label="Your profile"><i></i></button><button class="chip-btn ink" id="grains" aria-label="Your pouch"><span class="mono" id="pts">0</span> grains</button></div></header>
     <span class="mono" id="issue-line" hidden></span>
     <div id="feed"></div>
+    <div style="height:28px"></div>
+  </section>
+
+  <!-- EVIDENCE: every clue you hold, what friends showed you, what is missing, your theories -->
+  <section class="view" id="v-evidence" aria-label="Evidence">
+    <header class="mast"><div class="logo sec"><b>Evidence</b><span>الأدلة</span></div><div class="mast-r"><a class="chip-btn" href="tel:998" aria-label="Emergency: call 998" style="background:var(--v);color:#fff;font-weight:800;text-decoration:none;border-color:var(--k)">998</a><button class="me-av" data-view-go="me" aria-label="Your profile"><i></i></button></div></header>
+    <div id="evidence" class="sec-pad"></div>
+    <div style="height:28px"></div>
+  </section>
+
+  <!-- PEOPLE: your people and what they send you (لك نصيب). Sharing is how the pieces of the story travel. -->
+  <section class="view" id="v-people" aria-label="People">
+    <header class="mast"><div class="logo sec"><b>Circle</b><span>دائرتك</span></div><div class="mast-r"><a class="chip-btn" href="tel:998" aria-label="Emergency: call 998" style="background:var(--v);color:#fff;font-weight:800;text-decoration:none;border-color:var(--k)">998</a><button class="me-av" data-view-go="me" aria-label="Your profile"><i></i></button></div></header>
+    <div id="circle" class="sec-pad"></div>
+    <div class="section-h" style="margin-top:18px"><span class="ar" lang="ar">لحظات</span><span class="mono">MOMENTS FROM YOUR CIRCLE</span></div>
+    <div id="nasib-home"></div>
+    <div style="height:28px"></div>
+  </section>
+
+  <!-- ATLAS: a living region -->
+  <section class="view" id="v-atlas" aria-label="Atlas">
+    <header class="mast"><div class="logo sec"><b>Discoveries</b><span>اكتشافات</span></div><div class="mast-r"><a class="chip-btn" href="tel:998" aria-label="Emergency: call 998" style="background:var(--v);color:#fff;font-weight:800;text-decoration:none;border-color:var(--k)">998</a><button class="me-av" data-view-go="me" aria-label="Your profile"><i></i></button></div></header>
+    <div class="section-h" style="margin-top:4px"><span class="ar" lang="ar">ينتظرك في الظفرة</span><span class="mono">WAITING ACROSS AL DHAFRA</span></div>
+    <div id="discover" class="sec-pad"></div>
+    <div class="section-h" style="margin-top:18px"><span class="ar" lang="ar">الخريطة</span><span class="mono">THE MAP · 5 PLACES</span></div>
+    <div class="map" id="map"></div>
+    <div class="section-h"><span class="ar">الأماكن</span><span class="mono">RANKED BY THE PLACE CUP</span></div>
+    <div id="locs"></div>
+    <p class="fine" style="margin:12px 18px 24px">Map: satellite view of Liwa and the Rub' al Khali (NASA MODIS, public domain), halftone. Pin positions are schematic.</p>
+      <div class="di-more">
+    <div id="more-places"></div>
     <div id="nasib-tapestry"></div>
     <details class="more-ed around"><summary><span class="ar" lang="ar">حول الظفرة</span><span class="mono">AROUND AL DHAFRA · BURIED NOTES AND EVERYTHING ELSE</span></summary>
     <div class="people-h"><span>SEALED VISITS TODAY</span><span id="people-n"></span></div>
@@ -627,35 +658,7 @@
     <div class="rail" id="rail" aria-label="What Athar does"></div>
     <div class="seasonbar slim" id="seasonbar" role="button" aria-label="Season and Place Cup" style="margin-bottom:24px"></div>
     </details>
-    <div style="height:28px"></div>
-  </section>
-
-  <!-- EVIDENCE: every clue you hold, what friends showed you, what is missing, your theories -->
-  <section class="view" id="v-evidence" aria-label="Evidence">
-    <header class="mast"><div class="logo"><b>Evidence</b><span>الأدلة</span></div><div class="mast-r"><a class="chip-btn" href="tel:998" aria-label="Emergency: call 998" style="background:var(--v);color:#fff;font-weight:800;text-decoration:none;border-color:var(--k)">998</a><button class="me-av" data-view-go="me" aria-label="Your profile"><i></i></button></div></header>
-    <div id="evidence" class="sec-pad"></div>
-    <div style="height:28px"></div>
-  </section>
-
-  <!-- PEOPLE: your people and what they send you (لك نصيب). Sharing is how the pieces of the story travel. -->
-  <section class="view" id="v-people" aria-label="People">
-    <header class="mast"><div class="logo"><b>Circle</b><span>دائرتك</span></div><div class="mast-r"><a class="chip-btn" href="tel:998" aria-label="Emergency: call 998" style="background:var(--v);color:#fff;font-weight:800;text-decoration:none;border-color:var(--k)">998</a><button class="me-av" data-view-go="me" aria-label="Your profile"><i></i></button></div></header>
-    <div id="circle" class="sec-pad"></div>
-    <div class="section-h" style="margin-top:18px"><span class="ar" lang="ar">لحظات</span><span class="mono">MOMENTS FROM YOUR CIRCLE</span></div>
-    <div id="nasib-home"></div>
-    <div style="height:28px"></div>
-  </section>
-
-  <!-- ATLAS: a living region -->
-  <section class="view" id="v-atlas" aria-label="Atlas">
-    <header class="mast"><div class="logo"><b>Discoveries</b><span>اكتشافات</span></div><div class="mast-r"><a class="chip-btn" href="tel:998" aria-label="Emergency: call 998" style="background:var(--v);color:#fff;font-weight:800;text-decoration:none;border-color:var(--k)">998</a><button class="me-av" data-view-go="me" aria-label="Your profile"><i></i></button></div></header>
-    <div class="section-h" style="margin-top:4px"><span class="ar" lang="ar">ينتظرك في الظفرة</span><span class="mono">WAITING ACROSS AL DHAFRA</span></div>
-    <div id="discover" class="sec-pad"></div>
-    <div class="section-h" style="margin-top:18px"><span class="ar" lang="ar">الخريطة</span><span class="mono">THE MAP · 5 PLACES</span></div>
-    <div class="map" id="map"></div>
-    <div class="section-h"><span class="ar">الأماكن</span><span class="mono">RANKED BY THE PLACE CUP</span></div>
-    <div id="locs"></div>
-    <p class="fine" style="margin:12px 18px 24px">Map: satellite view of Liwa and the Rub' al Khali (NASA MODIS, public domain), halftone. Pin positions are schematic.</p>
+    </div>
   </section>
 
   <!-- ME: a personal publication -->
@@ -905,8 +908,14 @@ function openPost(){
   $('#po-dig').onclick=()=>openScan();
   $('#po-bury').onclick=()=>openScan('Scan the Athar Seal on the place\'s screen, then choose Bury a note.');
   $('#po-go').onclick=savePost}
+// one way to create: a story (24 hours) or a post (stays on your profile); burying and لك نصيب appear at places
+function openCreate(){openSheet(`<h3>Create</h3><div class="cr">
+  <button id="cr-story"><b>Story</b><span>A moment for your friends. It disappears after 24 hours.</span><i lang="ar">قصة</i></button>
+  <button id="cr-post"><b>Post</b><span>A photograph or memory that stays on your profile.</span><i lang="ar">منشور</i></button>
+  <button class="cr-words" id="cr-words">Write a post without a photo</button></div>`);
+  $('#cr-story').onclick=()=>{closeSheet();openCamera({mode:'story'})};$('#cr-post').onclick=()=>{closeSheet();openCamera({mode:'post'})};$('#cr-words').onclick=()=>{closeSheet();openPost()}}
 // from the story camera: the finished picture (filter and stamp already in it) goes straight into a post
-function openPostWith(img,pid){openPost();CAP.img=img;CAP.filter='original';$('#cap-pick').hidden=true;$('#cap-pick').style.display='none';$('#cap-prev').hidden=false;$('#cap-f').style.display='none';$('#cap-re').style.display='none';capDraw();
+function openPostWith(img,pid,cap){openPost();if(cap)$('#po-text').value=cap;CAP.img=img;CAP.filter='original';$('#cap-pick').hidden=true;$('#cap-pick').style.display='none';$('#cap-prev').hidden=false;$('#cap-f').style.display='none';$('#cap-re').style.display='none';capDraw();
   const o=$('#po-place');if(pid&&o.querySelector(`option[value="${pid}"]`)){o.value=pid;o.onchange()}}
 // the preview: the chosen filter at full size; the thumbnails are the same filters, small
 function capDraw(){const cv=$('#cap-cv'),out=ATHAR_FILTERS.render(CAP.img,CAP.filter,1080);cv.width=out.width;cv.height=out.height;cv.getContext('2d').drawImage(out,0,0)}
@@ -1079,18 +1088,17 @@ function renderFeed(){
       <div class="head"><p class="ar" lang="ar">${esc(t1.text)}</p><p class="en">“No answer for a Moreeb sunset.” Everyone checked in safe.</p></div>
       <div class="acts">${likeBtn('t1',t1.likes)}${shareBtn(t1.text)}<button class="act" data-place-go="moreeb">Open place →</button></div>
     </article>
-    ${postHTML(T('t13'))}${postHTML(T('t14'))}
-    <a class="story" href="emergency.html?rehearse" style="display:block;margin:14px 18px 0;border:2px solid var(--k);padding:14px;text-decoration:none;background:var(--s)">
-      <div class="kicker" style="padding:0">قبل الطوارئ · THE MISSING MINUTES</div>
-      <p class="ar" lang="ar" style="font-size:30px;font-weight:700;line-height:1.3;margin-top:4px">الدقائق المفقودة</p>
-      <p style="font-weight:700;font-size:17px;line-height:1.3">When something happens at a farm, everyone knows a different piece. Rehearse putting them together, so responders get one clear picture.</p>
-      <span class="mono" style="font-size:11px;display:block;margin-top:8px">REHEARSE WITH FRIENDS · IN A REAL EMERGENCY, CALL 998 FIRST →</span></a>
+    ${postHTML(T('t13'))}
+    <details class="feed-more"><summary>More from the community</summary>
+    ${postHTML(T('t14'))}
     ${postHTML(T('t11'))}${postHTML(T('t17'))}${postHTML(T('t16'))}
 
     ${postHTML(T('t10'))}${postHTML(T('t15'))}
 
     ${postHTML(T('t12'))}${postHTML(T('t18'))}
-    <details class="more-ed"><summary><span class="ar" lang="ar">المزيد من الأماكن</span><span class="mono">MORE FROM THE PLACES · GOLDEN DROP · YOUR PALM · SHOT OF THE WEEK</span></summary>
+    </details>
+    <div class="weave-rule" style="background-image:url(assets/dune/editorial/rule-teeth.svg);margin:26px 0 30px"></div>`;
+  const mp=$('#more-places');if(mp)mp.innerHTML=`    <details class="more-ed"><summary><span class="ar" lang="ar">المزيد من الأماكن</span><span class="mono">MORE FROM THE PLACES · GOLDEN DROP · YOUR PALM · SHOT OF THE WEEK</span></summary>
     <article class="story ticket">
       <div class="kicker" style="padding:0">GOLDEN DROP · TODAY 4–5 PM</div>
       <p class="ar" lang="ar">الهبّة الذهبية</p>
@@ -1126,7 +1134,13 @@ function renderFeed(){
       <p style="margin-top:4px;line-height:1.5">If you run a stall, cafe or farm, we set up your Athar Seal in two minutes. Find Team SDG at the festival.</p>
     </article>
     </details>
-    <div class="weave-rule" style="background-image:url(assets/dune/editorial/rule-teeth.svg);margin:26px 0 30px"></div>`;
+    <a class="story" href="emergency.html?rehearse" style="display:block;margin:14px 18px 0;border:2px solid var(--k);padding:14px;text-decoration:none;background:var(--s)">
+      <div class="kicker" style="padding:0">قبل الطوارئ · THE MISSING MINUTES</div>
+      <p class="ar" lang="ar" style="font-size:30px;font-weight:700;line-height:1.3;margin-top:4px">الدقائق المفقودة</p>
+      <p style="font-weight:700;font-size:17px;line-height:1.3">When something happens at a farm, everyone knows a different piece. Rehearse putting them together, so responders get one clear picture.</p>
+      <span class="mono" style="font-size:11px;display:block;margin-top:8px">REHEARSE WITH FRIENDS · IN A REAL EMERGENCY, CALL 998 FIRST →</span></a>
+`;
+  $$('#feed img,#more-places img').forEach(i=>i.loading='lazy');
   renderPeople();renderBurials();if(window.nasibHome)nasibHome();if(window.storyRefresh)storyRefresh();
   $$('#feed img[data-blob]').forEach(async img=>{const b=await ATHAR.kvGet('photo.'+img.dataset.blob);if(b)img.src=URL.createObjectURL(b)});
 }
@@ -1166,7 +1180,7 @@ function renderProfile(){
     <div><h2 dir="auto">${esc(name)}</h2><span class="mono">@${esc(name.toLowerCase().split(' ').join(''))} · AL DHAFRA</span>${bio?`<p class="pbio" dir="auto">${esc(bio)}</p>`:`<span class="mono">${SEASONS[NOWS].name.toUpperCase()} · ${places.size} PLACES SEALED</span>`}</div>
     <div class="pstats"><div><b>${posts.length}</b><span>posts</span></div><div><b>${places.size}</b><span>places</span></div><div><b>${fmt(ATHAR.balance())}</b><span>grains</span></div><div><b>${got.size}</b><span>stamps</span></div></div>
     <div class="pacts"><button class="v" data-go="post">+ Share</button><button id="me-edit">Edit profile</button></div>
-    <button class="rw-open" data-rewind><span lang="ar">ما يتذكّره الرمل</span><b>What the sand remembers</b><small>A short film of your journey</small></button>`;
+    <button class="rw-entry rw-pro" data-rewind><span class="rw-e-sun"></span><span class="mono">WHAT THE SAND REMEMBERS</span><b>Your year in the sands</b><i>Watch</i></button>`;
   ATHAR.kvGet('me.avatar').then(b=>{if(b&&$('#me-pic'))$('#me-pic').style.backgroundImage=`url(${URL.createObjectURL(b)})`}).catch(()=>{});
   $('#me-pic').onclick=$('#me-edit').onclick=editProfile;if($('#pp-grains'))$('#pp-grains').textContent=fmt(ATHAR.balance());
   $('#me-posts').innerHTML=posts.length?posts.map(p=>`<button data-mypost="${p.id}" aria-label="${esc(p.text||'Photo')}, ${esc(placeName(p.place))}">${p.photo?`<img data-blob="${p.id}" alt="">`:`<div class="ptext" style="background-image:url(${weaveOf('t:'+p.id)})"><span dir="auto">${esc((p.text||'').slice(0,60))}</span></div>`}<span class="pl ${p.sealed===false?'ns':''}">${esc(p.place==='dhafra'?'Al Dhafra':placeName(p.place))}</span></button>`).join('')
@@ -1234,7 +1248,7 @@ function renderMe(){renderMyBuried();renderProfile();if(window.storyProfile)stor
 function show(v){$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('.nav [data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
   if(v==='atlas')renderAtlas();if(v==='me')renderMe();if(v==='walk')renderFeed()}
 $$('[data-view]').forEach(b=>b.onclick=()=>show(b.dataset.view));
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g||e.target.closest('.sheet'))return;({post:()=>window.openCamera?openCamera():openPost(),trace:()=>openScan(),oasis:()=>openOasis('palm'),ride:openRide,pouch:openPouch,cup:openCup,shots:openShotPicker})[g.dataset.go]()});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g||e.target.closest('.sheet'))return;({post:openCreate,trace:()=>openScan(),oasis:()=>openOasis('palm'),ride:openRide,pouch:openPouch,cup:openCup,shots:openShotPicker})[g.dataset.go]()});
 $('#seasonbar').onclick=openCup;
 
 // ===== SHEETS =====
@@ -1330,10 +1344,11 @@ async function handleCode(text){
   $('#sheet-in').innerHTML=`<div class="grab"></div><div class="res"><div class="burst"><i></i><i></i><i></i><i></i><i></i></div><div class="big">${r.pts?'+'+r.pts:'Sealed'}</div><p style="font-weight:600;font-size:18px">${esc(r.place.name)}</p>
     <p style="margin:8px 0 4px">${r.place.verified&&!srv?'<span class="badge">Verified place</span>':srv?'<span class="badge">Seal checked by Athar</span>':'<span class="badge warn">Unverified place</span>'} ${r.drop?`<span class="badge warn">Golden Drop +${r.drop.bonus}</span>`:''} <span class="badge" style="background:${SEASONS[NOWS].hex};color:#fff">×${SEASONS[NOWS].mult} for the Place Cup</span></p>
     <div class="digbox" id="dig-here"></div>
-    <div class="leave-tabs"><button data-leave="trace" class="on">Leave a trace<small>EVERYONE SEES IT · 24 H</small></button><button data-leave="bury">Bury a note<small>HIDDEN · OPENS ONLY HERE</small></button>${srv?'<button data-leave="nasib">لك نصيب<small>SEND THIS MOMENT</small></button><button data-leave="relay">ورّث أثرك<small>PASS THE ATHAR</small></button>':''}</div>
+    <div class="leave-tabs"><button data-leave="trace" class="on">Story here<small>YOUR FRIENDS · 24 H</small></button><button data-leave="bury">Bury a note<small>HIDDEN · OPENS ONLY HERE</small></button>${srv?'<button data-leave="nasib">لك نصيب<small>SEND THIS MOMENT</small></button><button data-leave="relay">ورّث أثرك<small>PASS THE ATHAR</small></button>':''}</div>
     <div id="leave-pane" style="text-align:start"></div></div>`;
   renderDig($('#dig-here'),target.id);
   const pane=kind=>{$$('[data-leave]').forEach(b=>b.classList.toggle('on',b.dataset.leave===kind));$('#leave-pane').dataset.kind=kind;   // panels that load late check this before drawing
+    if(kind==='trace'){$('#leave-pane').innerHTML=`<p class="small" style="margin:10px 0">Share a story from here: the camera already knows the place and its stamp.</p><button class="btn clay" id="tr-cam" style="width:100%">Open the camera</button>`;$('#tr-cam').onclick=()=>{closeSheet();openCamera({mode:'story'})};return}
     if(kind==='nasib'){nasibPane($('#leave-pane'),srv);return}
     if(kind==='relay'){relayPane($('#leave-pane'),srv);return}
     if(kind==='trace'){$('#leave-pane').innerHTML=`<label class="field"><span>Add a photo to your trace</span><input type="file" accept="image/*" capture="environment" id="tr-photo"></label>
@@ -1517,7 +1532,7 @@ $('#grains').onclick=openPouch;
 // ===== ARABIC / ENGLISH (Arabic drafted by the team, needs a native check). Posts people write stay in their own language. =====
 const AR={
  "Posts":"المنشورات",
- "Stamps":"الطوابع","Use my initials":"استخدم حروف اسمي","Drag to move · slide to zoom":"اسحب للتحريك · مرّر للتكبير","Your profile":"ملفك",
+ "Stamps":"الطوابع","More from the community":"المزيد من المجتمع","Story here":"قصة من هنا","YOUR FRIENDS · 24 H":"أصحابك · ٢٤ ساعة","Share a story from here: the camera already knows the place and its stamp.":"شارك قصة من هنا: الكاميرا تعرف المكان وختمه.","Open the camera":"افتح الكاميرا","Create":"أنشئ","A moment for your friends. It disappears after 24 hours.":"لحظة لأصحابك. تختفي بعد ٢٤ ساعة.","A photograph or memory that stays on your profile.":"صورة أو ذكرى تبقى في ملفك.","Write a post without a photo":"اكتب منشورًا بلا صورة","WHAT THE SAND REMEMBERS":"ما يتذكّره الرمل","Your year in the sands":"عامك في الرمال","Watch":"شاهد","Use my initials":"استخدم حروف اسمي","Drag to move · slide to zoom":"اسحب للتحريك · مرّر للتكبير","Your profile":"ملفك",
  "Story":"القصة",
  "What the sand remembers":"ما يتذكّره الرمل",
  "A short film of your journey":"فيلم قصير عن رحلتك",

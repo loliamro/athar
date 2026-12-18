@@ -18,7 +18,7 @@
         <div class="giant" lang="ar" style="margin-top:6px">النصف</div><div class="wv" style="background-image:url(assets/dune/weave/weave-caravan.svg)"></div></div>
       <div><p class="ar-t" lang="ar">ما أحد عنده القصة كاملة.</p><h3>Nobody has the full story.</h3>
         <p class="t" dir="auto" style="font-size:18px">${viaFriend ? L('A friend sent you half of a mystery. Your half is waiting.', 'صديق أرسل لك نصف لغز. ونصفك ينتظرك.')
-          : L('Everyone gets a different piece of the same mystery. Your friends hold the rest, and real places in Al Dhafra unlock what comes next.', 'كل واحد يحصل على نصيب مختلف من اللغز نفسه. أصحابك يحملون البقية، وأماكن حقيقية في الظفرة تفتح ما بعدها.')}</p></div>`,
+          : L('Everyone gets a different half of the same mystery. Your friends hold the rest, and real places in Al Dhafra unlock what comes next.', 'كل واحد يحصل على نصيب مختلف من اللغز نفسه. أصحابك يحملون البقية، وأماكن حقيقية في الظفرة تفتح ما بعدها.')}</p></div>`,
     // 2 · name
     () => `<div>${head}<h3 style="margin-top:26px">${L('What should your friends call you?', 'بماذا يناديك أصحابك؟')}</h3>
         <p class="t">${L('Only the people you play with see it. No phone number, no email.', 'لا يراه إلا من تلعب معهم. بلا رقم هاتف، بلا بريد.')}</p></div>
@@ -28,10 +28,10 @@
     () => { const r = R[role], pr = STORY.T['prologue.' + role]();
       return `<div>${head}
         <article class="st-doc st-letter si-clue"><header><span class="mono">${L('YOUR FIRST CLUE', 'أول دليل لك')}</span><span class="si-em si-small" data-stamp="${EMBLEM[role]}" aria-hidden="true"></span></header>
-          <h4>${L(`You carry ${r.who.en}’s piece`, `معك نصيب ${r.who.ar}`)}</h4><p dir="auto">${esc(t(pr.body))}</p></article>
-        <p class="si-missing"><b>${L('Someone else holds the missing piece.', 'القطعة الناقصة مع شخص آخر.')}</b> ${friend ? L(`${friend.name} has it, and your chapter has started.`, `هي مع ${friend.name}، وفصلكما بدأ.`) : L('Send a friend the other half. They get a different clue, and you solve it together.', 'أرسل لصديق النصف الآخر. يحصل على دليل مختلف، وتحلّانه معًا.')}</p>
+          <h4>${L(`Your half: ${r.who.en}’s testimony`, `نصفك: شهادة ${r.who.ar}`)}</h4><p dir="auto">${esc(t(pr.body))}</p></article>
+        <p class="si-missing"><b>${L('Your friend holds the other half.', 'النصف الآخر مع صديقك.')}</b> ${friend ? L(`${friend.name} has it, and your chapter has started.`, `هي مع ${friend.name}، وفصلكما بدأ.`) : L('Send a friend the other half. They get a different clue, and you solve it together.', 'أرسل لصديق النصف الآخر. يحصل على دليل مختلف، وتحلّانه معًا.')}</p>
         ${picking ? `<div class="si-pick">${Object.keys(R).map(k => `<button class="${k === role ? 'on' : ''}" data-si-role="${k}"><span class="si-em" data-stamp="${EMBLEM[k]}" aria-hidden="true"></span>${t(R[k].who)}<small>${t(R[k].knows)}</small></button>`).join('')}</div>`
-          : friend ? '' : `<button class="si-change" id="si-change">${L('Want a different piece? Choose another', 'تريد نصيبًا آخر؟ اختر غيره')}</button>`}</div>
+          : ''}</div>
       <div class="si-moves">${friend ? `<button class="btn clay" data-si-go="story">${L(`Compare clues with ${friend.name}`, `قارن الأدلة مع ${friend.name}`)}</button>`
           : `<button class="btn clay" data-si-go="invite">${L('Send the other half to a friend', 'أرسل النصف الآخر لصديق')}</button><button class="btn soft" data-si-go="look">${L('Look around first', 'تجوّل أولًا')}</button>`}</div>`; },
   ];
@@ -39,7 +39,7 @@
   function draw() {
     box.innerHTML = `${steps[i]()}
       <div class="si-foot">${i < 2 ? `<div class="dots">${[0, 1, 2].map(k => `<span class="${k <= i ? 'on' : ''}"></span>`).join('')}</div>
-        <button class="btn clay si-next" id="si-next">${i === 0 ? L('Start', 'ابدأ') : L('Get my piece', 'أعطني نصيبي')}</button>
+        <button class="btn clay si-next" id="si-next">${i === 0 ? L('Start', 'ابدأ') : L('Get my half', 'أعطني نصفي')}</button>
         ${i === 0 && !(window.ATHAR_DEMO && ATHAR_DEMO.on) ? `<button class="btn soft si-demo" id="si-demo">${L('Try the interactive demo', 'جرّب التجربة التفاعلية')}</button>` : ''}
         ${i === 0 ? `<button class="si-skip" id="si-skip">${L('Just look around', 'تجوّل فقط')}</button>` : ''}` : ''}
       <button class="lang" id="si-lang">${LANG === 'ar' ? 'English' : 'عربي'}</button></div>`;
@@ -57,7 +57,7 @@
     if (i === 0) { i = 1; return draw(); }
     const v = ($('#si-name').value || '').trim(); if (!v) return toast(L('Add your name', 'أضف اسمك'));
     localStorage.setItem('athar.si.name', v);
-    const nx = $('#si-next'); nx.disabled = true; nx.textContent = L('Getting your piece…', 'نجهّز نصيبك…');
+    const nx = $('#si-next'); nx.disabled = true; nx.textContent = L('Getting your half…', 'نجهّز نصفك…');
     try {
       await NASIB.init();
       if (!NASIB.profile || NASIB.profile.name !== v) await NASIB.setName(v);
@@ -70,7 +70,7 @@
       if (window.storyRefresh) storyRefresh();
       i = 2; draw();
     } catch (e) {
-      nx.disabled = false; nx.textContent = L('Get my piece', 'أعطني نصيبي');
+      nx.disabled = false; nx.textContent = L('Get my half', 'أعطني نصفي');
       $('#si-name-note').textContent = L('Could not reach Athar. Check your connection and try again, or look around first.', 'تعذّر الوصول إلى أثر. تأكّد من الاتصال وحاول مجددًا، أو تجوّل أولًا.');
     }
   }
@@ -99,7 +99,7 @@
     box.innerHTML = `<div>${head}<h3 style="margin-top:22px">${L('How to play', 'كيف تُلعب')}</h3></div>
       <ol class="si-how">
         <li><b>${L('Discover', 'اكتشف')}</b> ${L('You get a clue nobody else has.', 'تحصل على دليل ليس عند أحد غيرك.')}</li>
-        <li><b>${L('Connect', 'تواصل')}</b> ${L('A friend has the missing piece. Play together and compare.', 'صديق معه القطعة الناقصة. العبا معًا وقارنا.')}</li>
+        <li><b>${L('Connect', 'تواصل')}</b> ${L('A friend has the missing half. Play together and compare.', 'صديق معه النصف الآخر. العبا معًا وقارنا.')}</li>
         <li><b>${L('Solve', 'احلل')}</b> ${L('Answer one question together, then make a choice of your own.', 'أجيبا عن سؤال واحد معًا، ثم اتخذ قرارك أنت.')}</li>
         <li><b>${L('Unlock', 'افتح')}</b> ${L('Some parts open only at real places in Al Dhafra, when you scan the place’s Athar Seal.', 'بعض الأجزاء لا تُفتح إلا في أماكن حقيقية في الظفرة، حين تمسح ختم أثر في المكان.')}</li>
       </ol>

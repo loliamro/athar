@@ -35,11 +35,9 @@ test('a trace for friends only, sand that comes in, a second side, and a memory 
     await expect(A.locator('#tr-strip .sr-c').first()).toContainText('Your story');
     await A.click('#tr-strip [data-sr="me"]');
     await shoot(A, 'assets/photo-plain/moreeb.jpg');
-    await expect(A.locator('#cm-trace')).toContainText('Fading Trace');
-    await A.click('#cm-trace');
-    await expect(A.locator('#cm-pub')).toContainText('Only your friends see it');
-    await A.fill('#cm-cap', `${tag} the dune at five`);
-    await A.click('#cm-pgo');
+    await expect(A.locator('#cm-go')).toHaveText('Share story');
+    await A.click('[data-tool="cap"]'); await A.fill('#cm-cap', `${tag} the dune at five`);
+    await A.click('#cm-go');
     await expect(A.locator('#toast')).toContainText('The sand takes it back tomorrow', {timeout: 20000});
     await expect(A.locator('#tr-strip .sr-c.mine.new')).toHaveCount(1, {timeout: 15000});        // her ring is lit
     const tid = await A.evaluate(() => ATHAR_TRACES.list.find(t => t.mine).id);
@@ -59,9 +57,9 @@ test('a trace for friends only, sand that comes in, a second side, and a memory 
     // he adds his side
     await B.click('[data-sv-side]');
     await shoot(B, 'assets/photo-plain/palm-grove.jpg');
-    await expect(B.locator('#cm-trace')).toHaveText('Add my side');
-    await B.click('#cm-trace'); await B.fill('#cm-cap', 'the same evening, from the farm'); await B.click('#cm-pgo');
-    await expect(B.locator('#toast')).toContainText('Your side is on their trace', {timeout: 20000});
+    await expect(B.locator('#cm-go')).toHaveText('Add my side');
+    await B.click('[data-tool="cap"]'); await B.fill('#cm-cap', 'the same evening, from the farm'); await B.click('#cm-go');
+    await expect(B.locator('#toast')).toContainText('Your side is on their story', {timeout: 20000});
 
     // Hind is not her friend: nothing, not even by asking for it directly
     expect(await C.evaluate(() => NASIB.traceList().then(l => l.length))).toBe(0);
