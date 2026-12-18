@@ -56,7 +56,10 @@
   const give = (user, sess, chapter, key, data, shared_to) => { const it = {id: id('i'), user_id: user, session_id: sess, chapter, key, data: data || {}, shared_to: shared_to || null, created_at: now()}; D.items.push(it); return it; };
   const say = (sess, user, text) => D.msgs.push({id: id('m'), session_id: sess, user_id: user, text, created_at: now()});
   const sess = sid => D.sessions.find(s => s.id === sid);
-  const ensureKey = async () => { if (D.pub && await ATHAR.kvGet('demo.farm.key').catch(() => null)) return; const kp = await ATHAR.newKeyPair(); D.pub = kp.pub; await ATHAR.kvSet('demo.farm.key', kp.privateKey); save(); };   // the demo farm's key stays on this device, unexportable
+  const ensureKey = async () => { if (D.pub && await ATHAR.kvGet('demo.farm.key').catch(() => null)) return; const kp = await ATHAR.newKeyPair(); D.pub = kp.pub; await ATHAR.kvSet('demo.farm.key', kp.privateKey); save();
+    ATHAR.addLocalPlace({placeId: FARM, pub: D.pub, name: FARM_PLACE().name, lat: '', lon: '', rewards: [
+      {name: L('Karak and luqaimat (demo reward)', 'كرك ولقيمات (مكافأة تجريبية)'), cost: 30}, {name: L('1 kg Khalas dates (demo reward)', '١ كغ رطب خلاص (مكافأة تجريبية)'), cost: 150},
+      {name: L('Farm breakfast under the palms (demo reward)', 'فطور المزرعة بين النخيل (مكافأة تجريبية)'), cost: 300}]}); };   // the demo farm's key stays on this device, unexportable
 
   const api = {
     async init() { await ensureKey(); this.ready = true; return true; },

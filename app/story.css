@@ -757,3 +757,15 @@ button.pav{cursor:pointer;background-size:cover;background-position:center}
 .feed-more[open]>summary{display:none}
 .di-more{border-top:6px solid var(--k);margin-top:26px;padding-top:6px}
 .st-obj .st-art .cs-night{height:200px;margin-top:-82px}
+/* the compact demo guide */
+.dg{gap:6px;padding:9px 12px 10px}
+.dg-top{display:flex;align-items:center;gap:8px}
+.dg-top .dg-t{flex:1;min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dg-g{font-size:13.5px;line-height:1.35}
+.dg-acts button{height:36px}
+.dg-menu{display:grid;gap:2px;max-height:42vh;overflow:auto;border-top:1px solid #4a4540;padding-top:6px}
+.dg-menu [data-dg-go]{text-align:start;padding:7px 4px;font-size:13px;color:#e6dfd2}.dg-menu [data-dg-go].on{color:var(--s);font-weight:800}
+.dg-em{font-family:var(--mono);font-size:11px;color:var(--s);padding:8px 4px}
+.dg-seal-go{width:100%;margin-top:10px}
+.dg-menu[hidden]{display:none}
+.dg.shut.peek{bottom:auto;top:calc(86px + var(--sat,0px))}

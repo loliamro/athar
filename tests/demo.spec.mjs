@@ -56,7 +56,7 @@ test('the whole journey in demo mode, with nothing sent to the real database', a
   await expect(page.locator('#toast')).toContainText('It was', {timeout: 15000});
 
   // 9. the farmer gives evidence and takes a request
-  await page.evaluate(() => { closeSheet(); ATHAR_GUIDE.go(8); }); await page.click('#dg-do');
+  await page.evaluate(() => { closeSheet(); ATHAR_GUIDE.go(5); }); await page.click('#dg-do');
   await page.click('.dg-asks [data-q="1"]'); await page.click('.dg-asks [data-q="3"]');
   expect(await page.evaluate(() => ATHAR_DEMO_STATE.get().items.some(i => i.key === 'demo.photo'))).toBe(true);
 
@@ -75,10 +75,12 @@ test('the whole journey in demo mode, with nothing sent to the real database', a
   expect(await page.evaluate(() => ATHAR_DEMO_STATE.get().items.some(i => i.key === 'found'))).toBe(true);
 
   // 14. the owner's side of the same visit
-  await page.evaluate(() => { closeSheet(); ATHAR_GUIDE.go(13); }); await page.click('#dg-do');
+  await page.evaluate(() => { closeSheet(); ATHAR_GUIDE.go(8); }); await page.click('#dg-do');
   await expect(page.locator('.dg-owner')).toContainText('A box of Khalas (demo)');
   await page.locator('[data-sell]').first().click();
   await expect(page.locator('.dg-stats')).toContainText('AED 60');
+  await page.click('#dg-redeem');
+  await expect(page.locator('#toast')).toContainText('Reward confirmed');
 
   // 15. the film, from the journey
   await page.evaluate(() => { closeSheet(); athaRewind(); });

@@ -1470,7 +1470,7 @@ function openPouch(){const bal=ATHAR.balance(),places=REG.places.filter(p=>(p.re
     <h4>${A('How you earn them','كيف تكسبها')}</h4>
     <ul class="pouch-earn"><li><b>+30</b> ${A('Scan a place’s Athar Seal (once every 4 hours per place)','امسح ختم أثر في مكان (مرة كل ٤ ساعات لكل مكان)')}</li>
       <li><b>+</b> ${A('A Golden Drop adds a bonus while it runs at that place','الهبّة الذهبية تضيف مكافأة أثناء وقتها في ذلك المكان')}</li>
-      <li><b>+40</b> ${A('Ride check-in with a helmet','تسجيل الطلعة مع خوذة')}</li><li><b>+20</b> ${A('Ride check-in: back on time','تسجيل الطلعة: الرجوع في الوقت')}</li></ul>
+</ul>
     <p class="fine">${A('Solving the story unlocks chapters, not grains. Story and grains are separate.','حلّ القصة يفتح فصولًا، لا حبات. القصة والحبات منفصلتان.')}</p>
     <h4>${A('Where you spend them','أين تصرفها')}</h4>
     ${rows.length?rows.map(({p,r})=>`<div class="list-row"><div class="ico"><svg class="i"><use href="#i-gift"/></svg></div><div class="t"><b>${esc(r.name)}</b><span>${esc(p.name)}${p.verified?'':' · '+A('unverified place','مكان غير موثّق')}</span></div><button class="btn ${bal>=r.cost?'gold':'soft'}" ${bal>=r.cost?'':'disabled'} onclick="requestReward('${p.id}','${r.id}')">${fmt(r.cost)}</button></div>`).join('')
