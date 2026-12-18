@@ -1039,8 +1039,8 @@ const shareBtn=t=>`<button class="act" data-share="${esc(t)}" aria-label="Share"
 function byline(h,place,t){const a=ACC[h]||{name:'You'};return `<div class="byline">${avatar(h,34)}<div><b>${esc(a.name)}</b> <span class="role">${esc(a.role||'')}</span><span class="seal">SEALED AT ${esc(place).toUpperCase()} · ${Math.max(1,Math.round((Date.now()-t)/H))} H AGO</span></div></div>`}
 // a plain post, the everyday unit of the feed
 function postHTML(t){const p=PLACES.find(x=>x.id===t.place)||{name:''};return `<article class="post ${t.img?'':'textonly'}">${byline(t.by,p.name,t.t).replace('class="byline"','class="byline top"')}
-  ${t.img?`<img class="pimg" src="${t.img}" alt="${esc(t.text)}" loading="lazy">`:''}<p class="ptxt" dir="auto">${esc(t.text)}</p>
-  <div class="acts">${likeBtn(t.id,t.likes)}${shareBtn(t.text)}<button class="act" data-place-go="${t.place}">${esc(p.name)} →</button></div></article>`}
+  ${t.img?`<img class="pimg" src="${t.img}" alt="${esc(t.text)} · ${esc(p.name)}" loading="lazy" data-place-go="${t.place}" style="cursor:pointer">`:''}<p class="ptxt" dir="auto">${esc(t.text)}</p>
+  <div class="acts">${likeBtn(t.id,t.likes)}${shareBtn(t.text)}</div></article>`}
 function renderPeople(){const seen=new Map();[...TRACES].sort((a,b)=>b.t-a.t).forEach(t=>{if(!seen.has(t.by))seen.set(t.by,t)});
   const list=[...seen.values()],cols=['var(--v)','var(--u)','var(--s)','var(--d)'];
   $('#people').innerHTML=list.map((t,i)=>{const p=PLACES.find(x=>x.id===t.place)||{name:''};return `<button data-place-go="${t.place}" aria-label="${esc((ACC[t.by]||{}).name)} at ${esc(p.name)}"><span class="face" style="--pc:${cols[i%4]}">${avatar(t.by,34)}</span><small>${esc((ACC[t.by]||{}).name)}</small><i>${esc(p.name.split(' ').pop())}</i></button>`}).join('');
@@ -1083,9 +1083,9 @@ function renderFeed(){
     ${[...mine].sort((a,b)=>b.t-a.t).slice(0,3).map(myPostHTML).join('')}
     <article class="story full">
       ${byline(t1.by,'Tal Moreeb',t1.t).replace('class="byline"','class="byline top"')}
-      <img class="ph" src="${t1.img}" alt="Dunes at Tal Moreeb, vermilion duotone">
+      <img class="ph" src="${t1.img}" alt="Dunes at Tal Moreeb, vermilion duotone" data-place-go="moreeb" style="cursor:pointer">
       <div class="head"><p class="ar" lang="ar">${esc(t1.text)}</p><p class="en">“No answer for a Moreeb sunset.” Everyone checked in safe.</p></div>
-      <div class="acts">${likeBtn('t1',t1.likes)}${shareBtn(t1.text)}<button class="act" data-place-go="moreeb">Open place →</button></div>
+      <div class="acts">${likeBtn('t1',t1.likes)}${shareBtn(t1.text)}</div>
     </article>
     ${postHTML(T('t13'))}
     <details class="feed-more"><summary>More from the community</summary>

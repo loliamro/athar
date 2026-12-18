@@ -253,7 +253,7 @@
     // the character sits in the profile header, under the name
     const head = $('#me-head h2');
     const old = $('#me-head .st-char'); if (old) old.remove();
-    if (head) head.insertAdjacentHTML('afterend', S.player ? `<span class="st-char">${band(S.player.role)}${L('carries', 'يحمل')} ${roleName(S.player.role)}</span>` : `<button class="st-char" data-story-open>${L('No half yet: find yours →', 'بلا نصيب بعد: اعرف نصفك ←')}</button>`);
+    if (head) head.insertAdjacentHTML('afterend', S.player ? `<span class="st-char">${band(S.player.role)}${L('half:', 'نصفك:')} ${roleName(S.player.role)}</span>` : `<button class="st-char" data-story-open>${L('No half yet: find yours →', 'بلا نصيب بعد: اعرف نصفك ←')}</button>`);
     mysteriesTab();
     const el = $('#me-story'); if (!el) return;
     if (!S.player) { el.innerHTML = `<p class="fine" style="margin:14px 0">${L('You have not taken a half of the story yet.', 'لم تأخذ نصفك من القصة بعد.')} <button class="act" data-story-open>${L('Find your half →', 'اعرف نصفك ←')}</button></p>`; return; }

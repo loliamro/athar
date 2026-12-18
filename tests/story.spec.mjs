@@ -345,7 +345,7 @@ test('a new player reaches their first clue in three screens, and rewards explai
     await p.click('#rw-x');
     await expect(p.locator('.rw')).toHaveCount(0);
     // rewards: what grains are, how to earn, where to spend, how to redeem (already on Me)
-    await expect(p.locator('#me-head .st-char')).toContainText('carries');
+    await expect(p.locator('#me-head .st-char')).toContainText('half:');
     await p.click('#v-me .menu-list [data-go="pouch"]');
     for (const w of ['How you earn them', 'Where you spend them', 'How to redeem', '+30', 'Story and grains are separate']) await expect(p.locator('#sheet-in')).toContainText(w);
     await p.evaluate(() => closeSheet());
