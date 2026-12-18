@@ -50,9 +50,12 @@
   const NAMES = {[ME]: () => D.name || L('You', 'أنت'), [SALEM]: () => L('Salem (demo friend)', 'سالم (صديق تجريبي)'), [COMP]: () => L('The companion · prepared answers', 'الرفيق · إجابات مُعدّة')};
   const nm = u => (NAMES[u] ? NAMES[u]() : '');
   const ROLES = ['navigator', 'weaver', 'farmer', 'falconer'];
+  // the same products and prices as the labelled Demo farm on the live site: one source, everywhere in the demo
+  const DEMO_MENU = () => [{id: 'm1', name: L('(Demo) 1 kg Khalas dates', '(تجريبي) ١ كغ رطب خلاص'), aed: 45, kind: 'product'},
+    {id: 'm2', name: L('(Demo) Morning at the palms with the farmer', '(تجريبي) صباح بين النخيل مع المزارع'), aed: 60, kind: 'experience', when: 'Fri–Sat, 7–10 am'},
+    {id: 'm3', name: L('(Demo) Adopt palm #12 for a season', '(تجريبي) تبنَّ النخلة رقم ١٢ لموسم'), aed: 150, kind: 'product'}];
   const FARM_PLACE = () => ({id: FARM, name: L('Demo farm · Liwa', 'مزرعة تجريبية · ليوا'), name_ar: 'مزرعة تجريبية · ليوا', pub: D.pub, lat: null, lon: null, kind: 'farm',
-    menu: [{id: 'm1', name: L('A box of Khalas packed the old way (demo)', 'صندوق خلاص معبّى على الطريقة القديمة (تجريبي)'), aed: 60, kind: 'product'},
-           {id: 'm2', name: L('Morning at the palms with the farmer (demo)', 'صباح بين النخيل مع المزارع (تجريبي)'), aed: 80, kind: 'experience', when: 'Fri–Sat, 7–10 am'}]});
+    menu: DEMO_MENU()});
   const give = (user, sess, chapter, key, data, shared_to) => { const it = {id: id('i'), user_id: user, session_id: sess, chapter, key, data: data || {}, shared_to: shared_to || null, created_at: now()}; D.items.push(it); return it; };
   const say = (sess, user, text) => D.msgs.push({id: id('m'), session_id: sess, user_id: user, text, created_at: now()});
   const sess = sid => D.sessions.find(s => s.id === sid);
@@ -87,7 +90,7 @@
     async storyJoin(role) { D.player = {user_id: ME, role, open: true}; if (!D.items.some(i => i.key.startsWith('prologue.'))) give(ME, null, 0, 'prologue.' + role, {role}); emit(); return D.player; },
     async storySettings() { return D.player; },
     async storyPartners() { return D.friends.map(f => ({id: f, name: nm(f), role: ROLES.find(r => r !== (D.player || {}).role)})); },
-    async storyHosts() { return [{place_id: FARM, on_air: true, fragment: L('My grandfather counted the rows from the well too. Ask me and I will show you.', 'جدي بعد كان يعدّ الصفوف من البئر. اسألني وأوريك.'), product: L('A box of Khalas packed the old way', 'صندوق خلاص على الطريقة القديمة'), product_aed: 60, spring_open: false}]; },
+    async storyHosts() { return [{place_id: FARM, on_air: true, fragment: L('My grandfather counted the rows from the well too. Ask me and I will show you.', 'جدي بعد كان يعدّ الصفوف من البئر. اسألني وأوريك.'), product: DEMO_MENU()[0].name, product_aed: DEMO_MENU()[0].aed, spring_open: false}]; },
     async springReady() { return null; },
     async storyLooking() {   // the invite link was shared: Salem opens it a moment later
       if (D.sessions.length) return true;

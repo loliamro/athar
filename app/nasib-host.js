@@ -231,4 +231,6 @@
     if (d) NASIB.postUpdate(place.id, 'drop', L(`Golden Drop at ${place.name}: +${d.bonus} grains until ${new Date(d.end).toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'})}. Come together.`, `الهبّة الذهبية في ${place.name}: +${d.bonus} حبة لين ${new Date(d.end).toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'})}. تعالوا مع بعض.`), new Date(d.end).toISOString()).catch(() => {}); }, 50); });
 
   window.nasibHostStart = () => { if (!$('#nasib-host')) $('#v-seal').insertAdjacentHTML('beforeend', '<div id="nasib-host" style="margin-top:26px"></div>'); status(); connect(); };
+  // the page may have started the Seal screen before this file arrived (a fast reload): then start here, once
+  if (typeof place !== 'undefined' && place && typeof privateKey !== 'undefined' && privateKey && !$('#nasib-host')) window.nasibHostStart();
 })();

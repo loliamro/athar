@@ -769,3 +769,6 @@ button.pav{cursor:pointer;background-size:cover;background-position:center}
 .dg-seal-go{width:100%;margin-top:10px}
 .dg-menu[hidden]{display:none}
 .dg.shut.peek{bottom:auto;top:calc(86px + var(--sat,0px))}
+#v-walk .mast #grains{display:none}
+.prof .pstats{grid-template-columns:repeat(3,1fr)}
+.prof .pacts{grid-template-columns:1fr}

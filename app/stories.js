@@ -27,6 +27,11 @@
     ['mariam.k', 'Mariam', 'مريم', 'd', [[D + 'camel-race-liwa-halftone-ink.webp', 'Solved it with Hessa. It was NOT who we thought.', 'حلّيناه أنا وحصة. ما كان اللي توقعناه أبد', 1100], [D + 'oasis-palms-duotone-date.webp', 'Going back in spring for the next part', 'بنرجع في الربيع للجزء الثاني', 1090, 'date-farms', 'a']]],
   ];
   const COL = {v: '#ED432B', u: '#2538D9', s: '#F3C43D', d: '#425D43'};
+  const AV = {'hamdan.liwa': D + 'liwa-sunset-riso-vermilion.webp', 'noura.fest': D + 'sand-race-duotone-ink.webp', 'salem.lens': D + 'empty-quarter-riso-vermilion.webp',
+    'aysha.co': D + 'road-to-moreeb-threshold-ultramarine.webp', 'khalid.halves': D + 'sadu-majlis-threshold-ink.webp', 'abusaeed.farm': P + 'palm-grove.jpg',
+    'fatima.souq': D + 'dates-festival-halftone-vermilion.webp', 'rashid.mirfa': D + 'liwa-modis-duotone-ultramarine.webp', 'joy.stamps': D + 'oasis-palms-duotone-date.webp',
+    'liwa.karak': D + 'sadu-majlis-duotone-vermilion.webp', 'lena.v': D + 'liwa-fort-night-duotone-ink.webp', 'mariam.k': D + 'camel-race-liwa-riso-ultramarine.webp'};
+  const avOf = h => AV[h] || weave(h);
   const weave = h => typeof weaveOf === 'function' ? weaveOf(h) : '';
   const ago = m => m < 60 ? L(`${m} min`, `${m} د`) : L(`${Math.floor(m / 60)} h`, `${Math.floor(m / 60)} س`);
   const seenKey = 'athar.sv.seen', seen = () => { try { return JSON.parse(localStorage.getItem(seenKey) || '{}'); } catch { return {}; } };
@@ -51,7 +56,7 @@
   }
   function row(el, traces, pics) {
     const users = build(traces, pics), s = seen();
-    const avatar = u => u.me ? `<span class="sr-me me-av"><i></i></span>` : `<span class="sr-av" style="background-image:url(${weave(u.handle || u.key)})"></span>`;
+    const avatar = u => u.me ? `<span class="sr-me me-av"><i></i></span>` : `<span class="sr-av" style="background-image:url(${avOf(u.handle || u.key)})"></span>`;
     el.innerHTML = `<div class="sr" role="list">${users.map(u => { const unseen = u.segs.some(g => !s[g.id]), has = u.segs.length;
       return `<button class="sr-c${has ? (unseen ? ' new' : ' seen') : ' sr-none'}${u.me ? ' mine' : ''}" data-sr="${esc(u.key)}" role="listitem" style="--c:${COL[u.col] || COL.v}">
         <span class="sr-ring">${avatar(u)}</span>${u.me ? `<i class="sr-plus" data-sr-add aria-label="${L('Add to your story', 'أضف لقصتك')}">+</i>` : ''}
@@ -98,7 +103,7 @@
     const u = USERS[V.ui], g = u.segs[V.si]; markSeen(g.id);
     if (g.trace && !g.img) { try { const full = await NASIB.traceGet(g.trace); g.img = full && full.image; } catch {} }
     const place = g.tag && window.ATHAR_STAMPS && ATHAR_STAMPS.byId[g.tag] ? (AR() ? ATHAR_STAMPS.byId[g.tag].ar : ATHAR_STAMPS.byId[g.tag].en) : '';
-    const av = u.me ? `<span class="sv-av me-av"><i></i></span>` : `<span class="sv-av" style="background-image:url(${weave(u.handle || u.key)})"></span>`;
+    const av = u.me ? `<span class="sv-av me-av"><i></i></span>` : `<span class="sv-av" style="background-image:url(${avOf(u.handle || u.key)})"></span>`;
     const stage = g.img ? `<img class="sv-img" src="${g.img}" alt="" draggable="false">` : `<div class="sv-card" style="--c:${COL[u.col] || COL.v}"></div>`;
     V.el.innerHTML = `<div class="sv-bars">${u.segs.map((_, k) => `<i class="${k < V.si ? 'done' : k === V.si ? 'now' : ''}"><b></b></i>`).join('')}</div>
       <div class="sv-stage">${stage}${g.stamp ? `<img class="sv-stamp ${g.img ? '' : 'big'}" draggable="false" src="${stampURL(g.stamp, g.v)}" alt="">` : ''}${g.trace && g.exp ? '<canvas class="sv-sand"></canvas>' : ''}<div class="sv-shade"></div></div>

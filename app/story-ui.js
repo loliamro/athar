@@ -191,7 +191,7 @@
     const free = S.partners.filter(x => !x.busy).map(x => `<div class="ci-row"><span class="ci-av" style="--c:${R[x.role].col}"></span><span><b>${esc(x.name)}</b><small>${L('holds', 'يحمل')} ${L(R[x.role].who.en, R[x.role].who.ar)}${L('’s half', '')}</small></span><button class="act" data-obj-go="invite" data-id="${x.id}">${L('Play', 'العب')}</button></div>`);
     el.innerHTML = `<div class="ev-h"><span class="mono">${L('YOUR HALVES', 'أنصافك')}</span><span class="mono">${L('YOU HOLD', 'معك')} ${L(R[S.player.role].who.en, R[S.player.role].who.ar).toUpperCase()}</span></div>
       ${[...rows, ...free].join('') || `<p class="fine" style="margin:8px 0">${L('Nobody in your circle holds a half yet.', 'لا أحد في دائرتك يحمل نصفًا بعد.')}</p>`}
-      <button class="btn soft ci-inv" data-obj-go="link">${L('Invite a friend to hold the other half', 'ادعُ صديقًا ليحمل النصف الآخر')}</button>`;
+      <button class="btn soft ci-inv" data-add-friend>${L('Add a friend', 'أضف صديقًا')}</button>`;
   }
   const ciStatus = s => s.status === 'invited' ? (s.meA ? L('invited', 'مدعو') : L('invited you', 'دعاك')) : s.status === 'active' ? L('investigating with you', 'يحقّق معك')
     : s.status === 'solved' ? L('next: a visit', 'التالي: زيارة') : s.status === 'reunited' ? L('choosing', 'يختار') : L('chapter closed', 'انتهى الفصل');
@@ -206,9 +206,9 @@
       <h3 dir="auto">${esc(names[h.place_id] || h.place_id)}</h3>
       <ul><li><b class="mono">${L('STORY', 'القصة')}</b> ${h.spring_open ? L('the end of spring, watching the palms pollinated by hand', 'نهاية الربيع، ومشاهدة النخيل تُنبَّت باليد') : L('a different ending for each of the two who come', 'نهاية مختلفة لكل من الاثنين القادمين')}</li>
         <li><b class="mono">${L('GRAINS', 'الحبات')}</b> ${L('+30 for scanning the Seal', '+٣٠ لمسح الختم')}</li>
-        ${h.product ? `<li><b class="mono">${L('FROM THE HOST', 'من المضيف')}</b> ${esc(h.product)}${h.product_aed != null ? ` · ${h.product_aed} AED` : ''} <small>${L('(optional)', '(اختياري)')}</small></li>` : ''}
+        ${h.product ? `<li><b class="mono">${L('FROM THE HOST', 'من المضيف')}</b> ${own(h.product)}${h.product_aed != null ? ` · ${AED(h.product_aed)}` : ''} <small>${L('(optional)', '(اختياري)')}</small></li>` : ''}
         ${h.fragment || h.spring_words ? `<li><b class="mono">${L('THE HOST', 'المضيف')}</b> ${L('welcomes people who come in person', 'يرحّب بمن يأتي بنفسه')}</li>` : ''}</ul>
-      ${(S.placeMenus && S.placeMenus[h.place_id] || []).filter(m => m.name).slice(0, 4).map(m => `<div class="di-exp"><span><b dir="auto">${esc(m.name)}</b><small>${m.aed != null ? esc(m.aed) + ' AED' : ''}${m.when ? ` · ${esc(m.when)}` : ''}</small></span><button class="act" data-book="${esc(h.place_id)}" data-item="${esc(m.id || '')}">${m.kind === 'experience' ? L('Ask to book', 'اطلب الحجز') : L('Ask for it', 'اطلبه')}</button></div>`).join('')}
+      ${(S.placeMenus && S.placeMenus[h.place_id] || []).filter(m => m.name).slice(0, 4).map(m => `<div class="di-exp"><span><b dir="auto">${esc(m.name)}</b><small>${AED(m.aed)}${m.when ? ` · ${esc(m.when)}` : ''}</small></span><button class="act" data-book="${esc(h.place_id)}" data-item="${esc(m.id || '')}">${m.kind === 'experience' ? L('Ask to book', 'اطلب الحجز') : L('Ask for it', 'اطلبه')}</button></div>`).join('')}
     </article>`).join('');
   }
 
@@ -236,6 +236,18 @@
     try { await navigator.clipboard.writeText(text + ' ' + url); toast(L('Link copied. Send it to a friend.', 'نُسخ الرابط. أرسله لصديق.')); } catch { prompt(L('Send this link to a friend', 'أرسل هذا الرابط لصديق'), url); }
   }
 
+  function addFriend() {
+    const code = NASIB.profile && NASIB.profile.code;
+    openSheet(`<h3>${L('Add a friend', 'أضف صديقًا')}</h3>
+      <button class="btn clay" id="af-link" style="width:100%">${L('Send them your link', 'أرسل لهم رابطك')}</button>
+      <p class="fine" style="margin:6px 0 16px">${L('Opening it makes you friends and gives them the other half of your investigation.', 'فتحه يجعلكما صديقين ويعطيهم النصف الآخر من تحقيقك.')}</p>
+      <label class="field"><span>${L('Or type their code', 'أو اكتب رمزهم')}</span><input id="af-code" maxlength="8" autocapitalize="characters" dir="ltr" placeholder="ABC123"></label>
+      <button class="btn soft" id="af-add" style="width:100%">${L('Add', 'أضف')}</button>
+      ${code ? `<p class="fine" style="margin-top:14px">${L('Your code', 'رمزك')}: <b class="mono">${esc(code)}</b></p>` : ''}`);
+    $('#af-link').onclick = () => { closeSheet(); if (S.player) inviteLink(); else toast(L('Start the story first.', 'ابدأ القصة أولًا.')); };
+    $('#af-add').onclick = async () => { const v = $('#af-code').value.trim(); if (!v) return; try { const f = await NASIB.addFriend(v); toast(L(`${f.name || 'Your friend'} is in your circle.`, `${f.name || 'صديقك'} في دائرتك.`)); closeSheet(); refresh(); } catch (e) { toast(e.message); } };
+  }
+  document.addEventListener('click', e => { if (e.target.closest('[data-add-friend]')) addFriend(); });
   // ---------- my profile: a Story tab next to Posts, Buried and Stamps ----------
   function profileTab() {
     // the character sits in the profile header, under the name
@@ -305,7 +317,7 @@
     (r.extra || []).forEach(x => { body += x.who === 'keeper' ? `<blockquote class="st-keeper"><span class="mono">${L('THE KEEPER OF THE PLACE, IN THEIR OWN WORDS', 'صاحب المكان، بكلماته')}</span><p dir="auto">${esc(x.en)}</p></blockquote>` : `<p class="st-extra">${esc(t2(x))}</p>`; });
     if (r.next) body += `<p class="st-next"><span class="mono">${L('YOUR STORY GOES ON', 'قصتك تستمر')}</span>${esc(t2(r.next))}</p>`;
     if (/^(reunion\.(?!apart)|spring\.place)/.test(i.key) && i.mine && !still && (d.place_id || (sess && sess.place_id))) body += `<button class="act hv-play" data-voice="${esc(d.place_id || sess.place_id)}">▶ ${L('Hear the owner’s welcome', 'اسمع ترحيب صاحب المكان')}</button>`;
-    if (r.offer && i.mine && !still) body += `<div class="st-offer"><span>${esc(r.offer.product)}${r.offer.aed != null ? ` · ${r.offer.aed} AED` : ''}</span><button class="act" data-st-order="${i.id}">${L('Ask the place for it', 'اطلبه من المكان')}</button><small>${L('Optional. The story never needs it.', 'اختياري. القصة لا تحتاجه أبدًا.')}</small></div>`;
+    if (r.offer && i.mine && !still) body += `<div class="st-offer"><span>${own(r.offer.product)}${r.offer.aed != null ? ` · ${AED(r.offer.aed)}` : ''}</span><button class="act" data-st-order="${i.id}">${L('Ask the place for it', 'اطلبه من المكان')}</button><small>${L('Optional. The story never needs it.', 'اختياري. القصة لا تحتاجه أبدًا.')}</small></div>`;
     let acts = '';
     if (!still && sess && i.mine && i.session_id && !i.shared_to && /^(piece\.|night\.|spring\.(sketch|names|kept|two|found|kept_line))/.test(i.key) && sess.status !== 'invited')
       acts += `<button class="act" data-st-show="${i.id}">${L('Show this to', 'أطلع')} ${esc(sess.partnerName)}</button>`;
@@ -356,6 +368,9 @@
 
   // solving: the question, your clue, their clue (or how to get it), one answer, a hint when asked
   // ---------- the case: who took the star charts? ----------
+  const AR = () => typeof LANG !== 'undefined' && LANG === 'ar';
+  const AED = n => n == null ? '' : AR() ? `${String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d])} درهم` : `${n} AED`;
+  const own = t => `<bdi dir="auto">${esc(t)}</bdi>`;   // words the owner wrote, in whatever language they wrote them
   const SUS = STORY.SUSPECTS;
   const sname = n => t2(SUS[n].name);
   // the night of the case, drawn: palms, stars, the dug ground and the empty box

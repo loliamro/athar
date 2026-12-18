@@ -76,9 +76,9 @@ test('the whole journey in demo mode, with nothing sent to the real database', a
 
   // 14. the owner's side of the same visit
   await page.evaluate(() => { closeSheet(); ATHAR_GUIDE.go(8); }); await page.click('#dg-do');
-  await expect(page.locator('.dg-owner')).toContainText('A box of Khalas (demo)');
+  await expect(page.locator('.dg-owner')).toContainText('1 kg Khalas dates');
   await page.locator('[data-sell]').first().click();
-  await expect(page.locator('.dg-stats')).toContainText('AED 60');
+  await expect(page.locator('.dg-stats')).toContainText('AED 45');
   await page.click('#dg-redeem');
   await expect(page.locator('#toast')).toContainText('Reward confirmed');
 

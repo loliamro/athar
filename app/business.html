@@ -29,6 +29,8 @@
   .bz-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .bz-btns .btn{flex:1 1 calc(50% - 8px);min-width:140px}
 </style>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="business-athar.css">
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script src="core.js"></script>
@@ -162,7 +164,7 @@ function applyLang() {
   if (place) { renderDropBanner(); }
 }
 $('#lang').onclick = () => { lang = lang === 'en' ? 'ar' : 'en'; localStorage.setItem('biz.lang', lang);
-  if (!place && !$('#s-rewards').dataset.touched) { $('#s-rewards').innerHTML = ''; t('defaults').forEach(([n, c]) => rewardRow({ name: n, cost: c })); }
+  if (!place && !$('#s-rewards').dataset.touched) { $('#s-rewards').innerHTML = ''; t('defaults').forEach(([n, c]) => rewardRow(undefined, { name: n, cost: c })); }
   applyLang(); };
 
 let place = null, privateKey = null, sealTimer = null;
@@ -170,14 +172,14 @@ const toast = m => { const el = $('#toast'); el.textContent = m; el.classList.ad
 const show = id => $$('.view').forEach(v => v.classList.toggle('on', v.id === id));
 
 // ---------- setup ----------
-function rewardRow(r = { name: '', cost: '' }) {
+function rewardRow(r = { name: '', cost: '' }, hint) {
   const d = document.createElement('div'); d.className = 'row'; d.style.marginBottom = '8px';
-  d.innerHTML = `<label class="field" style="flex:2;margin:0"><input data-k="name" placeholder="${t('reward')}" value="${esc(r.name)}" maxlength="40" dir="auto"></label>
-    <label class="field" style="margin:0"><input data-k="cost" type="number" inputmode="numeric" placeholder="${t('points')}" value="${r.cost}" min="50" step="50"></label>`;
+  d.innerHTML = `<label class="field" style="flex:2;margin:0"><input data-k="name" placeholder="${hint ? esc(hint.name) : t('reward')}" value="${esc(r.name)}" maxlength="40" dir="auto"></label>
+    <label class="field" style="margin:0"><input data-k="cost" type="number" inputmode="numeric" placeholder="${hint ? hint.cost : t('points')}" value="${r.cost}" min="50" step="50"></label>`;
   d.addEventListener('input', () => $('#s-rewards').dataset.touched = 1);
   $('#s-rewards').append(d);
 }
-t('defaults').forEach(([n, c]) => rewardRow({ name: n, cost: c }));
+t('defaults').forEach(([n, c]) => rewardRow(undefined, { name: n, cost: c }));
 $('#s-addr').onclick = () => rewardRow();
 let loc = null;
 $('#s-loc').onclick = async () => {

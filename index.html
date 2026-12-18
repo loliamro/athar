@@ -667,11 +667,10 @@
     <div class="cover" id="me-cover" hidden></div>
     <header class="prof" id="me-head"></header>
     <div class="ptabs" role="tablist">
-      <button role="tab" data-ptab="posts" aria-selected="true">Posts</button><button role="tab" data-ptab="myst" aria-selected="false">Mysteries</button><button role="tab" data-ptab="story" aria-selected="false">Clues</button><button role="tab" data-ptab="stamps" aria-selected="false">Stamps</button>
+      <button role="tab" data-ptab="posts" aria-selected="true">Posts</button><button role="tab" data-ptab="myst" aria-selected="false">Mysteries</button><button role="tab" data-ptab="stamps" aria-selected="false">Stamps</button>
     </div>
     <div class="ppane" id="pp-posts"><div class="pgrid" id="me-posts"></div><div class="section-h" style="margin-top:16px"><span class="ar" lang="ar">مدفون</span><span class="mono">YOUR BURIED NOTES</span></div><div id="me-buried" style="margin:6px 18px 0"></div></div>
-    <div class="ppane" id="pp-myst" hidden><div id="me-myst" style="margin:0 18px"></div></div>
-    <div class="ppane" id="pp-story" hidden><div id="me-story" style="margin:0 18px"></div></div>
+    <div class="ppane" id="pp-myst" hidden><div id="me-myst" style="margin:0 18px"></div><div id="me-story" style="margin:14px 18px 0"></div></div>
     <div class="ppane" id="pp-stamps" hidden><button class="pgrains" data-go="pouch"><b class="mono" id="pp-grains">0</b> grains · rewards →</button><div class="stampwall" id="me-stamps"></div></div>
     <div id="me-nasib" hidden></div>
     <div class="section-h"><span class="ar" lang="ar">المزيد</span><span class="mono">MORE</span></div>
@@ -1178,13 +1177,13 @@ function renderProfile(){
   const bio=localStorage.getItem('athar.bio')||'';
   $('#me-head').innerHTML=`<button class="pav" id="me-pic" aria-label="Change your picture" style="background-image:url(${weaveOf('me:'+(localStorage.getItem('athar.me')||'visitor'))})"></button>
     <div><h2 dir="auto">${esc(name)}</h2><span class="mono">@${esc(name.toLowerCase().split(' ').join(''))} · AL DHAFRA</span>${bio?`<p class="pbio" dir="auto">${esc(bio)}</p>`:`<span class="mono">${SEASONS[NOWS].name.toUpperCase()} · ${places.size} PLACES SEALED</span>`}</div>
-    <div class="pstats"><div><b>${posts.length}</b><span>posts</span></div><div><b>${places.size}</b><span>places</span></div><div><b>${fmt(ATHAR.balance())}</b><span>grains</span></div><div><b>${got.size}</b><span>stamps</span></div></div>
-    <div class="pacts"><button class="v" data-go="post">+ Share</button><button id="me-edit">Edit profile</button></div>
+    <div class="pstats"><div><b>${posts.length}</b><span>posts</span></div><div><b>${places.size}</b><span>places</span></div><div><b>${got.size}</b><span>stamps</span></div></div>
+    <div class="pacts"><button id="me-edit">Edit profile</button></div>
     <button class="rw-entry rw-pro" data-rewind><span class="rw-e-sun"></span><span class="mono">WHAT THE SAND REMEMBERS</span><b>Your year in the sands</b><i>Watch</i></button>`;
   ATHAR.kvGet('me.avatar').then(b=>{if(b&&$('#me-pic'))$('#me-pic').style.backgroundImage=`url(${URL.createObjectURL(b)})`}).catch(()=>{});
   $('#me-pic').onclick=$('#me-edit').onclick=editProfile;if($('#pp-grains'))$('#pp-grains').textContent=fmt(ATHAR.balance());
   $('#me-posts').innerHTML=posts.length?posts.map(p=>`<button data-mypost="${p.id}" aria-label="${esc(p.text||'Photo')}, ${esc(placeName(p.place))}">${p.photo?`<img data-blob="${p.id}" alt="">`:`<div class="ptext" style="background-image:url(${weaveOf('t:'+p.id)})"><span dir="auto">${esc((p.text||'').slice(0,60))}</span></div>`}<span class="pl ${p.sealed===false?'ns':''}">${esc(p.place==='dhafra'?'Al Dhafra':placeName(p.place))}</span></button>`).join('')
-    :`<div class="pempty">Your posts will be here. Post from anywhere, or scan a place's Seal to post from there.<br><button data-go="post">+ New post</button></div>`;
+    :`<div class="pempty">Your posts will be here. Tap + Share below to make one.</div>`;
   $$('#me-posts img[data-blob]').forEach(async img=>{const b=await ATHAR.kvGet('photo.'+img.dataset.blob);if(b)img.src=URL.createObjectURL(b)});
 }
 // edit your profile: picture (stays on this phone), the name your friends see (saved to Athar), a short bio
@@ -1532,7 +1531,7 @@ $('#grains').onclick=openPouch;
 // ===== ARABIC / ENGLISH (Arabic drafted by the team, needs a native check). Posts people write stay in their own language. =====
 const AR={
  "Posts":"المنشورات",
- "Stamps":"الطوابع","More from the community":"المزيد من المجتمع","Story here":"قصة من هنا","YOUR FRIENDS · 24 H":"أصحابك · ٢٤ ساعة","Share a story from here: the camera already knows the place and its stamp.":"شارك قصة من هنا: الكاميرا تعرف المكان وختمه.","Open the camera":"افتح الكاميرا","Create":"أنشئ","A moment for your friends. It disappears after 24 hours.":"لحظة لأصحابك. تختفي بعد ٢٤ ساعة.","A photograph or memory that stays on your profile.":"صورة أو ذكرى تبقى في ملفك.","Write a post without a photo":"اكتب منشورًا بلا صورة","WHAT THE SAND REMEMBERS":"ما يتذكّره الرمل","Your year in the sands":"عامك في الرمال","Watch":"شاهد","Use my initials":"استخدم حروف اسمي","Drag to move · slide to zoom":"اسحب للتحريك · مرّر للتكبير","Your profile":"ملفك",
+ "Stamps":"الطوابع","Your posts will be here. Tap + Share below to make one.":"منشوراتك ستكون هنا. اضغط «+ شارك» في الأسفل لتصنع واحدًا.","More from the community":"المزيد من المجتمع","Story here":"قصة من هنا","YOUR FRIENDS · 24 H":"أصحابك · ٢٤ ساعة","Share a story from here: the camera already knows the place and its stamp.":"شارك قصة من هنا: الكاميرا تعرف المكان وختمه.","Open the camera":"افتح الكاميرا","Create":"أنشئ","A moment for your friends. It disappears after 24 hours.":"لحظة لأصحابك. تختفي بعد ٢٤ ساعة.","A photograph or memory that stays on your profile.":"صورة أو ذكرى تبقى في ملفك.","Write a post without a photo":"اكتب منشورًا بلا صورة","WHAT THE SAND REMEMBERS":"ما يتذكّره الرمل","Your year in the sands":"عامك في الرمال","Watch":"شاهد","Use my initials":"استخدم حروف اسمي","Drag to move · slide to zoom":"اسحب للتحريك · مرّر للتكبير","Your profile":"ملفك",
  "Story":"القصة",
  "What the sand remembers":"ما يتذكّره الرمل",
  "A short film of your journey":"فيلم قصير عن رحلتك",
@@ -1933,7 +1932,7 @@ function trAttr(el){['placeholder','aria-label'].forEach(a=>{const v=el.getAttri
 function translate(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest('.pc p,.print p,script,style,svg,.byline b,.side,.app [lang=ar],.nav,.menu-list,.giant,[translate=no]')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
   let n;while(n=w.nextNode())trNode(n);if(root.querySelectorAll)root.querySelectorAll('[placeholder],[aria-label]').forEach(trAttr)}
 function setLang(l,persist=true){LANG=l;if(persist)localStorage.setItem('athar.lang',l);document.documentElement.lang=l;$('#app').dir=l==='ar'?'rtl':'ltr';$('#langbtn').textContent=l==='ar'?'EN':'عربي';translate($('#app'))}
-$('#grains').insertAdjacentHTML('beforebegin','<button class="chip-btn" id="langbtn" aria-label="Language">عربي</button>');
+$('#v-me .mast-r [data-go="pouch"]').insertAdjacentHTML('beforebegin','<button class="chip-btn" id="langbtn" aria-label="Language">عربي</button>');   // language and grains live with your profile; every other header is name, 998, you
 $('#langbtn').onclick=()=>setLang(LANG==='ar'?'en':'ar');
 new MutationObserver(ms=>{if(LANG!=='ar')return;ms.forEach(m=>{m.addedNodes.forEach(n=>n.nodeType===1?translate(n):n.nodeType===3&&trNode(n));if(m.type==='characterData')trNode(m.target)})})
   .observe($('#app'),{childList:true,subtree:true,characterData:true});

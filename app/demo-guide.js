@@ -81,8 +81,8 @@
         if (!D.items.some(i => i.key === 'demo.photo')) { DS.give('demo-you', sId, 2, 'demo.photo', {}); D.farmerTalked = true; DS.emit(); }
         toast(L('New evidence: Abu Saeed’s photograph (in your Evidence).', 'دليل جديد: صورة أبو سعيد (في أدلتك).'));
       } else if (b.dataset.q === '2') add(false, L('From the well, always. Twelve rows to the old palm. Liwa farms have counted like that for a hundred years.', 'من البير دايمًا. ١٢ صف لين النخلة القديمة. عزب ليوا تعدّ جذي من مية سنة.'));
-      else { add(false, L('A box of Khalas, 60 dirhams, packed the old way. I will put it aside for you.', 'صندوق خلاص بـ٦٠ درهم، معبّى على الطريقة القديمة. بخليه لك على صوب.'));
-        await NASIB.ask({place_id: DS.FARM, kind: 'request', item_id: 'm1', item_name: L('A box of Khalas (demo)', 'صندوق خلاص (تجريبي)'), aed: 60, qty: 1, text: 'Demo request'});
+      else { add(false, L('A kilo of Khalas, 45 dirhams, from this morning. I will put it aside for you.', 'كيلو خلاص بـ٤٥ درهم، من الصبح. بخليه لك على صوب.'));
+        await NASIB.ask({place_id: DS.FARM, kind: 'request', item_id: 'm1', item_name: L('(Demo) 1 kg Khalas dates', '(تجريبي) ١ كغ رطب خلاص'), aed: 45, qty: 1, text: 'Demo request'});
         toast(L('Request sent to the farm (demo). See it from the owner’s side.', 'أُرسل الطلب للمزرعة (تجريبي). شوفه من جهة صاحبها.')); }
       b.disabled = true;
     });
@@ -92,7 +92,7 @@
   // ---------- the owner's side of the same visit (simulated, inside the demo) ----------
   async function owner() {
     const D = DS.get(), code = await DS.sealCode(), qr = ATHAR.qrSvg ? ATHAR.qrSvg(code) : '';
-    const s = D.sessions[0], sales = D.sold * 60;
+    const s = D.sessions[0], sales = D.asks.slice(0, D.sold).reduce((t, a) => t + (a.aed || 0), 0);
     openSheet(`<div class="dg-owner"><p class="mono">${L('THE OWNER’S PHONE · SIMULATED', 'جوال صاحب المزرعة · محاكاة')}</p><h3>${L('Demo farm · Liwa', 'مزرعة تجريبية · ليوا')}</h3>
       <div class="dg-seal">${qr}<p>${L('The live Athar Seal: a signed code that changes every 30 seconds. Visitors scan it to prove they came.', 'ختم أثر الحي: رمز موقّع يتغير كل ٣٠ ثانية. الزوار يمسحونه ليثبتوا أنهم جاؤوا.')}</p></div>
       <h4>${L('Requests', 'الطلبات')}</h4>${D.asks.length ? D.asks.map((a, k) => `<div class="dg-req"><b>${a.item_name}</b><span>${D.name || L('A visitor', 'زائر')} · AED ${a.aed}</span>${k < D.sold ? `<em>${L('Paid · counted', 'مدفوع · محسوب')}</em>` : `<button data-sell="${k}">${L('Mark as paid', 'سجّل كمدفوع')}</button>`}</div>`).join('') : `<p class="fine">${L('No requests yet. Ask the farmer for dates in step 9.', 'لا طلبات بعد. اطلب رطبًا من المزارع في الخطوة ٩.')}</p>`}

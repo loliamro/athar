@@ -330,7 +330,7 @@ test('a new player reaches their first clue in three screens, and rewards explai
     for (const v of ['walk', 'evidence', 'people', 'atlas']) await expect(p.locator(`#v-${v} .mast .me-av`)).toHaveClass(/\bph\b/);   // the photo, in every masthead
     expect(await p.evaluate(() => NASIB.profile.name)).toBe(`${tag} Hessa K`);
     await p.click('[data-ptab="myst"]'); await expect(p.locator('#me-myst')).toContainText('INVESTIGATING NOW');
-    await p.click('[data-ptab="story"]'); await expect(p.locator('#me-story')).toContainText('testimony');
+    await expect(p.locator('#me-story')).toContainText('testimony');   // clues live inside Mysteries
     await p.click('[data-ptab="posts"]');
     // What the sand remembers: a film of real activity only, no sound until asked, ending in a poster
     await p.click('[data-rewind]');

@@ -1,0 +1,35 @@
+/* The business app in Athar's own look (loaded after app.css and the page's own styles, business.html only).
+   Same screens and buttons; the palette, type and composition of the visitor app: ivory ground, ink rules,
+   vermilion for the one action that matters, Reem Kufi and Bricolage Grotesque, square edges, no soft shadows. */
+:root{--sand:#F5EFE3;--sand-2:#efe7d6;--sand-3:#e4dccd;--ink:#191919;--ink-2:#3d3a36;--ink-3:#6b655d;--clay:#ED432B;--clay-soft:#fbe0da;
+  --palm:#425D43;--palm-soft:#e3ebe0;--gulf:#2538D9;--gulf-soft:#e2e5fb;--gold:#F3C43D;--gold-soft:#fbefc8;--line:#191919;--red:#ED432B}
+body{font-family:"Bricolage Grotesque","IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--sand)}
+body::after{display:none}
+[dir=rtl] body,body[dir=rtl]{font-family:"IBM Plex Sans Arabic","Bricolage Grotesque",sans-serif}
+:focus-visible{outline:3px solid var(--gulf);border-radius:0}
+.top{border-bottom:3px solid var(--ink);padding-bottom:12px}
+.brand img{display:none}
+.brand b{font-weight:800;font-size:26px;letter-spacing:-.04em}
+.brand span{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:var(--gold);padding:2px 6px}
+h1{font-weight:800;font-size:34px;letter-spacing:-.035em;line-height:1.02;padding-bottom:0}
+h1::after{display:none}
+h2{font-weight:800;font-size:19px;letter-spacing:-.015em}
+p.lead{font-weight:400;color:var(--ink-2)}
+.small{font-weight:400;color:var(--ink-3)}
+.pts{border-radius:0;box-shadow:none;background:var(--ink);color:var(--sand)}
+.btn{border-radius:0;font-weight:800;box-shadow:none!important}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.clay{background:var(--clay);color:#fff}
+.btn.soft{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.field input,.field select,.field textarea{border-radius:0!important;border:2px solid var(--ink)!important;background:#fff!important;box-shadow:none!important}
+.seal{border-radius:0!important;box-shadow:none!important;border:3px solid var(--ink)}
+.seal .qr{border-radius:0!important}
+.item,.list{border-radius:0!important;box-shadow:none!important}
+.sheet .in{border-radius:0!important;border-top:6px solid var(--ink);background:var(--sand)}
+.bz-next{border-radius:0;box-shadow:none;border:2px solid var(--ink);border-inline-start:8px solid var(--clay);background:#fff}
+.bz-next.calm{border-inline-start-color:var(--palm)}
+.bz-grp{border-top:2px solid var(--ink);padding-top:14px;margin-top:26px}
+.bz-btns .btn{width:100%;justify-content:flex-start;height:auto;min-height:48px;padding:12px 14px;margin-top:6px;text-align:start}
+.badge{border-radius:0!important}
+.dune,.goo{display:none}
+.top button,#lang,.langbtn{border-radius:0!important;box-shadow:none!important;border:2px solid var(--ink)!important;background:transparent!important}
