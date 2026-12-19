@@ -175,6 +175,7 @@
       <div class="st-obj-acts"><button class="btn clay" data-obj-go="${o.go.act}" data-id="${o.go.id || ''}">${esc(o.go.label)}</button>${o.alt ? `<button class="st-alt" data-obj-go="${o.alt.act}" data-id="${o.alt.id || ''}">${esc(o.alt.label)}</button>` : ''}</div>
     </article>
     <div class="st-doors"><button data-view-go="evidence"><span class="mono">${L('JOURNAL', 'اليوميات')}</span><b>${L('What you have found so far', 'ما وجدته حتى الآن')}</b></button><button data-wc-open><span class="mono">${L('QUICK GAME', 'لعبة سريعة')}</span><b>${L('What changed?', 'ما الذي تغيّر؟')}</b></button></div>`;
+    document.body.dataset.discovered = echo ? '1' : '';   // a real discovery of something you left: a dot on Profile
     evidence(); circle(); discoveries();
   }
   // ---------- Evidence board: every clue you hold, what friends showed you, what is still missing, your theories ----------
@@ -186,7 +187,7 @@
     const rows = [
       [true, L('DISCOVERED', 'اكتشفت'), L('The missing star charts.', 'خرائط النجوم المفقودة.')],
       [connected, L('CONNECTED', 'ترابطتما'), connected ? L(`Your half and ${partner}’s half.`, `نصفك ونصف ${partner}.`) : L('Your half and a friend’s half.', 'نصفك ونصف صديق.')],
-      [solved, L('INVESTIGATING', 'تحقّق'), solved ? L('The farm visit.', 'زيارة المزرعة.') : (o.state === 'solve' ? L('Compare what each of you holds.', 'قارنا ما مع كل واحد منكما.') : t2({en: 'Invite a friend.', ar: 'ادعُ صديقًا.'}))],
+      [solved, L('INVESTIGATING', 'تحقّق'), solved ? L('The farm visit.', 'زيارة المزرعة.') : (o.state === 'solve' ? (o.s && localStorage.getItem('athar.scene.' + o.s.id) ? L('You looked closer at the scene.', 'دقّقت في المشهد.') : o.s && localStorage.getItem('athar.join.' + o.s.id) ? L('The halves are joined. Look closer at the scene.', 'اجتمع النصفان. دقّق في المشهد.') : L('Join the two halves.', 'اجمع النصفين.')) : t2({en: 'Invite a friend.', ar: 'ادعُ صديقًا.'}))],
       [solved && ['decide', 'share', 'continue'].includes(o.state), L('FINAL DEDUCTION', 'الاستنتاج الأخير'), L('Who took the collection.', 'من أخذ المجموعة.')]
     ];
     const cur = rows.findIndex(r => !r[0]);
@@ -430,26 +431,40 @@
     theirEv.forEach(i => cleared[i.data.suspect] = 'friend');
     if (arch) arch.data.suspects.forEach(n => cleared[n] = cleared[n] || 'friend');
     const left = [1, 2, 3, 4, 5].filter(n => !cleared[n]), unshown = myEv.filter(i => !i.shared_to).length;
+    const joinedK = 'athar.join.' + s.id, sceneK = 'athar.scene.' + s.id;
+    const joined = !!localStorage.getItem(joinedK), scened = !!localStorage.getItem(sceneK);
+    const gate = (theirEv.length > 0 || !!arch) && !joined;                 // your friend's alibis stay on their half until you join the two
+    const vis = gate ? Object.fromEntries(Object.entries(cleared).filter(([k, v]) => v === 'you')) : cleared;
     const hints = its.filter(i => i.mine && i.key === 'hint'), both = theirEv.length > 0 || !!arch, P = esc(s.partnerName);
     if (rendered) its.filter(i => /^ev\./.test(i.key) || i.key === 'case.brief' || i.key === 'joined' || i.key === 'invite').forEach(i => rendered.add(i.id));
     // one objective and one action, decided by where the two of you are
-    const goal = both ? (left.length === 1 ? L(`Only ${sname(left[0])} has no alibi.`, `${sname(left[0])} وحده بلا عذر.`) : L(`${left.length} people have no alibi. Tap one to look closer.`, `${left.length} بلا عذر. اضغط على أحدهم لتنظر عن قرب.`))
+    const goal = gate ? L('Your friend’s half is here. Slide the two halves together.', 'نصف صديقك وصل. حرّك النصفين ليلتقيا.') : both ? (left.length === 1 ? L(`Only ${sname(left[0])} has no alibi.`, `${sname(left[0])} وحده بلا عذر.`) : L(`${left.length} people have no alibi. Tap one to look closer.`, `${left.length} بلا عذر. اضغط على أحدهم لتنظر عن قرب.`))
       : unshown ? L(`You hold two alibis. ${s.partnerName} holds the other two.`, `معك عذران. ومع ${s.partnerName} العذران الآخران.`)
       : L(`Your alibis are with ${s.partnerName}. Now you need theirs.`, `أعذارك وصلت إلى ${s.partnerName}. الآن تحتاج أعذاره.`);
-    const main = both && left.length === 1 ? `<button class="btn clay cs-main" data-accuse="${s.id}" data-who="${left[0]}">${L(`Accuse ${sname(left[0])}`, `اتّهم ${sname(left[0])}`)}</button>`
+    const main = gate ? `<button class="btn clay cs-main" data-cs-joinbtn="${s.id}">${L('Join the halves', 'اجمع النصفين')}</button>`
+      : both && left.length === 1 && !scened ? `<button class="btn clay cs-main" data-cs-scene="${s.id}" data-who="${left[0]}">${L('Look closer at the scene', 'دقّق في المشهد')}</button><button class="st-alt" data-accuse="${s.id}" data-who="${left[0]}">${L('Accuse without looking', 'اتّهم دون أن تدقّق')}</button>`
+      : both && left.length === 1 ? `<button class="btn clay cs-main" data-accuse="${s.id}" data-who="${left[0]}">${L(`Accuse ${sname(left[0])}`, `اتّهم ${sname(left[0])}`)}</button>`
       : unshown ? `<button class="btn clay cs-main" data-show-all="${s.id}">${L(`Show my evidence to ${s.partnerName}`, `أطلع ${s.partnerName} على أدلتي`)}</button>`
       : !both ? `<button class="btn soft cs-main" data-cs-talk="${s.id}">${L(`Ask ${s.partnerName} for theirs`, `اطلب أدلة ${s.partnerName}`)}</button>` : '';
-    const lineup = [1, 2, 3, 4, 5].map(n => { const c = cleared[n];
-      return `<button class="cs-p ${c ? 'cleared' : 'open'}${both && !c && left.length === 1 ? ' last' : ''}" data-cs-pick="${n}" aria-label="${esc(sname(n))}, ${esc(t2(SUS[n].who))}">
+    const lineup = [1, 2, 3, 4, 5].map(n => { const c = vis[n];
+      return `<button class="cs-p ${c ? 'cleared' : 'open'}${both && joined && !c && left.length === 1 ? ' last' : ''}" data-cs-pick="${n}" aria-label="${esc(sname(n))}, ${esc(t2(SUS[n].who))}">
         <span class="cs-port">${portrait(n)}${c ? `<i class="cs-alibi">${L('ALIBI', 'عذر')}</i>` : ''}</span><b>${esc(sname(n).replace(/^The /, ''))}</b></button>`; }).join('');
-    const pick = n => { const c = cleared[n];
+    const pick = n => { const c = vis[n];
       return `<div class="cs-pick" data-cs-card="${n}" hidden><b>${esc(sname(n))}</b><span class="mono">${esc(t2(SUS[n].who))}</span><p dir="auto">${esc(t2(SUS[n].motive))}</p>
         <p class="cs-by">${c === 'you' ? L('Your evidence clears them.', 'أدلتك تبرّئه.') : c === 'friend' ? L(`${s.partnerName}’s evidence clears them.`, `أدلة ${s.partnerName} تبرّئه.`) : L('No alibi yet.', 'لا عذر بعد.')}</p>
         ${!c && both ? `<button class="act" data-accuse="${s.id}" data-who="${n}">${L('Accuse', 'اتّهم')}</button>` : ''}</div>`; };
     const slip = (i, whose) => { const r = STORY.render(i); return `<details class="cs-slip ${whose}"><summary><span class="mono">${whose === 'mine' ? L('YOURS', 'لك') : P}</span><b dir="auto">${esc(t2(r.title))}</b><i>${L('Alibi for', 'عذر لـ')} ${esc(sname(i.data.suspect))}</i></summary><p dir="auto">${esc(t2(r.body))}</p></details>`; };
     const missing = both ? '' : `<div class="cs-slip gone"><span class="mono">${P}</span><b>?</b><i>${L('Two alibis you have not seen', 'عذران لم ترهما')}</i></div>`.repeat(2);
+    const names = ns => ns.map(n => esc(sname(n))).join(L(' and ', ' و'));
+    const joinBox = gate ? `<section class="cs-join" style="--p:0" data-sid="${s.id}"><span class="mono">${L('THE MISSING HALF', 'النصف المفقود')}</span>
+        <div class="cj-pair"><div class="cj-h mine"><span class="mono">${L('YOURS', 'لك')}</span><b>${L('Alibis for', 'أعذار لـ')}</b><i dir="auto">${names(myEv.map(i => i.data.suspect))}</i></div>
+        <div class="cj-h theirs"><span class="mono">${P}</span><b>${L('Alibis for', 'أعذار لـ')}</b><i class="cj-red"></i><i class="cj-red"></i><i class="cj-names" dir="auto">${names(Object.keys(cleared).map(Number).filter(n => cleared[n] === 'friend'))}</i></div></div>
+        <input type="range" min="0" max="100" value="0" class="cj-slide" data-sid="${s.id}" aria-label="${L('Slide the halves together', 'حرّك النصفين ليلتقيا')}"></section>`
+      : both && joined && left.length === 1 ? `<section class="cs-reveal"><span class="mono">${L('JOINED · WHAT THE TWO HALVES SAY', 'اجتمع النصفان · ماذا يقولان')}</span><b dir="auto">${L(`Four names are on the pages. One is on neither: ${esc(sname(left[0]))}.`, `أربعة أسماء على الورقتين. واسم واحد ليس على أيّ منهما: ${esc(sname(left[0]))}.`)}</b>
+        <p dir="auto">${esc(t2(SUS[left[0]].who))}. ${esc(t2(SUS[left[0]].motive))}${scened ? ` ${L('The object at the scene belongs to their trade.', 'والشيء في المشهد من أدوات مهنته.')}` : ''}</p></section>` : '';
     return `<section class="cs-scene">${CASE_SCENE}<div class="cs-cap"><span class="mono">${L('SPRING 1970 · FICTION', 'ربيع ١٩٧٠ · قضية متخيَّلة')}</span>
         <h3>${L('Who took the star charts?', 'من أخذ خرائط النجوم؟')}</h3><p>${L('The box under the palms is empty. Five people knew where it was.', 'الصندوق تحت النخيل فارغ. خمسة كانوا يعرفون مكانه.')}</p></div></section>
+      ${joinBox}
       <p class="cs-goal" dir="auto">${goal}</p>
       <div class="cs-line" data-cs-line="${s.id}">${lineup}</div>
       ${[1, 2, 3, 4, 5].map(pick).join('')}
@@ -672,6 +687,11 @@
       if (r.ok) { const line = $('#sheet-in [data-cs-line]'); if (line) await new Promise(ok => sand(line, ok)); toast(L(`It was ${sname(n)}.`, `الفاعل: ${sname(n)}.`)); if (window.ATHAR_FB) ATHAR_FB.maybe('app'); }
       else toast(r.cleared_by === 'you' ? L(`${sname(n)} has an alibi in your own evidence.`, `${sname(n)} له عذر في أدلتك أنت.`) : L(`${s.partnerName}’s evidence clears ${sname(n)}. Ask to see it.`, `أدلة ${s.partnerName} تبرّئ ${sname(n)}. اطلب أن تراها.`));
       await refresh(); });
+    const joinHalves = sid => { const bx = box.querySelector('.cs-join'); if (!bx || bx.classList.contains('joined')) return; bx.classList.add('joined'); bx.style.setProperty('--p', 1);
+      const r = bx.querySelector('.cj-slide'); if (r) r.value = 100; localStorage.setItem('athar.join.' + sid, '1'); setTimeout(() => { sheet(true); refresh(); }, 1100); };
+    box.querySelectorAll('[data-cs-joinbtn]').forEach(b => b.onclick = () => { const bx = box.querySelector('.cs-join'); if (bx) bx.style.setProperty('--p', 1); joinHalves(b.dataset.csJoinbtn); });
+    box.querySelectorAll('.cj-slide').forEach(r => r.oninput = () => { const bx = r.closest('.cs-join'); bx.style.setProperty('--p', r.value / 100); if (+r.value >= 96) joinHalves(r.dataset.sid); });
+    box.querySelectorAll('[data-cs-scene]').forEach(b => b.onclick = () => { const sid = b.dataset.csScene; if (window.openScene) openScene(+b.dataset.who, () => { localStorage.setItem('athar.scene.' + sid, '1'); setTimeout(() => window.storyOpen && storyOpen(), 0); }); });
     act('[data-show-all]', async b => { await NASIB.storyShowAll(b.dataset.showAll); toast(L('Shown', 'تم الإطلاع')); await refresh(); });
     act('[data-st-hint]', async b => { await NASIB.storyHint(b.dataset.stHint); await refresh(); });
     box.querySelectorAll('[data-st-scan]').forEach(b => b.onclick = () => openScan(L('Scan the Athar Seal on the place’s screen.', 'امسح ختم أثر على شاشة المكان.')));

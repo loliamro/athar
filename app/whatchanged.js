@@ -49,4 +49,43 @@
   }
   document.addEventListener('click', e => { if (e.target.closest('[data-wc-open]') && !e.target.closest('.sheet')) { at = 0; found = 0; round(); } });
   window.openWhatChanged = () => { at = 0; found = 0; round(); };
+  // ---- inside the case: look closer at the scene. One thing was added to the second photograph; it belongs to the trade of
+  // the one suspect nobody vouches for. Finding it is the last step before the accusation.
+  const TRADE = {
+    1: {en: 'a brass compass', ar: 'بوصلة نحاسية', who: ['the navigator', 'الملّاح']},
+    2: {en: 'a spool of red thread', ar: 'بكرة خيط أحمر', who: ['the weaver', 'الحائكة']},
+    3: {en: 'a palm-pruning knife', ar: 'سكين تقليم النخل', who: ['the farmer', 'المزارع']},
+    4: {en: 'a falconer’s glove', ar: 'قفاز صقّار', who: ['the falconer', 'الصقّار']},
+    5: {en: 'a boat ticket', ar: 'تذكرة مركب', who: ['the buyer from the boat', 'المشتري من المركب']}
+  };
+  function glyph(g, n, cx, cy, u) {
+    g.save(); g.translate(cx, cy); g.fillStyle = '#191919'; g.strokeStyle = '#F5EFE3'; g.lineWidth = u * .08; g.lineJoin = 'round';
+    if (n === 1) { g.beginPath(); g.arc(0, 0, u * .5, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#ED432B'; g.beginPath(); g.moveTo(0, -u * .38); g.lineTo(u * .12, 0); g.lineTo(-u * .12, 0); g.fill(); }
+    else if (n === 2) { g.fillRect(-u * .3, -u * .5, u * .6, u); g.strokeRect(-u * .3, -u * .5, u * .6, u); g.fillStyle = '#ED432B'; g.fillRect(-u * .3, -u * .2, u * .6, u * .4); }
+    else if (n === 3) { g.beginPath(); g.moveTo(-u * .5, u * .5); g.quadraticCurveTo(-u * .4, -u * .5, u * .5, -u * .4); g.quadraticCurveTo(0, -u * .1, -u * .3, u * .5); g.closePath(); g.fill(); g.stroke(); }
+    else if (n === 4) { g.beginPath(); g.moveTo(-u * .35, u * .5); g.lineTo(-u * .35, -u * .1); g.lineTo(-u * .2, -u * .5); g.lineTo(0, -u * .1); g.lineTo(u * .2, -u * .5); g.lineTo(u * .35, -u * .1); g.lineTo(u * .35, u * .5); g.closePath(); g.fill(); g.stroke(); }
+    else { g.beginPath(); g.moveTo(-u * .6, -u * .3); g.lineTo(u * .6, -u * .3); g.lineTo(u * .6, u * .3); g.lineTo(-u * .6, u * .3); g.closePath(); g.fillStyle = '#F3C43D'; g.fill(); g.strokeStyle = '#191919'; g.stroke(); g.fillStyle = '#191919'; g.fillRect(-u * .4, -u * .08, u * .8, u * .06); }
+    g.restore();
+  }
+  window.openScene = (n, onDone) => {
+    const t = TRADE[n] || TRADE[3], px = [.22, .7, .45, .78, .3][(n - 1) % 5], py = [.74, .66, .8, .72, .62][(n - 1) % 5], img = D + 'liwa-oasis-palms-view.jpg';
+    let miss = 0, done = false;
+    window.openSheet(`<div class="wc"><span class="mono">${L('THE SCENE · ONE THING WAS ADDED', 'المشهد · أُضيف شيء واحد')}</span>
+      <h3 dir="auto">${L('The empty box under the palms', 'الصندوق الفارغ تحت النخيل')}</h3>
+      <div class="pic"><span>${L('BEFORE', 'قبل')}</span><img src="${img}" alt=""></div>
+      <div class="pic"><span>${L('AFTER · TAP WHAT IS NEW', 'بعد · المس الجديد')}</span><canvas id="wc-c" aria-label="${L('The same scene. Tap the new object.', 'المشهد نفسه. المس الشيء الجديد.')}"></canvas></div>
+      <p class="fb" id="wc-fb">${L('Something was left behind at the scene. Tap it.', 'تُرك شيء في المشهد. المسه.')}</p>
+      <p class="fine">${L('Fiction: the Athar team added the object to the second copy of a licensed photograph of the Liwa oasis.', 'قصة متخيَّلة: فريق أثر أضاف الشيء إلى النسخة الثانية من صورة مرخّصة لواحة ليوا.')}</p>
+      <div class="row"><button class="btn soft" id="wc-hint">${L('Hint', 'تلميح')}</button><button class="btn soft" id="wc-close">${L('Not now', 'ليس الآن')}</button></div></div>`);
+    const cv = $('#wc-c'), im = new Image(); im.onload = () => { cv.width = im.naturalWidth; cv.height = im.naturalHeight; const g = cv.getContext('2d'); g.drawImage(im, 0, 0); glyph(g, n, px * cv.width, py * cv.height, cv.width * .06); }; im.src = img;
+    cv.addEventListener('click', e => { if (done) return; const b = cv.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+      const fb = $('#wc-fb');
+      if (Math.hypot((x - px) * cv.width, (y - py) * cv.height) < cv.width * .08) { done = true; const g = cv.getContext('2d'); g.strokeStyle = '#ED432B'; g.lineWidth = cv.width * .01; g.beginPath(); g.arc(px * cv.width, py * cv.height, cv.width * .075, 0, 7); g.stroke();
+        fb.textContent = L(`${t.en[0].toUpperCase() + t.en.slice(1)}. It belongs to ${t.who[0]}’s trade.`, `${t.ar}. من أدوات مهنة ${t.who[1]}.`);
+        const nx = document.createElement('button'); nx.className = 'btn clay'; nx.textContent = L('Back to the case →', 'ارجع للقضية ←'); fb.after(nx); nx.onclick = () => { window.closeSheet(); onDone && onDone(); }; }
+      else { miss++; fb.textContent = miss >= 2 ? L('Not there. Try the hint.', 'مو هنا. جرّب التلميح.') : L('Not there. Look again.', 'مو هنا. دقّق مرة ثانية.'); } });
+    $('#wc-hint').onclick = () => { $('#wc-fb').textContent = L('Look among the palm trunks, low in the picture.', 'دقّق بين جذوع النخل، في أسفل الصورة.'); };
+    $('#wc-close').onclick = () => { window.closeSheet(); window.storyOpen && storyOpen(); };
+  };
+
 })();

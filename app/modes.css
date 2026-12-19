@@ -64,3 +64,17 @@ body.mode-inv .nav .trace{background:var(--v)}
 .wc .pic{position:relative;margin:8px 0;border:2px solid var(--k);line-height:0;touch-action:manipulation}.wc .pic span{position:absolute;top:6px;inset-inline-start:6px;background:var(--k);color:var(--i);font-family:var(--mono);font-size:10px;padding:2px 6px;line-height:1.3;z-index:2}
 .wc canvas,.wc img{width:100%;display:block}.wc canvas{cursor:crosshair}
 .wc .fb{min-height:44px;font-weight:700;margin:6px 0}.wc .row{display:flex;gap:8px}
+
+/* The Missing Half, played: slide the friend's half in; the redacted bars give way to names */
+.cs-join{margin:12px 0;padding:12px;border:2px solid var(--k);background:var(--i)}
+.cj-pair{display:flex;margin:8px 0 10px;min-height:118px;position:relative}
+.cj-h{flex:1;padding:10px 12px;border:2px solid var(--k);display:flex;flex-direction:column;gap:6px;position:relative;transition:transform .5s ease}
+.cj-h b{font-size:13px}.cj-h i{font-style:normal;font-weight:700;font-size:15px;line-height:1.3}
+.cj-h.mine{background:var(--s);clip-path:polygon(0 0,100% 0,96% 14%,100% 28%,95% 42%,100% 58%,96% 72%,100% 86%,97% 100%,0 100%);border-inline-end:0;z-index:2}
+.cj-h.theirs{background:var(--i);clip-path:polygon(4% 0,100% 0,100% 100%,3% 100%,0 86%,4% 72%,0 58%,5% 42%,0 28%,4% 14%);transform:translateX(calc((1 - var(--p,0)) * 34%) )}
+[dir=rtl] .cj-h.theirs{transform:translateX(calc((1 - var(--p,0)) * -34%))}
+.cj-h .cj-red{display:block;height:14px;background:var(--k);width:80%;opacity:calc(1 - var(--p,0) * 1.4)}.cj-h .cj-names{position:absolute;inset-inline:12px;bottom:10px;opacity:var(--p,0)}
+.cs-join.joined .cj-h.theirs{transform:none}.cs-join.joined .cj-red{opacity:0}.cs-join.joined .cj-names{opacity:1}
+.cj-slide{width:100%;accent-color:var(--v);min-height:34px}
+.cs-reveal{margin:12px 0;padding:12px;border-inline-start:6px solid var(--v);background:var(--i)}.cs-reveal .mono{font-size:10px;letter-spacing:.14em;color:var(--v)}.cs-reveal b{display:block;font-size:17px;line-height:1.3;margin:3px 0}.cs-reveal p{font-size:13.5px;color:var(--k2);line-height:1.45}
+.cs-do .st-alt{display:block;margin:8px auto 0}

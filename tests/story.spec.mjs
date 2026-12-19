@@ -125,7 +125,9 @@ test('play it as a person would: a clue, a link to a friend, solve, meet at the 
     await home(A);
     await expect(objective(A)).toContainText('Find who did it');
     await go(A);
+    await A.locator('[data-cs-joinbtn]').click();                                                  // the halves are joined by the player
     await expect(A.locator('.cs-p.open')).toHaveCount(1, {timeout: 15000});
+    await expect(A.locator('.cs-reveal')).toContainText('One is on neither');
     await expect(A.locator('.cs-do [data-accuse]')).toHaveCount(1);                               // the one left is the action
     // tapping a face shows that person, and only that person
     await A.locator('.cs-p.cleared').first().click();

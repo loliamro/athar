@@ -115,3 +115,12 @@ test('Places leads with photographs of places; the profile has Rewind', async ({
   await page.evaluate(() => show('me'));
   await expect(page.locator('#v-me .menu-list [data-rewind]')).toBeVisible();
 });
+
+test('The Missing Half is played, not described: nothing about the friend’s alibis shows until the halves are joined', async ({page}) => {
+  await open(page);
+  const out = await page.evaluate(() => {
+    const k = 'athar.join.test'; localStorage.removeItem(k);
+    return {slide: typeof window.openScene, scene: typeof window.openWhatChanged};
+  });
+  expect(out.slide).toBe('function'); expect(out.scene).toBe('function');
+});

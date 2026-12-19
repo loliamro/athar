@@ -46,7 +46,20 @@ test('the whole journey in demo mode, with nothing sent to the real database', a
   await page.locator('.cs-do [data-show-all]').click();
   await expect(page.locator('#toast')).toContainText('Salem showed you his evidence', {timeout: 15000});
   await page.evaluate(() => storyRefresh());
+  await expect(page.locator('.cs-p.cleared')).toHaveCount(2, {timeout: 15000});               // his alibis stay on his half
+  await page.locator('[data-cs-joinbtn]').click();                                              // the Missing Half: slide the halves together
   await expect(page.locator('.cs-p.cleared')).toHaveCount(4, {timeout: 15000});
+  await expect(page.locator('.cs-reveal')).toContainText('One is on neither');
+  // What changed? inside the case: one thing was added to the scene; finding it ties it to the one suspect without an alibi
+  const who = +(await page.locator('[data-cs-scene]').getAttribute('data-who'));
+  await page.locator('[data-cs-scene]').click();
+  await page.locator('#wc-c').scrollIntoViewIfNeeded(); await page.waitForFunction(() => document.querySelector('#wc-c').width > 300);
+  const bx = await page.locator('#wc-c').boundingBox(), px = [.22, .7, .45, .78, .3][who - 1], py = [.74, .66, .8, .72, .62][who - 1];
+  await page.mouse.click(bx.x + bx.width * px, bx.y + bx.height * py);
+  await expect(page.locator('#wc-fb')).toContainText('belongs to');
+  await page.locator('.wc .btn.clay').click();
+  await expect(page.locator('.cs-reveal')).toContainText('belongs to their trade');
+  await expect(page.locator('.cs-main[data-accuse]')).toHaveCount(1);                           // now the action is the accusation
 
   // 7. hints get more helpful; a wrong accusation says whose evidence clears; the right one solves it
   const sid = await page.evaluate(() => ATHAR_DEMO_STATE.get().sessions[0].id);
