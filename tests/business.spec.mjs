@@ -22,3 +22,29 @@ test('the real shop is not in the sample feed, the Place Cup ranking or the myst
   expect(await page.evaluate(() => JSON.stringify(TRACES) + JSON.stringify(PLACES))).not.toMatch(/Khairat|بيت الخيرات/);
   expect(await page.evaluate(() => (window.STORY ? JSON.stringify(STORY.SUSPECTS) : ''))).not.toMatch(/Khairat|بيت الخيرات/);
 });
+
+test('Khairat House: proposed experiences are pending, a Community card exists, and one switch makes it a partner', async ({page}) => {
+  await page.goto('/index.html?nosplash'); await page.evaluate(() => localStorage.setItem('athar.lang', 'en')); await page.reload(); await page.click('#si-skip').catch(() => {});
+  await page.evaluate(() => ATHAR_MODE.set('com'));
+  await expect(page.locator('#feed-list .biz-card')).toHaveCount(1);                       // in the For You feed
+  await expect(page.locator('#feed-list .biz-card')).toContainText('NOT YET AN ATHAR PARTNER');
+  await page.locator('#feed-list .biz-card').click();
+  const sheet = page.locator('#sheet-in');
+  await expect(sheet).toContainText('PROPOSED EXPERIENCES');
+  await expect(sheet).toContainText('The shop has not confirmed any of them');
+  expect(await sheet.locator('.biz-row:has-text("PROPOSED · PENDING")').count()).toBeGreaterThanOrEqual(4);
+  await expect(sheet.locator('a[href="app/business.html?shop=khairat"]')).toBeVisible();
+  await page.evaluate(() => closeSheet());
+  // the single switch: only a written confirmation should ever flip this
+  await page.evaluate(() => { ATHAR_BIZ.khairat.status = 'partner'; openBiz(); });
+  await expect(page.locator('#sheet-in')).toContainText('OFFICIAL ATHAR PARTNER');
+});
+test('the business app prepares Khairat House but creates nothing until the owner presses Create', async ({page}) => {
+  await page.goto('/app/business.html?shop=khairat');
+  await expect(page.locator('#s-name')).toHaveValue('Khairat House');
+  await expect(page.locator('#s-locnote')).toContainText('23.6618');
+  await expect(page.locator('#s-rewards input[data-k=name]').first()).toHaveValue('');   // the owner decides the rewards
+  const saved = await page.evaluate(async () => ATHAR.kvGet('biz.place'));
+  expect(saved).toBeFalsy();                                                                // no place, no key yet
+  expect(await page.evaluate(() => document.body.innerText)).not.toMatch(/56\s?937|Ahmed Salem|أحمد سالم/);
+});

@@ -27,3 +27,6 @@ A visitor finds the shop on the map, gets directions, and a verified visit earns
 - Verify the listing and address.
 - Only then provision a real Seal with the owner present.
 The partnership field is optional and must not delay the main submission.
+
+## In the app today (19 December 2026)
+For You card, Places entry, map pin, directions, stamp, proposed experiences (all marked pending, none attributed to the shop), a prepared business-app form. To mark it an official partner after written confirmation: set `status: 'partner'` and `since` in `app/biz-config.js`.

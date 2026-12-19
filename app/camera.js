@@ -271,7 +271,8 @@
     if (S) close();
     const sealed = typeof sealedPlaceNow === 'function' ? sealedPlaceNow() : null;
     const here = window.NASIB_HERE;   // set when a Seal was just checked by the server at a participating place
-    if (here && here.id && window.ATHAR_STAMPS && !FROM_PLACE[here.id]) S_here = ATHAR_STAMPS.business(here.id, here.name, /farm|مزرع|نخل/i.test(here.name) ? 'farm' : 'shop').id;
+    if (here && here.id && window.ATHAR_STAMPS && /khairat|بيت الخيرات/i.test(here.name || '')) S_here = 'khairat';
+    else if (here && here.id && window.ATHAR_STAMPS && !FROM_PLACE[here.id]) S_here = ATHAR_STAMPS.business(here.id, here.name, /farm|مزرع|نخل/i.test(here.name) ? 'farm' : 'shop').id;
     S = {place: o.place || S_here || (sealed && FROM_PLACE[sealed.id]) || 'dhafra', variant: 'a', ink: 'light', filter: 'original', amount: 1, sel: false, st: {w: 360, r: 0, op: 1}, addTo: o.addTo || null, who: null, tool: null, facing: 'environment'};
     S.el = shell(); S.cv = $('#cm-cv'); setPlace(S.place); wire(); draw();
     mode(o.mode === 'post' ? 'post' : 'story'); if (S.addTo) $('#cm-mode').hidden = true;

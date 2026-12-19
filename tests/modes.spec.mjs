@@ -70,3 +70,20 @@ test('Community world: tap an account for its profile, reply to a post, licensed
     return {posts: TRACES.length, photos: new Set(imgs).size, bad, accounts: Object.keys(ACC).length, circles: document.querySelectorAll('#tr-strip .sr-c').length}; });
   expect(info.bad).toEqual([]); expect(info.posts).toBeGreaterThanOrEqual(60); expect(info.photos).toBeGreaterThanOrEqual(45); expect(info.accounts).toBeGreaterThanOrEqual(28); expect(info.circles).toBeGreaterThanOrEqual(20);
 });
+
+test('Messages: a real small chat; example threads are labelled and replies are scripted', async ({page}) => {
+  await open(page);
+  await page.evaluate(() => { localStorage.setItem('athar.lang', 'en'); ATHAR_MODE.set('com'); });
+  await page.locator('.nav button', {hasText: 'Messages'}).click();
+  await expect(page.locator('.view.on')).toHaveAttribute('id', 'v-msgs');
+  await expect(page.locator('#msgs')).toContainText('EXAMPLE CHATS');
+  await expect(page.locator('#msgs .msg-row')).toHaveCount(6);
+  await page.locator('#msgs .msg-row').first().click();
+  await expect(page.locator('#msgs .msg-top')).toContainText('SCRIPTED REPLIES');
+  await page.fill('#msg-form input', 'Hello from a test'); await page.press('#msg-form input', 'Enter');
+  await expect(page.locator('#msg-thread .msg.me')).toContainText('Hello from a test');
+  await expect(page.locator('#msg-thread .msg.them')).toHaveCount(2, {timeout: 6000});      // the opening line, then a labelled scripted reply
+  await expect(page.locator('#msg-thread')).toContainText('SCRIPTED');
+  await page.locator('[data-msg-back]').click();
+  await expect(page.locator('#msgs .msg-row').first()).toContainText('Faisal');
+});

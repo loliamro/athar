@@ -164,7 +164,7 @@ function applyLang() {
 }
 $('#lang').onclick = () => { lang = lang === 'en' ? 'ar' : 'en'; localStorage.setItem('biz.lang', lang);
   if (!place && !$('#s-rewards').dataset.touched) { $('#s-rewards').innerHTML = ''; t('defaults').forEach(([n, c]) => rewardRow(undefined, { name: n, cost: c })); }
-  applyLang(); };
+  applyLang(); khairatPreset(); };
 
 let place = null, privateKey = null, sealTimer = null;
 const toast = m => { const el = $('#toast'); el.textContent = m; el.classList.add('on'); clearTimeout(el._h); el._h = setTimeout(() => el.classList.remove('on'), 2400); };
@@ -186,6 +186,19 @@ $('#s-loc').onclick = async () => {
   loc = await ATHAR.myLocation(12000);
   $('#s-locnote').textContent = loc ? t('locSaved')(loc.lat.toFixed(4), loc.lon.toFixed(4), Math.round(loc.acc)) : t('locFail');
 };
+
+// ?shop=khairat prepares the form for Khairat House. Nothing is created, signed or published until the owner presses Create;
+// rewards stay empty (the owner decides), and the location is the one on the shop's public Maps listing until they use their own.
+function khairatPreset() {
+  if (new URLSearchParams(location.search).get('shop') !== 'khairat') return;
+  $('#s-name').value = 'Khairat House'; $('#s-cat').value = t('cats')[5];
+  loc = {lat: 23.6618, lon: 53.7324, acc: 0};
+  if ($('#k-prep')) { $('#k-prep').textContent = ''; $('#k-prep').remove(); }
+  const n = document.createElement('p'); n.id = 'k-prep'; n.className = 'small'; n.style.cssText = 'border:2px solid var(--k);padding:10px;margin-bottom:14px';
+  n.textContent = lang === 'ar' ? 'مجهّز لبيت الخيرات. لا يُنشأ شيء حتى يضغط صاحب المحل «أنشئ». المكافآت فارغة: القرار له. الموقع من صفحة المحل في خرائط جوجل، ويمكنك استبداله بموقعك.' : 'Prepared for Khairat House. Nothing is created until the owner presses Create. Rewards are left empty: the owner decides. The location is from the shop’s public Maps listing; use your own location to replace it.';
+  $('#s-name').closest('.field').before(n);
+  $('#s-locnote').textContent = lang === 'ar' ? 'الموقع من صفحة المحل العامة (23.6618, 53.7324)' : 'Location from the shop’s public listing (23.6618, 53.7324)';
+}
 $('#s-go').onclick = async () => {
   const name = $('#s-name').value.trim();
   if (!name) return toast(t('nameFirst'));
@@ -294,7 +307,7 @@ $('#b-log').onclick = () => {
 
 // ---------- boot ----------
 (async () => {
-  applyLang();
+  applyLang(); khairatPreset();
   // A private hand-over link (business.html#farm=...) makes this device the screen of an existing place: used for the
   // labelled Demo farm, whose key was made once to be handed over. The link is read here and removed from the address bar.
   if (location.hash.startsWith('#farm=')) {

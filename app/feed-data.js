@@ -77,7 +77,15 @@
     P('t75', 'faisal.delma', null, 'ناس يسألون كيف توصلون دلما. Short answer: a ferry, and some patience with the timetable.', 40, 44, {where: 'Delma Island'}),
     P('t76', 'reem.family', null, 'Road-trip snack ranking, family vote: dates beat chips. First time ever.', 41, 66, {where: 'Al Dhafra'}),
     P('t77', 'obaid.camper', null, 'Camping checklist: dallah, extra water, a second lighter, a friend who snores less than mine.', 42, 72, {where: 'Al Dhafra'}),
-    P('t78', 'sundus.paints', null, 'Started a collage from my Liwa photographs. Sand, sadu teeth, a red sun. Come back in a week.', 43, 27, {where: 'Abu Dhabi'})
+    P('t78', 'sundus.paints', null, 'Started a collage from my Liwa photographs. Sand, sadu teeth, a red sun. Come back in a week.', 43, 27, {where: 'Abu Dhabi'}),
+    P('t79', 'noor.bites', null, 'Tried making my grandmother’s harees at home. Eight hours, one burnt pot, zero shame. وصفتها ما تنكتب، تنحسّ.', 44, 52, {where: 'Al Dhafra'}),
+    P('t80', 'omar.trail', null, 'Sunrise run on the road out of Ruwais. Twelve kilometres, one camel, no traffic.', 45, 38, {where: 'Ruwais'}),
+    P('t81', 'hind.sets', null, 'We solved it! Not telling who. Come find out yourself and then tell me I was right.', 46, 63, {place: 'farm'}),
+    P('t82', 'amina.sd', null, 'My class asked why the fort walls have teeth on top. Best question of the term. أحسن سؤال هالفصل.', 47, 49, {place: 'fort'}),
+    P('t83', 'faisal.delma', null, 'Weather looks good for Delma this weekend. If you are coming, message me, I will point you to the quiet beaches.', 48, 57, {where: 'Delma Island'}),
+    P('t84', 'priya.nomad', null, 'Collected four stamps this week: Liwa, Moreeb, Mirfa, Delma. The Delma one is my favourite, the boat looks so good on it.', 49, 71, {where: 'Delma Island'}),
+    P('t85', 'juma.farm', null, 'ينادون الرطب «سكر الصحرا». ما أختلف معهم. Come in the season and taste it still warm.', 50, 80, {place: 'farm'}),
+    P('t86', 'tariq.runs', null, 'Overheard at the hill: “nobody has the full story.” Funny, my friend said the same thing about the sand race results.', 51, 26, {place: 'moreeb'})
   ];
   // example replies: [post id] -> [[handle, text], ...]
   const replies = {
@@ -92,7 +100,9 @@
     t73: [['bilal.pk', 'Kids are fine in the family area. Not near the track.']],
     t75: [['priya.nomad', 'Thank you, this helps a lot!']],
     t63: [['hind.sets', 'He knows exactly where he is going. Mostly.']],
-    t77: [['kofi.d', 'The snoring part is too real.']]
+    t77: [['kofi.d', 'The snoring part is too real.']],
+    t81: [['mariam.k', 'Tell us who!! Okay, no. Do not.']],
+    t83: [['reem.family', 'We might come Saturday!']]
   };
   window.ATHAR_FEED_DATA = {acc, bios, traces, replies};
 })();

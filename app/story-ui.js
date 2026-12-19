@@ -149,6 +149,18 @@
       <div><span class="mono">${L('YOUR FRIENDS FOUND', 'وجد أصحابك')}</span>${theirs.map(i => li(i, esc(i.fromName || ''))).join('') || `<p class="fine">${o.s && o.s.partnerName ? L(`${esc(o.s.partnerName)} has not shown you anything yet`, `${esc(o.s.partnerName)} لم يُطلعك على شيء بعد`) : L('Nothing yet. Their half is with them.', 'لا شيء بعد. نصفهم معهم.')}</p>`}</div></div>`;
   }
 
+  // ---------- the Half, shown: your piece is torn; the other piece is with someone else, and joins when you connect ----------
+  function halfPair(o) {
+    const joined = o.state === 'solve' && o.s && S.items.some(i => i.session_id === o.s.id && !i.mine);
+    const show = ['new', 'found', 'invite', 'invited', 'waiting', 'solve'].includes(o.state);
+    if (!show) return '';
+    const who = (o.s && o.s.partnerName) || (S.partners && S.partners.find(x => !x.busy) || {}).name || '';
+    const mine = L('YOUR HALF', 'نصفك'), other = who ? L(`${who.toUpperCase()}’S HALF`, `نصف ${who}`) : L('A FRIEND’S HALF', 'نصف صديق');
+    return `<div class="st-pair ${joined ? 'joined' : 'open'}" aria-label="${esc(joined ? L('The two halves fit together', 'النصفان يتطابقان') : L('You hold one half. A friend holds the other.', 'معك نصف. والنصف الآخر مع صديق.'))}">
+      <div class="h mine"><span class="mono">${mine}</span><i></i><i></i><i></i><i></i></div>
+      <div class="h other"><span class="mono">${joined ? other : '?'}</span>${joined ? '<i></i><i></i><i></i><i></i>' : `<small>${esc(other)}</small>`}</div></div>`;
+  }
+
   // ---------- home: the current episode is the page; friends come after it ----------
   function home() {
     const el = $('#story-home'); if (!el) return;
@@ -158,6 +170,7 @@
     <article class="st-obj ${o.state}">
       <div class="st-art" aria-hidden="true">${CASE_SCENE}<span class="st-fic">${L(`EPISODE ${ep.n} · FICTION`, `الحلقة ${ep.n} · قضية متخيَّلة`)}${fresh ? ` · <b class="st-newn">${fresh} ${L('NEW', 'جديد')}</b>` : ''}</span></div>
       <h2 dir="auto">${esc(ep.title)}</h2>
+      ${halfPair(o)}
       <p class="st-say1" dir="auto">${esc(o.state === 'new' ? L('Five suspects. One missing box of star charts. A friend holds the other half of the evidence.', 'خمسة مشتبهين. صندوق خرائط نجوم مفقود. ومع صديق النصف الآخر من الأدلة.') : o.title === ep.title ? o.line : `${o.title}. ${o.line}`.replace(/\.\./g, '.').replace(/\?\./g, '?'))}</p>
       <div class="st-obj-acts"><button class="btn clay" data-obj-go="${o.go.act}" data-id="${o.go.id || ''}">${esc(o.go.label)}</button>${o.alt ? `<button class="st-alt" data-obj-go="${o.alt.act}" data-id="${o.alt.id || ''}">${esc(o.alt.label)}</button>` : ''}</div>
     </article>`;

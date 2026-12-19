@@ -18,3 +18,32 @@ body.mode-inv .nav .trace{background:var(--v)}
 .feed-end .ar{font-family:var(--ar);font-size:22px}
 .feed-end .mono{font-size:10.5px}
 .demo-note{font-family:var(--mono);font-size:10.5px;color:var(--k2)}
+
+/* The Half, shown: a torn document. Yours is complete; the other half is dashed until a friend connects. */
+.st-pair{display:flex;margin:14px 18px 4px;min-height:92px}
+.st-pair .h{flex:1;position:relative;padding:10px 12px;display:flex;flex-direction:column;gap:7px;background:var(--i);border:2px solid var(--k)}
+.st-pair .h .mono{font-size:10px;letter-spacing:.12em}
+.st-pair .h i{display:block;height:6px;background:var(--k);width:92%}
+.st-pair .h i:nth-of-type(2){width:70%}.st-pair .h i:nth-of-type(3){width:84%}.st-pair .h i:nth-of-type(4){width:46%}
+.st-pair .mine{border-inline-end:0;clip-path:polygon(0 0,100% 0,96% 14%,100% 28%,95% 42%,100% 58%,96% 72%,100% 86%,97% 100%,0 100%);background:var(--s)}
+.st-pair .other{border-style:dashed;clip-path:polygon(4% 0,100% 0,100% 100%,3% 100%,0 86%,4% 72%,0 58%,5% 42%,0 28%,4% 14%);align-items:flex-start;color:var(--k2)}
+.st-pair .other .mono{font-family:var(--ar);font-size:34px;line-height:1;color:var(--v);letter-spacing:0}
+.st-pair .other small{font-size:11.5px;line-height:1.25;font-weight:600}
+.st-pair.joined .other{border-style:solid;color:var(--k);background:var(--i)}
+.st-pair.joined .other .mono{font-family:var(--mono);font-size:10px;color:var(--k);letter-spacing:.12em}
+.st-pair.joined .mine{background:var(--s)}
+.st-pair.joined{gap:0}.st-pair.joined .other{margin-inline-start:-3px}
+
+/* Messages */
+.msg-note{margin:0 18px 8px}
+.msg-list{margin:0 18px;border-top:2px solid var(--k)}
+.msg-row{width:100%;display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid rgb(25 25 25/.3);text-align:start}
+.msg-row b{display:block;font-size:15px}.msg-row span{display:block;font-size:13px;color:var(--k2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px}.msg-row i{font-size:10px;font-style:normal;color:var(--k2)}
+.msg-moments{display:block;width:calc(100% - 36px);margin:16px 18px 0;padding:14px;border:2px solid var(--k);text-align:start}.msg-moments b{display:block}.msg-moments span{font-size:12.5px;color:var(--k2)}
+.msg-top{display:flex;gap:10px;align-items:center;padding:6px 18px 10px;border-bottom:2px solid var(--k)}.msg-top b{display:block}.msg-top .mono{font-size:9.5px;color:var(--k2)}.msg-back{font-size:22px;min-width:40px;min-height:40px}
+.msg-thread{padding:12px 18px;display:flex;flex-direction:column;gap:12px;min-height:300px}
+.msg{max-width:82%;display:flex;flex-direction:column;gap:2px;font-size:15px;line-height:1.4}
+.msg span{padding:8px 12px;border:2px solid var(--k)}.msg i{font-size:9.5px;font-style:normal;color:var(--k2)}
+.msg.me{align-self:flex-end;align-items:flex-end}.msg.me span{background:var(--u);color:var(--i);border-color:var(--u)}
+.msg.them{align-self:flex-start}
+.msg-form{display:flex;gap:8px;padding:0 18px}.msg-form input{flex:1;min-height:46px;border:2px solid var(--k);background:var(--i);padding:0 12px;font:inherit}

@@ -2,14 +2,14 @@
 (function () {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const L = (en, ar) => (document.documentElement.lang === 'ar' ? ar : en);
-  const INV = ['walk', 'evidence', 'atlas'], COM = ['feed'];
+  const INV = ['walk', 'evidence', 'atlas'], COM = ['feed', 'msgs'];
   let mode = localStorage.getItem('athar.mode') === 'com' ? 'com' : 'inv';   // new people start in Investigation
   const last = {inv: 'walk', com: 'feed'}, scroll = {};
   let cur = 'walk';
 
   const NAV = {
     inv: [['walk', 'القضية', 'Case'], ['evidence', 'الأدلة', 'Evidence'], ['atlas', 'الأماكن', 'Places'], ['people', 'شريكك', 'Partner']],
-    com: [['feed', 'لك', 'For You'], ['create', 'أنشئ', 'Create'], ['people', 'الأصدقاء', 'Friends'], ['messages', 'الرسائل', 'Messages']]
+    com: [['feed', 'لك', 'For You'], ['create', 'أنشئ', 'Create'], ['people', 'الأصدقاء', 'Friends'], ['msgs', 'الرسائل', 'Messages']]
   };
   function bar() {
     return `<div class="modebar" role="group" aria-label="Mode">
@@ -25,17 +25,15 @@
     nav.innerHTML = NAV[mode].map(([id, ar, en]) => {
       const on = id === cur || (id === 'people' && cur === 'people');
       if (id === 'create') return `<button class="trace" data-go="post" aria-label="Create"><b lang="ar">+ ${ar}</b>${en}</button>`;
-      if (id === 'messages') return `<button data-msg aria-label="Messages"><b lang="ar">${ar}</b>${en}</button>`;
       return `<button class="${on ? 'on' : ''}" data-view="${id}"><b lang="ar">${ar}</b>${en}</button>`;
     }).join('');
     $$('.nav [data-view]').forEach(b => b.onclick = () => window.show(b.dataset.view));
-    const m = $('.nav [data-msg]'); if (m) m.onclick = () => { window.show('people'); setTimeout(() => { const t = $('#nasib-home'); if (t) t.scrollIntoView({block: 'start'}); }, 60); };
   }
   const baseShow = window.show;
   window.show = function (v) {
     const prev = $('.view.on'); if (prev) scroll[prev.id] = prev.scrollTop;
     if (INV.includes(v)) mode = 'inv'; else if (COM.includes(v)) mode = 'com';
-    baseShow(v); cur = v;
+    baseShow(v); cur = v; if (v === 'msgs' && window.msgsRender) window.msgsRender();
     if (v !== 'me') last[mode] = v;
     localStorage.setItem('athar.mode', mode);
     paintBars(); paintNav();

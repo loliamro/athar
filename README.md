@@ -71,7 +71,7 @@ The previous design stays available at [classic.html](classic.html).
 Athar now has two clearly separate experiences behind one switch under the header: **Investigation** (التحقيق), the mystery, one case and one action at a time; and **Community** (المجتمع), the 24-hour stories row, a continuously scrolling feed of example posts, friends and messages. "Story" now means only a 24-hour social story; the mystery is a case. The feed's posts are from made-up example accounts and say so. Design rules: `docs/ATHAR-DESIGN-SYSTEM.md`.
 
 ## Local partnerships
-Khairat House (بيت الخيرات لتجارة المواد الغذائية) is a real shop the team has identified. **It is not a confirmed partner and there is no partnership proof in this repository yet.** Status and what is pending: `docs/partnerships/khairat-house/README.md`.
+Khairat House (بيت الخيرات لتجارة المواد الغذائية) is a real shop the team has identified. **It is not a confirmed partner and there is no partnership proof in this repository yet.** Status and what is pending: `docs/partnerships/khairat-house/README.md`. In the app it appears in the For You feed, Places, the map, with directions, its own stamp, a list of **proposed experiences that the shop has not confirmed**, and a business-app form prepared for it (`app/business.html?shop=khairat`, nothing is created until the owner presses Create). One switch, `status` in `app/biz-config.js`, turns the labels to "official partner" once written confirmation exists.
 
 ## Working core (Milestone 3)
 
