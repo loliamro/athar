@@ -93,7 +93,7 @@
       line: L('Scan the Seal at any farm where pollination has started. You can go alone, or finish from home.', 'امسح الختم في أي مزرعة بدأ فيها التنبيت. يمكنك الذهاب وحدك، أو الإنهاء من البيت.'), go: {label: L('See the visit', 'تفاصيل الزيارة'), act: 'open'}};
     const wait = ss.find(s => s.status === 'invited' && s.meA) || ss.find(s => s.chapter === 4 && s.status === 'reunited');
     if (wait) return {state: 'waiting', s: wait, kick: L('WAITING', 'بانتظار'), title: wait.status === 'invited' ? L(`Waiting for ${wait.partnerName}`, `بانتظار ${wait.partnerName}`) : L(`Waiting for ${wait.partnerName} to finish spring`, `بانتظار ${wait.partnerName} لينهي الربيع`),
-      line: L('Nothing is broken: the case moves when they do.', 'لا شيء معطّل: القضية تتحرّك حين يتحرّكون.'), go: {label: L('Send a reminder', 'أرسل تذكيرًا'), act: 'remind'}, alt: {label: L('Play with someone else', 'العب مع شخص آخر'), act: 'open'}};
+      line: L('Your friend holds the other half. The case moves when they open the link and show you their evidence. Meanwhile, read your Journal or try a quick game.', 'صديقك معه النصف الآخر. تتحرّك القضية حين يفتح الرابط ويُطلعك على أدلته. وفي الأثناء، اقرأ اليوميات أو جرّب لعبة سريعة.'), go: {label: L('Send a reminder', 'أرسل تذكيرًا'), act: 'remind'}, alt: {label: L('Play with someone else', 'العب مع شخص آخر'), act: 'open'}};
     const sp = S.spring;
     if (sp && sp.open && sp.done && (sp.friends.length || sp.links.length)) {
       const f = sp.friends[0], l = sp.links[0];
@@ -462,6 +462,16 @@
         <input type="range" min="0" max="100" value="0" class="cj-slide" data-sid="${s.id}" aria-label="${L('Slide the halves together', 'حرّك النصفين ليلتقيا')}"></section>`
       : both && joined && left.length === 1 ? `<section class="cs-reveal"><span class="mono">${L('JOINED · WHAT THE TWO HALVES SAY', 'اجتمع النصفان · ماذا يقولان')}</span><b dir="auto">${L(`Four names are on the pages. One is on neither: ${esc(sname(left[0]))}.`, `أربعة أسماء على الورقتين. واسم واحد ليس على أيّ منهما: ${esc(sname(left[0]))}.`)}</b>
         <p dir="auto">${esc(t2(SUS[left[0]].who))}. ${esc(t2(SUS[left[0]].motive))}${scened ? ` ${L('The object at the scene belongs to their trade.', 'والشيء في المشهد من أدوات مهنته.')}` : ''}</p></section>` : '';
+    const lastHint = hints.slice(-1)[0], lhr = lastHint && STORY.render(lastHint);
+    const tip = gate ? L('Drag the bar to the right, or tap Join the halves. Your friend’s alibis stay on their half until then.', 'اسحب الشريط لليمين، أو اضغط «اجمع النصفين». أعذار صديقك تبقى على نصفه إلى أن تجمعهما.')
+      : !both ? (unshown ? L(`Tap Show my evidence first. You and ${s.partnerName} hold different alibis; only together do they narrow it to one name.`, `اضغط «أطلع ${s.partnerName} على أدلتي» أولًا. عندك وعند ${s.partnerName} أعذار مختلفة، وبالجمع فقط يضيق الأمر إلى اسم واحد.`)
+          : L(`Now ask ${s.partnerName} to show you theirs. Until they do, the line-up cannot narrow.`, `اطلب الآن من ${s.partnerName} أن يُطلعك على أدلته. وإلى أن يفعل، لن يضيق الأمر.`))
+      : left.length === 1 && !scened ? L('Tap Look closer at the scene and find the one thing that was added. It belongs to the one name with no alibi.', 'اضغط «دقّق في المشهد» وابحث عن الشيء الوحيد الذي أُضيف. هو من أدوات صاحب الاسم الذي بلا عذر.')
+      : left.length === 1 ? L('You have enough to accuse. If you are unsure, read the evidence cards below first.', 'معك ما يكفي لتتّهم. وإذا لم تكن متأكدًا، اقرأ بطاقات الأدلة تحت أولًا.')
+      : L('Tap a face to read why they have, or lack, an alibi.', 'اضغط على وجه لتقرأ لماذا له عذر أو ليس له.');
+    const help = `<div class="cs-help"><span class="mono">${L('STUCK?', 'علقت؟')}</span><p dir="auto">${esc(tip)}</p>
+      ${lhr ? `<p class="cs-last" dir="auto"><b>${L('Your last hint:', 'آخر تلميح لك:')}</b> ${esc(t2(lhr.body))}</p>` : ''}
+      <button class="act" data-st-hint="${s.id}">${hints.length ? L('Another hint', 'تلميح آخر') : L('Get a hint', 'اطلب تلميحًا')}</button></div>`;
     return `<section class="cs-scene">${CASE_SCENE}<div class="cs-cap"><span class="mono">${L('SPRING 1970 · FICTION', 'ربيع ١٩٧٠ · قضية متخيَّلة')}</span>
         <h3>${L('Who took the star charts?', 'من أخذ خرائط النجوم؟')}</h3><p>${L('The box under the palms is empty. Five people knew where it was.', 'الصندوق تحت النخيل فارغ. خمسة كانوا يعرفون مكانه.')}</p></div></section>
       ${joinBox}
@@ -469,13 +479,14 @@
       <div class="cs-line" data-cs-line="${s.id}">${lineup}</div>
       ${[1, 2, 3, 4, 5].map(pick).join('')}
       ${main ? `<div class="cs-do">${main}</div>` : ''}
+      ${help}
       <div class="cs-tray"><span class="mono cs-tl">${L('THE EVIDENCE · TAP TO READ', 'الأدلة · اضغط لتقرأ')}</span>${myEv.map(i => slip(i, 'mine')).join('')}${theirEv.map(i => slip(i, 'theirs')).join('')}${missing}</div>
       ${both && unshown ? `<button class="st-alt cs-also" data-show-all="${s.id}">${L(`Also show ${s.partnerName} your evidence`, `أطلع ${s.partnerName} على أدلتك أيضًا`)}</button>` : ''}
       <details class="cs-more" ${hints.length || msgs.length ? 'open' : ''}><summary>${L('Talk, hints and the companion', 'الحديث والتلميحات والرفيق')}</summary>
         ${companion(s, myEv, theirEv, cleared, left, both)}
         ${talkHTML(s, msgs)}
         <div class="st-q">${hints.map(i => itemHTML(i, s)).join('')}
-          <div class="st-acts">${hints.length ? '' : `<button class="act" data-st-hint="${s.id}">${L('Get a hint', 'اطلب تلميحًا')}</button>`}${quiet(s) ? `<button class="act" data-st-archive="${s.id}">${L(`${s.partnerName} is quiet: ask the archive for a copy`, `${s.partnerName} صامت: اطلب نسخة من الأرشيف`)}</button>` : ''}</div></div>
+          <div class="st-acts">${quiet(s) ? `<button class="act" data-st-archive="${s.id}">${L(`${s.partnerName} is quiet: ask the archive for a copy`, `${s.partnerName} صامت: اطلب نسخة من الأرشيف`)}</button>` : ''}</div></div>
       </details>`;
   }
   // the companion: five questions a player may have, answered from the case as it stands right now

@@ -675,6 +675,7 @@
     <div id="real-place"></div>
     <div class="section-h"><span class="ar">أماكن الظفرة</span><span class="mono">PLACES · RANKED BY THE PLACE CUP</span></div>
     <div id="locs"></div>
+    <div id="next-places"></div>
     <div class="section-h" style="margin-top:18px"><span class="ar" lang="ar">الخريطة</span><span class="mono">THE MAP · 5 PLACES</span></div>
     <div class="map" id="map"></div>
     <p class="fine" style="margin:12px 18px 24px">Map: satellite view of Liwa and the Rub' al Khali (NASA MODIS, public domain), halftone. Pin positions are schematic.</p>
@@ -1244,8 +1245,14 @@ function renderAtlas(){
     return `<div class="loc" data-place-go="${p.id}" role="button" tabindex="0"><div class="id ph" style="background-image:url(${p.img||p.idw})"></div><div class="t">
       <span class="mono">${B2(`CUP NO. ${i+1} · ${fmt(score(p))} · ${live} TRACES TODAY`,`المركز ${i+1} · ${fmt(score(p))} · ${live} آثار اليوم`)}</span><p class="ar" lang="ar">${p.ar}</p><p class="en">${p.name}</p>
       <p class="offer"><b>${B2(SEASONS[NOWS].name+' now:',({winter:'الشتاء',spring:'الربيع',summer:'الصيف',autumn:'الخريف'})[NOWS]+' الآن:')}</b> ${esc(p.offers[NOWS])}</p></div></div>`}).join('');
-  renderRealPlace();
+  renderRealPlace();renderNextPlaces();
 }
+function renderNextPlaces(){const el=$('#next-places');if(!el||!window.ATHAR_STAMPS)return;
+  const ids=['delma','ghayathi','ruwais','sila'],ph={delma:'assets/photo-plain/dhafra/delma-sunrise.jpg'};
+  el.innerHTML=`<div class="section-h"><span class="ar" lang="ar">والظفرة أكبر</span><span class="mono">${B2('MORE OF AL DHAFRA TO EXPLORE','المزيد من الظفرة لتستكشفه')}</span></div>
+    ${ids.map(id=>{const p=ATHAR_STAMPS.byId[id];if(!p)return '';let bg='';if(ph[id])bg=`style="background-image:url(${ph[id]})"`;else{try{bg=`style="background-image:url(${ATHAR_STAMPS.draw(id,'a',{ink:'light',px:220}).toDataURL('image/png')})"`}catch(e){}}
+      return `<div class="loc" data-next-place="${id}" role="button" tabindex="0"><div class="id ${ph[id]?'ph':'stampbg'}" ${bg}></div><div class="t"><span class="mono"><b>${B2('STAMP ONLY','ختم فقط')}</b> · ${B2('NO SEAL OR MYSTERY HERE YET','لا ختم ولا لغز هنا بعد')}</span><p class="ar" lang="ar">${p.ar}</p><p class="en">${p.en}</p><p class="offer">${B2('Tag a story with this place’s stamp. More investigations and places are planned.','ضع ختم هذا المكان على قصتك. المزيد من القضايا والأماكن قيد الإعداد.')}</p></div></div>`}).join('')}`}
+document.addEventListener('click',e=>{const n=e.target.closest('[data-next-place]');if(n&&!e.target.closest('.sheet')&&window.openCamera)openCamera({mode:'story',place:n.dataset.nextPlace})});
 // ----- A REAL SHOP: Khairat House. Public listing facts only; no invented offers, prices, visits or reviews. -----
 const BIZ={id:'khairat',en:'Al Khairat House for Foodstuffs Trading',ar:'بيت الخيرات لتجارة المواد الغذائية',lat:23.6618182,lon:53.7323804,
   addrEn:'168 Al Dhafra Road, Madinat Zayed East 19, Abu Dhabi',addrAr:'١٦٨ طريق الظفرة، مدينة زايد، مدينة زايد شرق ١٩، أبوظبي',
@@ -1265,7 +1272,7 @@ function openBiz(){const st=window.ATHAR_STAMPS&&ATHAR_STAMPS.draw('khairat','a'
     <div style="padding:14px 18px 0"><div class="biz-id"><img src="${BIZ_IMG.logo}" alt="${B2('Al Khairat House logo','شعار بيت الخيرات')}"><div><span class="biz-st v">${bizStatus()}</span><span class="biz-st">${B2('REAL SHOP','محل حقيقي')}</span></div></div>
     <p class="mono" style="font-size:11px;margin:6px 0 10px">${B2('MADINAT ZAYED · AL DHAFRA','مدينة زايد · الظفرة')} · <span dir="ltr">${BIZ.lat.toFixed(4)}, ${BIZ.lon.toFixed(4)}</span></p>
     <p dir="auto" style="line-height:1.5">${B2(BIZ.addrEn,BIZ.addrAr)}</p><p class="fine" style="margin:4px 0 12px">${B2('Address from its public Google Maps listing. Opening hours and contact details: see the listing. Athar shows no prices, offers or reviews for this shop.','المعلومات من صفحة المحل في خرائط جوجل. ساعات العمل وطرق التواصل تجدها هناك. أثر لا يعرض لهذا المحل أسعارًا ولا عروضًا ولا تقييمات.')}</p>
-    <a class="btn clay" style="display:block;text-align:center;text-decoration:none" href="${BIZ.dir}" target="_blank" rel="noopener">${B2('Get Directions','الاتجاهات')}</a>
+    <a class="btn clay" style="width:100%;text-decoration:none" href="${BIZ.dir}" target="_blank" rel="noopener">${B2('Get Directions','الاتجاهات')}</a>
     <a class="fine" style="display:block;margin:8px 0 0" href="${BIZ.listing}" target="_blank" rel="noopener">${B2('Open the Google Maps listing →','افتح صفحة المحل في خرائط جوجل ←')}</a>
     <div class="biz-row"><span class="mono">${B2('CONFIRMED 19 DECEMBER 2026','أُكّد في ١٩ ديسمبر ٢٠٢٦')}</span><b>${B2('The shop agreed to take part','وافق المحل على المشاركة')}</b><p>${B2('Its representative confirmed the collaboration with Team Athar in writing, agreed that the shop is included in the app and that suitable services are tried, and sent these photographs. This is not sponsorship and no reward, offer or Seal has been switched on.','أكّد ممثل المحل التعاون مع فريق أثر كتابةً، ووافق على إدراج المحل في التطبيق وتجربة الخدمات المناسبة له، وأرسل هذه الصور. هذا ليس رعاية، ولم يُفعَّل أي مكافأة أو عرض أو ختم.')}</p><a class="fine" href="${BIZ_IMG.evidence}" target="_blank" rel="noopener">${B2('Read the original evidence →','اقرأ الدليل الأصلي ←')}</a></div>
     <div class="section-h" style="margin:18px 0 6px;padding:0"><span class="ar" lang="ar">ختمه</span><span class="mono">${B2('ITS STAMP','ختم المكان')}</span></div>

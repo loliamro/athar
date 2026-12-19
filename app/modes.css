@@ -91,3 +91,12 @@ html[lang=en] #locs .loc .t .ar{display:none}
 .mast .logo:not(.sec){direction:rtl}
 .fb .fb-rate button{height:44px;font-size:18px}.fb .fb-rate{margin:4px 0}.fb textarea{margin-bottom:2px}
 .fb .fb-rate button{display:flex;align-items:center;justify-content:center;padding:0}
+
+/* Help bar: a plain-sight, progressive hint under the main action */
+.cs-help{margin:14px 0 4px;padding:12px;border:2px dashed var(--k);display:grid;gap:6px}
+.cs-help .mono{font-size:10px;letter-spacing:.14em;color:var(--v)}.cs-help p{font-size:14px;line-height:1.45}
+.cs-help .cs-last{border-inline-start:4px solid var(--s);padding-inline-start:10px}
+.cs-help .act{justify-self:start;border:2px solid var(--k);padding:0 14px}
+/* More of Al Dhafra, stamp only */
+#next-places .loc .id.stampbg{background-color:var(--k);background-size:contain;background-repeat:no-repeat;background-position:center}
+#next-places .loc .t .mono b{color:var(--u)}

@@ -103,7 +103,8 @@ test('Investigation has three destinations; the journal and a quick game are one
   const box = await page.locator('#wc-c').boundingBox();
   await page.mouse.click(box.x + box.width * 0.9, box.y + box.height * 0.1);               // a wrong tap
   await expect(page.locator('#wc-fb')).toContainText('Not there');
-  await page.mouse.click(box.x + box.width * 0.31, box.y + box.height * 0.9);              // the added coffee pot
+  const box2 = await page.locator('#wc-c').boundingBox();                                   // the feedback line changed height, so measure again
+  await page.mouse.click(box2.x + box2.width * 0.31, box2.y + box2.height * 0.9);           // the added coffee pot
   await expect(page.locator('#wc-fb')).toContainText('Found it');
 });
 test('Places leads with photographs of places; the profile has Rewind', async ({page}) => {

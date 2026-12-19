@@ -19,6 +19,8 @@
     else { g.beginPath(); g.moveTo(0, u * .6); g.lineTo(0, -u * .6); g.stroke(); g.fillStyle = '#ED432B'; g.beginPath(); g.moveTo(0, -u * .6); g.lineTo(u * .6, -u * .38); g.lineTo(0, -u * .16); g.closePath(); g.fill(); g.stroke(); }
     g.restore();
   }
+  // second hint: a wide dashed circle around the area, not on the object itself
+  function ring(cv, x, y) { const g = cv.getContext('2d'); g.save(); g.strokeStyle = '#F3C43D'; g.lineWidth = cv.width * .008; g.setLineDash([cv.width * .03, cv.width * .02]); g.beginPath(); g.arc(x * cv.width, y * cv.height, cv.width * .2, 0, 7); g.stroke(); g.restore(); }
   let at = 0, misses = 0, found = 0, done = false;
   function round() {
     const r = ROUNDS[at]; misses = 0; done = false;
@@ -26,7 +28,7 @@
       <h3 dir="auto">${L('What changed?', 'ما الذي تغيّر؟')}</h3>
       <div class="pic"><span>${L('BEFORE', 'قبل')}</span><img src="${r.img}" alt="${L('The photograph as it was', 'الصورة كما كانت')}"></div>
       <div class="pic"><span>${L('NOW · TAP IT', 'الآن · المس التغيير')}</span><canvas id="wc-c" aria-label="${L('The same photograph. Tap the change.', 'الصورة نفسها. المس التغيير.')}"></canvas></div>
-      <p class="fb" id="wc-fb">${L('The second photograph has one new thing in it. Tap where it is.', 'في الصورة الثانية شيء جديد. المس مكانه.')}</p>
+      <p class="fb" id="wc-fb">${L('Compare the two photographs. The second one has one new thing in it. Tap where it is. Stuck? Tap Hint, twice for more.', 'قارن بين الصورتين. في الثانية شيء جديد واحد. المس مكانه. علقت؟ اضغط «تلميح»، ومرتين لتلميح أوضح.')}</p>
       <p class="fine">${L('The Athar team added the object to the second copy. The photograph itself is a licensed photograph of Al Dhafra.', 'أضاف فريق أثر هذا الشيء إلى النسخة الثانية. أما الصورة نفسها فمرخّصة وهي من الظفرة.')}</p>
       <div class="row"><button class="btn soft" id="wc-hint">${L('Hint', 'تلميح')}</button><button class="btn soft" id="wc-close">${L('Close', 'إغلاق')}</button></div></div>`);
     const cv = $('#wc-c'), im = new Image(); im.onload = () => {
@@ -44,7 +46,9 @@
         next.onclick = () => { if (at + 1 < ROUNDS.length) { at++; round(); } else { $('#sheet-in .wc').innerHTML = `<h3>${L(`${found} of ${ROUNDS.length} found`, `لقيت ${found} من ${ROUNDS.length}`)}</h3><p class="fb">${L('Good eyes. Back to the case when you are ready.', 'عيونك حلوة. ارجع للقضية متى ما جهزت.')}</p><button class="btn clay" id="wc-close">${L('Back to the case', 'ارجع للقضية')}</button>`; at = 0; found = 0; $('#wc-close').onclick = () => window.closeSheet(); } };
       } else { misses++; fb.textContent = misses >= 2 ? L('Not there. Try the hint.', 'مو هنا. جرّب التلميح.') : L('Not there. Look again.', 'مو هنا. دقّق مرة ثانية.'); }
     });
-    $('#wc-hint').onclick = () => { $('#wc-fb').textContent = L(r.hint[0], r.hint[1]); };
+    let hn = 0;
+    $('#wc-hint').onclick = () => { hn++; $('#wc-fb').textContent = hn < 2 ? L(r.hint[0], r.hint[1]) : L('Look inside the dashed circle.', 'دقّق داخل الدائرة المتقطعة.');
+      if (hn >= 2) ring(cv, r.x, r.y); };
     $('#wc-close').onclick = () => window.closeSheet();
   }
   document.addEventListener('click', e => { if (e.target.closest('[data-wc-open]') && !e.target.closest('.sheet')) { at = 0; found = 0; round(); } });
@@ -84,7 +88,9 @@
         fb.textContent = L(`${t.en[0].toUpperCase() + t.en.slice(1)}. It belongs to ${t.who[0]}’s trade.`, `${t.ar}. من أدوات مهنة ${t.who[1]}.`);
         const nx = document.createElement('button'); nx.className = 'btn clay'; nx.textContent = L('Back to the case →', 'ارجع للقضية ←'); fb.after(nx); nx.onclick = () => { window.closeSheet(); onDone && onDone(); }; }
       else { miss++; fb.textContent = miss >= 2 ? L('Not there. Try the hint.', 'مو هنا. جرّب التلميح.') : L('Not there. Look again.', 'مو هنا. دقّق مرة ثانية.'); } });
-    $('#wc-hint').onclick = () => { $('#wc-fb').textContent = L('Look among the palm trunks, low in the picture.', 'دقّق بين جذوع النخل، في أسفل الصورة.'); };
+    let hn = 0;
+    $('#wc-hint').onclick = () => { hn++; $('#wc-fb').textContent = hn < 2 ? L('Look among the palm trunks, low in the picture.', 'دقّق بين جذوع النخل، في أسفل الصورة.') : L('Look inside the dashed circle.', 'دقّق داخل الدائرة المتقطعة.');
+      if (hn >= 2) ring(cv, px, py); };
     $('#wc-close').onclick = () => { window.closeSheet(); window.storyOpen && storyOpen(); };
   };
 
