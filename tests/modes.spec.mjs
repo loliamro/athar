@@ -9,7 +9,7 @@ test('new users start in Investigation: no feed, no stories row, a clear case', 
   await expect(page.locator('.view.on .modebar [data-mode="inv"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#v-walk #tr-strip, #v-walk .post, #v-walk .story')).toHaveCount(0);
   await expect(page.locator('#story-home .st-obj .btn[data-obj-go]')).toHaveCount(1);
-  await expect(page.locator('.nav button')).toHaveText([/Case/, /Evidence/, /Places/, /Partner/]);
+  await expect(page.locator('.nav button')).toHaveText([/Play/, /Places/, /Profile/]);
 });
 
 test('Community: stories row, a long continuous feed, nothing collapsed, position kept, mode remembered', async ({page}) => {
@@ -17,7 +17,7 @@ test('Community: stories row, a long continuous feed, nothing collapsed, positio
   await page.locator('.view.on .modebar [data-mode="com"]').click();
   await expect(page.locator('.view.on')).toHaveAttribute('id', 'v-feed');
   await expect(page.locator('#tr-strip .sr-c').first()).toBeVisible();
-  await expect(page.locator('.nav button')).toHaveText([/For You/, /Create/, /Friends/, /Messages/]);
+  await expect(page.locator('.nav button')).toHaveText([/For You/, /Friends/, /Create/, /Messages/]);
   await expect(page.locator('#feed details, .feed-more')).toHaveCount(0);            // no "More from the community"
   const before = await page.locator('#feed-list > *').count();
   for (let i = 0; i < 6; i++) { await page.evaluate(() => { const f = document.querySelector('#v-feed'); f.scrollTop = f.scrollHeight; }); await page.waitForTimeout(500); }
@@ -86,4 +86,32 @@ test('Messages: a real small chat; example threads are labelled and replies are 
   await expect(page.locator('#msg-thread')).toContainText('SCRIPTED');
   await page.locator('[data-msg-back]').click();
   await expect(page.locator('#msgs .msg-row').first()).toContainText('Faisal');
+});
+
+test('Investigation has three destinations; the journal and a quick game are one tap from Play', async ({page}) => {
+  await open(page);
+  await page.evaluate(() => { localStorage.setItem('athar.lang', 'en'); ATHAR_MODE.set('inv'); });
+  await expect(page.locator('.nav button')).toHaveCount(3);
+  await expect(page.locator('.nav')).not.toContainText(/Evidence|Circle|Discover/);
+  await page.locator('#story-home [data-view-go="evidence"]').click();                    // one tap: the journal
+  await expect(page.locator('#v-evidence .st-journal li')).toHaveCount(4);
+  await expect(page.locator('.nav button.on')).toContainText('Play');                      // it belongs to Play
+  await page.evaluate(() => show('walk'));
+  await page.locator('#story-home [data-wc-open]').click();                                // one tap: What changed?
+  await expect(page.locator('#sheet-in .wc')).toContainText('What changed?');
+  await page.locator('#wc-c').waitFor(); await page.locator('#wc-c').scrollIntoViewIfNeeded();
+  const box = await page.locator('#wc-c').boundingBox();
+  await page.mouse.click(box.x + box.width * 0.9, box.y + box.height * 0.1);               // a wrong tap
+  await expect(page.locator('#wc-fb')).toContainText('Not there');
+  await page.mouse.click(box.x + box.width * 0.31, box.y + box.height * 0.9);              // the added coffee pot
+  await expect(page.locator('#wc-fb')).toContainText('Found it');
+});
+test('Places leads with photographs of places; the profile has Rewind', async ({page}) => {
+  await open(page);
+  await page.evaluate(() => { localStorage.setItem('athar.lang', 'en'); show('atlas'); });
+  const order = await page.evaluate(() => { const a = document.querySelector('#locs').getBoundingClientRect().top, b = document.querySelector('#map').getBoundingClientRect().top; return a < b; });
+  expect(order).toBe(true);                                                                // places first, map after
+  await expect(page.locator('#locs .loc .id.ph').first()).toBeVisible();
+  await page.evaluate(() => show('me'));
+  await expect(page.locator('#v-me .menu-list [data-rewind]')).toBeVisible();
 });

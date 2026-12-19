@@ -1,0 +1,13 @@
+import {chromium} from '@playwright/test';
+const b = await chromium.launch({channel: 'msedge'});
+const c = await b.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 2}); const p = await c.newPage();
+p.on('pageerror', e => console.log('ERR', e.message));
+await p.goto('http://127.0.0.1:8765/index.html?nosplash'); await p.evaluate(() => { localStorage.setItem('athar.lang', 'en'); localStorage.setItem('athar.mode', 'inv'); });
+await p.reload(); await p.click('#si-skip').catch(() => {}); await p.waitForTimeout(2000);
+await p.screenshot({path: 'screenshots/dual-mode/play-en-390.png'});
+await p.evaluate(() => show('evidence')); await p.waitForTimeout(800); await p.screenshot({path: 'screenshots/dual-mode/journal-en-390.png'});
+await p.evaluate(() => show('atlas')); await p.waitForTimeout(1200); await p.screenshot({path: 'screenshots/dual-mode/places-en-390.png'});
+await p.evaluate(() => { show('walk'); document.querySelector('[data-wc-open]').click(); }); await p.waitForTimeout(1500);
+await p.screenshot({path: 'screenshots/dual-mode/whatchanged-en-390.png'});
+console.log(await p.evaluate(() => [...document.querySelectorAll('.nav button')].map(b => b.innerText.replace(/\n/g, ' '))));
+await b.close();

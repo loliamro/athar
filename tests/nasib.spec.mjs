@@ -17,7 +17,7 @@ async function visitor(browser, name, extra = '') {
   await p.goto('/index.html?nosplash' + extra);
   await p.evaluate(() => { localStorage.setItem('athar.onboarded', '1'); localStorage.setItem('athar.lang', 'en'); sessionStorage.setItem('athar.notif', '1'); });
   await p.reload();
-  await p.click('.nav [data-view="people"]');      // لك نصيب lives under People
+  await p.evaluate(() => { ATHAR_MODE.set('com'); show('people'); });      // لك نصيب lives under People
   await expect(p.locator('#nb-name')).toBeVisible({timeout: 30000});
   await p.fill('#nb-name', name); await p.click('#nb-go');
   await expect(p.locator('.nb-acts')).toBeVisible({timeout: 30000});

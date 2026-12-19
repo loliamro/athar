@@ -27,7 +27,7 @@ Never every colour on one screen. No extra greys, no gradients.
 | Accent | Vermilion | Ultramarine |
 | Content | One case, one objective, one action; evidence; places; partner | شو صاير؟ headline, 24-hour stories row, continuous feed, friends, messages |
 | Never shows | The social feed, stories, promotions | Mystery interruptions |
-| Bottom bar | Case, Evidence, Places, Partner | For You, Create, Friends, Messages |
+| Bottom bar | Play, Places, Profile (3 only) | For You, Friends, Create, Messages |
 The switch (`app/modes.js`, `app/modes.css`) is two words under every masthead: big Reem Kufi Arabic over small mono English, active word coloured with a woven (`rule-teeth.svg`) underline. No pills. The mode and each mode's scroll position persist; new users start in Investigation.
 
 ## Terminology (never mix)
@@ -49,3 +49,9 @@ Every screen works right to left. Mixed text takes direction from its first lett
 ## Prohibited
 Generic rounded cards, drop shadows, gradients, pill segmented controls, emoji or new icon sets, new fonts, animation libraries, stock "desert" heroes, cartoon camels or palms, photographs of real strangers for sample accounts, invented engagement presented as real.
 Safety screens (998, ride check-in) stay plain, large and high contrast, and separate from gameplay.
+
+## Investigation structure (19 December 2026)
+- **Play**: one cinematic case card, one objective, one primary action; the torn Half pair; two quiet doors under it: the **Journal** (an automatic woven timeline: discovered, connected, investigating, final deduction, then the clue board) and a **Quick game** (What changed?).
+- **Places**: photographic place rows first, the schematic map after; a real shop (Khairat House) in its own block; each place's first tab is **Next visitor** (leave a clue, unlock it by scanning the signed Seal).
+- **Profile**: posts, investigations, stamps, grains, rewards, Athar Rewind, settings.
+- Game formats inside one system: **The Missing Half** (the Half pair and comparison), **What changed?** (`app/whatchanged.js`, example rounds, the added object is disclosed), **The Next Visitor** (buried notes at a place, verified by the Seal). No format is a navigation destination.

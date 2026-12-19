@@ -173,14 +173,30 @@
       ${halfPair(o)}
       <p class="st-say1" dir="auto">${esc(o.state === 'new' ? L('Five suspects. One missing box of star charts. A friend holds the other half of the evidence.', 'خمسة مشتبهين. صندوق خرائط نجوم مفقود. ومع صديق النصف الآخر من الأدلة.') : o.title === ep.title ? o.line : `${o.title}. ${o.line}`.replace(/\.\./g, '.').replace(/\?\./g, '?'))}</p>
       <div class="st-obj-acts"><button class="btn clay" data-obj-go="${o.go.act}" data-id="${o.go.id || ''}">${esc(o.go.label)}</button>${o.alt ? `<button class="st-alt" data-obj-go="${o.alt.act}" data-id="${o.alt.id || ''}">${esc(o.alt.label)}</button>` : ''}</div>
-    </article>`;
+    </article>
+    <div class="st-doors"><button data-view-go="evidence"><span class="mono">${L('JOURNAL', 'اليوميات')}</span><b>${L('What you have found so far', 'ما وجدته حتى الآن')}</b></button><button data-wc-open><span class="mono">${L('QUICK GAME', 'لعبة سريعة')}</span><b>${L('What changed?', 'ما الذي تغيّر؟')}</b></button></div>`;
     evidence(); circle(); discoveries();
   }
   // ---------- Evidence board: every clue you hold, what friends showed you, what is still missing, your theories ----------
+  // ---------- the Journal: built by itself from what you have done; nothing to manage ----------
+  function journal(o) {
+    const solved = S.sessions.some(s => s.status === 'solved' || s.status === 'reunited' || s.status === 'closed');
+    const connected = S.sessions.some(s => ['active', 'solved', 'reunited', 'closed'].includes(s.status));
+    const partner = (o.s && o.s.partnerName) || ((S.sessions.find(s => s.status !== 'declined') || {}).partnerName) || '';
+    const rows = [
+      [true, L('DISCOVERED', 'اكتشفت'), L('The missing star charts.', 'خرائط النجوم المفقودة.')],
+      [connected, L('CONNECTED', 'ترابطتما'), connected ? L(`Your half and ${partner}’s half.`, `نصفك ونصف ${partner}.`) : L('Your half and a friend’s half.', 'نصفك ونصف صديق.')],
+      [solved, L('INVESTIGATING', 'تحقّق'), solved ? L('The farm visit.', 'زيارة المزرعة.') : (o.state === 'solve' ? L('Compare what each of you holds.', 'قارنا ما مع كل واحد منكما.') : t2({en: 'Invite a friend.', ar: 'ادعُ صديقًا.'}))],
+      [solved && ['decide', 'share', 'continue'].includes(o.state), L('FINAL DEDUCTION', 'الاستنتاج الأخير'), L('Who took the collection.', 'من أخذ المجموعة.')]
+    ];
+    const cur = rows.findIndex(r => !r[0]);
+    return `<ol class="st-journal">${rows.map((r, i) => `<li class="${r[0] ? 'done' : i === cur ? 'now' : ''}"><span class="mono">${r[1]}</span><b dir="auto">${esc(r[2])}</b></li>`).join('')}</ol>`;
+  }
   function evidence() {
     const el = $('#evidence'); if (!el) return;
-    if (!S.player) { el.innerHTML = `<p class="ev-empty">${L('Your clues will be pinned here. Start the case to receive your first.', 'أدلتك ستُثبَّت هنا. ابدأ القضية لتستلم أولها.')}</p><button class="btn clay" data-obj-go="start">${L('Start', 'ابدأ')}</button>`; return; }
+    if (!S.player) { el.innerHTML = `${journal(next())}<p class="ev-empty">${L('Your clues will be pinned here. Start the case to receive your first.', 'أدلتك ستُثبَّت هنا. ابدأ القضية لتستلم أولها.')}</p><button class="btn clay" data-obj-go="start">${L('Start', 'ابدأ')}</button>`; return; }
     const o = next(), cur = o.s;
+    const jr = journal(o);
     const keep = i => /^(case|ev\.|prologue|piece|night|second|solved|spring\.(letter|sketch|names|kept|two|found|kept_line|gave|solved)|found|given|archive|hint)/.test(i.key);
     const mine = S.items.filter(i => i.mine && keep(i)).reverse(), theirs = S.items.filter(i => !i.mine).reverse();
     const pin = (i, k) => { const r = STORY.render(i); return r ? `<button class="ev-pin" data-ev="${i.id}" style="--r:${(k % 2 ? 1.6 : -1.4)}deg"><i class="tape"></i><span class="mono">${kindLabel(r.kind)}</span><b dir="auto">${esc(t2(r.title))}</b>${!i.mine ? `<small>${esc(i.fromName)}</small>` : ''}</button>` : ''; };
@@ -188,7 +204,7 @@
       ? `<div class="ev-missing"><b>?</b><span>${L(`${esc(cur.partnerName)}’s half`, `نصف ${esc(cur.partnerName)}`)}</span><small>${L('Ask them to show it to you', 'اطلب منه أن يُطلعك عليه')}</small></div>`
       : !cur && !S.sessions.length ? `<div class="ev-missing"><b>?</b><span>${L('The other half', 'النصف الآخر')}</span><small>${L('One of your friends will hold it', 'سيكون مع أحد أصحابك')}</small></div>` : '';
     const theories = cur ? S.msgs.filter(m => m.session_id === cur.id).slice(-4) : [];
-    el.innerHTML = `${cur && o.state === 'solve' ? `<button class="ev-q" data-obj-go="open"><span class="mono">${L('THE QUESTION', 'السؤال')}</span><b dir="auto">${esc(o.title)}</b><span class="mono">${L('ANSWER →', 'أجب ←')}</span></button>` : ''}
+    el.innerHTML = `${jr}${cur && o.state === 'solve' ? `<button class="ev-q" data-obj-go="open"><span class="mono">${L('THE QUESTION', 'السؤال')}</span><b dir="auto">${esc(o.title)}</b><span class="mono">${L('ANSWER →', 'أجب ←')}</span></button>` : ''}
       <div class="ev-h"><span class="mono">${L('YOUR CLUES', 'أدلتك')}</span><span class="mono">${mine.length}</span></div><div class="ev-board">${mine.map(pin).join('')}</div>
       <div class="ev-h"><span class="mono">${L('SHOWN TO YOU BY FRIENDS', 'أطلعك عليه أصحابك')}</span><span class="mono">${theirs.length}</span></div><div class="ev-board">${theirs.map(pin).join('') || ''}${missing}</div>
       ${cur ? `<div class="ev-h"><span class="mono">${L('THEORIES', 'نظريات')}</span></div><div class="ev-th">${theories.map(m => `<p dir="auto"><b>${m.from_user === NASIB.me ? L('You', 'أنت') : esc(cur.partnerName)}</b> ${esc(m.text)}</p>`).join('') || `<p class="fine">${L('Nothing yet. Say what you think happened.', 'لا شيء بعد. قل ماذا تظن أنه حدث.')}</p>`}

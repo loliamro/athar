@@ -8,8 +8,8 @@
   let cur = 'walk';
 
   const NAV = {
-    inv: [['walk', 'القضية', 'Case'], ['evidence', 'الأدلة', 'Evidence'], ['atlas', 'الأماكن', 'Places'], ['people', 'شريكك', 'Partner']],
-    com: [['feed', 'لك', 'For You'], ['create', 'أنشئ', 'Create'], ['people', 'الأصدقاء', 'Friends'], ['msgs', 'الرسائل', 'Messages']]
+    inv: [['walk', 'العب', 'Play'], ['atlas', 'الأماكن', 'Places'], ['me', 'الملف الشخصي', 'Profile']],
+    com: [['feed', 'لك', 'For You'], ['people', 'الأصدقاء', 'Friends'], ['create', 'أنشئ', 'Create'], ['msgs', 'الرسائل', 'Messages']]
   };
   function bar() {
     return `<div class="modebar" role="group" aria-label="Mode">
@@ -21,9 +21,10 @@
   }
   function paintBars() { $$('.modebar button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode))); document.body.classList.toggle('mode-inv', mode === 'inv'); document.body.classList.toggle('mode-com', mode === 'com'); }
   function paintNav() {
-    const nav = $('.nav'); nav.classList.add('m4');
+    const nav = $('.nav'); nav.classList.toggle('m3', NAV[mode].length === 3); nav.classList.toggle('m4', NAV[mode].length === 4);
+    const PARENT = {evidence: 'walk'};   // the journal belongs to Play
     nav.innerHTML = NAV[mode].map(([id, ar, en]) => {
-      const on = id === cur || (id === 'people' && cur === 'people');
+      const on = id === (PARENT[cur] || cur);
       if (id === 'create') return `<button class="trace" data-go="post" aria-label="Create"><b lang="ar">+ ${ar}</b>${en}</button>`;
       return `<button class="${on ? 'on' : ''}" data-view="${id}"><b lang="ar">${ar}</b>${en}</button>`;
     }).join('');

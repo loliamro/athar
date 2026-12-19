@@ -137,6 +137,7 @@
   .map .pin i{width:2px;height:12px;background:var(--k)}
   .map .legend{position:absolute;left:8px;bottom:8px;background:var(--i);padding:5px 8px;font-family:var(--mono);font-size:10px;border:2px solid var(--k)}
   .map .pin.biz b{border-style:dashed}.map .pin.biz .id{border-style:dashed}
+  .loc .id.ph{background-size:cover;background-position:center}
   .loc.real{border-top:2px solid var(--k)}.loc.real .t .mono b{color:var(--v)}
   .biz-card{margin:18px;border:2px solid var(--k);padding:14px;cursor:pointer;background:var(--i)}.biz-card .bc-row{display:flex;gap:14px;align-items:center;margin-top:10px}.biz-card .bc-stamp{flex:none;width:92px;min-height:92px;background:var(--k);padding:8px;display:block}.biz-card .bc-stamp img{width:100%;display:block}.biz-card .ar{font-size:24px;font-weight:700;line-height:1.2;text-align:start}.biz-card .en{font-weight:700;font-size:14px}
   .biz-st{display:inline-block;font-family:var(--mono);font-size:10.5px;border:2px solid var(--k);padding:3px 7px;margin:0 6px 6px 0}.biz-st.v{background:var(--v);color:var(--i);border-color:var(--v)}
@@ -647,7 +648,7 @@
 
   <!-- EVIDENCE: every clue you hold, what friends showed you, what is missing, your theories -->
   <section class="view" id="v-evidence" aria-label="Evidence">
-    <header class="mast"><div class="logo sec"><b>Evidence</b><span>الأدلة</span></div><div class="mast-r"><a class="chip-btn" href="tel:998" aria-label="Emergency: call 998" style="background:var(--v);color:#fff;font-weight:800;text-decoration:none;border-color:var(--k)">998</a><button class="me-av" data-view-go="me" aria-label="Your profile"><i></i></button></div></header>
+    <header class="mast"><div class="logo sec"><b>Journal</b><span>اليوميات</span></div><div class="mast-r"><a class="chip-btn" href="tel:998" aria-label="Emergency: call 998" style="background:var(--v);color:#fff;font-weight:800;text-decoration:none;border-color:var(--k)">998</a><button class="me-av" data-view-go="me" aria-label="Your profile"><i></i></button></div></header>
     <div id="evidence" class="sec-pad"></div>
     <div style="height:28px"></div>
   </section>
@@ -663,14 +664,14 @@
 
   <!-- ATLAS: a living region -->
   <section class="view" id="v-atlas" aria-label="Atlas">
-    <header class="mast"><div class="logo sec"><b>Discoveries</b><span>اكتشافات</span></div><div class="mast-r"><a class="chip-btn" href="tel:998" aria-label="Emergency: call 998" style="background:var(--v);color:#fff;font-weight:800;text-decoration:none;border-color:var(--k)">998</a><button class="me-av" data-view-go="me" aria-label="Your profile"><i></i></button></div></header>
+    <header class="mast"><div class="logo sec"><b>Places</b><span>الأماكن</span></div><div class="mast-r"><a class="chip-btn" href="tel:998" aria-label="Emergency: call 998" style="background:var(--v);color:#fff;font-weight:800;text-decoration:none;border-color:var(--k)">998</a><button class="me-av" data-view-go="me" aria-label="Your profile"><i></i></button></div></header>
     <div class="section-h" style="margin-top:4px"><span class="ar" lang="ar">ينتظرك في الظفرة</span><span class="mono">WAITING ACROSS AL DHAFRA</span></div>
     <div id="discover" class="sec-pad"></div>
-    <div class="section-h" style="margin-top:18px"><span class="ar" lang="ar">الخريطة</span><span class="mono">THE MAP · 5 PLACES</span></div>
     <div id="real-place"></div>
-    <div class="map" id="map"></div>
-    <div class="section-h"><span class="ar">الأماكن</span><span class="mono">RANKED BY THE PLACE CUP</span></div>
+    <div class="section-h"><span class="ar">أماكن الظفرة</span><span class="mono">PLACES · RANKED BY THE PLACE CUP</span></div>
     <div id="locs"></div>
+    <div class="section-h" style="margin-top:18px"><span class="ar" lang="ar">الخريطة</span><span class="mono">THE MAP · 5 PLACES</span></div>
+    <div class="map" id="map"></div>
     <p class="fine" style="margin:12px 18px 24px">Map: satellite view of Liwa and the Rub' al Khali (NASA MODIS, public domain), halftone. Pin positions are schematic.</p>
       <div class="di-more">
     <div id="nasib-tapestry"></div>
@@ -702,6 +703,7 @@
     <div id="me-nasib" hidden></div>
     <div class="section-h"><span class="ar" lang="ar">المزيد</span><span class="mono">MORE</span></div>
     <div class="menu-list">
+      <button data-rewind data-sub-en="A short film made only from what you really did this year." data-sub-ar="فيلم قصير من صنع ما فعلته فعلًا هالسنة."><span>Athar Rewind</span><span class="ar" lang="ar">أثر ريوايند</span></button>
       <button data-fb-open><span>What did you think?</span><span class="ar" lang="ar">رأيك</span></button>
       <button data-sub-en="Earn grains by scanning a place’s Seal. Spend them at places that offer a reward." data-sub-ar="تكسب الحبّات بمسح ختم المكان وتصرفها في الأماكن التي تقدّم مكافأة." data-go="pouch"><span>Rewards: earn and spend grains</span><span class="ar" lang="ar">المكافآت</span></button>
       <a href="emergency.html" class="menu-em"><span>Emergency: 998 and The Missing Minutes</span><span class="ar" lang="ar">الطوارئ</span></a>
@@ -1239,7 +1241,7 @@ function renderAtlas(){
   $('#map').innerHTML=`<img src="${PH}liwa-modis-halftone-ink.webp" alt="Satellite view of Liwa and the Rub' al Khali, halftone">`+PLACES.map(p=>{const [x,y]=PLACE_LOOK[p.id].xy;
     return `<button class="pin" data-place-go="${p.id}" style="left:${x}%;top:${y}%"><b lang="ar">${p.ar}</b><span class="id" style="background-image:url(${p.idw})"></span><i></i></button>`}).join('')+`<button class="pin biz" data-biz style="left:70%;top:38%" aria-label="Khairat House, a real shop"><b lang="ar">بيت الخيرات</b><span class="id" style="background-image:url(assets/dune/weave/weave-grain-road.svg)"></span><i></i></button><span class="legend">LIWA · RUB' AL KHALI</span>`;
   $('#locs').innerHTML=ranks.map((p,i)=>{const live=TRACES.filter(t=>t.place===p.id).length+myTraces(p.id).filter(t=>Date.now()-t.t<24*H).length;
-    return `<div class="loc" data-place-go="${p.id}" role="button" tabindex="0"><div class="id" style="background-image:url(${p.idw})"></div><div class="t">
+    return `<div class="loc" data-place-go="${p.id}" role="button" tabindex="0"><div class="id ph" style="background-image:url(${p.img||p.idw})"></div><div class="t">
       <span class="mono">CUP NO. ${i+1} · ${fmt(score(p))} · ${live} TRACES TODAY</span><p class="ar" lang="ar">${p.ar}</p><p class="en">${p.name}</p>
       <p class="offer"><b>${SEASONS[NOWS].name} now:</b> ${esc(p.offers[NOWS])}</p></div></div>`}).join('');
   renderRealPlace();
@@ -1381,11 +1383,11 @@ let cur=null,curTab='traces';
 document.addEventListener('click',e=>{const p=e.target.closest('[data-place]');if(p&&!e.target.closest('.sheet'))openPlace(p.dataset.place)});
 function openPlace(id,tab='buried'){cur=PLACES.find(p=>p.id===id);curTab=tab;const p=cur;
   openSheet(`<div class="hero">${p.hero?`<img src="${p.hero}" alt="${esc(p.name)}">`:`<div class="fill" style="background:${p.fill}"></div>`}<div class="t"><b lang="ar">${p.ar}</b><span>${p.name.toUpperCase()} · ${SEASONS[NOWS].name.toUpperCase()}: ${esc(p.offers[NOWS])}</span></div></div>
-    <div class="sandtabs">${['buried','traces','shots','jar','keepers'].map(t=>`<button data-tab="${t}" class="${t===tab?'on':''}">${{buried:'Buried',traces:'Traces',shots:'Shot of the week',jar:'Sand jar',keepers:'Keepers'}[t]}</button>`).join('')}</div><div id="ptab"></div>`);
+    <div class="sandtabs">${['buried','traces','shots','jar','keepers'].map(t=>`<button data-tab="${t}" class="${t===tab?'on':''}">${{buried:B2('Next visitor','الزائر التالي'),traces:'Traces',shots:'Shot of the week',jar:'Sand jar',keepers:'Keepers'}[t]}</button>`).join('')}</div><div id="ptab"></div>`);
   $$('[data-tab]').forEach(b=>b.onclick=()=>{$$('[data-tab]').forEach(x=>x.classList.remove('on'));b.classList.add('on');curTab=b.dataset.tab;renderTab()});renderTab()}
 function renderTab(){const p=cur,el=$('#ptab');if(!el)return;
   if(curTab==='buried'){
-    el.innerHTML=`<p class="lead">Notes buried at ${esc(p.name)} open only for someone standing here. Seal your visit, then press and hold a mound to dig.</p><div id="pdig"></div>
+    el.innerHTML=`<p class="lead">${B2('Leave a clue for whoever visits after you. Notes here open only for someone standing at the place: scan its Seal, then press and hold a mound to dig.','اترك دليلًا لمن يزور بعدك. الرسائل هنا تُفتح فقط لمن يقف في المكان: امسح ختمه ثم اضغط مطوّلًا على كومة لتحفر.')}</p><div id="pdig"></div>
       ${sealedHere(p.id)?'':`<button class="btn clay" style="width:100%;margin-top:12px" onclick="openScan()">Seal a visit here to dig</button>`}
       <p class="fine">Example notes from made-up accounts. Your own notes stay on this phone.</p>`;
     renderDig($('#pdig'),p.id);return}
@@ -2103,6 +2105,7 @@ function showIntro(){let i=0;const box=document.createElement('div');box.classNa
 <script src="app/story-intro.js"></script>
 <script src="app/rewind.js"></script>
 <script src="app/demo-guide.js"></script>
+<script src="app/whatchanged.js"></script>
 <script src="app/messages.js"></script>
 <script src="app/modes.js"></script>
 <script>NASIB.init().catch(()=>{}).finally(()=>{window.nasibHome&&nasibHome()});</script>
