@@ -9,7 +9,7 @@
   const L = (en, ar) => AR() ? ar : en;
   const $ = s => document.querySelector(s);
   const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-  const D = 'assets/dune/photo/', P = 'assets/photo-plain/';
+  const D = 'assets/dune/photo/', P = 'assets/photo-plain/', DH = 'assets/photo-plain/dhafra/';
   const MIN = 6e4, T0 = Date.now();
   // [handle, name, name in Arabic, frame colour, segments: [photo or null (stamp card), caption en, caption ar, minutes ago, stamp place, stamp design]]
   const EX = [
@@ -25,6 +25,14 @@
     ['liwa.karak', 'Liwa Karak (café)', 'كرك ليوا (مقهى)', 's', [[D + 'sadu-majlis-duotone-vermilion.webp', 'Karak after the dunes. Show your stamp, get a luqaimat.', 'كرك بعد الطعوس. ورّنا ختمك وخذ لقيمات', 200, 'liwa', 'a']]],
     ['lena.v', 'Lena', 'لينا', 'u', [[D + 'liwa-fort-night-duotone-ink.webp', 'Dug up a half someone buried at the fort. It changed my whole story.', 'نبشت نص دفنه أحد عند الحصن. غيّر قصتي كلها', 900]]],
     ['mariam.k', 'Mariam', 'مريم', 'd', [[D + 'camel-race-liwa-halftone-ink.webp', 'Solved it with Hessa. It was NOT who we thought.', 'حلّيناه أنا وحصة. ما كان اللي توقعناه أبد', 1100], [D + 'oasis-palms-duotone-date.webp', 'Going back in spring for the next part', 'بنرجع في الربيع للجزء الثاني', 1090, 'date-farms', 'a']]],
+    ['faisal.delma', 'Faisal', 'فيصل', 'u', [[DH + 'delma-sunrise.jpg', 'Delma, 5:40 am. Sea like glass.', 'دلما، الفجر. البحر مثل الزجاج', 55, 'delma', 'a'], [DH + 'delma-port-dhows.jpg', 'The old boats, still asleep', 'القوارب القديمة، للحين نايمة', 50]]],
+    ['sara.lens', 'Sara', 'سارة', 'v', [[DH + 'tal-moreeb-dunes.jpg', 'Waiting for the light at Moreeb', 'أنتظر الضو في مريب', 140, 'moreeb', 'b'], [DH + 'liwa-fort-night.jpg', 'Fort at night, cold hands', 'الحصن بالليل، إيدي مجمّدة', 120]]],
+    ['obaid.camper', 'Obaid', 'عبيد', 'd', [[DH + 'rub-al-khali-dunes.jpg', 'Camp is up. Dallah is on.', 'نصبنا الخيمة. والدلّة على النار', 130, 'moreeb', 'a'], [null, 'No signal. No problem.', 'ما في شبكة. وما في مشكلة', 118, 'liwa-festival', 'b']]],
+    ['maitha.dhafra', 'Maitha', 'ميثاء', 's', [[DH + 'sadu-weaving-women.jpg', 'Learning from the masters', 'نتعلم من الأستاذات', 210], [null, 'Sadu class, Thursday', 'درس السدو، الخميس', 205, 'madinat-zayed', 'a']]],
+    ['juma.farm', 'Juma', 'جمعة', 'd', [[DH + 'date-grove-aerial.jpg', 'Irrigation morning', 'سقي الصباح', 240], [DH + 'dhafeer-palms.jpg', 'Palms by the old tower', 'نخل عند البرج القديم', 232, 'date-farms', 'b']]],
+    ['reem.family', 'Reem and the kids', 'ريم والعيال', 'u', [[DH + 'delma-camel.jpg', 'Camel versus sandwich', 'الجمل ضد الساندويتش', 330, 'delma', 'a']]],
+    ['yusuf.mirfa', 'Yusuf', 'يوسف', 'u', [[DH + 'mirfa-shore-pier.jpg', 'Mirfa pier, 6 am', 'رصيف المرفأ، ستة الصبح', 400, 'mirfa', 'a']]],
+    ['omar.trail', 'Omar', 'عمر', 'd', [[DH + 'arabian-gazelle.jpg', 'We froze for ten minutes', 'تجمّدنا عشر دقايق', 500]]],
   ];
   const COL = {v: '#ED432B', u: '#2538D9', s: '#F3C43D', d: '#425D43'};
   const AV = {'hamdan.liwa': D + 'liwa-sunset-riso-vermilion.webp', 'noura.fest': D + 'sand-race-duotone-ink.webp', 'salem.lens': D + 'empty-quarter-riso-vermilion.webp',

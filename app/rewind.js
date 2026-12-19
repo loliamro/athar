@@ -9,11 +9,11 @@
   const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const IDS = {
     wanderer: {en: 'The Wanderer', ar: 'الرحّال', why: (f) => L(`You sealed ${f.places === 1 ? 'a place with your own hands' : `${f.places} different places`}. You go where the road goes.`, `ختمت ${f.places} أماكن مختلفة. تمضي حيث يمضي الطريق.`)},
-    keeper: {en: 'The Keeper', ar: 'الحارس', why: (f) => L(`You buried ${f.buried} and kept what mattered. Stories are safe with you.`, `دفنت ${f.buried} واحتفظت بما يهم. القصص في أمان معك.`)},
-    pathfinder: {en: 'The Pathfinder', ar: 'الدليل', why: (f) => L(`You opened ${f.chapters} ${f.chapters === 1 ? 'chapter' : 'chapters'} with your people. You bring others into the story.`, `فتحت ${f.chapters} من الفصول مع أهلك وأصحابك. تُدخل الآخرين إلى القصة.`)},
+    keeper: {en: 'The Keeper', ar: 'الحارس', why: (f) => L(`You buried ${f.buried} and kept what mattered. Stories are safe with you.`, `دفنت ${f.buried} واحتفظت بما يهم. القضايا في أمان معك.`)},
+    pathfinder: {en: 'The Pathfinder', ar: 'الدليل', why: (f) => L(`You opened ${f.chapters} ${f.chapters === 1 ? 'chapter' : 'chapters'} with your people. You bring others into the case.`, `فتحت ${f.chapters} من الفصول مع أهلك وأصحابك. تُدخل الآخرين إلى القضية.`)},
     falcon: {en: 'The Falcon', ar: 'الصقر', why: (f) => L(`You solved ${f.solved} ${f.solved === 1 ? 'mystery' : 'mysteries'}. You see what others miss.`, `حللت ${f.solved} من الألغاز. ترى ما يفوت الآخرين.`)},
     oasis: {en: 'The Oasis', ar: 'الواحة', why: (f) => L(`You shared ${f.moments} ${f.moments === 1 ? 'moment' : 'moments'} with your people. They gather around you.`, `شاركت ${f.moments} من اللحظات مع ناسك. يجتمعون حولك.`)},
-    echo: {en: 'The Echo', ar: 'الصدى', why: (f) => L(`What you left behind changed ${f.changed} ${f.changed === 1 ? 'stranger’s story' : 'strangers’ stories'}. You are still being heard.`, `ما تركته غيّر قصة ${f.changed} من الغرباء. وما زال صوتك يُسمع.`)},
+    echo: {en: 'The Echo', ar: 'الصدى', why: (f) => L(`What you left behind changed ${f.changed} ${f.changed === 1 ? 'stranger’s investigation' : 'strangers’ investigations'}. You are still being heard.`, `ما تركته غيّر قضية ${f.changed} من الغرباء. وما زال صوتك يُسمع.`)},
     mirage: {en: 'The Mirage', ar: 'السراب', why: (f) => L(`You found ${f.found} ${f.found === 1 ? 'half' : 'halves'} that others left. Your path is never the expected one.`, `وجدت ${f.found} من الأنصاف التي تركها غيرك. طريقك لا يكون المتوقع أبدًا.`)},
   };
 
@@ -119,11 +119,11 @@
       <p class="rw-sub">${L(`${f.stamps.length} ${f.stamps.length === 1 ? 'stamp' : 'stamps'}, each from a Seal you really scanned.`, `${f.stamps.length} من الأختام، كلها من أختام مسحتها فعلًا.`)}</p>`});
     if (f.partner) S.push({d: 6000, wind: .4, html: `<p class="rw-k">${L('THE OTHER HALF', 'النصف الآخر')}</p><h2 class="rw-big" dir="auto">${esc(f.partner)}</h2><p class="rw-sub">${L(`held the half you did not have.${f.solved ? ` ${f.solved} ${f.solved === 1 ? 'mystery' : 'mysteries'} solved.` : ''}`, `حمل النصف الذي لم يكن معك.${f.solved ? ` ${f.solved} من الألغاز حُلّت.` : ''}`)}</p><div class="rw-halves"><i></i><i></i></div>`});
     if (f.buried || f.found || f.changed) S.push({d: 6500, wind: 1, html: `<p class="rw-k">${L('YOUR TRACES', 'آثارك')}</p><div class="rw-trail"><span>${L('before you', 'قبلك')}</span><b>${f.found}</b><i></i><b class="me">${L('you', 'أنت')}</b><i></i><b>${f.buried}</b><span>${L('after you', 'بعدك')}</span></div>
-      <p class="rw-sub">${f.changed ? L(`Something you left behind changed ${f.changed} ${f.changed === 1 ? 'stranger’s story' : 'strangers’ stories'}.`, `شيء تركته غيّر قصة ${f.changed} من الغرباء.`) : f.buried ? L('What you buried is still waiting for someone.', 'ما دفنته ما زال ينتظر أحدًا.') : L('You picked up what others left behind.', 'التقطت ما تركه الآخرون.')}</p>`, burst: true});
+      <p class="rw-sub">${f.changed ? L(`Something you left behind changed ${f.changed} ${f.changed === 1 ? 'stranger’s investigation' : 'strangers’ investigations'}.`, `شيء تركته غيّر قضية ${f.changed} من الغرباء.`) : f.buried ? L('What you buried is still waiting for someone.', 'ما دفنته ما زال ينتظر أحدًا.') : L('You picked up what others left behind.', 'التقطت ما تركه الآخرون.')}</p>`, burst: true});
     if (f.requests || f.grains) S.push({d: 5500, wind: .4, html: `<p class="rw-k">${L('WHAT STAYED IN AL DHAFRA', 'ما بقي في الظفرة')}</p>${f.requests ? `<h2 class="rw-big">${f.requests}</h2><p class="rw-sub">${L(`${f.requests === 1 ? 'request' : 'requests'} sent to local farms and makers.`, 'طلبات أُرسلت إلى مزارع وحرفيين محليين.')}</p>` : ''}${f.grains ? `<p class="rw-sub"><b>${f.grains}</b> ${L('grains earned', 'حبة كسبتها')}${f.spent ? ` · <b>${f.spent}</b> ${L('spent at local places', 'صرفتها في أماكن محلية')}` : ''}</p>` : ''}`});
     const id = f.identity && IDS[f.identity];
     S.push({d: 8000, wind: 1.4, burst: true, cls: 'identity', html: id ? `<p class="rw-k">${L('IN THE SAND, YOU ARE', 'في الرمل، أنت')}</p><h2 class="rw-giant" lang="ar">${id.ar}</h2><h3 class="rw-id">${id.en}</h3><p class="rw-sub">${esc(id.why(f))}</p>`
-      : `<p class="rw-k">${L('IN THE SAND', 'في الرمل')}</p><h2 class="rw-giant" lang="ar">البداية</h2><h3 class="rw-id">${L('Your story has just begun', 'قصتك بدأت للتو')}</h3><p class="rw-sub">${L('Seal a place, solve a mystery with a friend, and the sand will have more to remember.', 'اختم مكانًا، وحلّ لغزًا مع صديق، وسيكون عند الرمل المزيد ليتذكّره.')}</p>`, burst: true});
+      : `<p class="rw-k">${L('IN THE SAND', 'في الرمل')}</p><h2 class="rw-giant" lang="ar">البداية</h2><h3 class="rw-id">${L('Your investigation has just begun', 'قضيتك بدأت للتو')}</h3><p class="rw-sub">${L('Seal a place, solve a mystery with a friend, and the sand will have more to remember.', 'اختم مكانًا، وحلّ لغزًا مع صديق، وسيكون عند الرمل المزيد ليتذكّره.')}</p>`, burst: true});
     S.push({d: 0, cls: 'final', html: `<canvas class="rw-poster" id="rw-poster" width="1080" height="1350" aria-label="${L('Your poster', 'ملصقك')}"></canvas>
       <p class="rw-credit">${L('Music: “Ibn Al-Noor”, Kevin MacLeod (incompetech.com), CC BY 4.0', 'الموسيقى: «ابن النور»، كيفن ماكلاود (incompetech.com)، CC BY 4.0')}</p>
       <div class="rw-acts"><button class="btn clay" id="rw-share">${L('Share your poster', 'شارك ملصقك')}</button><button class="btn soft" id="rw-replay">${L('Watch again', 'شاهد مجددًا')}</button></div>`});
@@ -151,8 +151,8 @@
     x.fillStyle = '#F3C43D'; x.font = '600 30px "IBM Plex Mono", monospace'; x.fillText(L('WHAT THE SAND REMEMBERS', 'ما يتذكّره الرمل'), 70, 840);
     x.fillStyle = '#F5EFE3'; x.font = '800 84px "Bricolage Grotesque", sans-serif'; x.fillText(f.name.slice(0, 18), 70, 940);
     x.fillStyle = '#ED432B'; x.font = '700 120px "Reem Kufi", sans-serif'; x.textAlign = 'right'; x.fillText(id ? id.ar : 'البداية', W - 70, 1090); x.textAlign = 'left';
-    x.fillStyle = '#F5EFE3'; x.font = '700 46px "Bricolage Grotesque", sans-serif'; x.fillText(id ? id.en : L('Your story has just begun', 'قصتك بدأت للتو'), 70, 1090);
-    const lines = [f.fav && L(`Kept returning to ${f.fav.name}`, `عاد إلى ${f.fav.name}`), f.solved && L(f.solved === 1 ? 'Solved a mystery with a friend' : `${f.solved} mysteries solved`, `${f.solved} ألغاز حُلّت`), f.changed && L(f.changed === 1 ? 'Changed a stranger’s story' : `Changed ${f.changed} strangers’ stories`, `غيّر قصص ${f.changed} غرباء`), f.buried && L(`${f.buried} traces left behind`, `${f.buried} آثار تركها`)].filter(Boolean).slice(0, 3);
+    x.fillStyle = '#F5EFE3'; x.font = '700 46px "Bricolage Grotesque", sans-serif'; x.fillText(id ? id.en : L('Your investigation has just begun', 'قضيتك بدأت للتو'), 70, 1090);
+    const lines = [f.fav && L(`Kept returning to ${f.fav.name}`, `عاد إلى ${f.fav.name}`), f.solved && L(f.solved === 1 ? 'Solved a mystery with a friend' : `${f.solved} mysteries solved`, `${f.solved} ألغاز حُلّت`), f.changed && L(f.changed === 1 ? 'Changed a stranger’s investigation' : `Changed ${f.changed} strangers’ investigations`, `غيّر قصص ${f.changed} غرباء`), f.buried && L(`${f.buried} traces left behind`, `${f.buried} آثار تركها`)].filter(Boolean).slice(0, 3);
     x.font = '500 34px "IBM Plex Mono", monospace'; x.fillStyle = '#F5EFE3'; lines.forEach((t, i) => x.fillText('· ' + t, 70, 1170 + i * 50));
     x.fillStyle = '#F5EFE3'; x.font = '800 44px "Bricolage Grotesque", sans-serif'; x.fillText('athar', 70, 1310); x.fillStyle = '#ED432B'; x.font = '700 50px "Reem Kufi", sans-serif'; x.fillText('أثر', 205, 1310);
     x.fillStyle = 'rgba(245,239,227,.6)'; x.font = '400 24px "IBM Plex Mono", monospace'; x.textAlign = 'right'; x.fillText(L('Nobody has the full story.', 'ما أحد عنده القصة كاملة.'), W - 70, 1310); x.textAlign = 'left';
@@ -194,7 +194,7 @@
   const YEAR = new Date().getFullYear(), KEY = 'athar.rw.offer.' + YEAR;
   function calm() {   // never over a case, a sheet, the camera, a trace, a film, or the opening
     if ([...document.querySelectorAll('.sheet.on, .cm, .tr-view, .rw, .rw-offer, .intro, .splash')].some(e => e.offsetParent !== null && getComputedStyle(e).visibility !== 'hidden')) return false;
-    const v = document.querySelector('.view.on'); return !v || v.id === 'v-walk';
+    const v = document.querySelector('.view.on'); return !v || v.id === 'v-feed';
   }
   async function offer(force) {
     if (!force && (localStorage.getItem(KEY) || !calm())) return;

@@ -23,14 +23,14 @@ test('a year of real activity is offered once, can wait, and plays as a film wit
     await expect(A.locator('.rw-offer')).toHaveCount(0);
     // a real year: two photographs and one Seal really scanned
     for (const ph of ['falcon.jpg', 'moreeb.jpg']) {
-      await A.click('.nav [data-go="post"]'); await A.click('#cr-post'); await A.setInputFiles('#cm-lib', 'assets/photo-plain/' + ph);
+      await A.evaluate(() => ATHAR_MODE.set('com')).then(() => A.click('.nav [data-go="post"]')); await A.click('#cr-post'); await A.setInputFiles('#cm-lib', 'assets/photo-plain/' + ph);
       await A.click('#cm-go'); await A.fill('#po-text', 'A moment'); await A.click('#po-go');
       await expect(A.locator('#toast')).toContainText('Shared');
     }
     const code = await farm.evaluate(() => ATHAR.makeSeal(place, privateKey, getDrop()));
     await A.evaluate(async c => { openSheet('<div></div>'); await handleCode(c); }, code);
     await expect(A.locator('#sheet-in .big')).toBeVisible({timeout: 20000});
-    await A.evaluate(() => { closeSheet(); show('walk'); });
+    await A.evaluate(() => { closeSheet(); show('feed'); });   // the yearly film is offered in Community
 
     await A.evaluate(() => ATHAR_REWIND.offer());
     await expect(A.locator('.rw-offer')).toContainText('YOUR YEAR IN THE SANDS', {timeout: 20000});

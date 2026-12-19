@@ -45,13 +45,13 @@ test('AR: dig a buried note through the camera view, then the camera stops', asy
 test('Post from the middle button: unsealed anywhere, sealed at a place', async ({page}) => {
   await page.goto('/index.html?nosplash'); await page.evaluate(() => {localStorage.clear(); localStorage.setItem('athar.onboarded', '1'); sessionStorage.setItem('athar.notif', '1');}); await page.reload();
   await page.waitForFunction(() => typeof openPost === 'function' && typeof ATHAR !== 'undefined');
-  await page.click('.nav [data-go="post"]'); await page.click('#cr-words');            // words only, from the camera
+  await page.evaluate(() => ATHAR_MODE.set('com')).then(() => page.click('.nav [data-go="post"]')); await page.click('#cr-words');            // words only, from the camera
   await expect(page.locator('#po-seal')).toContainText('NOT SEALED');
   await page.fill('#po-text', 'Karak at the gate'); await page.click('#po-go');
   await expect(page.locator('#feed .mypost').first()).toContainText('NOT SEALED');
   await page.evaluate(async () => {const kp = await ATHAR.newKeyPair(), place = {id: 'pfort01', name: 'Liwa Fort Cafe', pub: kp.pub, lat: null, lon: null, rewards: []};
     ATHAR.addLocalPlace({placeId: place.id, pub: place.pub, name: place.name, lat: '', lon: '', rewards: []}); REG = await ATHAR.registry(); openSheet('<div></div>'); await handleCode(await ATHAR.makeSeal(place, kp.privateKey)); closeSheet();});
-  await page.click('.nav [data-go="post"]'); await page.click('#cr-words');            // words only, from the camera
+  await page.evaluate(() => ATHAR_MODE.set('com')).then(() => page.click('.nav [data-go="post"]')); await page.click('#cr-words');            // words only, from the camera
   await expect(page.locator('#po-seal')).toContainText('SEALED AT LIWA FORT');
   await page.fill('#po-text', 'Sunrise at the fort'); await page.click('#po-go');
   await expect(page.locator('#feed .mypost').first()).toContainText('SEALED AT LIWA FORT');

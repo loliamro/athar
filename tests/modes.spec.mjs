@@ -1,0 +1,72 @@
+// Investigation and Community: two modes, one app.
+import {test, expect} from '@playwright/test';
+const open = async page => { await page.goto('/index.html?nosplash&v=' + Date.now()); await page.click('#si-skip').catch(() => {}); };
+
+test('new users start in Investigation: no feed, no stories row, a clear case', async ({page}) => {
+  await page.goto('/index.html?nosplash&v=' + Date.now()); await page.evaluate(() => localStorage.clear()); await page.reload();
+  await page.click('#si-skip').catch(() => {});
+  await expect(page.locator('.view.on')).toHaveAttribute('id', 'v-walk');
+  await expect(page.locator('.view.on .modebar [data-mode="inv"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#v-walk #tr-strip, #v-walk .post, #v-walk .story')).toHaveCount(0);
+  await expect(page.locator('#story-home .st-obj .btn[data-obj-go]')).toHaveCount(1);
+  await expect(page.locator('.nav button')).toHaveText([/Case/, /Evidence/, /Places/, /Partner/]);
+});
+
+test('Community: stories row, a long continuous feed, nothing collapsed, position kept, mode remembered', async ({page}) => {
+  await open(page);
+  await page.locator('.view.on .modebar [data-mode="com"]').click();
+  await expect(page.locator('.view.on')).toHaveAttribute('id', 'v-feed');
+  await expect(page.locator('#tr-strip .sr-c').first()).toBeVisible();
+  await expect(page.locator('.nav button')).toHaveText([/For You/, /Create/, /Friends/, /Messages/]);
+  await expect(page.locator('#feed details, .feed-more')).toHaveCount(0);            // no "More from the community"
+  const before = await page.locator('#feed-list > *').count();
+  for (let i = 0; i < 6; i++) { await page.evaluate(() => { const f = document.querySelector('#v-feed'); f.scrollTop = f.scrollHeight; }); await page.waitForTimeout(500); }
+  const after = await page.locator('#feed-list > *').count();
+  expect(after).toBeGreaterThan(before);                                              // more arrive as you scroll
+  expect(await page.evaluate(() => FEEDQ.length)).toBeGreaterThanOrEqual(60);
+  // the investigation does not move community's place, and back
+  const y = await page.evaluate(() => { const f = document.querySelector('#v-feed'); f.scrollTop = 1500; return f.scrollTop; });
+  await page.locator('.view.on .modebar [data-mode="inv"]').click();
+  await expect(page.locator('.view.on')).toHaveAttribute('id', 'v-walk');
+  await page.locator('.view.on .modebar [data-mode="com"]').click();
+  expect(await page.evaluate(() => document.querySelector('#v-feed').scrollTop)).toBeGreaterThan(y - 5);
+  await page.reload();
+  await expect(page.locator('#v-feed')).toHaveClass(/\bon\b/, {timeout: 15000});             // returning users resume their mode
+});
+
+test('the real fonts render, and the mode words are Reem Kufi', async ({page}) => {
+  await open(page);
+  const f = await page.evaluate(async () => { await document.fonts.ready; const q = s => getComputedStyle(document.querySelector(s)).fontFamily;
+    return {ar: q('.modebar button b'), en: q('.modebar button span'), loaded: [...document.fonts].filter(x => x.status === 'loaded').map(x => x.family)}; });
+  expect(f.ar).toContain('Reem Kufi'); expect(f.en).toContain('IBM Plex Mono');
+  for (const n of ['Reem Kufi', 'Bricolage Grotesque', 'IBM Plex Mono']) expect(f.loaded).toContain(n);
+});
+
+test('"Story" means only a 24-hour social story; the game says case and investigation', async ({page}) => {
+  await open(page);
+  const nav = await page.locator('.nav').innerText(); expect(nav).not.toMatch(/Story/i);
+  const home = await page.locator('#v-walk').innerText(); expect(home).not.toMatch(/\bstory\b/i);
+});
+
+test('Community world: tap an account for its profile, reply to a post, licensed photographs load, examples are labelled', async ({page}) => {
+  await open(page);
+  await page.evaluate(() => { localStorage.setItem('athar.lang', 'en'); ATHAR_MODE.set('com'); });
+  await expect(page.locator('#feed-list .post').first()).toBeVisible();
+  await expect(page.locator('.demo-note')).toContainText('EXAMPLE POSTS');
+  // a profile opens from a post's author
+  await page.locator('#feed-list [data-acc]').first().click();
+  await expect(page.locator('#sheet-in')).toContainText(/EXAMPLE ACCOUNT|ATHAR TEAM/);
+  await expect(page.locator('#sheet-in .acc-grid')).toBeVisible();
+  await page.evaluate(() => closeSheet());
+  // replies: an example reply shows, and yours is kept
+  await page.evaluate(() => { const f = document.querySelector('#v-feed'); f.scrollTop = 0; });
+  const id = await page.evaluate(() => { const b = [...document.querySelectorAll('#feed-list [data-reply]')][0]; return b.dataset.reply; });
+  await page.locator(`[data-reply="${id}"]`).click();
+  await page.fill(`[data-rform="${id}"] input`, 'Automated test reply'); await page.press(`[data-rform="${id}"] input`, 'Enter');
+  await expect(page.locator(`[data-rbox="${id}"]`)).toContainText('Automated test reply');
+  // the whole world: 60+ posts, photographs mostly distinct, every file exists
+  const info = await page.evaluate(async () => { const imgs = TRACES.filter(t => t.img).map(t => t.img); const local = [...new Set(imgs.filter(s => !/^http/.test(s)))];
+    const bad = []; await Promise.all(local.map(async s => { const r = await fetch(s, {method: 'HEAD'}); if (!r.ok) bad.push(s); }));
+    return {posts: TRACES.length, photos: new Set(imgs).size, bad, accounts: Object.keys(ACC).length, circles: document.querySelectorAll('#tr-strip .sr-c').length}; });
+  expect(info.bad).toEqual([]); expect(info.posts).toBeGreaterThanOrEqual(60); expect(info.photos).toBeGreaterThanOrEqual(45); expect(info.accounts).toBeGreaterThanOrEqual(28); expect(info.circles).toBeGreaterThanOrEqual(20);
+});

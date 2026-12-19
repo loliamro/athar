@@ -30,7 +30,7 @@ test('a trace for friends only, sand that comes in, a second side, and a memory 
     await B.evaluate(code => NASIB.addFriend(code), code);
 
     // Noura: her own circle comes first in the stories row; before she posts, it opens the camera
-    await A.evaluate(() => ATHAR_TRACES.refresh());
+    await A.evaluate(() => { ATHAR_MODE.set('com'); return ATHAR_TRACES.refresh(); });
     await expect(A.locator('#tr-strip .sr-c').first()).toHaveAttribute('data-sr', 'me');
     await expect(A.locator('#tr-strip .sr-c').first()).toContainText('Your story');
     await A.click('#tr-strip [data-sr="me"]');
@@ -46,7 +46,7 @@ test('a trace for friends only, sand that comes in, a second side, and a memory 
 
     // Salem, her friend, sees it; sand gathers at the edges and a button clears it
     const aId = await A.evaluate(() => NASIB.me);
-    await B.evaluate(() => ATHAR_TRACES.refresh());
+    await B.evaluate(() => { ATHAR_MODE.set('com'); return ATHAR_TRACES.refresh(); });
     await expect(B.locator(`#tr-strip [data-sr="u:${aId}"]`)).toBeVisible({timeout: 15000});
     await B.click(`#tr-strip [data-sr="u:${aId}"]`);
     await expect(B.locator('.sv')).toContainText(`${tag} the dune at five`);

@@ -27,7 +27,8 @@ test('the whole journey in demo mode, with nothing sent to the real database', a
   await expect(page.locator('.dg')).toContainText('DEMO');
 
   // 2-3. stories: example accounts, then your own story in your own circle
-  await expect(page.locator('#tr-strip .sr-c')).toHaveCount(13);
+  await page.evaluate(() => ATHAR_MODE.set('com'));   // stories live in Community
+  await expect(page.locator('#tr-strip .sr-c')).toHaveCount(21);
   await page.click('#tr-strip [data-sr="me"]');
   await page.click('#cm-demo');
   await expect(page.locator('#cm-edit')).toBeVisible();
@@ -58,7 +59,7 @@ test('the whole journey in demo mode, with nothing sent to the real database', a
   await expect(page.locator('#toast')).toContainText('It was', {timeout: 15000});
 
   // 9. the farmer gives evidence and takes a request
-  await page.evaluate(() => { closeSheet(); ATHAR_GUIDE.go(5); }); await page.click('#dg-do');
+  await page.evaluate(() => { closeSheet(); ATHAR_GUIDE.go(4); }); await page.click('#dg-do');
   await page.click('.dg-asks [data-q="1"]'); await page.click('.dg-asks [data-q="3"]');
   expect(await page.evaluate(() => ATHAR_DEMO_STATE.get().items.some(i => i.key === 'demo.photo'))).toBe(true);
 
@@ -72,12 +73,12 @@ test('the whole journey in demo mode, with nothing sent to the real database', a
   await page.evaluate(() => { closeSheet(); storyRefresh(); });
   await page.evaluate(() => storyOpen());
   await page.locator('[data-st-choose][data-c="bury"]').first().click();
-  await expect(page.locator('#toast')).toContainText('changed someone’s story', {timeout: 30000});
+  await expect(page.locator('#toast')).toContainText('changed someone’s investigation', {timeout: 30000});
   await page.evaluate(id => NASIB.storyDig(id), 'demo-farm-liwa');
   expect(await page.evaluate(() => ATHAR_DEMO_STATE.get().items.some(i => i.key === 'found'))).toBe(true);
 
   // 14. the owner's side of the same visit
-  await page.evaluate(() => { closeSheet(); ATHAR_GUIDE.go(8); }); await page.click('#dg-do');
+  await page.evaluate(() => { closeSheet(); ATHAR_GUIDE.go(7); }); await page.click('#dg-do');
   await expect(page.locator('.dg-owner')).toContainText('1 kg Khalas dates');
   await page.locator('[data-sell]').first().click();
   await expect(page.locator('.dg-stats')).toContainText('AED 45');

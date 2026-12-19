@@ -1,4 +1,4 @@
-// النصف الآخر · The Other Half. The words of the story, in English and Arabic: short, plain, one question at a time.
+// النصف الآخر · The Other Half. The words of the case, in English and Arabic: short, plain, one question at a time.
 // Fiction. Rashid, Moza, Obaid and Hamad are invented people; the box and the night of 14 January 1969 are invented.
 // The places are real and appear only as places people can visit. Arabic drafted by the team: needs_native_review.
 // The server decides WHICH of these each person receives and fills in what makes it theirs (numbers, names, choices);
@@ -111,11 +111,11 @@ const STORY = (() => {
     'reunion.apart': d => reunion(d, {en: 'You finished from where you are. The farm still keeps what only visitors receive.', ar: 'أكملت من مكانك. والمزرعة ما زالت تحتفظ بما لا يناله إلا الزوار.'}),
 
     'given': d => ({kind: 'note', title: {en: `${d.name} gave you their half`, ar: `${d.name} أعطاك نصفه`}, body: {en: 'You now hold two halves. It changes your spring.', ar: 'معك الآن نصفان. وهذا يغيّر ربيعك.'}}),
-    'after.bury': d => after(d, {en: 'You buried your half at the farm. A stranger who scans it later may find it and start from your story. You will know when, never who.', ar: 'دفنت نصفك في المزرعة. غريب يمسحها لاحقًا قد يجده ويبدأ من قصتك. ستعرف متى، ولن تعرف من.'}),
+    'after.bury': d => after(d, {en: 'You buried your half at the farm. A stranger who scans it later may find it and start from your investigation. You will know when, never who.', ar: 'دفنت نصفك في المزرعة. غريب يمسحها لاحقًا قد يجده ويبدأ من قضيتك. ستعرف متى، ولن تعرف من.'}),
     'after.keep': d => after(d, {en: 'You kept your half. It comes with you into spring.', ar: 'احتفظت بنصفك. يرافقك إلى الربيع.'}),
     'after.give': d => after(d, {en: 'You gave your half away. Your friend now holds two.', ar: 'أعطيت نصفك. صاحبك يحمل الآن نصفين.'}),
     'found': d => ({kind: 'letter', title: {en: 'You found someone’s half', ar: 'وجدت نصف أحدهم'},
-      body: {en: `Someone buried ${ROLE[d.role].who.en}’s half at ${d.place}. Now it is yours, and your story starts from theirs.`, ar: `أحدهم دفن نصف ${ROLE[d.role].who.ar} في ${d.place}. والآن هو لك، وقصتك تبدأ من قصته.`}}),
+      body: {en: `Someone buried ${ROLE[d.role].who.en}’s half at ${d.place}. Now it is yours, and your investigation starts from theirs.`, ar: `أحدهم دفن نصف ${ROLE[d.role].who.ar} في ${d.place}. والآن هو لك، وقضيتك تبدأ من قضيته.`}}),
     'was_found': d => ({kind: 'note', title: {en: 'Your half was found', ar: 'وُجد نصفك'}, body: {en: `Someone scanned ${d.place} and found the half you buried.`, ar: `أحدهم مسح ${d.place} ووجد النصف الذي دفنته.`}}),
 
     // ---------- spring: which palm holds the key? one drawing, one list ----------
@@ -138,7 +138,7 @@ const STORY = (() => {
     'spring.apart_before': d => ({kind: 'note', title: {en: 'The farm you did not visit', ar: 'المزرعة التي لم تزرها'}, body: {en: 'This time the ending is at a farm too, and you can go alone.', ar: 'هذه المرة أيضًا النهاية في مزرعة، ويمكنك أن تذهب وحدك.'}}),
     'spring.kept_line': d => ({kind: 'secret', title: {en: 'The line you kept', ar: 'السطر الذي احتفظت به'}, body: {en: 'It was about the key, not the box.', ar: 'كان عن المفتاح، لا عن الصندوق.'}}),
     'spring.found': d => ({kind: 'letter', title: {en: 'The half you found, in spring', ar: 'النصف الذي وجدته، في الربيع'}, body: {en: 'It has four short marks on it, like palms in a row.', ar: 'عليه أربع علامات قصيرة، كنخلات في صف.'}}),
-    'spring.plain': d => ({kind: 'note', title: {en: 'Spring', ar: 'الربيع'}, body: {en: 'The farms are pollinating. The story moved.', ar: 'المزارع تنبّت نخيلها. والقصة تحرّكت.'}}),
+    'spring.plain': d => ({kind: 'note', title: {en: 'Spring', ar: 'الربيع'}, body: {en: 'The farms are pollinating. The case moved.', ar: 'المزارع تنبّت نخيلها. والقضية تحرّكت.'}}),
     'spring.hint': d => ({kind: 'note', title: {en: 'Hint', ar: 'تلميح'},
       body: d.part === 'sketch' ? {en: 'Your drawing gives a number. Your friend’s list turns that number into a name.', ar: 'رسمك يعطي رقمًا. وقائمة صاحبك تحوّل الرقم إلى اسم.'}
         : {en: 'Your list gives the names in order. Your friend’s drawing says which number.', ar: 'قائمتك تعطي الأسماء بالترتيب. ورسم صاحبك يقول أي رقم.'}}),
@@ -150,13 +150,13 @@ const STORY = (() => {
       next: {en: 'Last part: scan the Seal at a farm that is pollinating now. You can go alone.', ar: 'الجزء الأخير: امسح الختم في مزرعة تنبّت الآن. يمكنك الذهاب وحدك.'}}),
     'spring.place': d => { const out = {kind: 'reunion', title: {en: `Pollination at ${d.place}`, ar: `التنبيت في ${d.place}`},
         body: {en: 'Watch someone climb and pollinate a palm by hand, the way Obaid did.', ar: 'شاهد أحدهم يصعد وينبّت نخلة بيده، كما كان يفعل عبيد.'}, extra: [],
-        next: {en: 'Your story goes on after the summer heat.', ar: 'قصتك تستمر بعد حرّ الصيف.'}};
+        next: {en: 'Your investigation goes on after the summer heat.', ar: 'قضيتك تستمر بعد حرّ الصيف.'}};
       if (d.words) out.extra.push({who: 'keeper', en: d.words, ar: d.words});
       if (d.kept_line) out.extra.push({en: 'The line you kept was right: someone took the key the spring Obaid did not climb.', ar: 'السطر الذي احتفظت به كان صحيحًا: أحدهم أخذ المفتاح في الربيع الذي لم يصعد فيه عبيد.'});
       return out; },
     'spring.apart': d => ({kind: 'letter', title: {en: 'Spring, from where you are', ar: 'الربيع، من مكانك'},
-      body: {en: 'You finished spring from home. When you can, go and watch the pollination: it is the real part of this story.', ar: 'أنهيت الربيع من البيت. وحين تستطيع، اذهب وشاهد التنبيت: إنه الجزء الحقيقي من هذه القصة.'},
-      next: {en: 'Your story goes on after the summer heat.', ar: 'قصتك تستمر بعد حرّ الصيف.'}}),
+      body: {en: 'You finished spring from home. When you can, go and watch the pollination: it is the real part of this case.', ar: 'أنهيت الربيع من البيت. وحين تستطيع، اذهب وشاهد التنبيت: إنه الجزء الحقيقي من هذه القضية.'},
+      next: {en: 'Your investigation goes on after the summer heat.', ar: 'قضيتك تستمر بعد حرّ الصيف.'}}),
   };
 
   function reunion(d, own) {

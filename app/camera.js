@@ -9,7 +9,7 @@
   const $ = s => document.querySelector(s);
   const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   // the five places of the posts map, as stamps
-  const FROM_PLACE = {fort: 'liwa', moreeb: 'moreeb', farm: 'date-farms', falcon: 'madinat-zayed', mirfa: 'mirfa'};
+  const FROM_PLACE = {fort: 'liwa', moreeb: 'moreeb', farm: 'date-farms', falcon: 'madinat-zayed', mirfa: 'mirfa', 'khairat-house': 'khairat'};
   const TO_PLACE = Object.fromEntries(Object.entries(FROM_PLACE).map(([a, b]) => [b, a]));
   let S = null, S_here = null;   // the state of the open camera; the stamp of the place you just sealed
 
@@ -255,7 +255,7 @@
       else { if (S.who && !S.who.length) { b.disabled = false; return toast(L('Choose at least one friend under More.', 'اختر صديقًا واحدًا على الأقل من «المزيد».')); }
         await ATHAR_TRACES.post(out, {cap, tag: S.place, who: S.who || null, mystery: $('#cm-myst').checked});
         toast(L('Your story is out. The sand takes it back tomorrow.', 'قصتك خرجت. يستعيدها الرمل غدًا.')); if (window.ATHAR_FB && !(window.ATHAR_DEMO && ATHAR_DEMO.on)) ATHAR_FB.maybe('app'); }
-      close(); if (window.show) show('walk');
+      close(); if (window.show) show('feed');
     } catch (e) { b.disabled = false; toast(e.message); }
   }
   async function pickFriends() {

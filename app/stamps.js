@@ -20,6 +20,7 @@
     ['liwa-festival', 'Liwa International Festival', 'مهرجان ليوا الدولي', 'Tal Moreeb · Liwa', 'v', 22.98, 54.07, 'race', 'chev'],
     ['date-festival', 'Liwa Date Festival', 'مهرجان ليوا للرطب', 'Liwa', 's', 23.13, 53.77, 'dates', 'dots'],
     ['date-farms', 'Date farms', 'مزارع النخيل', 'Liwa · Al Dhafra', 'd', null, null, 'rows', 'sadu'],
+    ['khairat', 'Khairat House', 'بيت الخيرات', 'Madinat Zayed · Al Dhafra', 'v', 23.6618, 53.7324, 'storehouse', 'sadu'],   // a real shop; coordinates from its public Google Maps listing
     ['dhafra', 'Al Dhafra', 'الظفرة', 'United Arab Emirates', 'v', null, null, 'dunes', 'sadu'],
   ];
   const PLACES = RAW.map(([id, en, ar, region, accent, lat, lon, emblem, band]) => ({id, en, ar, region, accent, lat, lon, emblem, band}));
@@ -127,6 +128,15 @@
       for (const [x, y, h] of [[30, 186, 74], [76, 176, 60], [114, 166, 48], [146, 156, 38], [172, 148, 30]]) palm(g, x, y, h, 4);
       g.save(); g.lineWidth *= .6; for (let k = 0; k < 4; k++) { L(g, [8, 192 - k * 2, 192, 150 + k * 10]); g.stroke(); } g.restore();
       g.fillStyle = a; g.beginPath(); g.arc(162, 44, 16, 0, 7); g.fill();
+    },
+    storehouse(g, a) { // Khairat House (بيت = house): a storehouse under sadu teeth, a door, sacks and crates
+      g.fillStyle = a; g.beginPath(); g.arc(160, 44, 17, 0, 7); g.fill();
+      L(g, [24, 186, 176, 186]); g.stroke();
+      L(g, [34, 186, 34, 98, 166, 98, 166, 186]); g.stroke();
+      const teeth = [34, 98]; for (let x = 34; x < 166; x += 22) teeth.push(x + 11, 80, x + 22, 98); L(g, teeth); g.stroke();
+      g.beginPath(); g.moveTo(80, 186); g.lineTo(80, 140); g.arc(100, 140, 20, Math.PI, 0); g.lineTo(120, 186); g.stroke();
+      g.save(); g.lineWidth *= .7; g.strokeRect(44, 152, 26, 34); L(g, [44, 169, 70, 169]); g.stroke();
+      g.beginPath(); g.ellipse(139, 172, 15, 12, 0, 0, 7); g.stroke(); g.beginPath(); g.ellipse(153, 177, 11, 9, 0, 0, 7); g.stroke(); g.restore();
     },
     dunes(g, a) { // Al Dhafra: dunes under a sadu sun
       g.fillStyle = a; g.beginPath(); g.moveTo(100, 22); g.lineTo(126, 60); g.lineTo(74, 60); g.closePath(); g.fill();

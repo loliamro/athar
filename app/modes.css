@@ -1,0 +1,20 @@
+/* Two modes, one app. Words, not pills. Investigation = vermilion, Community = ultramarine. */
+.modebar{position:sticky;top:0;z-index:8;display:grid;grid-template-columns:1fr 1fr;background:var(--i);border-bottom:2px solid var(--k)}
+.modebar button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:58px;padding:6px 6px 10px;color:var(--k2);border-inline-end:1px solid rgb(25 25 25/.25)}
+.modebar button:last-child{border-inline-end:0}
+.modebar button b{font-family:var(--ar);font-weight:700;font-size:25px;line-height:1.25}
+.modebar button span{font-family:var(--mono);font-size:10px;letter-spacing:.14em}
+.modebar button[aria-pressed=true]{color:var(--k)}
+.modebar button::after{content:"";position:absolute;inset-inline:0;bottom:-2px;height:8px;background:transparent}
+.modebar button[aria-pressed=true]::after{background:var(--v) url(../assets/dune/editorial/rule-teeth.svg) 0 0/auto 100% repeat-x}
+.modebar button[data-mode=com][aria-pressed=true]::after{background-color:var(--u)}
+.modebar button[data-mode=inv][aria-pressed=true] b{color:var(--v)}
+.modebar button[data-mode=com][aria-pressed=true] b{color:var(--u)}
+.nav.m4{grid-template-columns:repeat(4,1fr)}
+body.mode-com .nav button.on::before{background:var(--u)}
+.nav .trace{background:var(--u)}
+body.mode-inv .nav .trace{background:var(--v)}
+.feed-end{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 18px 30px;text-align:center}
+.feed-end .ar{font-family:var(--ar);font-size:22px}
+.feed-end .mono{font-size:10.5px}
+.demo-note{font-family:var(--mono);font-size:10.5px;color:var(--k2)}

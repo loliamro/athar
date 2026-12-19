@@ -44,7 +44,7 @@
   const markSeen = ids => { const s = seen(); ids.forEach(i => s[i] = 1); localStorage.setItem(seenKey, JSON.stringify(s)); };
   const band = role => `<i class="st-band" style="--c:${R[role].col}"></i>`;
   const roleName = role => `<b>${L(R[role].en, R[role].ar)}</b>`;
-  const fiction = () => `<span class="st-fic">${L('FICTION · THE OTHER HALF', 'قصة متخيَّلة · النصف الآخر')}</span>`;
+  const fiction = () => `<span class="st-fic">${L('FICTION · THE OTHER HALF', 'قضية متخيَّلة · النصف الآخر')}</span>`;
 
   // ---------- the one thing to do next ----------
   // Athar works out where the player is and shows one headline, one line and one main action. Everything else
@@ -56,13 +56,13 @@
   const ended4 = s => S.items.some(i => i.session_id === s.id && i.mine && (i.key === 'spring.place' || i.key === 'spring.apart'));
   const autoSecond = {};
   function next() {
-    if (!NASIB.ready && S.err) return {state: 'offline', kick: L('NO CONNECTION', 'لا يوجد اتصال'), title: L('Your story is waiting for a connection', 'قصتك تنتظر الاتصال'),
+    if (!NASIB.ready && S.err) return {state: 'offline', kick: L('NO CONNECTION', 'لا يوجد اتصال'), title: L('Your investigation is waiting for a connection', 'قضيتك تنتظر الاتصال'),
       line: L('Everything in it is kept on the server, so nobody can read the other half. Your traces and the map still work.', 'كل ما فيها محفوظ على الخادم حتى لا يقرأ أحد النصف الآخر. آثارك والخريطة ما زالت تعمل.'), go: {label: L('Try again', 'حاول مجددًا'), act: 'retry'}};
     if (!NASIB.profile || !S.player) {
       const found = S.items.find(i => i.key === 'found');
-      return found ? {state: 'found', kick: L('YOU DUG SOMETHING UP', 'نبشت شيئًا'), title: L('Someone left half of a story here, and you found it', 'أحدهم ترك نصف قصة هنا، ووجدته أنت'),
-          line: L('Take a half of your own and it becomes your story too.', 'خذ نصفًا لك فتصبح قصتك أيضًا.'), go: {label: L('Start', 'ابدأ'), act: 'start'}}
-        : {state: 'new', kick: L('A STORY ACROSS AL DHAFRA', 'قصة عبر الظفرة'), title: L('Your first half is waiting', 'نصفك الأول ينتظرك'),
+      return found ? {state: 'found', kick: L('YOU DUG SOMETHING UP', 'نبشت شيئًا'), title: L('Someone left half of a case here, and you found it', 'أحدهم ترك نصف قضية هنا، ووجدته أنت'),
+          line: L('Take a half of your own and it becomes your investigation too.', 'خذ نصفًا لك فتصبح قضيتك أيضًا.'), go: {label: L('Start', 'ابدأ'), act: 'start'}}
+        : {state: 'new', kick: L('A CASE ACROSS AL DHAFRA', 'قضية عبر الظفرة'), title: L('Your first half is waiting', 'نصفك الأول ينتظرك'),
           line: L('Everyone gets a different half of the same mystery. Your friends hold the rest.', 'كل واحد يحصل على نصيب مختلف من اللغز نفسه. وأصحابك يحملون البقية.'), go: {label: L('Start', 'ابدأ'), act: 'start'}};
     }
     const ss = S.sessions.filter(live);
@@ -87,13 +87,13 @@
       : {state: 'visit', s: sol, kick: L('THE NEXT PART', 'الجزء التالي'), title: L('No place has taken this chapter yet', 'لم يستقبل أي مكان هذا الفصل بعد'), line: L('You can go on from where you are.', 'يمكنكما الإكمال من مكانكما.'), go: {label: L('Go on', 'تابع'), act: 'open'}};
     const reu = ss.find(s => s.chapter === 1 && s.status === 'reunited' && !chosen(s, 'leave'));
     if (reu) return {state: 'decide', s: reu, kick: reu.reunion === 'together' ? L('YOU MET', 'التقيتما') : L('YOU WENT ON APART', 'أكملتما عن بُعد'),
-      title: L('Your ending is here', 'نهايتك هنا'), line: L('Read what happened at the farm. You can bury your half for a stranger, or simply keep it.', 'احتفظ به، أو أعطه، أو ادفنه لغريب. قصتك تمضي في طريق مختلف كل مرة.'), go: {label: L('Choose', 'اختر'), act: 'open'}};
+      title: L('Your ending is here', 'نهايتك هنا'), line: L('Read what happened at the farm. You can bury your half for a stranger, or simply keep it.', 'احتفظ به، أو أعطه، أو ادفنه لغريب. قضيتك تمضي في طريق مختلف كل مرة.'), go: {label: L('Choose', 'اختر'), act: 'open'}};
     const sp4 = ss.find(s => s.chapter === 4 && (s.status === 'solved' || s.status === 'reunited') && !ended4(s));
     if (sp4) return {state: 'visit4', s: sp4, kick: L('SPRING · THE LAST PART', 'الربيع · الجزء الأخير'), title: L('Watch a farm pollinate its palms', 'شاهد مزرعة تنبّت نخيلها'),
       line: L('Scan the Seal at any farm where pollination has started. You can go alone, or finish from home.', 'امسح الختم في أي مزرعة بدأ فيها التنبيت. يمكنك الذهاب وحدك، أو الإنهاء من البيت.'), go: {label: L('See the visit', 'تفاصيل الزيارة'), act: 'open'}};
     const wait = ss.find(s => s.status === 'invited' && s.meA) || ss.find(s => s.chapter === 4 && s.status === 'reunited');
     if (wait) return {state: 'waiting', s: wait, kick: L('WAITING', 'بانتظار'), title: wait.status === 'invited' ? L(`Waiting for ${wait.partnerName}`, `بانتظار ${wait.partnerName}`) : L(`Waiting for ${wait.partnerName} to finish spring`, `بانتظار ${wait.partnerName} لينهي الربيع`),
-      line: L('Nothing is broken: the story moves when they do.', 'لا شيء معطّل: القصة تتحرّك حين يتحرّكون.'), go: {label: L('Send a reminder', 'أرسل تذكيرًا'), act: 'remind'}, alt: {label: L('Play with someone else', 'العب مع شخص آخر'), act: 'open'}};
+      line: L('Nothing is broken: the case moves when they do.', 'لا شيء معطّل: القضية تتحرّك حين يتحرّكون.'), go: {label: L('Send a reminder', 'أرسل تذكيرًا'), act: 'remind'}, alt: {label: L('Play with someone else', 'العب مع شخص آخر'), act: 'open'}};
     const sp = S.spring;
     if (sp && sp.open && sp.done && (sp.friends.length || sp.links.length)) {
       const f = sp.friends[0], l = sp.links[0];
@@ -105,7 +105,7 @@
     if (!any || free.length) return {state: 'invite', kick: L('SOMEONE ELSE HOLDS THE MISSING PIECE', 'النصف الآخر مع شخص آخر'), title: free.length ? L(`${free[0].name} may have the other half`, `قد يكون النصف الآخر مع ${free[0].name}`) : L('Your friends hold the other half', 'النصف الآخر مع أصحابك'),
       line: free.length ? L('Play together: you each get a clue the other does not have.', 'العبا معًا: كل واحد يحصل على دليل ليس عند الآخر.') : L('Send one of them a link. They get a different clue, and you solve it together.', 'أرسل لأحدهم رابطًا. يحصل على دليل مختلف، وتحلّانه معًا.'),
       go: free.length ? {label: L(`Play with ${free[0].name}`, `العب مع ${free[0].name}`), act: 'invite', id: free[0].id} : {label: L('Invite a friend', 'ادعُ صديقًا'), act: 'link'}, alt: free.length ? {label: L('Invite someone else', 'ادعُ شخصًا آخر'), act: 'link'} : null};
-    return {state: 'continue', kick: L('YOUR STORY IS CONTINUING', 'قصتك مستمرة'), title: L('The next part comes with the season', 'الجزء التالي يأتي مع الموسم'),
+    return {state: 'continue', kick: L('YOUR INVESTIGATION CONTINUES', 'قضيتك مستمرة'), title: L('The next part comes with the season', 'الجزء التالي يأتي مع الموسم'),
       line: L('Visit a place, share what you see, or invite a friend to start their own half.', 'زر مكانًا، شارك ما تراه، أو ادعُ صديقًا ليبدأ نصفه.'), go: {label: L('Invite a friend', 'ادعُ صديقًا'), act: 'link'}, alt: {label: L('Explore places', 'استكشف الأماكن'), act: 'places'}};
   }
 
@@ -121,23 +121,23 @@
   function unlocks(o) {
     const s = o.s, h = s && s.place_id ? S.hosts.find(x => x.place_id === s.place_id) : null;
     const u = {
-      new: [['story', L('your first clue', 'أول دليل لك')]], found: [['story', L('a story that starts from someone else’s', 'قصة تبدأ من قصة غيرك')]],
+      new: [['story', L('your first clue', 'أول دليل لك')]], found: [['story', L('an investigation that starts from someone else’s', 'قضية تبدأ من قضية غيرك')]],
       invite: [['story', L('the other half of your clue', 'النصف الآخر من دليلك')]], invited: [['story', L('a clue only you will have', 'دليل لن يملكه غيرك')]],
       waiting: [['story', L('the chapter, as soon as they join', 'الفصل، حالما ينضم')]], spring: [['story', L('spring: what you did in winter changes it', 'الربيع: ما فعلته في الشتاء يغيّره')]],
       solve: [['story', L('a line only you will see', 'سطر لن يراه غيرك')]], reveal: [['story', L('the place where the next part waits', 'المكان الذي ينتظر فيه الجزء التالي')]],
       visit: [['story', L('a different ending for each of you', 'نهاية مختلفة لكل منكما')], ['grains', L('+30 for scanning the Seal', '+٣٠ لمسح الختم')]].concat(h && h.product ? [['host', h.product + (h.product_aed != null ? ` · ${h.product_aed} AED` : '')]] : []),
       visit4: [['story', L('the end of spring', 'نهاية الربيع')], ['grains', L('+30 for scanning the Seal', '+٣٠ لمسح الختم')], ['host', L('watching the pollination, with the owner', 'مشاهدة التنبيت مع صاحب المزرعة')]],
-      decide: [['story', L('where your story goes next', 'إلى أين تمضي قصتك')]], share: [['story', L('your circle sees the moment', 'دائرتك ترى اللحظة')]],
+      decide: [['story', L('where your investigation goes next', 'إلى أين تمضي قضيتك')]], share: [['story', L('your circle sees the moment', 'دائرتك ترى اللحظة')]],
       continue: [['story', L('the next season’s chapter', 'فصل الموسم القادم')]],
     }[o.state] || [];
-    const lab = {story: L('STORY', 'القصة'), grains: L('GRAINS', 'الحبات'), host: L('FROM THE HOST', 'من المضيف')};
+    const lab = {story: L('STORY', 'القضية'), grains: L('GRAINS', 'الحبات'), host: L('FROM THE HOST', 'من المضيف')};
     return u.length ? `<p class="st-unl"><span class="mono">${L('UNLOCKS', 'يفتح')}</span>${u.map(([k, t]) => `<span class="st-u u-${k}"><b class="mono">${lab[k]}</b> ${esc(t)}</span>`).join('')}</p>` : '';
   }
   function whyDhafra(o) {
     const s = o.s;
     if (s && s.place) return `<p class="st-why"><span class="mono">${L('WHY AL DHAFRA', 'لماذا الظفرة')}</span>${L(`The next part waits at ${s.place.name}. Only people who go there receive it.`, `الجزء التالي ينتظر في ${s.place.name_ar || s.place.name}. لا يناله إلا من يذهب.`)}</p>`;
     if (o.state === 'visit4' || o.state === 'spring') return `<p class="st-why"><span class="mono">${L('WHY AL DHAFRA', 'لماذا الظفرة')}</span>${L('Spring ends at a farm while it pollinates its palms, something you can only see there.', 'الربيع ينتهي في مزرعة وقت التنبيت، وهذا لا يُرى إلا هناك.')}</p>`;
-    return `<p class="st-why"><span class="mono">${L('WHY AL DHAFRA', 'لماذا الظفرة')}</span>${L('The story begins anywhere. The truth waits at a farm in Liwa.', 'القصة تبدأ من أي مكان. والحقيقة تنتظر في مزرعة في ليوا.')}</p>`;
+    return `<p class="st-why"><span class="mono">${L('WHY AL DHAFRA', 'لماذا الظفرة')}</span>${L('The case begins anywhere. The truth waits at a farm in Liwa.', 'القضية تبدأ من أي مكان. والحقيقة تنتظر في مزرعة في ليوا.')}</p>`;
   }
   // what I found, and what my friends found (titles only; the papers are on the Evidence board)
   function foundLines(o) {
@@ -154,9 +154,9 @@
     const el = $('#story-home'); if (!el) return;
     const o = next(), fresh = S.items.filter(i => !seen()[i.id] && (i.mine || i.shared_to)).length;
     const ep = episode(o), echo = S.items.find(i => i.mine && i.key === 'was_found' && !seen()[i.id]);
-    el.innerHTML = `${echo ? `<button class="st-echo" data-echo="${echo.id}"><span class="mono">${L('YOUR TRACE TRAVELLED', 'أثرك سافر')}</span><b>${L('Something you left behind has changed someone’s story.', 'شيء تركته خلفك غيّر قصة شخص آخر.')}</b><small>${esc(t2(STORY.render(echo).body))} ${L('You will never know who. They will never know you.', 'لن تعرف من هو. ولن يعرفك.')}</small></button>` : ''}
+    el.innerHTML = `${echo ? `<button class="st-echo" data-echo="${echo.id}"><span class="mono">${L('YOUR TRACE TRAVELLED', 'أثرك سافر')}</span><b>${L('Something you left behind has changed someone’s investigation.', 'شيء تركته خلفك غيّر قضية شخص آخر.')}</b><small>${esc(t2(STORY.render(echo).body))} ${L('You will never know who. They will never know you.', 'لن تعرف من هو. ولن يعرفك.')}</small></button>` : ''}
     <article class="st-obj ${o.state}">
-      <div class="st-art" aria-hidden="true">${CASE_SCENE}<span class="st-fic">${L(`EPISODE ${ep.n} · FICTION`, `الحلقة ${ep.n} · قصة متخيَّلة`)}${fresh ? ` · <b class="st-newn">${fresh} ${L('NEW', 'جديد')}</b>` : ''}</span></div>
+      <div class="st-art" aria-hidden="true">${CASE_SCENE}<span class="st-fic">${L(`EPISODE ${ep.n} · FICTION`, `الحلقة ${ep.n} · قضية متخيَّلة`)}${fresh ? ` · <b class="st-newn">${fresh} ${L('NEW', 'جديد')}</b>` : ''}</span></div>
       <h2 dir="auto">${esc(ep.title)}</h2>
       <p class="st-say1" dir="auto">${esc(o.state === 'new' ? L('Five suspects. One missing box of star charts. A friend holds the other half of the evidence.', 'خمسة مشتبهين. صندوق خرائط نجوم مفقود. ومع صديق النصف الآخر من الأدلة.') : o.title === ep.title ? o.line : `${o.title}. ${o.line}`.replace(/\.\./g, '.').replace(/\?\./g, '?'))}</p>
       <div class="st-obj-acts"><button class="btn clay" data-obj-go="${o.go.act}" data-id="${o.go.id || ''}">${esc(o.go.label)}</button>${o.alt ? `<button class="st-alt" data-obj-go="${o.alt.act}" data-id="${o.alt.id || ''}">${esc(o.alt.label)}</button>` : ''}</div>
@@ -166,7 +166,7 @@
   // ---------- Evidence board: every clue you hold, what friends showed you, what is still missing, your theories ----------
   function evidence() {
     const el = $('#evidence'); if (!el) return;
-    if (!S.player) { el.innerHTML = `<p class="ev-empty">${L('Your clues will be pinned here. Start the story to receive your first.', 'أدلتك ستُثبَّت هنا. ابدأ القصة لتستلم أولها.')}</p><button class="btn clay" data-obj-go="start">${L('Start', 'ابدأ')}</button>`; return; }
+    if (!S.player) { el.innerHTML = `<p class="ev-empty">${L('Your clues will be pinned here. Start the case to receive your first.', 'أدلتك ستُثبَّت هنا. ابدأ القضية لتستلم أولها.')}</p><button class="btn clay" data-obj-go="start">${L('Start', 'ابدأ')}</button>`; return; }
     const o = next(), cur = o.s;
     const keep = i => /^(case|ev\.|prologue|piece|night|second|solved|spring\.(letter|sketch|names|kept|two|found|kept_line|gave|solved)|found|given|archive|hint)/.test(i.key);
     const mine = S.items.filter(i => i.mine && keep(i)).reverse(), theirs = S.items.filter(i => !i.mine).reverse();
@@ -204,7 +204,7 @@
     el.innerHTML = hs.map(h => `<article class="di-card ${h.place_id === target ? 'next' : ''}">
       <span class="mono">${h.place_id === target ? L('YOUR NEXT CHAPTER IS HERE', 'فصلك التالي هنا') : h.spring_open ? L('POLLINATING NOW', 'تنبّت الآن') : L('A CHAPTER ENDS HERE', 'فصل ينتهي هنا')}</span>
       <h3 dir="auto">${esc(names[h.place_id] || h.place_id)}</h3>
-      <ul><li><b class="mono">${L('STORY', 'القصة')}</b> ${h.spring_open ? L('the end of spring, watching the palms pollinated by hand', 'نهاية الربيع، ومشاهدة النخيل تُنبَّت باليد') : L('a different ending for each of the two who come', 'نهاية مختلفة لكل من الاثنين القادمين')}</li>
+      <ul><li><b class="mono">${L('STORY', 'القضية')}</b> ${h.spring_open ? L('the end of spring, watching the palms pollinated by hand', 'نهاية الربيع، ومشاهدة النخيل تُنبَّت باليد') : L('a different ending for each of the two who come', 'نهاية مختلفة لكل من الاثنين القادمين')}</li>
         <li><b class="mono">${L('GRAINS', 'الحبات')}</b> ${L('+30 for scanning the Seal', '+٣٠ لمسح الختم')}</li>
         ${h.product ? `<li><b class="mono">${L('FROM THE HOST', 'من المضيف')}</b> ${own(h.product)}${h.product_aed != null ? ` · ${AED(h.product_aed)}` : ''} <small>${L('(optional)', '(اختياري)')}</small></li>` : ''}
         ${h.fragment || h.spring_words ? `<li><b class="mono">${L('THE HOST', 'المضيف')}</b> ${L('welcomes people who come in person', 'يرحّب بمن يأتي بنفسه')}</li>` : ''}</ul>
@@ -244,7 +244,7 @@
       <label class="field"><span>${L('Or type their code', 'أو اكتب رمزهم')}</span><input id="af-code" maxlength="8" autocapitalize="characters" dir="ltr" placeholder="ABC123"></label>
       <button class="btn soft" id="af-add" style="width:100%">${L('Add', 'أضف')}</button>
       ${code ? `<p class="fine" style="margin-top:14px">${L('Your code', 'رمزك')}: <b class="mono">${esc(code)}</b></p>` : ''}`);
-    $('#af-link').onclick = () => { closeSheet(); if (S.player) inviteLink(); else toast(L('Start the story first.', 'ابدأ القصة أولًا.')); };
+    $('#af-link').onclick = () => { closeSheet(); if (S.player) inviteLink(); else toast(L('Start the case first.', 'ابدأ القضية أولًا.')); };
     $('#af-add').onclick = async () => { const v = $('#af-code').value.trim(); if (!v) return; try { const f = await NASIB.addFriend(v); toast(L(`${f.name || 'Your friend'} is in your circle.`, `${f.name || 'صديقك'} في دائرتك.`)); closeSheet(); refresh(); } catch (e) { toast(e.message); } };
   }
   document.addEventListener('click', e => { if (e.target.closest('[data-add-friend]')) addFriend(); });
@@ -256,7 +256,7 @@
     if (head) head.insertAdjacentHTML('afterend', S.player ? `<span class="st-char">${band(S.player.role)}${L('half:', 'نصفك:')} ${roleName(S.player.role)}</span>` : `<button class="st-char" data-story-open>${L('No half yet: find yours →', 'بلا نصيب بعد: اعرف نصفك ←')}</button>`);
     mysteriesTab();
     const el = $('#me-story'); if (!el) return;
-    if (!S.player) { el.innerHTML = `<p class="fine" style="margin:14px 0">${L('You have not taken a half of the story yet.', 'لم تأخذ نصفك من القصة بعد.')} <button class="act" data-story-open>${L('Find your half →', 'اعرف نصفك ←')}</button></p>`; return; }
+    if (!S.player) { el.innerHTML = `<p class="fine" style="margin:14px 0">${L('You have not taken a half of the case yet.', 'لم تأخذ نصفك من القضية بعد.')} <button class="act" data-story-open>${L('Find your half →', 'اعرف نصفك ←')}</button></p>`; return; }
     const mine = S.items.filter(i => i.mine).slice().reverse();
     el.innerHTML = `<div class="st-me" style="margin:12px 0">${band(S.player.role)}<span>${roleName(S.player.role)} · ${mine.length} ${L(mine.length === 1 ? 'clue' : 'clues', 'دليل')}</span></div>
       ${mine.map(i => { const r = STORY.render(i); return r ? `<button class="st-row" data-story-open><span class="mono">${kindLabel(r.kind)}</span><b>${esc(t2(r.title))}</b></button>` : ''; }).join('')}`;
@@ -273,8 +273,8 @@
       <div><b class="mono">${got}</b><span>${L('found from visitors before you', 'وجدتها من زوار قبلك')}</span></div><i aria-hidden="true"></i>
       <div class="me"><b class="mono">${L('YOU', 'أنت')}</b><span>${L('in Al Dhafra', 'في الظفرة')}</span></div><i aria-hidden="true"></i>
       <div><b class="mono">${left}</b><span>${L('left for visitors after you', 'تركتها لزوار بعدك')}</span></div></div>
-      <p class="tr-line">${changed ? L(`Your traces have changed ${changed} ${changed === 1 ? 'stranger’s story' : 'strangers’ stories'}.`, `آثارك غيّرت قصة ${changed} من الغرباء.`) : left ? L('Your buried half is waiting for someone.', 'نصفك المدفون ينتظر أحدًا.') : L('Bury your half at a farm, and your story can travel to someone you will never meet.', 'ادفن نصفك في مزرعة، وقد تسافر قصتك إلى شخص لن تقابله أبدًا.')}</p>`;
-    el.innerHTML = `<div class="ev-h"><span class="mono">${L('YOUR TRACES', 'آثارك')}</span></div>${chain}<div class="ev-h"><span class="mono">${L('INVESTIGATING NOW', 'قيد التحقيق')}</span><span class="mono">${now.length}</span></div>${now.map(s => row(s, true)).join('') || `<p class="fine" style="margin:8px 0">${L('Nothing open. Your next step is on the Story tab.', 'لا شيء مفتوح. خطوتك التالية في تبويب القصة.')}</p>`}
+      <p class="tr-line">${changed ? L(`Your traces have changed ${changed} ${changed === 1 ? 'stranger’s investigation' : 'strangers’ investigations'}.`, `آثارك غيّرت قضية ${changed} من الغرباء.`) : left ? L('Your buried half is waiting for someone.', 'نصفك المدفون ينتظر أحدًا.') : L('Bury your half at a farm, and your investigation can travel to someone you will never meet.', 'ادفن نصفك في مزرعة، وقد تسافر قضيتك إلى شخص لن تقابله أبدًا.')}</p>`;
+    el.innerHTML = `<div class="ev-h"><span class="mono">${L('YOUR TRACES', 'آثارك')}</span></div>${chain}<div class="ev-h"><span class="mono">${L('INVESTIGATING NOW', 'قيد التحقيق')}</span><span class="mono">${now.length}</span></div>${now.map(s => row(s, true)).join('') || `<p class="fine" style="margin:8px 0">${L('Nothing open. Your next step is on the Case tab.', 'لا شيء مفتوح. خطوتك التالية في تبويب القضية.')}</p>`}
       <div class="ev-h"><span class="mono">${L('SOLVED', 'محلولة')}</span><span class="mono">${done.length}</span></div>${done.map(s => row(s, false)).join('') || `<p class="fine" style="margin:8px 0">${L('None yet.', 'لا شيء بعد.')}</p>`}`;
   }
   const kindLabel = k => ({letter: L('CLUE', 'دليل'), log: L('LOG', 'دفتر'), sadu: L('SADU', 'سدو'), tally: L('TALLY', 'حساب'), voice: L('CASSETTE', 'شريط'),
@@ -312,12 +312,12 @@
       : L(`This number is <b>${STORY.WHAT[d.what].en}</b>.`, `هذا الرقم هو <b>${STORY.WHAT[d.what].ar}</b>.`)}</p>`;
     if (r.kind === 'sketch') body += sketchSVG(d.marked);
     if (r.kind === 'evidence') body += `<p class="ev-stamp">${L('ALIBI FOR', 'عذر لـ')} ${esc(t2(STORY.SUSPECTS[r.clears].name)).toUpperCase()}</p>`;
-    if (r.kind === 'voice') body += `<button class="act" data-st-voice="${i.id}">▶ ${L('Play the cassette', 'شغّل الشريط')}</button><p class="fine">${L('Your phone reads it aloud. The cassette is part of the fiction.', 'هاتفك يقرؤه بصوت عالٍ. الشريط جزء من القصة المتخيَّلة.')}</p>`;
+    if (r.kind === 'voice') body += `<button class="act" data-st-voice="${i.id}">▶ ${L('Play the cassette', 'شغّل الشريط')}</button><p class="fine">${L('Your phone reads it aloud. The cassette is part of the fiction.', 'هاتفك يقرؤه بصوت عالٍ. الشريط جزء من القضية المتخيَّلة.')}</p>`;
     if (d.rule && i.mine) body += `<p class="st-pencil">${L(`Pencilled at the edge: “Whoever holds ${R[d.partner_role].en.toLowerCase()}’s half: in theirs, trust ${STORY.HAND[d.rule].en}.”`, `بقلم رصاص على الحافة: «من يحمل نصيب ${R[d.partner_role].ar}: في نصيبه، صدّق ${STORY.HAND[d.rule].ar}.»`)}</p>`;
     (r.extra || []).forEach(x => { body += x.who === 'keeper' ? `<blockquote class="st-keeper"><span class="mono">${L('THE KEEPER OF THE PLACE, IN THEIR OWN WORDS', 'صاحب المكان، بكلماته')}</span><p dir="auto">${esc(x.en)}</p></blockquote>` : `<p class="st-extra">${esc(t2(x))}</p>`; });
-    if (r.next) body += `<p class="st-next"><span class="mono">${L('YOUR STORY GOES ON', 'قصتك تستمر')}</span>${esc(t2(r.next))}</p>`;
+    if (r.next) body += `<p class="st-next"><span class="mono">${L('YOUR INVESTIGATION GOES ON', 'قضيتك تستمر')}</span>${esc(t2(r.next))}</p>`;
     if (/^(reunion\.(?!apart)|spring\.place)/.test(i.key) && i.mine && !still && (d.place_id || (sess && sess.place_id))) body += `<button class="act hv-play" data-voice="${esc(d.place_id || sess.place_id)}">▶ ${L('Hear the owner’s welcome', 'اسمع ترحيب صاحب المكان')}</button>`;
-    if (r.offer && i.mine && !still) body += `<div class="st-offer"><span>${own(r.offer.product)}${r.offer.aed != null ? ` · ${AED(r.offer.aed)}` : ''}</span><button class="act" data-st-order="${i.id}">${L('Ask the place for it', 'اطلبه من المكان')}</button><small>${L('Optional. The story never needs it.', 'اختياري. القصة لا تحتاجه أبدًا.')}</small></div>`;
+    if (r.offer && i.mine && !still) body += `<div class="st-offer"><span>${own(r.offer.product)}${r.offer.aed != null ? ` · ${AED(r.offer.aed)}` : ''}</span><button class="act" data-st-order="${i.id}">${L('Ask the place for it', 'اطلبه من المكان')}</button><small>${L('Optional. The case never needs it.', 'اختياري. القضية لا تحتاجه أبدًا.')}</small></div>`;
     let acts = '';
     if (!still && sess && i.mine && i.session_id && !i.shared_to && /^(piece\.|night\.|spring\.(sketch|names|kept|two|found|kept_line))/.test(i.key) && sess.status !== 'invited')
       acts += `<button class="act" data-st-show="${i.id}">${L('Show this to', 'أطلع')} ${esc(sess.partnerName)}</button>`;
@@ -325,12 +325,12 @@
     return `<article class="st-doc st-${r.kind} ${!seen()[i.id] ? 'new' : ''}"><header><span class="mono">${kindLabel(r.kind)}</span>${from}</header><h4 dir="auto">${esc(t2(r.title))}</h4>${body}${acts ? `<div class="st-acts">${acts}</div>` : ''}</article>`;
   }
 
-  // ---------- the story: the current objective in focus, everything else folded away ----------
+  // ---------- the case: the current objective in focus, everything else folded away ----------
   async function sheet(redraw) {
     open = true;
-    if (!redraw) openSheet(`<div data-story><p class="lead">${L('Opening your story…', 'نفتح قصتك…')}</p></div>`);
+    if (!redraw) openSheet(`<div data-story><p class="lead">${L('Opening your investigation…', 'نفتح قضيتك…')}</p></div>`);
     const box = $('#sheet-in [data-story]'); if (!box) return;
-    if (!NASIB.ready) { try { await NASIB.init(); } catch { box.innerHTML = `<p class="lead">${L('Your story needs a connection: everything in it is kept on the server so nobody can read the other half. Try again when you are online.', 'قصتك تحتاج اتصال: كل ما فيها محفوظ على الخادم حتى لا يقرأ أحد النصف الآخر. حاول حين تتصل.')}</p><button class="btn soft" onclick="closeSheet()">${L('Close', 'إغلاق')}</button>`; return; } }
+    if (!NASIB.ready) { try { await NASIB.init(); } catch { box.innerHTML = `<p class="lead">${L('Your investigation needs a connection: everything in it is kept on the server so nobody can read the other half. Try again when you are online.', 'قضيتك تحتاج اتصال: كل ما فيها محفوظ على الخادم حتى لا يقرأ أحد النصف الآخر. حاول حين تتصل.')}</p><button class="btn soft" onclick="closeSheet()">${L('Close', 'إغلاق')}</button>`; return; } }
     if (!NASIB.profile) return nameFirst(box);
     if (!S.player || changing) return findPiece(box);
     const o = next(), s = o.s;
@@ -347,16 +347,16 @@
     } else if (o.state === 'invite' || o.state === 'continue' || o.state === 'spring') focus = objButtons(o) + othersHTML();
     // the newest paper that is not part of the current focus, if any: "here is what happened"
     const shown = rendered; rendered = null;
-    // a refresh never folds away what the player opened (Story so far, Your piece, the companion)
+    // a refresh never folds away what the player opened (Case so far, Your piece, the companion)
     const wasOpen = [...box.querySelectorAll('details.st-fold, details.cs-comp, details.cs-q, details.cs-more')].map(d => d.open);
-    const latest = S.items.filter(i => (i.mine || i.shared_to) && !seen()[i.id] && !shown.has(i.id) && !/invite$|^prologue\./.test(i.key)).slice(-1)[0];   // your first letter is in Story so far, not on top of a case
+    const latest = S.items.filter(i => (i.mine || i.shared_to) && !seen()[i.id] && !shown.has(i.id) && !/invite$|^prologue\./.test(i.key)).slice(-1)[0];   // your first letter is in Case so far, not on top of a case
     const done = S.items.filter(i => i.mine || i.shared_to);
     box.innerHTML = `
       <div class="st-top">${fiction()}<span class="mono st-kick">${esc(o.kick)}</span><h3 dir="auto">${esc(o.title)}</h3><p dir="auto">${esc(o.line)}</p></div>
       ${latest ? `<div class="st-latest">${itemHTML(latest)}</div>` : ''}
       <div class="st-focus">${focus}</div>
       <div id="st-conn"></div>
-      <details class="st-fold"><summary>${L('Story so far', 'القصة حتى الآن')} <span class="mono">${done.length}</span></summary>${archiveHTML(done)}</details>
+      <details class="st-fold"><summary>${L('Case so far', 'القضية حتى الآن')} <span class="mono">${done.length}</span></summary>${archiveHTML(done)}</details>
       <details class="st-fold"><summary>${L('Your half', 'نصفك')} · ${roleName(S.player.role)}</summary>${pieceHTML()}</details>`;
     [...box.querySelectorAll('details.st-fold, details.cs-comp, details.cs-q, details.cs-more')].forEach((d, k) => { if (wasOpen[k]) d.open = true; });
     box.classList.toggle('cs-mode', !!box.querySelector('.cs-scene'));
@@ -419,7 +419,7 @@
         ${!c && both ? `<button class="act" data-accuse="${s.id}" data-who="${n}">${L('Accuse', 'اتّهم')}</button>` : ''}</div>`; };
     const slip = (i, whose) => { const r = STORY.render(i); return `<details class="cs-slip ${whose}"><summary><span class="mono">${whose === 'mine' ? L('YOURS', 'لك') : P}</span><b dir="auto">${esc(t2(r.title))}</b><i>${L('Alibi for', 'عذر لـ')} ${esc(sname(i.data.suspect))}</i></summary><p dir="auto">${esc(t2(r.body))}</p></details>`; };
     const missing = both ? '' : `<div class="cs-slip gone"><span class="mono">${P}</span><b>?</b><i>${L('Two alibis you have not seen', 'عذران لم ترهما')}</i></div>`.repeat(2);
-    return `<section class="cs-scene">${CASE_SCENE}<div class="cs-cap"><span class="mono">${L('SPRING 1970 · FICTION', 'ربيع ١٩٧٠ · قصة متخيَّلة')}</span>
+    return `<section class="cs-scene">${CASE_SCENE}<div class="cs-cap"><span class="mono">${L('SPRING 1970 · FICTION', 'ربيع ١٩٧٠ · قضية متخيَّلة')}</span>
         <h3>${L('Who took the star charts?', 'من أخذ خرائط النجوم؟')}</h3><p>${L('The box under the palms is empty. Five people knew where it was.', 'الصندوق تحت النخيل فارغ. خمسة كانوا يعرفون مكانه.')}</p></div></section>
       <p class="cs-goal" dir="auto">${goal}</p>
       <div class="cs-line" data-cs-line="${s.id}">${lineup}</div>
@@ -506,7 +506,7 @@
     const pn = L(s.place.name, s.place.name_ar || s.place.name);
     return `<div class="st-visit">
       <dl>
-        <dt>${L('Why here', 'لماذا هنا')}</dt><dd>${(() => { const sv = S.items.find(i => i.session_id === s.id && i.key === 'case.solved'); return sv ? L(`In the story, this is where ${t2(STORY.SUSPECTS[sv.data.culprit].name)} dug up the box in 1970.`, `في القصة، هنا نبش ${t2(STORY.SUSPECTS[sv.data.culprit].name)} الصندوق عام ١٩٧٠.`) : L('In the story, this is the kind of farm where the box was hidden in 1969.', 'في القصة، هذه هي المزرعة التي خُبّئ فيها الصندوق عام ١٩٦٩.'); })()}</dd>
+        <dt>${L('Why here', 'لماذا هنا')}</dt><dd>${(() => { const sv = S.items.find(i => i.session_id === s.id && i.key === 'case.solved'); return sv ? L(`In the case, this is where ${t2(STORY.SUSPECTS[sv.data.culprit].name)} dug up the box in 1970.`, `في القضية، هنا نبش ${t2(STORY.SUSPECTS[sv.data.culprit].name)} الصندوق عام ١٩٧٠.`) : L('In the case, this is the kind of farm where the box was hidden in 1969.', 'في القضية، هذه هي المزرعة التي خُبّئ فيها الصندوق عام ١٩٦٩.'); })()}</dd>
         <dt>${L('What you find', 'ماذا تجد')}</dt><dd>${L('A different ending for each of you, and the owner’s own words, given only in person.', 'نهاية مختلفة لكل منكما، وكلمات صاحب المكان، لا تُعطى إلا حضوريًّا.')}</dd>
         <dt>${L('Who comes', 'من يأتي')}</dt><dd>${L(`You and ${s.partnerName}, both scanning the Seal within two hours of each other.`, `أنت و${s.partnerName}، وكلاكما يمسح الختم خلال ساعتين من بعض.`)}</dd>
         <dt>${L('What you earn', 'ماذا تكسب')}</dt><dd>${L('The next chapter. Scanning the Seal also earns 30 grains (once every 4 hours per place).', 'الفصل التالي. ومسح الختم يكسبك أيضًا ٣٠ حبة (مرة كل ٤ ساعات لكل مكان).')}</dd>
@@ -542,16 +542,16 @@
     return `<p>${L('You carry', 'معك')} ${roleName(p.role)}${L('’s half', '')}: ${L(R[p.role].who.en, R[p.role].who.ar)}, ${L('who knew', 'الذي عرف')} ${t2(R[p.role].knows)} ${L('and nothing else.', 'ولا شيء غيره.')}</p>
       <p class="fine">${p.how === 'ai' ? L('Suggested on your phone from what you have done in Athar', 'اقتُرح على هاتفك مما فعلته في أثر') + (p.why ? `: <q dir="auto">${esc(p.why)}</q>` : '') : p.how === 'auto' ? L('Given to you when you started.', 'أُعطي لك حين بدأت.') : L('You chose it.', 'اخترته.')} ${L('Rashid, Moza, Obaid and Hamad are invented. The places are real.', 'راشد وموزة وعبيد وحمد شخصيات متخيَّلة. والأماكن حقيقية.')}</p>
       <label class="st-check"><input type="checkbox" id="st-open" ${p.open_to_friends ? 'checked' : ''}> ${L('My people can invite me to play', 'أهلي وأصحابي يقدرون يدعوني للعب')}</label>
-      <label class="st-check"><input type="checkbox" id="st-pause" ${p.paused ? 'checked' : ''}> ${L('Pause my story', 'أوقف قصتي مؤقتًا')}</label>
+      <label class="st-check"><input type="checkbox" id="st-pause" ${p.paused ? 'checked' : ''}> ${L('Pause my investigation', 'أوقف قضيتي مؤقتًا')}</label>
       <div class="st-acts"><button class="act" id="st-change">${L('Change my half', 'غيّر نصفي')}</button><button class="act" id="st-how">${L('How to play', 'كيف تُلعب')}</button></div>
-      <p class="fine">${L('Your photos and notes never go into the story. Athar reads them on this phone only, to suggest a half.', 'صورك وملاحظاتك لا تدخل القصة أبدًا. أثر يقرؤها على هذا الهاتف فقط، ليقترح نصفًا.')}</p>`;
+      <p class="fine">${L('Your photos and notes never go into the case. Athar reads them on this phone only, to suggest a half.', 'صورك وملاحظاتك لا تدخل القضية أبدًا. أثر يقرؤها على هذا الهاتف فقط، ليقترح نصفًا.')}</p>`;
   }
   const springFarms = () => { const l = S.hosts.filter(h => h.on_air && h.spring_open); if (!l.length) return ''; return ' ' + L('Pollinating now:', 'تنبّت الآن:') + ' ' + l.map(h => esc((S.placeNames || {})[h.place_id] || h.place_id)).join(', ') + '.'; };
   const talkHTML = (s, msgs) => `<div class="st-talk">${msgs.map(m => `<p class="${m.from_user === NASIB.me ? 'me' : ''}" dir="auto"><b>${m.from_user === NASIB.me ? L('You', 'أنت') : esc(s.partnerName)}</b> ${esc(m.text)}</p>`).join('')}
       <div class="st-say"><input id="st-say-${s.id}" maxlength="400" dir="auto" placeholder="${L(`Message ${s.partnerName}`, `راسل ${s.partnerName}`)}"><button class="act" data-st-say="${s.id}">${L('Send', 'أرسل')}</button></div></div>`;
   const quiet = s => { const t = s.meA ? (s.b_last || s.created_at) : s.a_last; return Date.now() - new Date(t) > 2 * 864e5; };
 
-  // ---------- before the story: a name, then a piece ----------
+  // ---------- before the case: a name, then a piece ----------
   function nameFirst(box) {
     box.innerHTML = `<div class="st-top">${fiction()}<h3>${L('First, the name your people know you by', 'أولًا، الاسم الذي يعرفك به أهلك')}</h3></div>
       <label class="field"><span>${L('Your name', 'اسمك')}</span><input id="st-name" maxlength="30" dir="auto"></label><button class="btn clay" id="st-name-go">${L('Go on', 'تابع')}</button>`;
@@ -600,7 +600,7 @@
     try { await NASIB.storyJoin(role, why, how); changing = false; await refresh(); sheet(true); } catch (e) { toast(e.message); }
   }
 
-  // ---------- moments from my people that touch my story (offered, never applied) ----------
+  // ---------- moments from my people that touch my investigation (offered, never applied) ----------
   async function connectionsFromMoments() {
     const el = $('#st-conn'); if (!el || !S.player) return;
     try {
@@ -673,18 +673,18 @@
       await NASIB.init(); if (!NASIB.profile) return;
       const notes = [];
       const d = await NASIB.storyDig(placeId).catch(() => ({found: false}));
-      if (d.found) notes.push(L('You dug up someone else’s half of a story.', 'نبشت نصف قصة شخص آخر.'));
+      if (d.found) notes.push(L('You dug up someone else’s half of a case.', 'نبشت نصف قضية شخص آخر.'));
       await refresh();
       for (const s of S.sessions.filter(x => x.status === 'solved' && x.place_id === placeId)) {
         const r = await NASIB.storyReunite(s.id, false).catch(() => ({ok: false}));
-        notes.push(r.ok ? L(`You and ${s.partnerName} met here. Your story moved.`, `التقيت أنت و${s.partnerName} هنا. قصتكما تحرّكت.`) : L(`${s.partnerName} has not sealed here yet. When they do, your chapter goes on.`, `${s.partnerName} لم يختم هنا بعد. حين يفعل، يستمر فصلكما.`));
+        notes.push(r.ok ? L(`You and ${s.partnerName} met here. Your investigation moved.`, `التقيت أنت و${s.partnerName} هنا. قضيتكما تحرّكت.`) : L(`${s.partnerName} has not sealed here yet. When they do, your chapter goes on.`, `${s.partnerName} لم يختم هنا بعد. حين يفعل، يستمر فصلكما.`));
       }
       for (const s of S.sessions.filter(x => x.chapter === 4 && (x.status === 'solved' || x.status === 'reunited'))) {
         const r = await NASIB.springEnd(s.id, false).catch(() => ({ok: false}));
         if (r.ok && !r.again) notes.push(L('Pollination is on here. The spring chapter ends for you at this farm.', 'التنبيت قائم هنا. فصل الربيع ينتهي لك في هذه المزرعة.'));
       }
-      if (notes.length) { const box = $('#sheet-in .res'); if (box) box.insertAdjacentHTML('afterbegin', `<button class="st-sealnote" data-story-open>${fiction()}${notes.map(n => `<b>${esc(n)}</b>`).join('')}<span>${L('Open your story →', 'افتح قصتك ←')}</span></button>`); if (d.found) await refresh(); }
-    } catch { /* the Seal already worked; the story is extra */ }
+      if (notes.length) { const box = $('#sheet-in .res'); if (box) box.insertAdjacentHTML('afterbegin', `<button class="st-sealnote" data-story-open>${fiction()}${notes.map(n => `<b>${esc(n)}</b>`).join('')}<span>${L('Open your investigation →', 'افتح قضيتك ←')}</span></button>`); if (d.found) await refresh(); }
+    } catch { /* the Seal already worked; the case is extra */ }
   };
 
   document.addEventListener('click', async e => {

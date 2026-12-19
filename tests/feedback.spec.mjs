@@ -3,7 +3,7 @@ import {test, expect} from '@playwright/test';
 test.beforeEach(({}, info) => test.skip(info.project.name !== 'phone-390', 'runs once: it writes to the shared database'));
 
 test('feedback from the profile: a rating, a sentence, a part; saved as test data; nobody can read it back', async ({page}) => {
-  await page.goto('/index.html?nosplash'); await page.evaluate(() => localStorage.setItem('athar.lang', 'en')); await page.reload();
+  await page.goto((process.env.LIVE ? 'https://loliamro.github.io/athar' : '') + '/index.html?nosplash&v=' + Date.now()); await page.evaluate(() => localStorage.setItem('athar.lang', 'en')); await page.reload();
   await page.click('#si-skip');
   await page.evaluate(() => show('me'));
   await page.click('#v-me [data-fb-open]');

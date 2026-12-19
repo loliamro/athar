@@ -9,7 +9,7 @@ async function inside(page, lang = 'en') {
   await page.evaluate(l => localStorage.setItem('athar.lang', l), lang);
   await page.reload();
   await page.click('#si-skip');
-  await page.click('.nav [data-go="post"]');
+  await page.evaluate(() => ATHAR_MODE.set('com')).then(() => page.click('.nav [data-go="post"]'));
   await expect(page.locator('#cr-story')).toContainText(lang === 'ar' ? 'القصة' : 'Story');   // Create asks: story or post
   await page.click('#cr-post');
   await expect(page.locator('.cm')).toBeVisible();
@@ -60,7 +60,7 @@ test('a photo becomes a 9:16 picture with a real filter and the place stamp, the
   // the place: chosen from a list of Al Dhafra; the list says a tag is not a visit
   await page.click('#cm-place');
   await expect(page.locator('#cm-places')).toContainText('Only scanning a place’s Seal counts as a visit');
-  await expect(page.locator('[data-cm-p]')).toHaveCount(13);
+  await expect(page.locator('[data-cm-p]')).toHaveCount(14);
   await page.click('[data-cm-p="mirfa"]');
   await expect(page.locator('#cm-pname')).toHaveText('Mirfa');
 
@@ -83,5 +83,5 @@ test('the camera speaks Arabic and every place has two stamps', async ({page}) =
   const n = await page.evaluate(async () => { await ATHAR_STAMPS.fonts(); let ok = 0;
     for (const p of ATHAR_STAMPS.PLACES) for (const v of ['a', 'b']) { const c = ATHAR_STAMPS.draw(p.id, v), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let ink = 0; for (let i = 3; i < d.length; i += 400) if (d[i] > 0) ink++; if (ink > 50) ok++; }
     return ok; });
-  expect(n).toBe(26);
+  expect(n).toBe(28);
 });

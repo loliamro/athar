@@ -143,7 +143,7 @@
       if (key === 'second') { D.choices.push({session_id: sid, user_id: SALEM, key, choice: 'share'}); }
       if (key === 'after' || ['keep', 'give', 'bury'].includes(choice) && key !== 'second') {
         give(ME, sid, 3, 'after.' + choice, {place: FARM_PLACE().name}); s.status = 'closed';
-        if (choice === 'bury') later(15000, () => { give(ME, null, 3, 'was_found', {place: FARM_PLACE().name, season: 'winter'}); if (window.toast) toast(L('Something you left behind has changed someone’s story (simulated visitor).', 'شيء تركته خلفك غيّر قصة أحدهم (زائر مُحاكى).')); });
+        if (choice === 'bury') later(15000, () => { give(ME, null, 3, 'was_found', {place: FARM_PLACE().name, season: 'winter'}); if (window.toast) toast(L('Something you left behind has changed someone’s investigation (simulated visitor).', 'شيء تركته خلفك غيّر قضية أحدهم (زائر مُحاكى).')); });
       }
       emit(); return true;
     },

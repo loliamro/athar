@@ -15,8 +15,6 @@
 
   const STEPS = [
     {t: L('Welcome', 'أهلًا'), g: L('This is the real app. Nothing here reaches real people, farms or rewards.', 'هذا التطبيق الحقيقي. لا شيء هنا يصل لأشخاص أو مزارع أو مكافآت حقيقية.')},
-    {t: L('Stories and stamps', 'القصص والأختام'), g: L('Open a story above, then make your own: a demo photo, a filter, the place’s stamp.', 'افتح قصة، ثم اصنع قصتك: صورة تجريبية، فلتر، وختم المكان.'),
-      a: [L('Make a story', 'اصنع قصة'), () => { closeSheet(); openCamera({mode: 'story'}); }]},
     {t: L('Your half of the mystery', 'نصفك من اللغز'), g: L('Who took the star charts? Tap Invite a friend: Salem (demo) opens your link.', 'من أخذ خرائط النجوم؟ اضغط «ادعُ صديقًا»: سالم (تجريبي) يفتح رابطك.'),
       a: [L('Go to the mystery', 'اذهب للغز'), toStory]},
     {t: L('Swap evidence', 'تبادلا الأدلة'), g: L('Open the case and show Salem your evidence. His comes back: faces get crossed out.', 'افتح القضية وأطلع سالم على أدلتك. ترجع أدلته: وتُشطب الوجوه.'),
@@ -31,6 +29,8 @@
       a: [L('Dig here', 'احفر هنا'), async () => { await NASIB.storyDig(DS.FARM); await toStory(); toast(L('You found someone’s half (simulated visitor).', 'وجدت نصف أحدهم (زائر مُحاكى).')); }]},
     {t: L('What the farm gains', 'ما تكسبه المزرعة'), g: L('The same visit on the owner’s phone: your request, a reward redeemed, the sale.', 'نفس الزيارة على جوال صاحب المزرعة: طلبك، مكافأة مُستبدلة، والبيع.'),
       a: [L('See the owner’s side', 'شوف جهة صاحب المزرعة'), owner]},
+    {t: L('Switch to Community', 'انتقل إلى المجتمع'), g: L('The investigation is done. Community is where people share Al Dhafra: make a 24-hour story with a demo photo, a filter and the place’s stamp.', 'انتهى التحقيق. المجتمع هو مكان مشاركة الظفرة: اصنع قصتك لـ٢٤ ساعة بصورة تجريبية وفلتر وختم المكان.'),
+      a: [L('Make a story', 'اصنع قصة'), () => { closeSheet(); ATHAR_MODE.set('com'); openCamera({mode: 'story'}); }]},
     {t: L('Your year in the sands', 'عامك في الرمال'), g: L('A film made only from what you just did.', 'فيلم من صنع ما فعلته للتو فقط.'),
       a: [L('Play the film', 'شغّل الفيلم'), () => { closeSheet(); athaRewind(); }]},
   ];
@@ -98,7 +98,7 @@
       <h4>${L('Requests', 'الطلبات')}</h4>${D.asks.length ? D.asks.map((a, k) => `<div class="dg-req"><b>${a.item_name}</b><span>${D.name || L('A visitor', 'زائر')} · AED ${a.aed}</span>${k < D.sold ? `<em>${L('Paid · counted', 'مدفوع · محسوب')}</em>` : `<button data-sell="${k}">${L('Mark as paid', 'سجّل كمدفوع')}</button>`}</div>`).join('') : `<p class="fine">${L('No requests yet. Ask the farmer for dates in step 9.', 'لا طلبات بعد. اطلب رطبًا من المزارع في الخطوة ٩.')}</p>`}
       <h4>${L('A reward at the counter', 'مكافأة عند الكاونتر')}</h4>
       <div class="dg-req"><b>${L('Karak and luqaimat (demo reward)', 'كرك ولقيمات (مكافأة تجريبية)')}</b><span>${L('30 grains, earned by scanning your Seal', '٣٠ حبة، كُسبت بمسح ختمك')}</span>${D.redeemed ? `<em>${L('Confirmed', 'مؤكّدة')}</em>` : `<button id="dg-redeem">${L('Confirm it', 'أكّدها')}</button>`}</div>
-      <h4>${L('The story at your place', 'القصة في مكانك')}</h4>
+      <h4>${L('The case at your place', 'القضية في مكانك')}</h4>
       <p>${s ? L(`1 chapter played here by ${D.name || 'a visitor'} and Salem; ${D.visits.length} verified ${D.visits.length === 1 ? 'visit' : 'visits'}. Your words were read in person. Your photograph was handed out ${D.farmerTalked ? 'once' : 'not yet'}.`, `فصل واحد لُعب هنا؛ ${D.visits.length} زيارات موثّقة. كلماتك قُرئت حضوريًا. صورتك ${D.farmerTalked ? 'أُعطيت مرة' : 'لم تُعطَ بعد'}.`) : L('No chapter yet.', 'لا فصل بعد.')}</p>
       <h4>${L('How it is going', 'كيف ماشية الأمور')}</h4>
       <div class="dg-stats"><span><b>${D.visits.length}</b>${L('verified visits', 'زيارات موثّقة')}</span><span><b>${D.asks.length}</b>${L('requests', 'طلبات')}</span><span><b>AED ${sales}</b>${L('sales marked paid', 'مبيعات مدفوعة')}</span></div>

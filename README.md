@@ -67,6 +67,12 @@ No tab bar and no post-by-post feed. Athar is a walk across a living dune landsc
 
 The previous design stays available at [classic.html](classic.html).
 
+## Two modes (19 December 2026)
+Athar now has two clearly separate experiences behind one switch under the header: **Investigation** (التحقيق), the mystery, one case and one action at a time; and **Community** (المجتمع), the 24-hour stories row, a continuously scrolling feed of example posts, friends and messages. "Story" now means only a 24-hour social story; the mystery is a case. The feed's posts are from made-up example accounts and say so. Design rules: `docs/ATHAR-DESIGN-SYSTEM.md`.
+
+## Local partnerships
+Khairat House (بيت الخيرات لتجارة المواد الغذائية) is a real shop the team has identified. **It is not a confirmed partner and there is no partnership proof in this repository yet.** Status and what is pending: `docs/partnerships/khairat-house/README.md`.
+
 ## Working core (Milestone 3)
 
 | App | Link |

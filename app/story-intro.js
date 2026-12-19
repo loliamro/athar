@@ -1,7 +1,7 @@
 // The opening, after the splash. Three screens and about thirty seconds to the first clue:
 //   1. Nobody has the full story (one sentence)   2. Your name   3. Your first clue, and what to do with it.
 // A piece is given automatically (different from the friend's, if they came by a friend's link); choosing one is optional.
-// The rules are learned by playing; "How to play" is one tap away in the story.
+// The rules are learned by playing; "How to play" is one tap away in the case.
 // Uses the page's helpers ($, esc, toast, setLang, LANG) and NASIB, drawn in the existing .intro style.
 (() => {
   const L = (en, ar) => (LANG === 'ar' ? ar : en);
@@ -90,7 +90,7 @@
   // at = 1 starts at the name (from the home "Start" button); 'how' shows the four rules
   window.storyIntro = (at = 0) => {
     if (box) box.remove();
-    sessionStorage.setItem('athar.notif', '1');      // the festival figure waits: the story comes first
+    sessionStorage.setItem('athar.notif', '1');      // the festival figure waits: the case comes first
     box = document.createElement('div'); box.className = 'intro si'; $('#app').appendChild(box);
     if (at === 'how') return how();
     i = at; picking = false; draw();
@@ -104,7 +104,7 @@
         <li><b>${L('Unlock', 'افتح')}</b> ${L('Some parts open only at real places in Al Dhafra, when you scan the place’s Athar Seal.', 'بعض الأجزاء لا تُفتح إلا في أماكن حقيقية في الظفرة، حين تمسح ختم أثر في المكان.')}</li>
       </ol>
       <p class="si-safe">${L('Grains are earned by scanning places and spent at local businesses. Real emergencies are never part of the game: 998 is on every screen.', 'الحبات تُكسب بمسح الأماكن وتُصرف عند المحلات المحلية. والطوارئ الحقيقية ليست جزءًا من اللعبة أبدًا: ٩٩٨ في كل شاشة.')}</p>
-      <div class="si-foot"><button class="btn clay si-next" id="si-ok">${L('Back to my story', 'ارجع لقصتي')}</button></div>`;
+      <div class="si-foot"><button class="btn clay si-next" id="si-ok">${L('Back to my investigation', 'ارجع لقضيتي')}</button></div>`;
     $('#si-ok').onclick = () => { const b0 = box; b0.classList.add('out'); setTimeout(() => b0.remove(), 420); box = null; };
   }
   if (!localStorage.getItem('athar.onboarded') && !location.hash) { if (viaFriend) localStorage.setItem('athar.si.pending', '1'); window.storyIntro(); }

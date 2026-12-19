@@ -302,7 +302,7 @@ test('a new player reaches their first clue in three screens, and rewards explai
     await expect(p.locator('#story-home .st-obj .btn[data-obj-go]')).toHaveCount(1);     // one main action on the home
     await expect(p.locator('#story-home .st-obj')).toContainText('Invite a friend');
     // share: the story camera, a photo from the gallery, the Red filter really changes it, then words, and it is on the profile
-    await p.click('.nav [data-go="post"]'); await p.click('#cr-post');
+    await p.evaluate(() => ATHAR_MODE.set('com')).then(() => p.click('.nav [data-go="post"]')); await p.click('#cr-post');
     await p.setInputFiles('#cm-lib', 'assets/photo-plain/palm-grove.jpg');
     await p.click('[data-tool="filter"]');
     await expect(p.locator('#cm-f [data-f]')).toHaveCount(5);
@@ -317,8 +317,8 @@ test('a new player reaches their first clue in three screens, and rewards explai
     await expect(p.locator('#toast')).toContainText('Shared');
     // the profile: posts first; edit name, bio and picture
     // the masthead shows a round picture: initials until there is a photo
-    await expect(p.locator('#v-walk .mast .me-av i')).toHaveText(/^\S{1,2}$/);
-    await p.click('#v-walk .mast .me-av');
+    await expect(p.locator('#v-feed .mast .me-av i')).toHaveText(/^\S{1,2}$/);
+    await p.click('#v-feed .mast .me-av');
     await expect(p.locator('#me-posts [data-mypost]')).toHaveCount(1);
     await p.click('#me-edit');
     await p.fill('#pe-name', `${tag} Hessa K`); await p.fill('#pe-bio', 'Weekends in Liwa.');
@@ -327,7 +327,7 @@ test('a new player reaches their first clue in three screens, and rewards explai
     await expect(p.locator('#me-head h2')).toHaveText(`${tag} Hessa K`, {timeout: 15000});
     await expect(p.locator('#me-head .pbio')).toHaveText('Weekends in Liwa.');
     await expect(p.locator('#me-pic')).toHaveAttribute('style', /blob:/, {timeout: 10000});
-    for (const v of ['walk', 'evidence', 'people', 'atlas']) await expect(p.locator(`#v-${v} .mast .me-av`)).toHaveClass(/\bph\b/);   // the photo, in every masthead
+    for (const v of ['walk', 'feed', 'evidence', 'people', 'atlas']) await expect(p.locator(`#v-${v} .mast .me-av`)).toHaveClass(/\bph\b/);   // the photo, in every masthead
     expect(await p.evaluate(() => NASIB.profile.name)).toBe(`${tag} Hessa K`);
     await p.click('[data-ptab="myst"]'); await expect(p.locator('#me-myst')).toContainText('INVESTIGATING NOW');
     await expect(p.locator('#me-story')).toContainText('testimony');   // clues live inside Mysteries
