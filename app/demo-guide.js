@@ -57,7 +57,7 @@
     q('#dg-min').onclick = () => { open = false; localStorage.setItem('athar.demo.bar', 'closed'); draw(); };
     q('#dg-menu').onclick = () => { q('#dg-m').hidden = !q('#dg-m').hidden; };
     bar.querySelectorAll('[data-dg-go]').forEach(b => b.onclick = () => { at = +b.dataset.dgGo; draw(); });
-    q('#dg-next').onclick = () => { if (at < STEPS.length - 1) { at++; draw(); } else { open = false; draw(); toast(L('That is all of Athar. The demo stays open for you to explore.', 'هذا كل أثر. التجربة تبقى مفتوحة لتستكشف.')); } };
+    q('#dg-next').onclick = () => { if (at < STEPS.length - 1) { at++; draw(); } else { open = false; draw(); toast(L('That is all of Athar. The demo stays open for you to explore.', 'هذا كل أثر. التجربة تبقى مفتوحة لتستكشف.')); if (window.ATHAR_FB) setTimeout(() => ATHAR_FB.open('demo'), 1200); } };
     if (q('#dg-do')) q('#dg-do').onclick = () => { over = false; s.a[1](); };   // after acting, the guide steps back
     q('#dg-restart').onclick = () => { if (confirm(L('Start the demo again from the beginning?', 'تبدأ التجربة من جديد؟'))) ATHAR_DEMO.restart(); };
     q('#dg-exit').onclick = () => { if (confirm(L('Leave the demo? Your own Athar comes back as it was.', 'تخرج من التجربة؟ يرجع أثر الخاص بك كما كان.'))) ATHAR_DEMO.leave(); };

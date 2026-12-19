@@ -640,7 +640,7 @@
     act('[data-accuse]', async b => { const n = +b.dataset.who, s = S.sessions.find(x => x.id === b.dataset.accuse);
       if (!confirm(L(`Accuse ${sname(n)}?`, `تتّهم ${sname(n)}؟`))) return;
       const r = await NASIB.storyAccuse(b.dataset.accuse, n);
-      if (r.ok) { const line = $('#sheet-in [data-cs-line]'); if (line) await new Promise(ok => sand(line, ok)); toast(L(`It was ${sname(n)}.`, `الفاعل: ${sname(n)}.`)); }
+      if (r.ok) { const line = $('#sheet-in [data-cs-line]'); if (line) await new Promise(ok => sand(line, ok)); toast(L(`It was ${sname(n)}.`, `الفاعل: ${sname(n)}.`)); if (window.ATHAR_FB) ATHAR_FB.maybe('app'); }
       else toast(r.cleared_by === 'you' ? L(`${sname(n)} has an alibi in your own evidence.`, `${sname(n)} له عذر في أدلتك أنت.`) : L(`${s.partnerName}’s evidence clears ${sname(n)}. Ask to see it.`, `أدلة ${s.partnerName} تبرّئ ${sname(n)}. اطلب أن تراها.`));
       await refresh(); });
     act('[data-show-all]', async b => { await NASIB.storyShowAll(b.dataset.showAll); toast(L('Shown', 'تم الإطلاع')); await refresh(); });

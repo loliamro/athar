@@ -254,7 +254,7 @@
         img.onload = () => { close(); if (window.openPostWith) openPostWith(img, place, cap); }; img.src = URL.createObjectURL(blob); return; }
       else { if (S.who && !S.who.length) { b.disabled = false; return toast(L('Choose at least one friend under More.', 'اختر صديقًا واحدًا على الأقل من «المزيد».')); }
         await ATHAR_TRACES.post(out, {cap, tag: S.place, who: S.who || null, mystery: $('#cm-myst').checked});
-        toast(L('Your story is out. The sand takes it back tomorrow.', 'قصتك خرجت. يستعيدها الرمل غدًا.')); }
+        toast(L('Your story is out. The sand takes it back tomorrow.', 'قصتك خرجت. يستعيدها الرمل غدًا.')); if (window.ATHAR_FB && !(window.ATHAR_DEMO && ATHAR_DEMO.on)) ATHAR_FB.maybe('app'); }
       close(); if (window.show) show('walk');
     } catch (e) { b.disabled = false; toast(e.message); }
   }

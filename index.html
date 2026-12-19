@@ -675,6 +675,7 @@
     <div id="me-nasib" hidden></div>
     <div class="section-h"><span class="ar" lang="ar">المزيد</span><span class="mono">MORE</span></div>
     <div class="menu-list">
+      <button data-fb-open><span>What did you think?</span><span class="ar" lang="ar">رأيك</span></button>
       <button data-go="pouch"><span>Rewards: earn and spend grains</span><span class="ar" lang="ar">المكافآت</span></button>
       <a href="emergency.html" class="menu-em"><span>Emergency: 998 and The Missing Minutes</span><span class="ar" lang="ar">الطوارئ</span></a>
       <button data-go="ride"><span>Ride check-in</span><span class="ar" lang="ar">تسجيل الطلعة</span></button>
@@ -1233,7 +1234,7 @@ function openMyPost(id){const p=myPosts().find(x=>x.id===id);if(!p)return;const 
     <p class="fine">${age<24*H?'Everyone can see it for '+Math.max(1,Math.ceil((24*H-age)/H))+' more hours. It stays here on your profile.':'Others no longer see it. It stays here on your profile.'}</p>
     <div class="row2" style="margin-top:12px"><button class="btn soft" onclick="closeSheet()">Close</button>${p.place!=='dhafra'?`<button class="btn clay" data-place-go="${p.place}" onclick="closeSheet()">Open ${esc(where)}</button>`:''}</div></div>`);
   $$('#sheet-in img[data-blob]').forEach(async img=>{const b=await ATHAR.kvGet('photo.'+img.dataset.blob);if(b)img.src=URL.createObjectURL(b)})}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-ptab]');if(t){$$('[data-ptab]').forEach(b=>b.setAttribute('aria-selected',b===t));$$('.ppane').forEach(p=>p.hidden=p.id!=='pp-'+t.dataset.ptab);return}
+document.addEventListener('click',e=>{if(e.target.closest('[data-fb-open]')&&window.ATHAR_FB){ATHAR_FB.open('profile');return}const t=e.target.closest('[data-ptab]');if(t){$$('[data-ptab]').forEach(b=>b.setAttribute('aria-selected',b===t));$$('.ppane').forEach(p=>p.hidden=p.id!=='pp-'+t.dataset.ptab);return}
   const m=e.target.closest('[data-mypost]');if(m)openMyPost(m.dataset.mypost)});
 function renderMe(){renderMyBuried();renderProfile();if(window.storyProfile)storyProfile();if(window.nasibMe)nasibMe();
   const s=stats(),got=earnedStamps();
@@ -1744,7 +1745,7 @@ const AR={
  "AROUND AL DHAFRA · BURIED NOTES AND EVERYTHING ELSE":"حول الظفرة · ملاحظات مدفونة وكل شيء آخر",
  "MORE FROM THE PLACES · GOLDEN DROP · YOUR PALM · SHOT OF THE WEEK":"المزيد من الأماكن · الهبّة الذهبية · نخلتك · لقطة الأسبوع",
  "Me":"أنا",
- "Rewards: earn and spend grains":"المكافآت: اكسب الحبات واصرفها",
+ "Rewards: earn and spend grains":"المكافآت: اكسب الحبات واصرفها","What did you think?":"وش رأيك؟",
  "Emergency: 998 and The Missing Minutes":"الطوارئ: ٩٩٨ والدقائق المفقودة",
  "Your visits":"زياراتي",
  "THE ATHAR SEAL":"ختم أثر",
@@ -1977,6 +1978,7 @@ function showIntro(){let i=0;const box=document.createElement('div');box.classNa
 <script src="app/story-ui.js"></script>
 <script src="app/traces.js"></script>
 <script src="app/stories.js"></script>
+<script src="app/feedback.js"></script>
 <script src="app/story-intro.js"></script>
 <script src="app/rewind.js"></script>
 <script src="app/demo-guide.js"></script>
