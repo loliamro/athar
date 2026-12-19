@@ -4,9 +4,9 @@
 
 ## Watch Athar — Official Product Film
 
-[![Watch Athar: the official product film (4 min 46 s)](assets/film/athar-film-thumb.jpg)](https://loliamro.github.io/athar/film.html)
+[![Watch Athar: the official product film (3 min 30 s)](assets/film/athar-film-thumb.jpg)](https://loliamro.github.io/athar/film.html)
 
-**[Watch the Film →](https://loliamro.github.io/athar/film.html)** · 4 min 46 s
+**[Watch the Film →](https://loliamro.github.io/athar/film.html)** · 3 min 30 s
 
 ### Nobody has the full story. · ما أحد عنده القصة كاملة.
 
