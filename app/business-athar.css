@@ -33,3 +33,12 @@ p.lead{font-weight:400;color:var(--ink-2)}
 .badge{border-radius:0!important}
 .dune,.goo{display:none}
 .top button,#lang,.langbtn{border-radius:0!important;box-shadow:none!important;border:2px solid var(--ink)!important;background:transparent!important}
+/* week by week: an editorial table */
+.bz-wk{border-top:3px solid var(--ink);margin:6px 0 10px}
+.bz-wk-h,.bz-wk-r{display:grid;grid-template-columns:1.1fr 1.6fr .8fr 1fr;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid rgb(25 25 25/.15);font-variant-numeric:tabular-nums}
+.bz-wk-h{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.bz-wk-r{font-size:15px}.bz-wk-r.zero{color:var(--ink-3)}
+.bz-wk-r span:nth-child(2){display:flex;align-items:center;gap:8px}
+.bz-wk-r i{display:block;height:8px;background:var(--clay);min-width:2px}
+.bz-wk-r.zero i{background:var(--sand-3)}
+.bz-wk-none{border-top:3px solid var(--ink);padding-top:10px}

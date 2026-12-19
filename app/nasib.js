@@ -150,6 +150,7 @@ const NASIB = (() => {
     async hostAnswer(id, status, note, sale) { const r = must(await sb.rpc('host_answer', {ask: id, new_status: status, note: note || null, sale: sale ?? null})); emit(); return r; },
     async postUpdate(place_id, kind, text, ends_at) { const r = must(await sb.from('updates').insert({place_id, kind, text, ends_at: ends_at || null}).select().single()); emit(); return r; },
     async metrics(placeId) { return must(await sb.rpc('host_metrics', {p: placeId})); },
+    async hostWeekly(placeId, weeks) { return must(await sb.rpc('host_weekly', {p: placeId, weeks: weeks || 8})) || []; },
 
     // ---------- emergency coordination (statements are never public; see supabase/emergency.sql) ----------
     async openIncident(simulation, place_id) { return must(await sb.from('incidents').insert({simulation, place_id: place_id || null}).select().single()); },

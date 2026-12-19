@@ -131,10 +131,20 @@
     $('#nh-post').onclick = async () => { const tx = $('#nh-t').value.trim(); if (!tx) return;
       try { await NASIB.postUpdate(place.id, $('#nh-k .on').dataset.k, tx); closeSheet(); toast(L('Posted', 'انتشر')); } catch (e) { toast(e.message); } };
   }
+  // week by week, from real records only: an editorial table, not a dashboard
+  function weeklyHTML(ws) {
+    const any = ws.some(w => w.visits || w.requests || +w.sales_aed);
+    if (!any) return `<p class="small bz-wk-none">${L('No verified visits, requests or paid sales yet. They appear here, week by week, as they happen.', 'ما في زيارات موثّقة ولا طلبات ولا مبيعات مدفوعة لين الحين. بتطلع هني أسبوع بأسبوع أول ما تصير.')}</p>`;
+    const max = Math.max(1, ...ws.map(w => w.visits));
+    const wk = d => new Date(d + 'T00:00:00').toLocaleDateString(lang === 'ar' ? 'ar-AE' : 'en-GB', {day: 'numeric', month: 'short'});
+    return `<div class="bz-wk"><div class="bz-wk-h"><span>${L('Week of', 'أسبوع')}</span><span>${L('Visits', 'زيارات')}</span><span>${L('Requests', 'طلبات')}</span><span>${L('Sales', 'مبيعات')}</span></div>
+      ${ws.slice().reverse().map(w => `<div class="bz-wk-r${w.visits || w.requests || +w.sales_aed ? '' : ' zero'}"><span>${wk(w.week)}</span><span><i style="width:${Math.round(w.visits / max * 100)}%"></i><b>${w.visits}</b></span><span>${w.requests}</span><span>${+w.sales_aed ? `${+w.sales_aed} ${L('AED', 'درهم')}` : '–'}</span></div>`).join('')}</div>`;
+  }
   async function openMetrics() {
-    const m = await NASIB.metrics(place.id);
+    const [m, ws] = await Promise.all([NASIB.metrics(place.id), NASIB.hostWeekly(place.id, 8).catch(() => [])]);
     const line = (n, en, ar, hint) => `<div class="item" style="display:block"><b style="font-size:26px">${n}</b><div class="small">${L(en, ar)}${hint ? ' · ' + L(...hint) : ''}</div></div>`;
-    openSheet(`<h1>${L('What Athar brought you', 'شو جاب لك أثر')}</h1><p class="lead">${L('Counted from real records only: verified Seal scans, requests, and sales you marked as paid.', 'محسوبة من سجلات حقيقية بس: مسح الختم الموثّق، والطلبات، والمبيعات اللي سجلتها مدفوعة.')}</p>
+    openSheet(`<h1>${L('What Athar brought you', 'شو جاب لك أثر')}</h1>
+      <h2>${L('The last eight weeks', 'آخر ثمانية أسابيع')}</h2>${weeklyHTML(ws)}<p class="lead">${L('Counted from real records only: verified Seal scans, requests, and sales you marked as paid.', 'محسوبة من سجلات حقيقية بس: مسح الختم الموثّق، والطلبات، والمبيعات اللي سجلتها مدفوعة.')}</p>
       <h2>${L('Visits', 'الزيارات')}</h2><div class="list">${line(m.visits, 'verified visits', 'زيارة موثّقة')}${line(m.visitors, 'different visitors', 'زائر مختلف')}${line(m.repeat_visitors, 'came back more than once', 'رجعوا أكثر من مرة')}${line(m.off_season_visits, 'visits outside winter', 'زيارات خارج الشتاء')}</div>
       <h2>${L('Interest', 'الاهتمام')}</h2><div class="list">${line(m.moments_shared, 'moments sent from here', 'لحظة انرسلت من هنا')}${line(m.people_reached, 'people who received them', 'شخص وصلته')}</div>
       <h2>${L('Requests and sales', 'الطلبات والمبيعات')}</h2><div class="list">${line(m.requests, 'requests received', 'طلب وصلك')}${line(m.fulfilled, 'handed over', 'تم تسليمها')}${line(m.confirmed_sales, 'confirmed sales', 'مبيعات مؤكدة', ['marked paid by you', 'سجلتها مدفوعة'])}${line('AED ' + m.sales_aed, 'confirmed sales value', 'قيمة المبيعات المؤكدة')}${line(m.new_customers, 'new customers', 'زبائن جدد', ['asked before ever visiting', 'طلبوا قبل ما يزورون'])}${line(m.remote_then_visited, 'asked from far away, then came', 'طلبوا من بعيد وبعدين جو')}</div>
