@@ -82,7 +82,7 @@ Both said it made them want to explore more of Al Dhafra and that they would use
 - A continuous Community feed, 24-hour stories, replies, profile pages and Messages (example content is labelled).
 - A confirmed local business partner, Al Khairat House (19 December 2026): its profile, logo and photographs, directions and stamp are in the app. Rewards, offers and a Seal are not switched on.
 - An anonymous six-question feedback form with an evidence export; a business model; this evidence page.
-- Automated suite at the last full run: 113 passed, 28 skipped (tests that run at one phone width), 0 failed. Later builds are in the commit history.
+- Automated suite, final full run on 19 December 2026 at commit `e54cb39` (app build `athar-v59`): 119 passed, 28 skipped (tests that run at one phone width), 0 failed. Details: [JUDGES.md §1.4](JUDGES.md#14-verified-automated-tests).
 
 ## Honest limits of the current MVP
 

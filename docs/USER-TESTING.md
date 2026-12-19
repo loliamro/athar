@@ -80,7 +80,7 @@ Captured from the live app in English (Arabic versions are in [`feedback/improve
 | <img src="feedback/improvements/before-4-scene-hints-en.png" width="330" alt="Before: the scene hint is one sentence"> | <img src="feedback/improvements/after-4-scene-hints-en.png" width="330" alt="After: a second hint shows a dashed area"> |
 
 ## 10. Checks on the changes
-Automated, by us (not users). At commit `d88fd9a` the full Playwright suite at three phone sizes gave 118 passed, 28 skipped (tests that run at one width) and 1 failed. The failure was a test whose click position assumed the layout before our help text moved it. We corrected the test and the modes spec then passed in full (30 passed). We did not re-run the whole suite after that test fix. These tests check that the case, joining, the scene game, Community, Places, the partner profile and Arabic still work. They are not user testing.
+Automated, by us (not users). Final full Playwright run at three phone sizes on 19 December 2026, commit `e54cb39` (app code as at `d88fd9a`, build `athar-v59`): 119 passed, 28 skipped (tests that run at one width), 0 failed. An earlier run at `d88fd9a` had one failure: a test clicked the scene photograph at a position measured before our new help text moved it. We changed the test to measure again, keeping its assertions, and the final run confirms it passes. These tests check that the case, joining, the scene game, Community, Places, the partner profile and Arabic still work. They are not user testing.
 
 ## 11. Limits
 - Two participants, and they are brothers, so their experiences are not independent.
