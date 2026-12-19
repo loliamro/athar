@@ -18,7 +18,6 @@ body.mode-inv .nav .trace{background:var(--v)}
 .feed-end{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 18px 30px;text-align:center}
 .feed-end .ar{font-family:var(--ar);font-size:22px}
 .feed-end .mono{font-size:10.5px}
-.demo-note{font-family:var(--mono);font-size:10.5px;color:var(--k2)}
 
 /* The Half, shown: a torn document. Yours is complete; the other half is dashed until a friend connects. */
 .st-pair{display:flex;margin:14px 18px 4px;min-height:92px}
@@ -35,6 +34,17 @@ body.mode-inv .nav .trace{background:var(--v)}
 .st-pair.joined .mine{background:var(--s)}
 .st-pair.joined{gap:0}.st-pair.joined .other{margin-inline-start:-3px}
 
+/* one language at a time in the chrome: the words that are not the reader's language are hidden */
+html[lang=en] .nav b[lang=ar],html[lang=en] .modebar b[lang=ar]{display:none}
+html[lang=ar] .nav .en,html[lang=ar] .modebar .en{display:none}
+html[lang=en] .modebar button .en{font-family:var(--en);font-weight:800;font-size:17px;letter-spacing:.02em;margin-top:4px}
+html[lang=en] .logo.sec span{display:none}
+html[lang=en] .section-h .ar[lang=ar]{display:none}
+.section-h .mono.en-only{display:none}
+.nav button i.en{font-style:normal}
+html[lang=ar] #locs .loc .t .en{display:none}
+html[lang=en] #locs .loc .t .ar{display:none}
+.lang-quick{font-weight:700}
 /* Messages */
 .msg-note{margin:0 18px 8px}
 .msg-list{margin:0 18px;border-top:2px solid var(--k)}

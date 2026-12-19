@@ -37,8 +37,8 @@ test('Community: stories row, a long continuous feed, nothing collapsed, positio
 test('the real fonts render, and the mode words are Reem Kufi', async ({page}) => {
   await open(page);
   const f = await page.evaluate(async () => { await document.fonts.ready; const q = s => getComputedStyle(document.querySelector(s)).fontFamily;
-    return {ar: q('.modebar button b'), en: q('.modebar button span'), loaded: [...document.fonts].filter(x => x.status === 'loaded').map(x => x.family)}; });
-  expect(f.ar).toContain('Reem Kufi'); expect(f.en).toContain('IBM Plex Mono');
+    return {ar: q('.modebar button b'), en: q('.modebar button .en'), loaded: [...document.fonts].filter(x => x.status === 'loaded').map(x => x.family)}; });
+  expect(f.ar).toContain('Reem Kufi'); expect(f.en).toContain('Bricolage Grotesque');
   for (const n of ['Reem Kufi', 'Bricolage Grotesque', 'IBM Plex Mono']) expect(f.loaded).toContain(n);
 });
 
@@ -52,7 +52,7 @@ test('Community world: tap an account for its profile, reply to a post, licensed
   await open(page);
   await page.evaluate(() => { localStorage.setItem('athar.lang', 'en'); ATHAR_MODE.set('com'); });
   await expect(page.locator('#feed-list .post').first()).toBeVisible();
-  await expect(page.locator('.demo-note')).toContainText('EXAMPLE POSTS');
+  await expect(page.locator('.demo-note, .issue')).toHaveCount(0);                       // no note or header above the feed
   // a profile opens from a post's author
   await page.locator('#feed-list [data-acc]').first().click();
   await expect(page.locator('#sheet-in')).toContainText(/EXAMPLE ACCOUNT|ATHAR TEAM/);
@@ -123,4 +123,18 @@ test('The Missing Half is played, not described: nothing about the friend’s al
     return {slide: typeof window.openScene, scene: typeof window.openWhatChanged};
   });
   expect(out.slide).toBe('function'); expect(out.scene).toBe('function');
+});
+
+test('language: a button in every header, and Investigation shows one language at a time', async ({page}) => {
+  await open(page);
+  await page.evaluate(() => { localStorage.setItem('athar.lang', 'en'); setLang('en'); show('walk'); });
+  for (const v of ['walk', 'atlas', 'feed', 'msgs', 'people']) { await page.evaluate(v => show(v), v); await expect(page.locator(`#v-${v} .lang-quick`)).toBeVisible(); }
+  await page.evaluate(() => { ATHAR_MODE.set('inv'); });
+  expect(await page.locator('.nav').innerText()).not.toMatch(/[\u0600-\u06FF]/);                  // English: no Arabic words in the bar
+  await page.locator('.view.on .lang-quick').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+  expect(await page.locator('.nav').innerText()).not.toMatch(/Play|Places|Profile/);                // Arabic: no English words in the bar
+  expect(await page.locator('.view.on .modebar').innerText()).not.toMatch(/INVESTIGATION|COMMUNITY/);
+  await page.locator('.view.on .lang-quick').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });

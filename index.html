@@ -1196,8 +1196,6 @@ function renderFeed(){
   $('#feed').innerHTML=`
     <div id="tr-strip">${keepTr}</div>
     <div id="rw-home">${keepRw}</div>
-    <div class="issue"><span>WHAT PEOPLE SAW TODAY</span><span lang="ar">ما رآه الناس اليوم</span></div>
-    <p class="fine demo-note" style="margin:0 18px 6px">${document.documentElement.lang==='ar'?'منشورات تجريبية من حسابات مختلقة، لتشوف كيف يبدو أثر. الإعجابات عليها أرقام تجريبية وليست تفاعلًا حقيقيًا. منشوراتك أنت حقيقية.':'EXAMPLE POSTS from made-up accounts, so you can see how Athar feels. Likes on them are example numbers, not real engagement. Your own posts are real.'}</p>
     <div id="feed-list"></div>
     <div id="feed-end" class="feed-end" hidden><div class="weave-rule" style="background-image:url(assets/dune/editorial/rule-teeth.svg);margin:26px 0 12px"></div><span class="mono">SAND KEEPS NOTHING FOR LONG · COME BACK TOMORROW</span><span lang="ar" class="ar">الرمل ما يحفظ كثير</span></div>
     <div id="feed-sentinel" style="height:1px"></div>`;
@@ -1240,8 +1238,8 @@ function renderAtlas(){
     return `<button class="pin" data-place-go="${p.id}" style="left:${x}%;top:${y}%"><b lang="ar">${p.ar}</b><span class="id" style="background-image:url(${p.idw})"></span><i></i></button>`}).join('')+`<button class="pin biz" data-biz style="left:70%;top:38%" aria-label="Khairat House, a real shop"><b lang="ar">بيت الخيرات</b><span class="id" style="background-image:url(assets/dune/weave/weave-grain-road.svg)"></span><i></i></button><span class="legend">LIWA · RUB' AL KHALI</span>`;
   $('#locs').innerHTML=ranks.map((p,i)=>{const live=TRACES.filter(t=>t.place===p.id).length+myTraces(p.id).filter(t=>Date.now()-t.t<24*H).length;
     return `<div class="loc" data-place-go="${p.id}" role="button" tabindex="0"><div class="id ph" style="background-image:url(${p.img||p.idw})"></div><div class="t">
-      <span class="mono">CUP NO. ${i+1} · ${fmt(score(p))} · ${live} TRACES TODAY</span><p class="ar" lang="ar">${p.ar}</p><p class="en">${p.name}</p>
-      <p class="offer"><b>${SEASONS[NOWS].name} now:</b> ${esc(p.offers[NOWS])}</p></div></div>`}).join('');
+      <span class="mono">${B2(`CUP NO. ${i+1} · ${fmt(score(p))} · ${live} TRACES TODAY`,`المركز ${i+1} · ${fmt(score(p))} · ${live} آثار اليوم`)}</span><p class="ar" lang="ar">${p.ar}</p><p class="en">${p.name}</p>
+      <p class="offer"><b>${B2(SEASONS[NOWS].name+' now:',({winter:'الشتاء',spring:'الربيع',summer:'الصيف',autumn:'الخريف'})[NOWS]+' الآن:')}</b> ${esc(p.offers[NOWS])}</p></div></div>`}).join('');
   renderRealPlace();
 }
 // ----- A REAL SHOP: Khairat House. Public listing facts only; no invented offers, prices, visits or reviews. -----
@@ -1253,7 +1251,7 @@ const BC=()=>((window.ATHAR_BIZ||{}).khairat)||{status:'listed',proposals:[]};
 const bizStatus=()=>BC().status==='partner'?B2('OFFICIAL ATHAR PARTNER','شريك رسمي في أثر'):B2('NOT YET AN ATHAR PARTNER','ليس شريكًا في أثر بعد');
 let _bizStamp='';const bizStamp=()=>{if(!_bizStamp&&window.ATHAR_STAMPS){try{_bizStamp=ATHAR_STAMPS.draw('khairat','a',{ink:'light',px:200}).toDataURL('image/png')}catch(e){}}return _bizStamp};
 function renderRealPlace(){const el=$('#real-place');if(!el)return;
-  el.innerHTML=`<div class="section-h"><span class="ar" lang="ar">مكان حقيقي</span><span class="mono">A REAL SHOP IN MADINAT ZAYED</span></div>
+  el.innerHTML=`<div class="section-h"><span class="ar" lang="ar">مكان حقيقي</span><span class="mono">${B2('A REAL SHOP IN MADINAT ZAYED','محل حقيقي في مدينة زايد')}</span></div>
     <div class="loc real" data-biz role="button" tabindex="0"><div class="id" style="background-image:url(assets/dune/weave/weave-grain-road.svg)"></div><div class="t">
       <span class="mono"><b>${B2('REAL SHOP','محل حقيقي')}</b> · ${bizStatus()}</span><p class="ar" lang="ar">${BIZ.ar}</p><p class="en">${BIZ.en}</p>
       <p class="offer">${B2('Foodstuffs shop, Madinat Zayed. Directions, a stamp for your stories, and what it needs to join.','محل مواد غذائية في مدينة زايد. اعرف طريقه، وضع ختمه على قصتك، وتعرّف على ما يحتاجه لينضم إلى أثر.')}</p></div></div>`}
