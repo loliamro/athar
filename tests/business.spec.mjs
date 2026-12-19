@@ -12,7 +12,7 @@ for (const lang of ['en', 'ar']) test(`Khairat House in Places (${lang}): profil
   await expect(sheet.locator('a[href^="https://www.google.com/maps/dir/?api=1&destination=23.6618182,53.7323804"]')).toBeVisible();
   await expect(sheet.locator('#biz-stamp canvas')).toHaveCount(1);
   const text = await sheet.innerText();
-  expect(text).not.toMatch(/56\s?937|4252|Ahmed|أحمد|\bAED\b|%|discount|خصم/i);        // no private contact, no invented prices or offers
+  expect(text).not.toMatch(/\+?971|\b0?5\d[ -]?\d{3}[ -]?\d{4}|\bAED\b|%|discount|خصم/i);        // no private contact, no invented prices or offers
   await page.locator('[data-biz-story]').click();                                    // the camera opens with this shop's stamp
   await expect(page.locator('.cm')).toBeVisible();
   expect(await page.evaluate(() => ATHAR_STAMPS.byId.khairat.en)).toBe('Khairat House');
@@ -46,5 +46,5 @@ test('the business app prepares Khairat House but creates nothing until the owne
   await expect(page.locator('#s-rewards input[data-k=name]').first()).toHaveValue('');   // the owner decides the rewards
   const saved = await page.evaluate(async () => ATHAR.kvGet('biz.place'));
   expect(saved).toBeFalsy();                                                                // no place, no key yet
-  expect(await page.evaluate(() => document.body.innerText)).not.toMatch(/56\s?937|Ahmed Salem|أحمد سالم/);
+  expect(await page.evaluate(() => document.body.innerText)).not.toMatch(/\+?971|\b0?5\d[ -]?\d{3}[ -]?\d{4}|contact person/i);
 });

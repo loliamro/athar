@@ -1,0 +1,125 @@
+# Athar (أثر): evidence for the judges
+
+*Nobody has the full story.* · ما أحد عنده القصة كاملة
+
+Team SDG (Amro Kamal Jallad, Mohammad Abu Zahra, Mousa Herzallah) · Tatweer Hackathon Edition 2 · Track 2: Community
+**Live MVP:** https://loliamro.github.io/athar/ · **Repository:** https://github.com/loliamro/athar · **Prepared:** 19 December 2026
+
+This page follows the official scoring criteria. Every claim links to evidence in this repository. Anything not yet received is marked **PENDING**; we have not filled any gap with invented evidence.
+
+| Criterion | Points | Where |
+|---|---:|---|
+| [1. Working MVP](#1-working-mvp) | 30 | live app, tests, architecture, real vs simulated |
+| [2. Problem and fit](#2-problem-and-fit) | 20 | problem, users, sources |
+| [3. Evidence from real users](#3-evidence-from-real-users) | 20 | [USER-TESTING.md](docs/USER-TESTING.md) (template, results pending) |
+| [4. Novelty](#4-novelty) | 15 | what is different and where in the code |
+| [5. Feasibility and impact](#5-feasibility-and-impact) | 15 | [BUSINESS-MODEL.md](docs/BUSINESS-MODEL.md) |
+| [6. Local partnership](#6-local-partnership-bonus) | up to 10 | [Khairat House](docs/partnerships/khairat-house/README.md): **not confirmed** |
+
+## 1. Working MVP
+
+**Try it:** https://loliamro.github.io/athar/ (phone or desktop, English or Arabic, no login). It is a static web app (installable PWA) with a real Supabase backend.
+
+**Demo video:** [`athar-demo.mp4`](athar-demo.mp4) (2 min 42 s) and its page [`final.html`](https://loliamro.github.io/athar/final.html) were recorded on 16 December on an **earlier build**. A recording of the current build is **PENDING**. Any staged recording is labelled staged.
+
+### 1.1 How to test the multiplayer mystery (two phones)
+1. Phone A: open the live link, tap **Start**, choose a name. You receive your half of the case *Who took the star charts?*
+2. On **Play**, tap **Invite a friend** and send the link to phone B (a second browser also works). Opening it gives B the *other* half.
+3. Both open the case and tap **Show my evidence**. Each phone then sees the other's alibis stay hidden on a torn half until you **slide the halves together**.
+4. Tap **Look closer at the scene** (find the one object that was added), then **Accuse**. The culprit is drawn per pair and kept on the server; neither phone can read it.
+5. The ending opens only after a place's Seal is scanned. Real Seals need a place's own device, so judges can use **Try the interactive demo** (first screen), which simulates the friend, a farm and a previous visitor on one phone and is labelled DEMO throughout.
+
+The automated tests play the full game as separate browser contexts ("phones") against the live database: see 1.4. A manual two-phone run on real phones is **PENDING** ([checklist](docs/TWO-DEVICE-TEST.md)).
+
+### 1.2 Architecture and data flow
+```mermaid
+flowchart LR
+  subgraph Phone["Visitor phone: static PWA (GitHub Pages)"]
+    UI["Investigation + Community UI<br/>index.html, app/*.js"]
+    AI["On-device AI (transformers.js):<br/>e5 suggestions, whisper speech"]
+    LS[("Local storage:<br/>profile, stories, chats, journal")]
+  end
+  subgraph Biz["Place device: business app"]
+    KEY["Private signing key<br/>(Web Crypto, never leaves device)"]
+    SEAL["Live Seal QR, new every 30 s"]
+  end
+  subgraph SB["Supabase"]
+    DB[("Postgres + row-level security<br/>case rules, sessions, places, feedback")]
+    EF["Edge function 'seal': checks the signature"]
+  end
+  KEY --> SEAL
+  SEAL -- "visitor scans" --> UI
+  UI -- "anonymous auth, RPC calls" --> DB
+  UI -- "Seal for server-recorded actions" --> EF --> DB
+  UI <--> LS
+  UI <--> AI
+```
+**A sealed visit:** the place's device signs `(place, 30-second window)` with an ECDSA P-256 key and shows it as a QR. The visitor app checks the signature against the place's public key (`app/core.js`, registry in `app/places.json` and the `places` table). For actions the server records, the `seal` edge function checks it again ([`supabase/functions/seal`](supabase/functions/seal/index.ts)). The case answers live only in the database; the phones never hold them ([`supabase/story-case.sql`](supabase/story-case.sql)).
+
+**What a Seal does and does not prove.** A valid signature shows that the code was made by that place's key within the last window. It does **not** independently prove that the visitor is physically there: a live code could be photographed and relayed during its 30 seconds ([docs/AUDIT.md](docs/AUDIT.md) says so). We call it a verified Seal scan, not proof of presence.
+
+Further technical notes: [docs/BACKEND.md](docs/BACKEND.md) (setup, security rules), [docs/STORY.md](docs/STORY.md) (case design), [docs/EMERGENCY.md](docs/EMERGENCY.md) (The Missing Minutes), [docs/ATHAR-DESIGN-SYSTEM.md](docs/ATHAR-DESIGN-SYSTEM.md).
+
+### 1.3 Implemented versus simulated
+| Area | Status |
+|---|---|
+| Signed Seals (sign, rotate, verify, replay and forgery rejected) | **Real**, tested |
+| Two-player mystery, server-held answer, evidence sharing, Missing Half join, accusation | **Real** (Supabase) |
+| Buried halves and the notification that someone found yours | **Real** records; in-app only, no push notifications |
+| Story camera, filters, location stamps, 24-hour stories | **Real**, on the phone |
+| Business app: Seal, requests, weekly numbers from real records | **Real** |
+| Interactive demo, Demo farm · Liwa, Salem (demo friend), "previous visitor" | **Simulated**, labelled DEMO |
+| Community feed (80 items), 14+ accounts, likes, example replies, 21 story circles | **Simulated** example content from made-up accounts; photographs are real and licensed ([credits](assets/photo-plain/dhafra/CREDITS.md)). Your own posts, likes and replies are real on your phone. |
+| Messages | Small chat; the six threads are **simulated** with scripted, labelled replies. Real friend-to-friend chat is not built. |
+| *What changed?* quick rounds | Example rounds; the added object is disclosed on screen |
+| Companion and desert identities | Rule-based, **not** AI |
+| On-device AI (suggesting a half, speech to text) | **Real**, runs in the browser; no content leaves the phone |
+| Khairat House | **Real shop**, public listing facts only; **not a confirmed partner**; no rewards, Seal or visits yet |
+| Emergency (998 first; The Missing Minutes) | Real tool; it never diagnoses; simulations labelled |
+| Anonymous feedback form | **Real**, working; **0 real submissions so far** |
+
+### 1.4 Verified automated tests
+Playwright with Microsoft Edge at three phone widths (320, 390, 430). **Last complete run (19 December, before the final text-only edits): 113 passed, 28 skipped, 0 failed.** The skips are tests that run at one width only. Later changes were checked with targeted runs: 82 passed / 8 skipped / 0 failed (modes, Arabic, visitor, traces, demo, camera) and 30 passed (modes). One farm-portal test failed once under load in an earlier full run and passed when re-run alone. Run them yourself: `npm install` then `npm test` (config: [playwright.config.mjs](playwright.config.mjs), tests: [tests/](tests/)). Automated tests support technical claims only; they are not user testing.
+
+### 1.5 Where the code is
+Seals and crypto: [`app/core.js`](app/core.js) · multiplayer client and UI: [`app/nasib.js`](app/nasib.js), [`app/story-ui.js`](app/story-ui.js) · case rules (server): [`supabase/story*.sql`](supabase/) · modes and navigation: [`app/modes.js`](app/modes.js) · Missing Half and scene game: `app/story-ui.js`, [`app/whatchanged.js`](app/whatchanged.js) · feed and sample world: [`app/feed-data.js`](app/feed-data.js) · business app: [`app/business.html`](app/business.html) · on-device AI: [`app/story-ai.js`](app/story-ai.js) · emergency tool: [`emergency.html`](emergency.html).
+
+## 2. Problem and fit
+
+**The problem.** Liwa's winter festival drew "more than 700,000 visitors" in 23 days in 2025/26 ([Abu Dhabi Media Office](https://www.mediaoffice.abudhabi/en/arts-culture/liwa-international-festival-2026-liwa-2026-highlights-al-dhafra-region-as-leading-winter-tourism-destination-in-abu-dhabi/)). The season ends and little gives visitors or residents a reason to explore Al Dhafra's farms, shops, crafts and quiet places the rest of the year. Festival attendance is not unique users; we make no claim about seasonal business losses.
+
+**Users.** Al Dhafra residents, UAE domestic visitors, international visitors, and adult friend groups. Participants: independent shops, cafés, date farms, artisans and storytellers.
+
+**Why Community track.** Athar connects people to each other and to local places through shared play, a Community feed, and a free way for local businesses to take part. Verified market context and sources: [docs/BUSINESS-MODEL.md §3](docs/BUSINESS-MODEL.md#3-verified-market-context). Earlier internal research notes (15 December): [docs/COMPETITION.md](docs/COMPETITION.md).
+
+## 3. Evidence from real users
+
+**Status: results PENDING.** What exists:
+- [docs/USER-TESTING.md](docs/USER-TESTING.md): the report template. Only one fact is confirmed: our Milestone 3 submission reported a test by two brothers who live in Al Dhafra. Participants, dates, ratings, quotations, footage and the "feedback to change" table are **PENDING**. The template also lists a conflict we still have to settle: our 16 December description said no new external testers had played.
+- An anonymous in-app feedback form (six 1 to 5 questions plus optional comments) and an export script for real submissions ([scripts/export-feedback.sh](scripts/export-feedback.sh), [supabase/feedback-v2.sql](supabase/feedback-v2.sql)). **0 real submissions to date.**
+- Milestone 3 test kit and checklist (historical): [docs/TESTER-KIT.md](docs/TESTER-KIT.md), [docs/TWO-DEVICE-TEST.md](docs/TWO-DEVICE-TEST.md).
+- Internal reviews, **not** user testing: [REVIEW-18DEC.md](docs/REVIEW-18DEC.md), [REVIEW-18DEC-AFTER.md](docs/REVIEW-18DEC-AFTER.md).
+- Consented testing footage: **PENDING.** What we learned and changes made because of feedback: **PENDING.**
+
+## 4. Novelty
+
+What we built that we believe is distinctive, with where to see it. We make no claim of worldwide uniqueness.
+- **Asymmetric two-player investigations.** Each player holds different evidence; the answer sits on the server; the case needs both halves ([docs/STORY.md](docs/STORY.md)).
+- **Physical exploration.** The ending and buried discoveries open only after scanning a place's own signed, rotating Seal ([§1.2](#12-architecture-and-data-flow)). The Seal is a verified scan, not proof of presence.
+- **Community contribution.** Notes and halves left at places for the next visitor; a notice when someone finds yours.
+- **On-device AI.** Suggestions and speech run in the browser, no content sent to an AI provider.
+- **Local identity.** Arabic-first editorial design built on Sadu weaving, not a generic game skin ([docs/DESIGN.md](docs/DESIGN.md), [docs/ATHAR-DESIGN-SYSTEM.md](docs/ATHAR-DESIGN-SYSTEM.md)).
+
+**Competitor comparison: PENDING** (official Liwa festival app, Baadr, tourism and loyalty apps). Until it is verified from their own pages we do not state what they lack.
+
+## 5. Feasibility and impact
+
+Full document: **[docs/BUSINESS-MODEL.md](docs/BUSINESS-MODEL.md)**. In short: core play and Community stay free; basic business listings and participation are free; purchases go directly to the business with no Athar commission in the pilot; revenue is planned from commissioned cultural campaigns and optional advanced business services; cultural contributors are paid when work is funded. Costs, three scenarios and break-even are worked out there. **Every financial figure is a labelled assumption, not an achieved result.** Athar has no revenue today.
+
+## 6. Local partnership (bonus)
+
+**Status: not confirmed. No partnership proof is in the repository.**
+Khairat House for Foodstuffs Trading (بيت الخيرات لتجارة المواد الغذائية), Madinat Zayed, is a real shop shown in the app from its public listing: profile, map pin, directions, a stamp and clearly marked proposed experiences. The shop has not confirmed participation in writing, and the app labels it "not yet an Athar partner". Details and the exact evidence we still need: [docs/partnerships/khairat-house](docs/partnerships/khairat-house/README.md). Proof link: **PENDING** (to be added only with written confirmation and permission to publish).
+
+## Known limits
+Arabic text needs a native-speaker read. Camera scanning and offline use are not tested on real phones. Mirfa and Delma have few photographs and none for coffee or crafts. The demo video predates the current build. Some older documents describe earlier builds; see the note at the top of the README history section.

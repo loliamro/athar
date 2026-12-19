@@ -1,3 +1,5 @@
+NOTE (19 December 2026): this document describes the build of 16 December and is kept as a historical record. The current description is in README.md and JUDGES.md. Where they differ (two modes, new navigation, user-testing status, business model), those are current. Wording on the Seal: a valid signature authenticates the code; it does not independently prove physical presence.
+
 ATHAR (أثر): WHAT IT IS, WHAT IT DOES, AND WHAT IS NOT DONE YET
 Team SDG · Tatweer Hackathon Edition 2, Track 2 (Community) · state on 16 December 2026 (updated for the whodunit, round 2)
 Live: https://loliamro.github.io/athar/

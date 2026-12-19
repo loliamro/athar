@@ -7,7 +7,7 @@ Live MVP: https://loliamro.github.io/athar/ · Repository: https://github.com/lo
 
 ## 1. What Athar is for
 
-Athar is a cultural exploration game for Al Dhafra. People play a mystery with a friend, visit real places, scan a place's signed Seal to prove they were there, and leave something for the next visitor. It is not mainly a commercial product. Revenue is there to keep it running for the community, in this order of priority:
+Athar is a cultural exploration game for Al Dhafra. People play a mystery with a friend, visit real places, scan a place's signed Seal (a verified scan of that place's live code), and leave something for the next visitor. It is not mainly a commercial product. Revenue is there to keep it running for the community, in this order of priority:
 
 1. Meaningful experiences for visitors and residents.
 2. Reasons to explore Al Dhafra all year, not only in festival season.

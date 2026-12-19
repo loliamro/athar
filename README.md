@@ -2,7 +2,75 @@
 
 [![Athar: the sand keeps it](screenshots/banner.png)](https://loliamro.github.io/athar/)
 
-**[Open the live app →](https://loliamro.github.io/athar/)** · [Business app](https://loliamro.github.io/athar/app/business.html) · [Screenshots](SCREENSHOTS.md) · [Design system](docs/DESIGN.md)
+### Nobody has the full story. · ما أحد عنده القصة كاملة.
+
+A mystery for two, set in the real places of Al Dhafra. Team SDG, Tatweer Hackathon Edition 2, Track 2: Community.
+
+**[Try the working app →](https://loliamro.github.io/athar/)** · **[JUDGES.md: all evidence by scoring criterion](JUDGES.md)** · [Business app](https://loliamro.github.io/athar/app/business.html) · Demo video: [recorded 16 Dec on an earlier build](athar-demo.mp4); current-build recording pending
+
+## The problem and the idea
+
+Liwa's festival brought "more than 700,000 visitors" in 23 days last winter ([Abu Dhabi Media Office](https://www.mediaoffice.abudhabi/en/arts-culture/liwa-international-festival-2026-liwa-2026-highlights-al-dhafra-region-as-leading-winter-tourism-destination-in-abu-dhabi/)). Then the season ends, and little gives people a reason to explore Al Dhafra's farms, shops, crafts and quiet places the rest of the year.
+
+Athar gives you a reason. You and a friend each get a different half of a case, *Who took the star charts?* (fiction, set in 1970 Liwa). Neither of you can solve it alone. The ending and the things people leave behind open at real places, when you scan the place's own signed Seal. Local businesses join for free and choose what they offer.
+
+## Two modes
+
+| | |
+|---|---|
+| **Investigation (التحقيق)**: the mystery. *Play*: one case, one objective, one action; the torn Half, the Journal and a quick game. *Places*: what is waiting at each place. *Profile*. | **Community (المجتمع)**: *For You*, Friends, Create and Messages. 24-hour stories with location stamps, a photo-led feed and conversations. The feed is example content from made-up accounts, clearly separated from real activity. |
+
+| Play | The Missing Half | Community | Places |
+|:--:|:--:|:--:|:--:|
+| <img src="screenshots/dual-mode/play-en-390.png" width="190" alt="Play: the case card with the torn Half"> | <img src="screenshots/dual-mode/join-revealed-en-390.png" width="190" alt="The two halves joined, revealing who has no alibi"> | <img src="screenshots/dual-mode/lang-com-en-390.png" width="190" alt="Community: stories row and feed"> | <img src="screenshots/dual-mode/lang-places-en-390.png" width="190" alt="Places, including a real shop"> |
+
+Screenshots are from the running app (390 px phone width). More: [SCREENSHOTS.md](SCREENSHOTS.md).
+
+## Quick start
+
+- **Play now:** open https://loliamro.github.io/athar/ on a phone. For two players, tap *Invite a friend* on *Play* and send the link. The exact steps are in [JUDGES.md §1.1](JUDGES.md#11-how-to-test-the-multiplayer-mystery-two-phones). *Try the interactive demo* simulates a friend and a farm on one phone (labelled DEMO).
+- **Run locally:** `npm install`, then `npm run serve` (http://127.0.0.1:8765/) and `npm test` (Playwright with Microsoft Edge, three phone sizes).
+
+## Where to find things
+
+| You want | Go to |
+|---|---|
+| Evidence by scoring criterion | [JUDGES.md](JUDGES.md) |
+| Architecture, data flow, real vs simulated | [JUDGES.md §1](JUDGES.md#1-working-mvp) |
+| Real-user testing (template; results pending) | [docs/USER-TESTING.md](docs/USER-TESTING.md) |
+| Business model, finances, impact | [docs/BUSINESS-MODEL.md](docs/BUSINESS-MODEL.md) |
+| Local partnership status (not confirmed) | [docs/partnerships/khairat-house](docs/partnerships/khairat-house/README.md) |
+| Security notes and known limits | [docs/AUDIT.md](docs/AUDIT.md) |
+| Design system | [docs/ATHAR-DESIGN-SYSTEM.md](docs/ATHAR-DESIGN-SYSTEM.md), [docs/DESIGN.md](docs/DESIGN.md) |
+| Backend setup | [docs/BACKEND.md](docs/BACKEND.md) |
+
+## Changes since Milestone 3 (15 December)
+
+- Two clearly separate modes with a switch, an Arabic and English language button in every header, and one language at a time in the navigation.
+- The case simplified to one objective and one action; the torn Half, an automatic Journal, and a scene step (*What changed?*) leading to the accusation.
+- Places led by photographs; a "next visitor" tab at every place; a notice when someone finds what you left.
+- A continuous Community feed, 24-hour stories, replies, profile pages and Messages (example content is labelled).
+- A real local shop, Khairat House, shown from its public listing with directions and a stamp. It is not a confirmed partner.
+- An anonymous six-question feedback form with an evidence export; a business model; this evidence page.
+- Automated suite at the last full run: 113 passed, 28 skipped (tests that run at one phone width), 0 failed. Later builds are in the commit history.
+
+## Honest limits of the current MVP
+
+- No real farm or shop has confirmed joining; the farm stage uses a labelled demo farm. Real Seals need a place's own device.
+- A valid Seal scan authenticates a signed code; it is not independent proof that someone is physically there.
+- The feed, accounts, chat threads and some rounds are simulated example content.
+- Real-user testing results, the competitor comparison and a recording of the current build are pending.
+- Camera scanning and offline use are not yet tested on real phones. The Arabic needs a native read.
+
+## Team
+
+Amro Kamal Jallad (leader), Mohammad Abu Zahra, Mousa Herzallah. Tools and AI used: on-device open-source models in the app (multilingual-e5-small, whisper-base) and Claude Code for development.
+
+---
+
+## Earlier README (kept as written, not the current MVP description)
+
+*The sections below are the project's earlier README, preserved for history. Where they differ from the sections above (features, testing status, business model, partnership status), the sections above are current.*
 
 ## Why Athar exists
 
@@ -12,7 +80,7 @@
 
 **Athar lets you bury a note, a photo or a gift at a real place in Al Dhafra. It opens only for someone who stands there.**
 
-Every place has an **Athar Seal**: a code on its screen, signed by the place, that changes every 30 seconds, so a screenshot or a forwarded code does not work. Scanning it proves you are there. Then you can:
+Every place has an **Athar Seal**: a code on its screen, signed by the place, that changes every 30 seconds, so a screenshot or a forwarded code does not work. A valid scan shows the code was made by that place's key in the last 30 seconds; it is a verified scan, not independent proof that you are there. Then you can:
 
 1. **Dig.** The place shows mounds of sand, one per buried note, in a list or in **AR** (point your camera at the ground; the notes sit around you). Press and hold to dig one up: a tip from the farmer, a photo from a visitor 11 days ago, a gift of grains from a business.
 2. **Bury.** Leave your own note, and choose who can dig it up: **anyone who stands here**, **only the next person** (then it is gone), **your family**, or **future you** on your next visit. You can also lock it until a season ("opens in summer").
@@ -28,7 +96,7 @@ Why people come back: something is always waiting under the sand somewhere, a no
 | **Oasis** | Adopt a real palm in Liwa, collect 20 stamps, build a family oasis. |
 | **Ride check-in** | Before the dunes, tell your group when you will be back. |
 
-**Prototype note:** sample notes come from the sample accounts. Your own notes are stored on your phone; opening them on other phones needs the shared Athar server, the next build step.
+**Prototype note (15 December):** sample notes come from the sample accounts. Your own notes are stored on your phone; opening them on other phones needs the shared Athar server, the next build step.
 
 Tatweer Hackathon Edition 2, Track 2: Community. Team SDG.
 
