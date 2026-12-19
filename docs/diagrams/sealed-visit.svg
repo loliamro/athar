@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 980" width="1200" height="980" role="img" aria-labelledby="t d"><title id="t">Data flow of a sealed visit</title><desc id="d">A place device signs a 30-second code. The visitor scans it. The app checks the signature, the server checks it again for recorded actions, and the result is a verified scan, not independent proof of presence.</desc>
+<defs><marker id="a" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 z" fill="#191919"/></marker></defs>
+<rect width="1200" height="980" fill="#F5EFE3"/>
+<text x="600" y="50" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#191919">DATA FLOW OF A SEALED VISIT</text>
+<rect x="130" y="90" width="1000" height="100" fill="#fff" stroke="#425D43" stroke-width="5"/>
+<text x="152" y="132.2" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#191919">The place device signs</text>
+<text x="152" y="166.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="400" fill="#191919">(place, 30-second window) with its private key</text>
+<rect x="40" y="110" width="70" height="60" fill="#425D43" stroke="#425D43" stroke-width="4"/>
+<text x="75.0" y="151.9" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#F5EFE3">1</text>
+<line x1="630" y1="194" x2="630" y2="238" stroke="#191919" stroke-width="5" marker-end="url(#a)"/>
+<rect x="130" y="240" width="1000" height="100" fill="#fff" stroke="#191919" stroke-width="5"/>
+<text x="152" y="282.20000000000005" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#191919">It shows the result as a QR code</text>
+<text x="152" y="316.00000000000006" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="400" fill="#191919">a new one every 30 seconds</text>
+<rect x="40" y="260" width="70" height="60" fill="#191919" stroke="#191919" stroke-width="4"/>
+<text x="75.0" y="301.9" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#F5EFE3">2</text>
+<line x1="630" y1="344" x2="630" y2="388" stroke="#191919" stroke-width="5" marker-end="url(#a)"/>
+<rect x="130" y="390" width="1000" height="100" fill="#fff" stroke="#2538D9" stroke-width="5"/>
+<text x="152" y="432.20000000000005" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#191919">The visitor scans it in the app</text>
+<text x="152" y="466.00000000000006" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="400" fill="#191919">with the phone camera</text>
+<rect x="40" y="410" width="70" height="60" fill="#2538D9" stroke="#2538D9" stroke-width="4"/>
+<text x="75.0" y="451.9" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#F5EFE3">3</text>
+<line x1="630" y1="494" x2="630" y2="538" stroke="#191919" stroke-width="5" marker-end="url(#a)"/>
+<rect x="130" y="540" width="1000" height="100" fill="#fff" stroke="#191919" stroke-width="5"/>
+<text x="152" y="582.2" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#191919">The app checks the signature</text>
+<text x="152" y="616.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="400" fill="#191919">with the place's public key (app/core.js)</text>
+<rect x="40" y="560" width="70" height="60" fill="#191919" stroke="#191919" stroke-width="4"/>
+<text x="75.0" y="601.9" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#F5EFE3">4</text>
+<line x1="630" y1="644" x2="630" y2="688" stroke="#191919" stroke-width="5" marker-end="url(#a)"/>
+<rect x="130" y="690" width="1000" height="100" fill="#fff" stroke="#2538D9" stroke-width="5"/>
+<text x="152" y="732.2" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#191919">For actions the server records</text>
+<text x="152" y="766.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="400" fill="#191919">the 'seal' edge function checks it again, then Supabase writes</text>
+<rect x="40" y="710" width="70" height="60" fill="#2538D9" stroke="#2538D9" stroke-width="4"/>
+<text x="75.0" y="751.9" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#F5EFE3">5</text>
+<line x1="630" y1="794" x2="630" y2="838" stroke="#191919" stroke-width="5" marker-end="url(#a)"/>
+<rect x="130" y="840" width="1000" height="100" fill="#F3C43D" stroke="#ED432B" stroke-width="5"/>
+<text x="152" y="882.2" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#191919">Result: a verified Seal scan</text>
+<text x="152" y="916.0" text-anchor="start" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="400" fill="#191919">authenticates the code; does not prove presence</text>
+<rect x="40" y="860" width="70" height="60" fill="#ED432B" stroke="#ED432B" stroke-width="4"/>
+<text x="75.0" y="901.9" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#F5EFE3">6</text>
+</svg>

@@ -20,9 +20,11 @@ Athar gives you a reason. You and a friend each get a different half of a case, 
 |---|---|
 | **Investigation (التحقيق)**: the mystery. *Play*: one case, one objective, one action; the torn Half, the Journal and a quick game. *Places*: what is waiting at each place. *Profile*. | **Community (المجتمع)**: *For You*, Friends, Create and Messages. 24-hour stories with location stamps, a photo-led feed and conversations. The feed is example content from made-up accounts, clearly separated from real activity. |
 
-| Play | The Missing Half | Community | Places |
-|:--:|:--:|:--:|:--:|
-| <img src="screenshots/dual-mode/play-en-390.png" width="190" alt="Play: the case card with the torn Half"> | <img src="screenshots/dual-mode/join-revealed-en-390.png" width="190" alt="The two halves joined, revealing who has no alibi"> | <img src="screenshots/dual-mode/lang-com-en-390.png" width="190" alt="Community: stories row and feed"> | <img src="screenshots/dual-mode/lang-places-en-390.png" width="190" alt="Places, including a real shop"> |
+| Play | The Missing Half |
+|:--:|:--:|
+| <img src="screenshots/dual-mode/play-en-390.png" width="360" alt="Play: the case card with the torn Half"> | <img src="screenshots/dual-mode/join-revealed-en-390.png" width="360" alt="The two halves joined, revealing who has no alibi"> |
+| **Community** | **Places** |
+| <img src="screenshots/dual-mode/lang-com-en-390.png" width="360" alt="Community: stories row and feed"> | <img src="screenshots/dual-mode/lang-places-en-390.png" width="360" alt="Places, including a real shop"> |
 
 Screenshots are from the running app (390 px phone width). More: [SCREENSHOTS.md](SCREENSHOTS.md).
 

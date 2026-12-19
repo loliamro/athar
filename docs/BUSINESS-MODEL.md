@@ -59,18 +59,7 @@ What this does not tell us: festival attendance is not unique users or paying cu
 
 ## 5. How value reaches the community
 
-```mermaid
-flowchart LR
-  A[Visitor discovers Athar] --> B[Starts an investigation with a friend]
-  B --> C[Finds a local place on the map]
-  C --> D[Visits a participating business]
-  D --> E[Optionally buys directly from it]
-  D --> F[Scans the place's signed Seal: discovery or memory]
-  E --> F
-  F --> G[Shares the experience in Community]
-  G --> H[Another visitor is encouraged to explore]
-  H --> A
-```
+<p align="center"><img src="diagrams/value-flow.svg" alt="Value flow: a visitor discovers Athar, starts an investigation with a friend, finds a local place, visits a participating business, scans its signed Seal, shares the experience in Community, and another visitor is encouraged to explore. Buying directly from the business is optional." width="100%"></p>
 
 Local spending is a possible result, never a requirement: every step up to the Seal scan works without buying anything.
 

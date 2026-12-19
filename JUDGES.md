@@ -32,28 +32,9 @@ This page follows the official scoring criteria. Every claim links to evidence i
 The automated tests play the full game as separate browser contexts ("phones") against the live database: see 1.4. A manual two-phone run on real phones is **PENDING** ([checklist](docs/TWO-DEVICE-TEST.md)).
 
 ### 1.2 Architecture and data flow
-```mermaid
-flowchart LR
-  subgraph Phone["Visitor phone: static PWA (GitHub Pages)"]
-    UI["Investigation + Community UI<br/>index.html, app/*.js"]
-    AI["On-device AI (transformers.js):<br/>e5 suggestions, whisper speech"]
-    LS[("Local storage:<br/>profile, stories, chats, journal")]
-  end
-  subgraph Biz["Place device: business app"]
-    KEY["Private signing key<br/>(Web Crypto, never leaves device)"]
-    SEAL["Live Seal QR, new every 30 s"]
-  end
-  subgraph SB["Supabase"]
-    DB[("Postgres + row-level security<br/>case rules, sessions, places, feedback")]
-    EF["Edge function 'seal': checks the signature"]
-  end
-  KEY --> SEAL
-  SEAL -- "visitor scans" --> UI
-  UI -- "anonymous auth, RPC calls" --> DB
-  UI -- "Seal for server-recorded actions" --> EF --> DB
-  UI <--> LS
-  UI <--> AI
-```
+<p align="center"><img src="docs/diagrams/architecture.svg" alt="Architecture: the visitor phone (static web app, on-device AI, local storage) talks to Supabase (database with row-level security and the seal edge function); the place device holds a private key and shows a live signed Seal that the visitor scans." width="100%"></p>
+<p align="center"><img src="docs/diagrams/sealed-visit.svg" alt="Data flow of a sealed visit in six steps: the place signs, shows a QR, the visitor scans, the app checks the signature, the server checks it again for recorded actions, and the result is a verified scan that does not prove presence." width="100%"></p>
+
 **A sealed visit:** the place's device signs `(place, 30-second window)` with an ECDSA P-256 key and shows it as a QR. The visitor app checks the signature against the place's public key (`app/core.js`, registry in `app/places.json` and the `places` table). For actions the server records, the `seal` edge function checks it again ([`supabase/functions/seal`](supabase/functions/seal/index.ts)). The case answers live only in the database; the phones never hold them ([`supabase/story-case.sql`](supabase/story-case.sql)).
 
 **What a Seal does and does not prove.** A valid signature shows that the code was made by that place's key within the last window. It does **not** independently prove that the visitor is physically there: a live code could be photographed and relayed during its 30 seconds ([docs/AUDIT.md](docs/AUDIT.md) says so). We call it a verified Seal scan, not proof of presence.

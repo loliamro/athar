@@ -607,7 +607,7 @@
 
 <aside class="side">
   <h1>athar<span>أثر</span></h1>
-  <p><b>The sand keeps it.</b> Athar lets you bury a note, a photo or a gift at a real place in Al Dhafra. It opens only for someone who stands there: each place shows a live, signed Seal that changes every 30 seconds, so only a real visit can dig. Every visit also earns grains for local rewards and points for the place in the year-round Place Cup.</p>
+  <p><b>The sand keeps it.</b> Athar lets you bury a note, a photo or a gift at a real place in Al Dhafra. It opens for someone who scans that place's Seal: each place shows a live, signed Seal that changes every 30 seconds, so an old screenshot or a forwarded code stops working. Every visit also earns grains for local rewards and points for the place in the year-round Place Cup.</p>
   <small>Tatweer Hackathon Edition 2 · Track 2 · Example people and numbers are made up; the Athar team is real · Photos: Wikimedia Commons, treated · Ornaments: Naqsh (CC0), recoloured · <a href="dev/gallery.html">asset gallery</a> · <a href="dune.html">dune version</a> · <a href="classic.html">classic</a></small>
 </aside>
 
@@ -1847,7 +1847,7 @@ const AR={
  "ME":"أنا",
  "BACK BY 7:00":"الرجعة 7:00",
  "Visit. Seal. Earn.":"زُر. اختم. اكسب.",
- "Every real visit to Al Dhafra, proven and rewarded.":"كل زيارة حقيقية للظفرة، مثبتة ولها مكافأة.",
+ "Every verified Seal scan in Al Dhafra, rewarded.":"كل مسح ختم موثّق في الظفرة، ولها مكافأة.",
  "SEALED VISITS TODAY":"زيارات مختومة اليوم",
  "LIVE FROM THE PLACES":"مباشر من الأماكن",
  "WHAT PEOPLE SAW TODAY · ANY OF IT COULD MATTER":"ما رآه الناس اليوم · قد يكون لأي منه شأن",
@@ -2062,7 +2062,7 @@ if(LANG==='ar')setLang('ar',!qLang);
 // ===== FIRST-RUN INTRO: typographic =====
 const INTRO=[
  {g:'أثر',w:'festival',en:'Come back to Al Dhafra all year',ar:'ارجع للظفرة طول السنة',t:'Hundreds of thousands of people visit Al Dhafra for a few festival weeks. Athar gives you reasons to come back all year: notes buried at real places, rewards that are spent only at local farms, cafés and crafts.',ta:'مئات الآلاف يزورون الظفرة في أسابيع المهرجانات. أثر يعطيك أسباب ترجع طول السنة: رسائل مدفونة في أماكن حقيقية، ومكافآت ما تنصرف إلا في مزارع ومقاهي وحِرف المنطقة.'},
- {g:'احفر',w:'horse-teeth',en:'Dig where you stand',ar:'احفر مكانك',t:'Each place shows a live Seal that changes every 30 seconds. Scan it to prove you are there, then dig up what others buried and earn grains.',ta:'كل مكان يعرض ختم مباشر يتغيّر كل 30 ثانية. امسحه عشان تثبت إنك هناك، بعدين احفر اللي دفنه غيرك واكسب حبات.'},
+ {g:'احفر',w:'horse-teeth',en:'Dig where you stand',ar:'احفر مكانك',t:'Each place shows a live Seal that changes every 30 seconds. Scan it to unlock what is here, then dig up what others buried and earn grains.',ta:'كل مكان يعرض ختم مباشر يتغيّر كل 30 ثانية. امسحه عشان تفتح اللي هنا، بعدين احفر اللي دفنه غيرك واكسب حبات.'},
  {g:'الصيف',w:'summer-x3',en:'Summer counts three times',ar:'الصيف ×٣',t:'Places compete all year in the Place Cup. Off-season visits count more, so come back every season.',ta:'الأماكن تتنافس طول السنة في كأس الأماكن. زيارات خارج الموسم تنحسب أكثر، فارجع كل موسم.'},
  {g:'الواحة',w:'date-season',en:'Grow your oasis',ar:'واحتك في ليوا',t:'Adopt a real palm in Liwa, collect the stamps of Al Dhafra, and build an oasis with your family.',ta:'تبنَّ نخلة حقيقية في ليوا، واجمع طوابع الظفرة، وابنِ واحة مع عائلتك.'}];
 function showIntro(){let i=0;const box=document.createElement('div');box.className='intro';$('#app').appendChild(box);
