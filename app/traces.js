@@ -44,7 +44,7 @@
   // the community opens with Athar's own headline, then the row of stories (app/stories.js)
   function render() {
     const el = $('#tr-strip'); if (!el) return;
-    if (!el.querySelector('.cx-head')) el.innerHTML = `<header class="cx-head"><h2 lang="ar">شو صاير؟</h2><p>${L('What’s happening in Al Dhafra', 'شو صاير في الظفرة')}<span class="mono">${L('STORIES · 24 H', 'قصص · ٢٤ ساعة')}</span></p></header><div class="sr-box"></div>`;
+    if (!el.querySelector('.cx-head')) el.innerHTML = `<header class="cx-head"><h2 lang="${AR() ? 'ar' : 'en'}">${L('What’s happening?', 'شو صاير؟')}</h2><p>${L('Around Al Dhafra today', 'شو صاير في الظفرة')}<span class="mono">${L('STORIES · 24 H', 'قصص · ٢٤ ساعة')}</span></p></header><div class="sr-box"></div>`;
     if (window.ATHAR_STORIES) ATHAR_STORIES.row(el.querySelector('.sr-box'), list, pics);
   }
   // one handler for the strip, so a redraw of the home never loses it

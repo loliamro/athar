@@ -632,6 +632,7 @@ button.pav{cursor:pointer;background-size:cover;background-position:center}
 #tr-strip{border-bottom:0;margin:0;padding:26px 0 0;border-top:6px solid var(--k)}
 .cx-head{padding:0 18px 12px}
 .cx-head h2{font-family:var(--ar);font-weight:700;color:var(--v);font-size:clamp(64px,22vw,120px);line-height:.95;text-align:right;letter-spacing:0}
+.cx-head h2[lang=en]{font-family:var(--en);font-weight:800;font-size:clamp(46px,14vw,86px);line-height:1;text-align:start;letter-spacing:-.045em}
 .cx-head p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.1;margin-top:4px}
 .cx-head p .mono{font-size:10.5px;font-weight:500;letter-spacing:.1em;white-space:nowrap}
 .sr{display:flex;gap:14px;overflow-x:auto;padding:4px 18px 18px;scrollbar-width:none;border-bottom:2px solid var(--k)}

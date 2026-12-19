@@ -88,3 +88,4 @@ html[lang=en] #locs .loc .t .ar{display:none}
 .cj-slide{width:100%;accent-color:var(--v);min-height:34px}
 .cs-reveal{margin:12px 0;padding:12px;border-inline-start:6px solid var(--v);background:var(--i)}.cs-reveal .mono{font-size:10px;letter-spacing:.14em;color:var(--v)}.cs-reveal b{display:block;font-size:17px;line-height:1.3;margin:3px 0}.cs-reveal p{font-size:13.5px;color:var(--k2);line-height:1.45}
 .cs-do .st-alt{display:block;margin:8px auto 0}
+.mast .logo:not(.sec){direction:rtl}
