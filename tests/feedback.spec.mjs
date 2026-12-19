@@ -8,9 +8,10 @@ test('feedback from the profile: a rating, a sentence, a part; saved as test dat
   await page.evaluate(() => show('me'));
   await page.click('#v-me [data-fb-open]');
   await expect(page.locator('.fb')).toContainText('Anonymous: no name, email or phone');
-  await expect(page.locator('#fb-send')).toBeDisabled();                       // a rating is the one thing it needs
-  await page.click('[data-fb-r="4"]');
-  await expect(page.locator('.fb-rate .on')).toHaveCount(4);
+  await expect(page.locator('#fb-send')).toBeDisabled();                       // one rating is the least it needs
+  await expect(page.locator('.fb-rate')).toHaveCount(6);                       // six anonymous questions
+  await page.click('.fb-rate[data-q="enjoyment"] [data-fb-r="4"]');
+  await expect(page.locator('.fb-rate[data-q="enjoyment"] .on')).toHaveCount(4);
   await page.fill('#fb-note', 'Automated test: the line-up is clear.');
   await page.click('.fb-parts input[value="game"]');
   await page.click('#fb-send');
