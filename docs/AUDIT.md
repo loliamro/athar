@@ -23,7 +23,7 @@ The previous app is preserved on branch `archive/v1-buried-in-the-sand` and tag 
 - **Conventional structure:** bottom tab bar, feed, profile hub, settings in menus. It is a social/tourism app wearing an artistic costume.
 
 ### Security (honest assessment)
-- **Rotating codes do not prove presence.** A live code can be relayed (photographed and streamed) to someone far away during its 30-second window. The distance check uses the visitor's own GPS, which can be faked.
+- **Rotating codes do not prove presence.** A live code can be relayed (photographed and streamed) to someone far away while it is still accepted (the current 30-second window and one either side, about a minute). The distance check uses the visitor's own GPS, which can be faked.
 - **No server.** Validation, the 4-hour rule, replay protection and the grain ledger all live in the visitor's own `localStorage`, which the visitor can edit. Grains can be forged.
 - **Anyone can create a place.** A self-generated key pair plus a place card makes an "unverified place" that issues valid Seals. It is shown as unverified, but its grains count the same.
 - **Receipts** are signed by the business key (good), but the nonce store is local only, so a receipt cannot be checked for reuse across devices.

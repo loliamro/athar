@@ -1068,7 +1068,7 @@ async function buryNote(target){const text=$('#bu-text').value.trim(),f=$('#bu-p
   const id='b'+Date.now(),to=$('#bu-chips .on').dataset.to,opens=$('#bu-opens').value||null;
   if(f)await ATHAR.kvSet('bury.'+id,await shrink(f));
   const s=store('buried');s.list=[...(s.list||[]),{id,place:target.id,to,opens,t:Date.now(),text,photo:!!f}];save('buried',s);
-  closeSheet();renderFeed();toast(`Buried at ${target.name}. Only someone standing here can dig it up.`)}
+  closeSheet();renderFeed();toast(`Buried at ${target.name}. Only someone who scans its Seal here can dig it up.`)}
 // ===== IDENTITY: every person and place gets a deterministic woven identity =====
 const WEAVES=['majlis','liwa-noon','moreeb-dusk','harvest','gathering','caravan','horse-teeth','grain-road','ring-chain','date-season','coast','night-loom','festival','keepers','family','summer-x3','spring-x2','autumn-x2','winter-x1','dhafrawi'];
 const hashS=s=>[...String(s)].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
@@ -1389,7 +1389,7 @@ function openPlace(id,tab='buried'){cur=PLACES.find(p=>p.id===id);curTab=tab;con
   $$('[data-tab]').forEach(b=>b.onclick=()=>{$$('[data-tab]').forEach(x=>x.classList.remove('on'));b.classList.add('on');curTab=b.dataset.tab;renderTab()});renderTab()}
 function renderTab(){const p=cur,el=$('#ptab');if(!el)return;
   if(curTab==='buried'){
-    el.innerHTML=`<p class="lead">${B2('Leave a clue for whoever visits after you. Notes here open only for someone standing at the place: scan its Seal, then press and hold a mound to dig.','اترك دليلًا لمن يزور بعدك. الرسائل هنا تُفتح فقط لمن يقف في المكان: امسح ختمه ثم اضغط مطوّلًا على كومة لتحفر.')}</p><div id="pdig"></div>
+    el.innerHTML=`<p class="lead">${B2('Leave a clue for whoever visits after you. Notes here open for someone who scans this place’s Seal: scan it, then press and hold a mound to dig.','اترك دليلًا لمن يزور بعدك. الرسائل هنا تُفتح لمن يمسح ختم هذا المكان: امسحه ثم اضغط مطوّلًا على كومة لتحفر.')}</p><div id="pdig"></div>
       ${sealedHere(p.id)?'':`<button class="btn clay" style="width:100%;margin-top:12px" onclick="openScan()">Seal a visit here to dig</button>`}
       <p class="fine">Example notes from made-up accounts. Your own notes stay on this phone.</p>`;
     renderDig($('#pdig'),p.id);return}
@@ -1733,7 +1733,7 @@ const AR={
  "Their code":"كوده",
  "No one yet.":"ما في أحد للحين.",
  "Only people you add see your moments. Nobody follows you, and there are no public counts.":"ما يشوف لحظاتك إلا اللي تضيفهم. ما في متابعين ولا أرقام عامة.",
- "It opens only when they stand there":"ما تنفتح إلا لما يوقف هناك",
+ "It opens only when they scan the place’s Seal":"ما تنفتح إلا لما يمسح ختم المكان",
  "For":"لـ",
  "Where":"وين",
  "Continue":"كمّل",
@@ -2020,7 +2020,7 @@ const RULES=[
  [/^\+(\d+) GRAINS GIFT$/,(m,n)=>`هدية +${n} حبة`],
  [/^\+(\d+) grains: a gift from the sand$/,(m,n)=>`+${n} حبة: هدية من الرمل`],
  [/^Gift dug up at (.+)$/,(m,p)=>`هدية من الرمل في ${(PLACES.find(x=>x.name===p)||{}).ar||p}`],
- [/^Buried at (.+)\. Only someone standing here can dig it up\.$/,(m,p)=>`دُفنت في ${(PLACES.find(x=>x.name===p)||{}).ar||p}. ما يحفرها إلا اللي يوقف هنا.`],
+ [/^Buried at (.+)\. Only someone who scans its Seal here can dig it up\.$/,(m,p)=>`دُفنت في ${(PLACES.find(x=>x.name===p)||{}).ar||p}. ما يحفرها إلا اللي يمسح ختم المكان هنا.`],
  [/^Notes buried at (.+) open only for someone standing here\. Seal your visit, then press and hold a mound to dig\.$/,(m,p)=>`الرسائل المدفونة في ${(PLACES.find(x=>x.name===p)||{}).ar||p} تنفتح بس لمن يوقف هنا. اختم زيارتك، بعدين اضغط مطولًا على الكومة واحفر.`],
  [/^(LIWA FORT|TAL MOREEB|DATE FARMS|MADINAT ZAYED|MIRFA COAST)$/,(m,p)=>(PLACES.find(x=>x.name.toUpperCase()===p)||{}).ar||p],
  [/^Summer visits count ×3\. Leading: (.+)\.$/,(m,p)=>`زيارات الصيف ×3. المتصدر: ${(PLACES.find(x=>x.name===p)||{}).ar||p}.`],

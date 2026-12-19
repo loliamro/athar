@@ -110,7 +110,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 // ---------- English / Arabic (Arabic text drafted, needs native review) ----------
 const T = {
   en: { forBiz: 'for business', langBtn: 'عربي', setupTitle: 'Set up your place',
-    setupLead: 'This phone becomes your Athar Seal. It creates a secret key that never leaves this phone, and shows a code that changes every 30 seconds. Visitors scan it to prove they really came.',
+    setupLead: 'This phone becomes your Athar Seal. It creates a secret key that never leaves this phone, and shows a code that changes every 30 seconds. Visitors scan it to check in.',
     placeName: 'Place name', type: 'Type', rewardsTitle: 'Rewards visitors can get with points', addReward: 'Add a reward', reward: 'Reward', points: 'Points',
     location: 'Location', locNote: 'Optional but recommended: visitors far away from your saved location cannot check in.', useLoc: "Use this phone's location",
     gettingLoc: 'Getting location…', locSaved: (a, b, c) => `Saved: ${a}, ${b} (about ${c} m accuracy)`, locFail: 'Could not get location. You can continue without it.',
@@ -130,7 +130,7 @@ const T = {
     dropLive: (b) => `Golden Drop live: +${b} points per visit`, dropLeft: 'left', dropStarted: 'Golden Drop started', dropEnded: 'Golden Drop ended',
     heatNote: 'Summer tip: between 11 am and 4 pm, run Drops only indoors.' },
   ar: { forBiz: 'للمحلات', langBtn: 'English', setupTitle: 'سجّل مكانك',
-    setupLead: 'هذا الجوال يصير «ختم أثر» حقك. يصنع مفتاح سري ما يطلع من الجوال أبداً، ويعرض رمز يتغيّر كل 30 ثانية. الزوار يمسحونه عشان يثبتون إنهم وصلوا فعلاً.',
+    setupLead: 'هذا الجوال يصير «ختم أثر» حقك. يصنع مفتاح سري ما يطلع من الجوال أبداً، ويعرض رمز يتغيّر كل 30 ثانية. الزوار يمسحونه عشان يسجّلون زيارتهم.',
     placeName: 'اسم المكان', type: 'النوع', rewardsTitle: 'مكافآت يقدر الزوار يحصلونها بالنقاط', addReward: 'أضف مكافأة', reward: 'المكافأة', points: 'النقاط',
     location: 'الموقع', locNote: 'اختياري لكن ننصح فيه: الزوار البعيدين عن موقعك ما يقدرون يسجلون حضور.', useLoc: 'استخدم موقع هذا الجوال',
     gettingLoc: 'جاري تحديد الموقع…', locSaved: (a, b, c) => `تم الحفظ: ${a}، ${b} (دقة تقريباً ${c} م)`, locFail: 'ما قدرنا نحدد الموقع. تقدر تكمل بدونه.',

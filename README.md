@@ -93,9 +93,9 @@ Amro Kamal Jallad (leader), Mohammad Abu Zahra, Mousa Herzallah. Tools and AI us
 
 ## الرمل يحفظ: the sand keeps it
 
-**Athar lets you bury a note, a photo or a gift at a real place in Al Dhafra. It opens only for someone who stands there.**
+**Athar lets you bury a note, a photo or a gift at a real place in Al Dhafra. It opens only for someone who scans that place's Seal.**
 
-Every place has an **Athar Seal**: a code on its screen, signed by the place, that changes every 30 seconds, so a screenshot or a forwarded code does not work. A valid scan shows the code was made by that place's key in the last 30 seconds; it is a verified scan, not independent proof that you are there. Then you can:
+Every place has an **Athar Seal**: a code on its screen, signed by the place, that changes every 30 seconds. An old screenshot stops working after about a minute, but a code relayed within that minute would still work, so a valid scan is a verified scan, not independent proof that you are there. Then you can:
 
 1. **Dig.** The place shows mounds of sand, one per buried note, in a list or in **AR** (point your camera at the ground; the notes sit around you). Press and hold to dig one up: a tip from the farmer, a photo from a visitor 11 days ago, a gift of grains from a business.
 2. **Bury.** Leave your own note, and choose who can dig it up: **anyone who stands here**, **only the next person** (then it is gone), **your family**, or **future you** on your next visit. You can also lock it until a season ("opens in summer").
@@ -131,7 +131,7 @@ Status: Check-in 2 submitted 10 December 2026. Working core due 15 December 2026
 
 ## Reshaped around buried notes (12 December 2026)
 
-Many hackathon teams will build a social feed. Athar is now built around one mechanic no feed has: notes that can only be opened by standing at the place. The opening screen says **الرمل يحفظ. The sand keeps it.**, counts the notes buried across Al Dhafra, lists each place with its mounds and season locks, and shows what was dug up today. Every place page opens on its **Buried** tab. Navigation: Today, Places, **Dig here**, Oasis, My Athar. Details in [docs/DESIGN.md](docs/DESIGN.md).
+Many hackathon teams will build a social feed. Athar is now built around one mechanic no feed has: notes that can only be opened by scanning the place's live Seal. The opening screen says **الرمل يحفظ. The sand keeps it.**, counts the notes buried across Al Dhafra, lists each place with its mounds and season locks, and shows what was dug up today. Every place page opens on its **Buried** tab. Navigation: Today, Places, **Dig here**, Oasis, My Athar. Details in [docs/DESIGN.md](docs/DESIGN.md).
 
 ## Design (11 December 2026): experimental Arabic editorial
 
@@ -163,7 +163,7 @@ See **Local Business Partnership** at the top of this page and [docs/partnership
 | Visitor app: scan, points, rewards, moments, ride check-in | https://loliamro.github.io/athar/ |
 | Business app: the Athar Seal and reward confirmation | https://loliamro.github.io/athar/app/business.html |
 
-Check-ins are proven with **signed, rotating codes** (ECDSA P-256 via the browser's Web Crypto API): the business phone's private key never leaves the device, and each code expires within about a minute. How it works, what was tested, known limits and the tester plan: [docs/TESTING.md](docs/TESTING.md).
+Check-ins use **signed, rotating codes** (ECDSA P-256 via the browser's Web Crypto API): the business phone's private key never leaves the device, and each code expires within about a minute. How it works, what was tested, known limits and the tester plan: [docs/TESTING.md](docs/TESTING.md).
 
 Libraries (loaded from jsDelivr at runtime): [jsQR](https://github.com/cozmo/jsQR) (Apache-2.0) for scanning, [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT) for drawing QR codes.
 

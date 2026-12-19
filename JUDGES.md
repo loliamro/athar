@@ -37,7 +37,7 @@ The automated tests play the full game as separate browser contexts ("phones") a
 
 **A sealed visit:** the place's device signs `(place, 30-second window)` with an ECDSA P-256 key and shows it as a QR. The visitor app checks the signature against the place's public key (`app/core.js`, registry in `app/places.json` and the `places` table). For actions the server records, the `seal` edge function checks it again ([`supabase/functions/seal`](supabase/functions/seal/index.ts)). The case answers live only in the database; the phones never hold them ([`supabase/story-case.sql`](supabase/story-case.sql)).
 
-**What a Seal does and does not prove.** A valid signature shows that the code was made by that place's key within the last window. It does **not** independently prove that the visitor is physically there: a live code could be photographed and relayed during its 30 seconds ([docs/AUDIT.md](docs/AUDIT.md) says so). We call it a verified Seal scan, not proof of presence.
+**What a Seal does and does not prove.** A valid signature shows that the code was made by that place's key within the last minute or so. It does **not** independently prove that the visitor is physically there: a live code could be photographed and relayed while it is still accepted (the current 30-second window and one either side, about a minute) ([docs/AUDIT.md](docs/AUDIT.md) says so). We call it a verified Seal scan, not proof of presence.
 
 Further technical notes: [docs/BACKEND.md](docs/BACKEND.md) (setup, security rules), [docs/STORY.md](docs/STORY.md) (case design), [docs/EMERGENCY.md](docs/EMERGENCY.md) (The Missing Minutes), [docs/ATHAR-DESIGN-SYSTEM.md](docs/ATHAR-DESIGN-SYSTEM.md).
 

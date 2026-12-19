@@ -215,7 +215,7 @@
     if (!NASIB.profile) return openPeople();
     const [fr, ps] = await Promise.all([NASIB.friends(), NASIB.places()]);
     if (!fr.length) return openPeople();
-    openSheet(`<div class="kicker" style="padding:0">BURY A SURPRISE · FROM ANYWHERE</div><h3 style="margin-top:8px">It opens only when they stand there</h3>
+    openSheet(`<div class="kicker" style="padding:0">BURY A SURPRISE · FROM ANYWHERE</div><h3 style="margin-top:8px">It opens only when they scan the place’s Seal</h3>
       <label class="field"><span>For</span><select id="sp-to">${fr.map(f => `<option value="${f.id}">${esc(f.name)}</option>`).join('')}</select></label>
       <label class="field"><span>Where</span><select id="sp-at">${ps.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></label>
       <label class="field"><span>Your words</span><textarea id="sp-w" maxlength="400" dir="auto" placeholder="Ask Saeed for the khalas from the third row. I already told him."></textarea></label>

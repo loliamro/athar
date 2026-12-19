@@ -94,7 +94,7 @@
     const D = DS.get(), code = await DS.sealCode(), qr = ATHAR.qrSvg ? ATHAR.qrSvg(code) : '';
     const s = D.sessions[0], sales = D.asks.slice(0, D.sold).reduce((t, a) => t + (a.aed || 0), 0);
     openSheet(`<div class="dg-owner"><p class="mono">${L('THE OWNER’S PHONE · SIMULATED', 'جوال صاحب المزرعة · محاكاة')}</p><h3>${L('Demo farm · Liwa', 'مزرعة تجريبية · ليوا')}</h3>
-      <div class="dg-seal">${qr}<p>${L('The live Athar Seal: a signed code that changes every 30 seconds. Visitors scan it to prove they came.', 'ختم أثر الحي: رمز موقّع يتغير كل ٣٠ ثانية. الزوار يمسحونه ليثبتوا أنهم جاؤوا.')}</p></div>
+      <div class="dg-seal">${qr}<p>${L('The live Athar Seal: a signed code that changes every 30 seconds. Visitors scan it to check in.', 'ختم أثر الحي: رمز موقّع يتغير كل ٣٠ ثانية. الزوار يمسحونه لتسجيل زيارتهم.')}</p></div>
       <h4>${L('Requests', 'الطلبات')}</h4>${D.asks.length ? D.asks.map((a, k) => `<div class="dg-req"><b>${a.item_name}</b><span>${D.name || L('A visitor', 'زائر')} · AED ${a.aed}</span>${k < D.sold ? `<em>${L('Paid · counted', 'مدفوع · محسوب')}</em>` : `<button data-sell="${k}">${L('Mark as paid', 'سجّل كمدفوع')}</button>`}</div>`).join('') : `<p class="fine">${L('No requests yet. Ask the farmer for dates in step 9.', 'لا طلبات بعد. اطلب رطبًا من المزارع في الخطوة ٩.')}</p>`}
       <h4>${L('A reward at the counter', 'مكافأة عند الكاونتر')}</h4>
       <div class="dg-req"><b>${L('Karak and luqaimat (demo reward)', 'كرك ولقيمات (مكافأة تجريبية)')}</b><span>${L('30 grains, earned by scanning your Seal', '٣٠ حبة، كُسبت بمسح ختمك')}</span>${D.redeemed ? `<em>${L('Confirmed', 'مؤكّدة')}</em>` : `<button id="dg-redeem">${L('Confirm it', 'أكّدها')}</button>`}</div>
