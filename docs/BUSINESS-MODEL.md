@@ -53,7 +53,7 @@ What this does not tell us: festival attendance is not unique users or paying cu
 | **Customer relationships** | Self-service onboarding for visitors, collaborative play, direct support for pilot businesses, simple bilingual business onboarding, feedback-driven changes. |
 | **Key activities** | Building investigations, onboarding businesses, culturally accurate content, keeping the signed Seal infrastructure working, moderation, support, measuring engagement and impact. |
 | **Key resources** | The working MVP, the team's software skills, the Athar visual identity, the multiplayer backend, signed Seals, the business tool, local relationships. |
-| **Key partners** | *Confirmed:* none yet (see section 7). *Prospective:* independent businesses, farmers and producers, artisans, hospitality providers, tourism and cultural organizations, infrastructure providers. |
+| **Key partners** | *Confirmed:* Al Khairat House for Foodstuffs Trading, collaboration confirmed 19 December 2026 (section 7). *Prospective:* independent businesses, farmers and producers, artisans, hospitality providers, tourism and cultural organizations, infrastructure providers. |
 | **Cost structure** | Hosting and database, maintenance, security and moderation, cultural research and content, partner onboarding, marketing, licences and compliance, future paid staff. |
 | **Revenue streams** | Commissioned cultural campaigns, sponsored investigations, optional advanced business services, future institutional contracts. The core experience stays free. |
 
@@ -76,17 +76,21 @@ Revenue comes mainly from organizations with a budget and a reason to fund cultu
 | **C. Institutional partnerships** | Customized agreements with tourism, hospitality and cultural institutions. | Depends on scope and procurement. | Excluded from all projections |
 | **D. Optional premium experiences** | Extra paid experiences made with local contributors; any revenue share would be fair, transparent and negotiated. | n/a | Long-term idea, excluded from projections; never restricts the core game |
 
-## 7. Khairat House pilot
+## 7. Al Khairat House: the first local business collaboration
 
-Khairat House for Foodstuffs Trading (بيت الخيرات لتجارة المواد الغذائية), Madinat Zayed, is the first real business in the app.
+Al Khairat House for Foodstuffs Trading (بيت الخيرات لتجارة المواد الغذائية), Madinat Zayed, confirmed its collaboration with Team Athar on 19 December 2026. The original WhatsApp conversation, with English translations, is in [partnerships/khairat-house/EVIDENCE.md](partnerships/khairat-house/EVIDENCE.md).
 
-**Built (tested):** a bilingual profile, a map pin, directions in Google Maps, its own location stamp for stories and posts, a For You card, and a business-app form prepared for it (`app/business.html?shop=khairat`) that creates nothing until the owner presses Create.
+**What the business agreed:** to be included in Athar, to use the services shown to it (a dedicated page, a map location and a stamp) to introduce the shop and attract visitors, and to cooperate in trying services suitable for the shop. Its representative also gave feedback, sent photographs and agreed that the conversation be used as competition evidence.
 
-**Not confirmed:** partnership status, approved rewards, a Seal, visits, sales or any statement from the owner. The app labels it "not yet an Athar partner", shows six clearly marked proposed experiences, and one setting (`app/biz-config.js`) switches the labels once written confirmation exists. Status and evidence: [docs/partnerships/khairat-house](partnerships/khairat-house/README.md).
+**What this means for the model.** It is the first real business that supports the community-first idea in practice: free participation, more ways for visitors to find the shop and visit it, purchases made directly in the shop, and no commission. It gives us a place to try the model with an actual business and learn from it.
 
-**Proposed pilot terms:** free participation; profile and map visibility; a stamp; the existing business portal; only experiences the shop approves; purchases made directly in the shop; feedback from the owner if they agree. We do not charge pilot partners and do not claim increased sales, customer visits or endorsement.
+**What it is not.** Not financial sponsorship. No signed commercial contract. No measured sales, visits or profit; we have no such figures and make no claim about them. No rewards or offers are agreed, no Seal has been set up, and the business portal has not been tested with the shop. All of that depends on the shop's agreement and on testing.
 
-**Later:** the same steps (listing, stamp, Seal, voluntary experiences) apply to independent shops, date farms, cafés and artisans.
+**Built (tested):** a bilingual profile with the shop's own logo and photographs, a map pin, Get Directions, its location stamp, a For You card, and a business-app form prepared for it that creates nothing until the owner presses Create. Partner status changes labels only; it does not switch on anything operational.
+
+**Next, proposed:** the shop sets up its own Seal, chooses whether to offer anything, and we record its feedback after real visits.
+
+**Later:** the same steps could apply to independent grocery stores, locally owned cafés and restaurants, date farms and other producers, artisans, local storytellers and cultural experience providers. The purpose is to support the local economy, heritage and community of Al Dhafra, not to advertise businesses.
 
 ## 8. Financial feasibility
 

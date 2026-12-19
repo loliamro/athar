@@ -1,15 +1,18 @@
-// Khairat House (بيت الخيرات لتجارة المواد الغذائية): a REAL shop. This file is the one place that says what is confirmed.
+// Al Khairat House (بيت الخيرات لتجارة المواد الغذائية): a real local business.
+// This file is the one place that says what is confirmed.
 //
-// status 'listed'   = a real shop with public listing facts only (today).
-// status 'partner'  = the shop confirmed in writing that it is an Athar partner. To switch it on, once we hold that
-//                     confirmation: set status to 'partner' and since to the date (e.g. '2026-12-20'). The profile,
-//                     the Community card and the stamp then show it as an official local partner.
-// Nothing below is attributed to the shop. Every 'proposed' experience is an idea from the Athar team, shown as pending.
-// Contact details of the shop are never stored in the app or the repository.
+// status 'partner' = CONFIRMED LOCAL BUSINESS PARTNER (شريك محلي متعاون). On 19 December 2026 the shop's representative
+//                    confirmed in writing (WhatsApp) the collaboration with Team Athar, agreed to the shop being included
+//                    in the app and to trying suitable services, supplied photographs and the logo, and agreed that the
+//                    conversation be used as competition evidence: docs/partnerships/khairat-house/EVIDENCE.md
+// status 'listed'  = public listing facts only (the earlier state).
+// This flag changes labels only. It does not switch on rewards, offers, a Seal or any activity: each needs the shop's own
+// approval. It is not financial sponsorship. Every 'proposed' experience below is an idea from the Athar team, shown as
+// pending. The shop's contact number is never stored in the app or the repository.
 window.ATHAR_BIZ = {
   khairat: {
-    status: 'listed',
-    since: null,
+    status: 'partner',
+    since: '2026-12-19',
     // proposed by the Athar team, NOT confirmed by the shop; each shows what it needs before it can go live
     proposals: [
       {id: 'stop', en: 'The supplies stop', ar: 'محطة التموين',

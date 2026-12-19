@@ -14,7 +14,7 @@ This page follows the official scoring criteria. Every claim links to evidence i
 | [3. Evidence from real users](#3-evidence-from-real-users) | 20 | [USER-TESTING.md](docs/USER-TESTING.md) (template, results pending) |
 | [4. Novelty](#4-novelty) | 15 | what is different and where in the code |
 | [5. Feasibility and impact](#5-feasibility-and-impact) | 15 | [BUSINESS-MODEL.md](docs/BUSINESS-MODEL.md) |
-| [6. Local partnership](#6-local-partnership-bonus) | up to 10 | [Khairat House](docs/partnerships/khairat-house/README.md): **not confirmed** |
+| [6. Local partnership](#6-local-partnership-bonus) | up to 10 | [Al Khairat House](docs/partnerships/khairat-house/README.md): **confirmed collaboration, 19 Dec 2026** (original WhatsApp evidence) |
 
 ## 1. Working MVP
 
@@ -55,7 +55,7 @@ Further technical notes: [docs/BACKEND.md](docs/BACKEND.md) (setup, security rul
 | *What changed?* quick rounds | Example rounds; the added object is disclosed on screen |
 | Companion and desert identities | Rule-based, **not** AI |
 | On-device AI (suggesting a half, speech to text) | **Real**, runs in the browser; no content leaves the phone |
-| Khairat House | **Real shop**, public listing facts only; **not a confirmed partner**; no rewards, Seal or visits yet |
+| Al Khairat House | **Real business, confirmed collaboration** (19 Dec 2026); profile, map pin, directions, stamp, photographs and logo are in the app. **Not** switched on: rewards, offers, a Seal, visits. Not sponsorship. |
 | Emergency (998 first; The Missing Minutes) | Real tool; it never diagnoses; simulations labelled |
 | Anonymous feedback form | **Real**, working; **0 real submissions so far** |
 
@@ -95,12 +95,26 @@ What we built that we believe is distinctive, with where to see it. We make no c
 
 ## 5. Feasibility and impact
 
-Full document: **[docs/BUSINESS-MODEL.md](docs/BUSINESS-MODEL.md)**. In short: core play and Community stay free; basic business listings and participation are free; purchases go directly to the business with no Athar commission in the pilot; revenue is planned from commissioned cultural campaigns and optional advanced business services; cultural contributors are paid when work is funded. Costs, three scenarios and break-even are worked out there. **Every financial figure is a labelled assumption, not an achieved result.** Athar has no revenue today.
+Full document: **[docs/BUSINESS-MODEL.md](docs/BUSINESS-MODEL.md)**. Its first local business collaboration, Al Khairat House, is documented in [section 6](#6-local-partnership-bonus) below. In short: core play and Community stay free; basic business listings and participation are free; purchases go directly to the business with no Athar commission in the pilot; revenue is planned from commissioned cultural campaigns and optional advanced business services; cultural contributors are paid when work is funded. Costs, three scenarios and break-even are worked out there. **Every financial figure is a labelled assumption, not an achieved result.** Athar has no revenue today.
 
 ## 6. Local partnership (bonus)
 
-**Status: not confirmed. No partnership proof is in the repository.**
-Khairat House for Foodstuffs Trading (بيت الخيرات لتجارة المواد الغذائية), Madinat Zayed, is a real shop shown in the app from its public listing: profile, map pin, directions, a stamp and clearly marked proposed experiences. The shop has not confirmed participation in writing, and the app labels it "not yet an Athar partner". Details and the exact evidence we still need: [docs/partnerships/khairat-house](docs/partnerships/khairat-house/README.md). Proof link: **PENDING** (to be added only with written confirmation and permission to publish).
+**Confirmed local business collaboration with Al Khairat House for Foodstuffs Trading (بيت الخيرات لتجارة المواد الغذائية), documented on 19 December 2026.** We are not claiming the bonus has been awarded; the evidence is here for the judges to assess.
+
+<p align="center"><a href="docs/partnerships/khairat-house/EVIDENCE.md"><img src="docs/partnerships/khairat-house/evidence/02-feedback-and-consent.jpg" alt="The shop's signed consent message in the original WhatsApp conversation" width="300"></a></p>
+
+| | |
+|---|---|
+| 1. Partnership overview | [docs/partnerships/khairat-house](docs/partnerships/khairat-house/README.md) |
+| 2. Original WhatsApp screenshots (large) | [EVIDENCE.md](docs/partnerships/khairat-house/EVIDENCE.md) · [confirmation](docs/partnerships/khairat-house/evidence/01-collaboration-confirmation.jpg) · [feedback and consent](docs/partnerships/khairat-house/evidence/02-feedback-and-consent.jpg) · [photographs](docs/partnerships/khairat-house/evidence/03-photograph-contribution.jpg) · [supportive message](docs/partnerships/khairat-house/evidence/04-additional-confirmation-contact-withheld.jpg) |
+| 3. English translations (Arabic beside each) | [EVIDENCE.md](docs/partnerships/khairat-house/EVIDENCE.md) |
+| 4. Logo and photographs supplied by the shop | [logo](docs/partnerships/khairat-house/photos/business-logo.png) · [storefront](docs/partnerships/khairat-house/photos/storefront.jpg) · [fruit and vegetables](docs/partnerships/khairat-house/photos/fresh-produce.jpg) |
+| 5. Location | [Google Maps](https://maps.app.goo.gl/USkzBWRjH71iQsBNA?g_st=awb) |
+| 6. In the live app | [open Athar](https://loliamro.github.io/athar/) → Investigation → Places → "A real shop in Madinat Zayed" (also a card in Community → For You); screenshots in [integration/](docs/partnerships/khairat-house/integration/) |
+| 7. Business portal | [business.html?shop=khairat](https://loliamro.github.io/athar/app/business.html?shop=khairat) (form prepared; nothing is created until the owner presses Create) |
+
+**What the evidence shows:** the representative confirmed the collaboration with Team Athar, agreed to the shop's inclusion in the app and to trying suitable services, gave feedback, sent photographs, and consented to the conversation being used as competition evidence (including on GitHub).
+**What it does not show:** financial sponsorship, a signed contract, sales, customer visits, approved discounts or rewards, a live Seal, or completed business-portal testing. Contact: the representative's number is withheld from the public copy and available to the organizers on request.
 
 ## Known limits
 Arabic text needs a native-speaker read. Camera scanning and offline use are not tested on real phones. Mirfa and Delma have few photographs and none for coffee or crafts. The demo video predates the current build. Some older documents describe earlier builds; see the note at the top of the README history section.

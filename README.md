@@ -28,6 +28,19 @@ Athar gives you a reason. You and a friend each get a different half of a case, 
 
 Screenshots are from the running app (390 px phone width). More: [SCREENSHOTS.md](SCREENSHOTS.md).
 
+## Local Business Partnership
+
+<table><tr>
+<td width="200" align="center"><img src="docs/partnerships/khairat-house/photos/business-logo.png" width="180" alt="Al Khairat House logo"></td>
+<td><b>Al Khairat House for Foodstuffs Trading</b> · <b>بيت الخيرات لتجارة المواد الغذائية</b><br>Madinat Zayed, Al Dhafra<br><b>Confirmed local business collaboration, 19 December 2026</b><br>The shop's representative, Ahmed Salem, confirmed in writing that the shop collaborates with Team Athar, agreed to be included in the app and to try suitable services, gave feedback, sent his own photographs and agreed that the conversation be used as competition evidence.<br><br>
+<a href="docs/partnerships/khairat-house/EVIDENCE.md"><b>Original WhatsApp evidence with English translations →</b></a> · <a href="docs/partnerships/khairat-house/README.md">Overview</a> · <a href="https://maps.app.goo.gl/USkzBWRjH71iQsBNA?g_st=awb">Google Maps</a></td>
+</tr></table>
+
+<p align="center"><img src="docs/partnerships/khairat-house/photos/storefront.jpg" width="360" alt="The storefront of Al Khairat House, photograph supplied by the shop"> <img src="docs/partnerships/khairat-house/evidence/02-feedback-and-consent.jpg" width="200" alt="The original WhatsApp feedback and consent messages"></p>
+
+**Find it in Athar:** open the [app](https://loliamro.github.io/athar/), go to *Investigation → Places* and choose "A real shop in Madinat Zayed" (also a card in *Community → For You*). Business app form: [business.html?shop=khairat](https://loliamro.github.io/athar/app/business.html?shop=khairat).
+**Not claimed:** financial sponsorship, a signed contract, sales or visits, discounts, a live Seal. Those need the shop's own agreement and testing.
+
 ## Quick start
 
 - **Play now:** open https://loliamro.github.io/athar/ on a phone. For two players, tap *Invite a friend* on *Play* and send the link. The exact steps are in [JUDGES.md §1.1](JUDGES.md#11-how-to-test-the-multiplayer-mystery-two-phones). *Try the interactive demo* simulates a friend and a farm on one phone (labelled DEMO).
@@ -41,7 +54,7 @@ Screenshots are from the running app (390 px phone width). More: [SCREENSHOTS.md
 | Architecture, data flow, real vs simulated | [JUDGES.md §1](JUDGES.md#1-working-mvp) |
 | Real-user testing (template; results pending) | [docs/USER-TESTING.md](docs/USER-TESTING.md) |
 | Business model, finances, impact | [docs/BUSINESS-MODEL.md](docs/BUSINESS-MODEL.md) |
-| Local partnership status (not confirmed) | [docs/partnerships/khairat-house](docs/partnerships/khairat-house/README.md) |
+| Confirmed local partner: original WhatsApp evidence | [docs/partnerships/khairat-house](docs/partnerships/khairat-house/README.md) · [EVIDENCE.md](docs/partnerships/khairat-house/EVIDENCE.md) |
 | Security notes and known limits | [docs/AUDIT.md](docs/AUDIT.md) |
 | Design system | [docs/ATHAR-DESIGN-SYSTEM.md](docs/ATHAR-DESIGN-SYSTEM.md), [docs/DESIGN.md](docs/DESIGN.md) |
 | Backend setup | [docs/BACKEND.md](docs/BACKEND.md) |
@@ -52,7 +65,7 @@ Screenshots are from the running app (390 px phone width). More: [SCREENSHOTS.md
 - The case simplified to one objective and one action; the torn Half, an automatic Journal, and a scene step (*What changed?*) leading to the accusation.
 - Places led by photographs; a "next visitor" tab at every place; a notice when someone finds what you left.
 - A continuous Community feed, 24-hour stories, replies, profile pages and Messages (example content is labelled).
-- A real local shop, Khairat House, shown from its public listing with directions and a stamp. It is not a confirmed partner.
+- A confirmed local business partner, Al Khairat House (19 December 2026): its profile, logo and photographs, directions and stamp are in the app. Rewards, offers and a Seal are not switched on.
 - An anonymous six-question feedback form with an evidence export; a business model; this evidence page.
 - Automated suite at the last full run: 113 passed, 28 skipped (tests that run at one phone width), 0 failed. Later builds are in the commit history.
 
@@ -141,7 +154,7 @@ The previous design stays available at [classic.html](classic.html).
 Athar now has two clearly separate experiences behind one switch under the header: **Investigation** (التحقيق), the mystery, one case and one action at a time; and **Community** (المجتمع), the 24-hour stories row, a continuously scrolling feed of example posts, friends and messages. "Story" now means only a 24-hour social story; the mystery is a case. The feed's posts are from made-up example accounts and say so. Design rules: `docs/ATHAR-DESIGN-SYSTEM.md`.
 
 ## Local partnerships
-Khairat House (بيت الخيرات لتجارة المواد الغذائية) is a real shop the team has identified. **It is not a confirmed partner and there is no partnership proof in this repository yet.** Status and what is pending: `docs/partnerships/khairat-house/README.md`. In the app it appears in the For You feed, Places, the map, with directions, its own stamp, a list of **proposed experiences that the shop has not confirmed**, and a business-app form prepared for it (`app/business.html?shop=khairat`, nothing is created until the owner presses Create). One switch, `status` in `app/biz-config.js`, turns the labels to "official partner" once written confirmation exists.
+See **Local Business Partnership** at the top of this page and [docs/partnerships/khairat-house](docs/partnerships/khairat-house/README.md). Before 19 December the shop appeared in the app only from its public listing; that earlier state is superseded.
 
 ## Working core (Milestone 3)
 

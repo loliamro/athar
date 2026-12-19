@@ -20,7 +20,7 @@
     ['liwa-festival', 'Liwa International Festival', 'مهرجان ليوا الدولي', 'Tal Moreeb · Liwa', 'v', 22.98, 54.07, 'race', 'chev'],
     ['date-festival', 'Liwa Date Festival', 'مهرجان ليوا للرطب', 'Liwa', 's', 23.13, 53.77, 'dates', 'dots'],
     ['date-farms', 'Date farms', 'مزارع النخيل', 'Liwa · Al Dhafra', 'd', null, null, 'rows', 'sadu'],
-    ['khairat', 'Khairat House', 'بيت الخيرات', 'Madinat Zayed · Al Dhafra', 'v', 23.6618, 53.7324, 'storehouse', 'sadu'],   // a real shop; coordinates from its public Google Maps listing
+    ['khairat', 'Al Khairat House', 'بيت الخيرات', 'Madinat Zayed · Al Dhafra', 'v', 23.6618, 53.7324, 'storehouse', 'sadu'],   // a real shop; coordinates from its public Google Maps listing
     ['dhafra', 'Al Dhafra', 'الظفرة', 'United Arab Emirates', 'v', null, null, 'dunes', 'sadu'],
   ];
   const PLACES = RAW.map(([id, en, ar, region, accent, lat, lon, emblem, band]) => ({id, en, ar, region, accent, lat, lon, emblem, band}));

@@ -191,11 +191,11 @@ $('#s-loc').onclick = async () => {
 // rewards stay empty (the owner decides), and the location is the one on the shop's public Maps listing until they use their own.
 function khairatPreset() {
   if (new URLSearchParams(location.search).get('shop') !== 'khairat') return;
-  $('#s-name').value = 'Khairat House'; $('#s-cat').value = t('cats')[5];
+  $('#s-name').value = 'Al Khairat House'; $('#s-cat').value = t('cats')[5];
   loc = {lat: 23.6618, lon: 53.7324, acc: 0};
   if ($('#k-prep')) { $('#k-prep').textContent = ''; $('#k-prep').remove(); }
   const n = document.createElement('p'); n.id = 'k-prep'; n.className = 'small'; n.style.cssText = 'border:2px solid var(--k);padding:10px;margin-bottom:14px';
-  n.textContent = lang === 'ar' ? 'هذا النموذج مجهّز لبيت الخيرات. لن يُنشأ شيء حتى يضغط صاحب المحل «أنشئ». المكافآت فارغة لأن القرار له. الموقع مأخوذ من صفحة المحل في خرائط جوجل، ويمكنك استبداله بموقعك.' : 'Prepared for Khairat House. Nothing is created until the owner presses Create. Rewards are left empty: the owner decides. The location is from the shop’s public Maps listing; use your own location to replace it.';
+  n.textContent = lang === 'ar' ? 'هذا النموذج مجهّز لبيت الخيرات، شريك محلي متعاون (١٩ ديسمبر ٢٠٢٦). لن يُنشأ شيء حتى يضغط صاحب المحل «أنشئ». المكافآت فارغة لأن القرار له. الموقع مأخوذ من صفحة المحل في خرائط جوجل، ويمكنك استبداله بموقعك.' : 'Prepared for Al Khairat House, a confirmed local business partner (19 December 2026). Nothing is created until the owner presses Create. Rewards are left empty: the owner decides. The location is from the shop’s public Maps listing; use your own location to replace it.';
   $('#s-name').closest('.field').before(n);
   $('#s-locnote').textContent = lang === 'ar' ? 'الموقع من صفحة المحل العامة (23.6618, 53.7324)' : 'Location from the shop’s public listing (23.6618, 53.7324)';
 }
