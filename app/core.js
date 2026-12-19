@@ -163,7 +163,10 @@ const ATHAR = (() => {
   }
 
   // ---------- camera scanner (jsQR, Apache-2.0) with paste fallback ----------
+  let jsqrP = null;   // the QR reader (251 KB) is fetched the first time a scanner opens, not on every visit
+  const loadJsQR = () => window.jsQR ? Promise.resolve() : jsqrP || (jsqrP = new Promise(ok => { const t = document.createElement('script'); t.src = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js'; t.onload = t.onerror = ok; document.head.appendChild(t); }));
   function scanner(container, onResult) {
+    loadJsQR();
     container.innerHTML = `<div class="scan"><video playsinline muted></video><div class="scan-frame"></div>
       <p class="scan-hint">Point at the Athar code</p></div>
       <details class="paste"><summary>Camera not working? Paste the code</summary>

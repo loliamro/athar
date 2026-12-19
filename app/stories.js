@@ -31,7 +31,7 @@
     'aysha.co': D + 'road-to-moreeb-threshold-ultramarine.webp', 'khalid.halves': D + 'sadu-majlis-threshold-ink.webp', 'abusaeed.farm': P + 'palm-grove.jpg',
     'fatima.souq': D + 'dates-festival-halftone-vermilion.webp', 'rashid.mirfa': D + 'liwa-modis-duotone-ultramarine.webp', 'joy.stamps': D + 'oasis-palms-duotone-date.webp',
     'liwa.karak': D + 'sadu-majlis-duotone-vermilion.webp', 'lena.v': D + 'liwa-fort-night-duotone-ink.webp', 'mariam.k': D + 'camel-race-liwa-riso-ultramarine.webp'};
-  const avOf = h => AV[h] || weave(h);
+  const avOf = h => AV[h] ? `assets/avatars/${h}.jpg` : weave(h);   // 136 px cuts of the same photographs (assets/avatars)
   const weave = h => typeof weaveOf === 'function' ? weaveOf(h) : '';
   const ago = m => m < 60 ? L(`${m} min`, `${m} د`) : L(`${Math.floor(m / 60)} h`, `${Math.floor(m / 60)} س`);
   const seenKey = 'athar.sv.seen', seen = () => { try { return JSON.parse(localStorage.getItem(seenKey) || '{}'); } catch { return {}; } };

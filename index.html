@@ -11,7 +11,6 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Athar">
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script>window.ATHAR_REGISTRY = 'app/places.json';</script>
 <script src="app/core.js"></script>
 <script src="app/nasib-config.js"></script>
@@ -1198,10 +1197,11 @@ function editProfile(){const name=(typeof NASIB!=='undefined'&&NASIB.profile&&NA
     <div class="row2"><button class="btn soft" onclick="closeSheet()">Cancel</button><button class="btn clay" id="pe-save">Save</button></div>`);
   let pic=null,clear=false;ATHAR.kvGet('me.avatar').then(b=>{if(b)$('#pe-av').style.backgroundImage=`url(${URL.createObjectURL(b)})`}).catch(()=>{});
   let crop=null;
-  $('#pe-pic').onchange=async e=>{const f=e.target.files[0];if(!f)return;clear=false;crop=await cropper($('#pe-crop'),f);$('#pe-av').style.display='none'};
-  $('#pe-nopic').onclick=()=>{pic=null;crop=null;clear=true;$('#pe-crop').innerHTML='';$('#pe-av').style.display='';$('#pe-av').style.backgroundImage=`url(${weaveOf('me:'+(localStorage.getItem('athar.me')||'visitor'))})`};
+  let cropP=null;   // Save waits for the cropper, however fast it is tapped
+  $('#pe-pic').onchange=async e=>{const f=e.target.files[0];if(!f)return;clear=false;cropP=cropper($('#pe-crop'),f);crop=await cropP;$('#pe-av').style.display='none'};
+  $('#pe-nopic').onclick=()=>{pic=null;crop=null;cropP=null;clear=true;$('#pe-crop').innerHTML='';$('#pe-av').style.display='';$('#pe-av').style.backgroundImage=`url(${weaveOf('me:'+(localStorage.getItem('athar.me')||'visitor'))})`};
   $('#pe-save').onclick=async()=>{const n=$('#pe-name').value.trim();
-    if(crop)pic=await crop();if(pic)await ATHAR.kvSet('me.avatar',pic);if(clear)await ATHAR.kvSet('me.avatar',null);
+    if(!crop&&cropP)crop=await cropP;if(crop)pic=await crop();if(pic)await ATHAR.kvSet('me.avatar',pic);if(clear)await ATHAR.kvSet('me.avatar',null);
     localStorage.setItem('athar.bio',$('#pe-bio').value.trim());
     if(n&&typeof NASIB!=='undefined'&&(!NASIB.profile||NASIB.profile.name!==n)){try{await NASIB.init();await NASIB.setName(n)}catch(e){toast(e.message);return}}
     closeSheet();renderMe();paintMe();toast('Saved')}}
