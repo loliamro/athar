@@ -1,3 +1,5 @@
+> **Note (19 December 2026):** these are our earlier internal research notes (15 December), kept as written. The current, sourced analysis is [COMPETITOR-ANALYSIS.md](COMPETITOR-ANALYSIS.md); where they differ, that page is current.
+
 # Athar: competition readiness (15 Dec 2026)
 
 ## 1. Research: what others did, and what is verified

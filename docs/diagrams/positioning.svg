@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 850" width="900" height="850" role="img" aria-labelledby="t d"><title id="t">Where Athar sits</title><desc id="d">Five areas feed one integrated Al Dhafra exploration experience: collaborative mystery games, cultural tourism, real-world discovery, community participation and local businesses.</desc>
+<defs><marker id="a" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11 z" fill="#191919"/></marker></defs>
+<rect width="900" height="850" fill="#F5EFE3"/>
+<text x="450" y="50" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#191919">WHERE ATHAR SITS</text>
+<rect x="60" y="90" width="780" height="84" fill="#fff" stroke="#ED432B" stroke-width="6"/>
+<text x="450.0" y="123.9" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#191919">Collaborative mystery games</text>
+<text x="450.0" y="159.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="27" font-weight="400" fill="#191919">players hold different evidence</text>
+<rect x="60" y="194" width="780" height="84" fill="#fff" stroke="#425D43" stroke-width="6"/>
+<text x="450.0" y="227.89999999999998" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#191919">Cultural tourism</text>
+<text x="450.0" y="263.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="27" font-weight="400" fill="#191919">heritage and stories of the place</text>
+<rect x="60" y="298" width="780" height="84" fill="#fff" stroke="#2538D9" stroke-width="6"/>
+<text x="450.0" y="331.9" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#191919">Real-world discovery</text>
+<text x="450.0" y="367.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="27" font-weight="400" fill="#191919">places, QR codes, signed Seals</text>
+<rect x="60" y="402" width="780" height="84" fill="#fff" stroke="#F3C43D" stroke-width="6"/>
+<text x="450.0" y="435.9" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#191919">Community participation</text>
+<text x="450.0" y="471.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="27" font-weight="400" fill="#191919">stories, photographs, contributions</text>
+<rect x="60" y="506" width="780" height="84" fill="#fff" stroke="#191919" stroke-width="6"/>
+<text x="450.0" y="539.9000000000001" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="27" font-weight="700" fill="#191919">Local businesses</text>
+<text x="450.0" y="575.0000000000001" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="27" font-weight="400" fill="#191919">free profiles, stamps, direct visits</text>
+<polyline points="450,612 450,640" fill="none" stroke="#191919" stroke-width="5" marker-end="url(#a)"/>
+<rect x="60" y="650" width="780" height="160" fill="#F3C43D" stroke="#191919" stroke-width="6"/>
+<text x="450.0" y="688.4" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#191919">ATHAR</text>
+<text x="450.0" y="722.1999999999999" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="400" fill="#191919">one integrated exploration experience of Al Dhafra</text>
+<text x="450.0" y="756.0" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="400" fill="#191919">Discovery, Investigation, Collaboration, Exploration,</text>
+<text x="450.0" y="789.8" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="400" fill="#191919">Local business, Community contribution, Next visitor</text>
+</svg>

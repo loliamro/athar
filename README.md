@@ -14,6 +14,9 @@ Liwa's festival brought "more than 700,000 visitors" in 23 days last winter ([Ab
 
 Athar gives you a reason. You and a friend each get a different half of a case, *Who took the star charts?* (fiction, set in 1970 Liwa). Neither of you can solve it alone. The ending and the things people leave behind open at real places, when you scan the place's own signed Seal. Local businesses join for free and choose what they offer.
 
+## What is different
+Asymmetric co-op, location games, QR hunts and logs left for others all exist elsewhere; our [competitor analysis](docs/COMPETITOR-ANALYSIS.md) names them. Athar's difference is the combination for one region: a two-player mystery where each person holds different evidence, signed place Seals, contributions for the next visitor, a Community side, and free participation for local businesses.
+
 ## Two modes
 
 | | |
@@ -22,11 +25,11 @@ Athar gives you a reason. You and a friend each get a different half of a case, 
 
 | Play | The Missing Half |
 |:--:|:--:|
-| <img src="screenshots/dual-mode/play-en-390.png" width="360" alt="Play: the case card with the torn Half"> | <img src="screenshots/dual-mode/join-revealed-en-390.png" width="360" alt="The two halves joined, revealing who has no alibi"> |
+| <img src="screenshots/current/play.png" width="360" alt="Play: the case card with the torn Half"> | <img src="screenshots/current/missing-half.png" width="360" alt="The two halves joined, revealing who has no alibi (interactive demo)"> |
 | **Community** | **Places** |
-| <img src="screenshots/dual-mode/lang-com-en-390.png" width="360" alt="Community: stories row and feed"> | <img src="screenshots/dual-mode/lang-places-en-390.png" width="360" alt="Places, including a real shop"> |
+| <img src="screenshots/current/community.png" width="360" alt="Community: stories row and feed"> | <img src="screenshots/current/places.png" width="360" alt="Places, including the partner shop"> |
 
-Screenshots are from the running app (390 px phone width). More: [SCREENSHOTS.md](SCREENSHOTS.md).
+Screenshots were captured on 19 December 2026 from the deployed app at phone width (the Missing Half screen is from the labelled interactive demo, with a demo friend). Earlier screens: [SCREENSHOTS.md](SCREENSHOTS.md) (historical).
 
 ## Local Business Partnership
 
@@ -41,6 +44,17 @@ Screenshots are from the running app (390 px phone width). More: [SCREENSHOTS.md
 **Find it in Athar:** open the [app](https://loliamro.github.io/athar/), go to *Investigation → Places* and choose "A real shop in Madinat Zayed" (also a card in *Community → For You*). Business app form: [business.html?shop=khairat](https://loliamro.github.io/athar/app/business.html?shop=khairat).
 **Not claimed:** financial sponsorship, a signed contract, sales or visits, discounts, a live Seal. Those need the shop's own agreement and testing.
 
+## Real-User Testing
+
+Two residents of Al Dhafra tested Athar together, then each answered the same questions on their own. **n = 2, so this is early feedback, not validation.**
+
+| Ease of use | Game enjoyment | Multiplayer experience |
+|:--:|:--:|:--:|
+| **5.00** / 5 | **4.75** / 5 | **5.00** / 5 |
+
+Both said it made them want to explore more of Al Dhafra and that they would use it again. They each made one suggestion, and we acted on both: a visible **Stuck?** hint bar and a two-step scene hint (clearer hints), and **more of Al Dhafra to explore** in Places (stamp-only places; new mysteries are planned, not built). Neither has retested the changes. They are brothers, answers are self-reported, and the original test was on an earlier build.
+[Full report](docs/USER-TESTING.md) · [Original WhatsApp evidence](docs/feedback/evidence/02-individual-feedback.png) · [Before and after](docs/USER-TESTING.md#9-before-and-after) · [Data](docs/feedback/responses.csv)
+
 ## Quick start
 
 - **Play now:** open https://loliamro.github.io/athar/ on a phone. For two players, tap *Invite a friend* on *Play* and send the link. The exact steps are in [JUDGES.md §1.1](JUDGES.md#11-how-to-test-the-multiplayer-mystery-two-phones). *Try the interactive demo* simulates a friend and a farm on one phone (labelled DEMO).
@@ -52,7 +66,8 @@ Screenshots are from the running app (390 px phone width). More: [SCREENSHOTS.md
 |---|---|
 | Evidence by scoring criterion | [JUDGES.md](JUDGES.md) |
 | Architecture, data flow, real vs simulated | [JUDGES.md §1](JUDGES.md#1-working-mvp) |
-| Real-user testing (template; results pending) | [docs/USER-TESTING.md](docs/USER-TESTING.md) |
+| Real-user testing (n = 2) and the changes it caused | [docs/USER-TESTING.md](docs/USER-TESTING.md) |
+| Competitors and what is different | [docs/COMPETITOR-ANALYSIS.md](docs/COMPETITOR-ANALYSIS.md) |
 | Business model, finances, impact | [docs/BUSINESS-MODEL.md](docs/BUSINESS-MODEL.md) |
 | Confirmed local partner: original WhatsApp evidence | [docs/partnerships/khairat-house](docs/partnerships/khairat-house/README.md) · [EVIDENCE.md](docs/partnerships/khairat-house/EVIDENCE.md) |
 | Security notes and known limits | [docs/AUDIT.md](docs/AUDIT.md) |
@@ -74,7 +89,7 @@ Screenshots are from the running app (390 px phone width). More: [SCREENSHOTS.md
 - No real farm or shop has confirmed joining; the farm stage uses a labelled demo farm. Real Seals need a place's own device.
 - A valid Seal scan authenticates a signed code; it is not independent proof that someone is physically there.
 - The feed, accounts, chat threads and some rounds are simulated example content.
-- Real-user testing results, the competitor comparison and a recording of the current build are pending.
+- Real-user testing is two people, and the changes made from their feedback are not yet retested. A recording of the current build is pending.
 - Camera scanning and offline use are not yet tested on real phones. The Arabic needs a native read.
 
 ## Team

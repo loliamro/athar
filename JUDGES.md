@@ -11,8 +11,8 @@ This page follows the official scoring criteria. Every claim links to evidence i
 |---|---:|---|
 | [1. Working MVP](#1-working-mvp) | 30 | live app, tests, architecture, real vs simulated |
 | [2. Problem and fit](#2-problem-and-fit) | 20 | problem, users, sources |
-| [3. Evidence from real users](#3-evidence-from-real-users) | 20 | [USER-TESTING.md](docs/USER-TESTING.md) (template, results pending) |
-| [4. Novelty](#4-novelty) | 15 | what is different and where in the code |
+| [3. Evidence from real users](#3-evidence-from-real-users) | 20 | [USER-TESTING.md](docs/USER-TESTING.md): n = 2, original WhatsApp evidence, changes made |
+| [4. Novelty](#4-novelty) | 15 | [COMPETITOR-ANALYSIS.md](docs/COMPETITOR-ANALYSIS.md), code references |
 | [5. Feasibility and impact](#5-feasibility-and-impact) | 15 | [BUSINESS-MODEL.md](docs/BUSINESS-MODEL.md) |
 | [6. Local partnership](#6-local-partnership-bonus) | up to 10 | [Al Khairat House](docs/partnerships/khairat-house/README.md): **confirmed collaboration, 19 Dec 2026** (original WhatsApp evidence) |
 
@@ -75,12 +75,15 @@ Seals and crypto: [`app/core.js`](app/core.js) · multiplayer client and UI: [`a
 
 ## 3. Evidence from real users
 
-**Status: results PENDING.** What exists:
-- [docs/USER-TESTING.md](docs/USER-TESTING.md): the report template. Only one fact is confirmed: our Milestone 3 submission reported a test by two brothers who live in Al Dhafra. Participants, dates, ratings, quotations, footage and the "feedback to change" table are **PENDING**. The template also lists a conflict we still have to settle: our 16 December description said no new external testers had played.
-- An anonymous in-app feedback form (six 1 to 5 questions plus optional comments) and an export script for real submissions ([scripts/export-feedback.sh](scripts/export-feedback.sh), [supabase/feedback-v2.sql](supabase/feedback-v2.sql)). **0 real submissions to date.**
-- Milestone 3 test kit and checklist (historical): [docs/TESTER-KIT.md](docs/TESTER-KIT.md), [docs/TWO-DEVICE-TEST.md](docs/TWO-DEVICE-TEST.md).
-- Internal reviews, **not** user testing: [REVIEW-18DEC.md](docs/REVIEW-18DEC.md), [REVIEW-18DEC-AFTER.md](docs/REVIEW-18DEC-AFTER.md).
-- Consented testing footage: **PENDING.** What we learned and changes made because of feedback: **PENDING.**
+**n = 2.** Two residents of Al Dhafra (brothers) tested Athar together earlier and each gave individual written feedback on 19 December 2026. This is early feedback, not validation. Full report: **[docs/USER-TESTING.md](docs/USER-TESTING.md)**.
+
+**1. Who tested it and how?** Two adult residents of Al Dhafra, confirmed in writing; they tried an early version together (our records: at the Liwa Festival, on their own phones; the exact date and build are not established). Each then answered seven questions separately. [Method and consent](docs/USER-TESTING.md#2-method) · [original confirmation and questions](docs/feedback/evidence/01-testing-confirmation-and-questions.png) · the earlier film [athar-milestone3.mp4](athar-milestone3.mp4). Names are withheld (Participant A and B); verbal consent for the videos is team-reported, not written.
+
+**2. What did we learn?** Ease of use 5.00/5, enjoyment 4.75/5, multiplayer 5.00/5 (overall mean 4.92, equally weighted, n = 2). Both said it made them want to explore Al Dhafra and would use it again. Different favourites: discovering local places, and Community and photography. [Original answers](docs/feedback/evidence/02-individual-feedback.png) · [results chart](docs/feedback/results.svg) · [data](docs/feedback/responses.csv) · [findings](docs/USER-TESTING.md#7-what-we-learned).
+
+**3. What did we change because of it?** Clearer hints (visible Stuck? bar, two-step scene hint) and more of Al Dhafra to explore (stamp-only places): **implemented, awaiting retesting by users**. More mysteries: **planned, not built**. [Traceability table](docs/USER-TESTING.md#8-what-we-changed-because-of-their-feedback) · [before and after](docs/USER-TESTING.md#9-before-and-after) · code: [`app/story-ui.js`](app/story-ui.js), [`app/whatchanged.js`](app/whatchanged.js), `index.html` · tests: [`tests/modes.spec.mjs`](tests/modes.spec.mjs), [`tests/story.spec.mjs`](tests/story.spec.mjs).
+
+**Not claimed:** significance, retention, spending, that the brothers retested the changes, or written consent. **Pending:** published testing footage (held by the team), a wider test with unrelated adults. The feedback form inside the app has 0 real submissions; the WhatsApp answers are not entered into it.
 
 ## 4. Novelty
 
@@ -91,7 +94,7 @@ What we built that we believe is distinctive, with where to see it. We make no c
 - **On-device AI.** Suggestions and speech run in the browser, no content sent to an AI provider.
 - **Local identity.** Arabic-first editorial design built on Sadu weaving, not a generic game skin ([docs/DESIGN.md](docs/DESIGN.md), [docs/ATHAR-DESIGN-SYSTEM.md](docs/ATHAR-DESIGN-SYSTEM.md)).
 
-**Competitor comparison: PENDING** (official Liwa festival app, Baadr, tourism and loyalty apps). Until it is verified from their own pages we do not state what they lack.
+**Competitor comparison:** **[docs/COMPETITOR-ANALYSIS.md](docs/COMPETITOR-ANALYSIS.md)**, from official pages (Liwa festival app, Experience Abu Dhabi, Questo, Pokémon GO, Geocaching, The Past Within, Actionbound, Explore Abu Dhabi, naha, Kunooz, VoiceMap). It shows who already does asymmetric co-op, QR or GPS check-ins, persistent logs and partner rewards, and why our claim is the combination for Al Dhafra, not any single feature.
 
 ## 5. Feasibility and impact
 

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" width="1000" height="660" role="img" aria-labelledby="t d"><title id="t">Athar user-testing ratings, n = 2</title><desc id="d">Ease of use 5.00 out of 5, game enjoyment 4.75, multiplayer experience 5.00, overall descriptive mean 4.92. Two testers.</desc>
+<rect width="1000" height="660" fill="#F5EFE3"/>
+<text x="40" y="58" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#191919">REAL-USER RATINGS, 0 TO 5</text>
+<rect x="40" y="78" width="260" height="46" fill="#191919"/><text x="56" y="110" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#F5EFE3">n = 2 testers</text>
+<text x="330" y="110" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#191919">each marker is one tester: circle = A, diamond = B</text>
+<text x="40" y="208" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#191919">Ease of use</text>
+<rect x="260" y="180" width="620" height="48" fill="#fff" stroke="#191919" stroke-width="3"/><rect x="260" y="180" width="620.0" height="48" fill="#ED432B"/>
+<circle cx="880.0" cy="194" r="10" fill="#191919" stroke="#F5EFE3" stroke-width="3"/>
+<polygon points="880.0,201 891.0,212 880.0,223 869.0,212" fill="#F3C43D" stroke="#191919" stroke-width="3"/>
+<text x="896" y="210" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#191919">5.00</text>
+<text x="40" y="308" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#191919">Game enjoyment</text>
+<rect x="260" y="280" width="620" height="48" fill="#fff" stroke="#191919" stroke-width="3"/><rect x="260" y="280" width="589.0" height="48" fill="#2538D9"/>
+<circle cx="880.0" cy="294" r="10" fill="#191919" stroke="#F5EFE3" stroke-width="3"/>
+<polygon points="818.0,301 829.0,312 818.0,323 807.0,312" fill="#F3C43D" stroke="#191919" stroke-width="3"/>
+<text x="896" y="310" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#191919">4.75</text>
+<text x="40" y="408" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#191919">Multiplayer</text>
+<rect x="260" y="380" width="620" height="48" fill="#fff" stroke="#191919" stroke-width="3"/><rect x="260" y="380" width="620.0" height="48" fill="#425D43"/>
+<circle cx="880.0" cy="394" r="10" fill="#191919" stroke="#F5EFE3" stroke-width="3"/>
+<polygon points="880.0,401 891.0,412 880.0,423 869.0,412" fill="#F3C43D" stroke="#191919" stroke-width="3"/>
+<text x="896" y="410" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#191919">5.00</text>
+<line x1="40" y1="450" x2="960" y2="450" stroke="#191919" stroke-width="3"/>
+<text x="40" y="508" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#191919">Overall mean</text>
+<rect x="260" y="480" width="620" height="48" fill="#fff" stroke="#191919" stroke-width="3"/><rect x="260" y="480" width="609.7" height="48" fill="#191919"/>
+<text x="896" y="510" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#191919">4.92</text>
+<line x1="260" y1="534" x2="260" y2="544" stroke="#191919" stroke-width="3"/><text x="260" y="568" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#191919">0</text>
+<line x1="384" y1="534" x2="384" y2="544" stroke="#191919" stroke-width="3"/><text x="384" y="568" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#191919">1</text>
+<line x1="508" y1="534" x2="508" y2="544" stroke="#191919" stroke-width="3"/><text x="508" y="568" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#191919">2</text>
+<line x1="632" y1="534" x2="632" y2="544" stroke="#191919" stroke-width="3"/><text x="632" y="568" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#191919">3</text>
+<line x1="756" y1="534" x2="756" y2="544" stroke="#191919" stroke-width="3"/><text x="756" y="568" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#191919">4</text>
+<line x1="880" y1="534" x2="880" y2="544" stroke="#191919" stroke-width="3"/><text x="880" y="568" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#191919">5</text>
+<text x="40" y="642" font-family="Helvetica, Arial, sans-serif" font-size="19" fill="#191919">Descriptive only: six ratings, equally weighted. Not a standardized usability score; no statistical claim.</text></svg>

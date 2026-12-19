@@ -151,7 +151,7 @@ Checks: 3 × 99 × 12 = 3,564; 10 × 99 × 12 = 11,880; 20 × 99 × 12 = 23,760;
 
 ## 10. Measuring community impact
 
-No baseline exists yet for any metric below; current values are **not established**. We would publish only aggregated numbers.
+No baseline exists yet for any metric below; current values are **not established**. Early signal only: two Al Dhafra residents who tested Athar said it made them want to explore more places and that they would use it again ([USER-TESTING.md](USER-TESTING.md), n = 2). That is not evidence of demand, willingness to pay or local spending. We would publish only aggregated numbers.
 
 | Metric | How measured | Pilot target (planning goal) |
 |---|---|---|
