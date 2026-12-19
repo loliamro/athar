@@ -72,6 +72,8 @@
   pre.hand{white-space:pre-wrap;font-family:var(--mono);font-size:13px;background:#fff;border:2px solid var(--k);padding:12px;margin-top:8px}
   .hidden{display:none!important}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  /* in Arabic the title shows once: its Arabic line (the second line would be the same words translated) */
+  html[dir=rtl] h1 [data-t=title]{display:none}
 </style>
 </head>
 <body>
