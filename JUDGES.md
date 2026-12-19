@@ -3,6 +3,7 @@
 *Nobody has the full story.* · ما أحد عنده القصة كاملة
 
 Team SDG (Amro Kamal Jallad, Mohammad Abu Zahra, Mousa Herzallah) · Tatweer Hackathon Edition 2 · Track 2: Community
+**Official product film:** https://loliamro.github.io/athar/film.html (4 min 46 s)  
 **Live MVP:** https://loliamro.github.io/athar/ · **Repository:** https://github.com/loliamro/athar · **Prepared:** 19 December 2026
 
 This page follows the official scoring criteria. Every claim links to evidence in this repository. Anything not yet received is marked **PENDING**; we have not filled any gap with invented evidence.
@@ -20,7 +21,7 @@ This page follows the official scoring criteria. Every claim links to evidence i
 
 **Try it:** https://loliamro.github.io/athar/ (phone or desktop, English or Arabic, no login). It is a static web app (installable PWA) with a real Supabase backend.
 
-**Demo video:** [`athar-demo.mp4`](athar-demo.mp4) (2 min 42 s) and its page [`final.html`](https://loliamro.github.io/athar/final.html) were recorded on 16 December on an **earlier build**. A recording of the current build is **PENDING**. Any staged recording is labelled staged.
+**Demo video:** [`athar-demo.mp4`](athar-demo.mp4) (2 min 42 s) and its page [`final.html`](https://loliamro.github.io/athar/final.html) were recorded on 16 December on an **earlier build**. The official product film (4 min 46 s) is at https://loliamro.github.io/athar/film.html. Any staged recording is labelled staged.
 
 ### 1.1 How to test the multiplayer mystery (two phones)
 1. Phone A: open the live link, tap **Start**, choose a name. You receive your half of the case *Who took the star charts?*

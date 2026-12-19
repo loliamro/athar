@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Athar · أثر · Official product film</title>
+<meta name="description" content="Athar: a mystery for two, set in the real places of Al Dhafra. The official product film by Team SDG.">
+<meta property="og:title" content="Athar · Official product film">
+<meta property="og:image" content="https://loliamro.github.io/athar/assets/film/athar-film-thumb.jpg">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+  :root{--v:#ED432B;--u:#2538D9;--s:#F3C43D;--i:#F5EFE3;--k:#191919;
+    --ar:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;--en:"Bricolage Grotesque","IBM Plex Sans Arabic",sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--k);color:var(--i);font-family:var(--en);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:32px 16px 56px}
+  .hair{height:5px;width:100%;max-width:1180px;background:linear-gradient(90deg,var(--v) 0 33.3%,var(--s) 33.3% 66.6%,var(--u) 66.6% 100%);margin-bottom:28px}
+  .logo{font-weight:800;font-size:36px;letter-spacing:-.04em}.logo span{font-family:var(--ar);color:var(--v)}
+  h1{font-weight:800;font-size:clamp(26px,4vw,44px);letter-spacing:-.03em;margin:16px 0 4px;text-align:center}
+  .ar-line{font-family:var(--ar);font-size:clamp(20px,3vw,30px);color:#cfc9bf;direction:rtl;margin-bottom:22px}
+  video{width:100%;max-width:1180px;aspect-ratio:16/9;background:#000;display:block;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+  .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:24px}
+  a.btn{font-weight:700;font-size:16px;text-decoration:none;padding:13px 22px;border-radius:999px}
+  a.go{background:var(--v);color:#fff}a.soft{color:var(--i);border:2px solid #3a3733}
+  a:focus-visible{outline:3px solid var(--s);outline-offset:3px}
+  .meta{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:#9d968b;text-align:center;line-height:2;margin-top:30px;max-width:760px}
+  .meta b{color:var(--i);font-weight:500}
+</style>
+</head>
+<body>
+  <div class="hair" aria-hidden="true"></div>
+  <div class="logo">athar <span lang="ar">أثر</span></div>
+  <h1>Nobody has the full story.</h1>
+  <p class="ar-line" lang="ar">ما أحد عنده القصة كاملة</p>
+
+  <video controls playsinline preload="metadata" poster="assets/film/athar-film-poster.jpg">
+    <source src="assets/film/athar-film.mp4" type="video/mp4">
+    Your browser cannot play this video. <a href="assets/film/athar-film.mp4" style="color:inherit">Download it here</a>.
+  </video>
+
+  <div class="row">
+    <a class="btn go" href="./">Launch the MVP</a>
+    <a class="btn soft" href="index.html?demo=1">Try the interactive demo</a>
+    <a class="btn soft" href="https://github.com/loliamro/athar">GitHub repository</a>
+  </div>
+
+  <div class="meta">
+    Official product film · 4 min 46 s<br>
+    Team SDG · Amro Kamal Jallad · Mohammad Abu Zahra · Mousa Herzallah · Tatweer Hackathon Edition 2 · Track 2: Community<br>
+    <span id="music">Music: “Ibn Al-Noor” by Kevin MacLeod (<a href="https://incompetech.com" style="color:inherit">incompetech.com</a>), licensed under <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. Edited for the film.</span>
+  </div>
+</body>
+</html>

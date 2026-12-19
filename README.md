@@ -2,11 +2,17 @@
 
 [![Athar: the sand keeps it](screenshots/banner.png)](https://loliamro.github.io/athar/)
 
+## Watch Athar — Official Product Film
+
+[![Watch Athar: the official product film (4 min 46 s)](assets/film/athar-film-thumb.jpg)](https://loliamro.github.io/athar/film.html)
+
+**[Watch the Film →](https://loliamro.github.io/athar/film.html)** · 4 min 46 s
+
 ### Nobody has the full story. · ما أحد عنده القصة كاملة.
 
 A mystery for two, set in the real places of Al Dhafra. Team SDG, Tatweer Hackathon Edition 2, Track 2: Community.
 
-**[Try the working app →](https://loliamro.github.io/athar/)** · **[JUDGES.md: all evidence by scoring criterion](JUDGES.md)** · [Business app](https://loliamro.github.io/athar/app/business.html) · Demo video: [recorded 16 Dec on an earlier build](athar-demo.mp4); current-build recording pending
+**[Try the working app →](https://loliamro.github.io/athar/)** · **[JUDGES.md: all evidence by scoring criterion](JUDGES.md)** · [Business app](https://loliamro.github.io/athar/app/business.html) · [Official product film](https://loliamro.github.io/athar/film.html) · earlier demo video: [recorded 16 Dec on an earlier build](athar-demo.mp4)
 
 ## The problem and the idea
 
