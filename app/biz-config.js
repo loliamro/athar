@@ -13,22 +13,22 @@ window.ATHAR_BIZ = {
     // proposed by the Athar team, NOT confirmed by the shop; each shows what it needs before it can go live
     proposals: [
       {id: 'stop', en: 'The supplies stop', ar: 'محطة التموين',
-       d_en: 'Heading into the desert? Stop here first. Scan the shop’s Seal to add its stamp and earn grains.', d_ar: 'رايح للصحراء؟ مرّ هنا أول. امسح ختم المحل لتضيف ختمه وتكسب حبّات.',
-       needs_en: 'Needs: the shop’s own Seal and its OK on the grains', needs_ar: 'يحتاج: ختم المحل وموافقته على الحبّات'},
+       d_en: 'Heading into the desert? Stop here first. Scan the shop’s Seal to add its stamp and earn grains.', d_ar: 'رايح للصحراء؟ مرّ على المحل أول. امسح ختمه الرقمي لتحصل على ختم المكان وتكسب حبّات.',
+       needs_en: 'Needs: the shop’s own Seal and its OK on the grains', needs_ar: 'يحتاج: أن يجهّز المحل ختمه وأن يوافق على الحبّات'},
       {id: 'bring', en: 'Bring me something', ar: 'جيب لي شي',
-       d_en: 'A friend asks you to bring one thing from the shop. They send it as a لك نصيب moment; you answer from the counter.', d_ar: 'صديقك يطلب منك تجيب شي من المحل. يرسلها لحظة لك نصيب وتردّ عليه من المحل.',
-       needs_en: 'Needs: the shop choosing what it lists, and its OK', needs_ar: 'يحتاج: المحل يحدد ما يعرضه وموافقته'},
+       d_en: 'A friend asks you to bring one thing from the shop. They send it as a لك نصيب moment; you answer from the counter.', d_ar: 'صديقك يطلب منك تجيب له شيئًا من المحل، ويرسل الطلب كلحظة «لك نصيب». وتردّ عليه وأنت في المحل.',
+       needs_en: 'Needs: the shop choosing what it lists, and its OK', needs_ar: 'يحتاج: أن يحدد المحل ما يعرضه ويوافق'},
       {id: 'drop', en: 'The shop’s quiet hour', ar: 'ساعة المحل الهادية',
-       d_en: 'The shop picks a quiet hour as its Golden Drop: visits then earn bonus grains.', d_ar: 'المحل يختار ساعة هادية للهبّة الذهبية: الزيارات فيها تكسب حبّات إضافية.',
-       needs_en: 'Needs: the shop choosing the hour and the bonus', needs_ar: 'يحتاج: المحل يختار الساعة والمكافأة'},
+       d_en: 'The shop picks a quiet hour as its Golden Drop: visits then earn bonus grains.', d_ar: 'يختار المحل ساعة هادئة للهبّة الذهبية، فتكسب الزيارات فيها حبّات إضافية.',
+       needs_en: 'Needs: the shop choosing the hour and the bonus', needs_ar: 'يحتاج: أن يختار المحل الساعة والمكافأة'},
       {id: 'share', en: 'Share the stop', ar: 'شارك المحطة',
-       d_en: 'Post a story with the shop’s stamp and tell friends what you picked up. Works today as a tag.', d_ar: 'انشر قصة بختم المحل وقل لأصحابك وش أخذت. يعمل الحين كوسم.',
-       needs_en: 'Works now (a tag, not a visit)', needs_ar: 'يعمل الآن (وسم وليس زيارة)', live: true},
+       d_en: 'Post a story with the shop’s stamp and tell friends what you picked up. Works today as a tag.', d_ar: 'انشر قصة عليها ختم المحل، واحكِ لأصحابك وش شفت هناك. تعمل الآن كوسم للمكان.',
+       needs_en: 'Works now (a tag, not a visit)', needs_ar: 'تعمل الآن (وسم وليس زيارة موثّقة)', live: true},
       {id: 'thread', en: 'A thread in the Tapestry', ar: 'خيط في نسيج الظفرة',
-       d_en: 'After the first verified visits the shop gets its own woven thread in the Al Dhafra Tapestry and a place in the Place Cup.', d_ar: 'بعد أول زيارات موثّقة يحصل المحل على خيطه في نسيج الظفرة ومكانه في كأس الأماكن.',
-       needs_en: 'Needs: the shop’s Seal and real visits', needs_ar: 'يحتاج: ختم المحل وزيارات حقيقية'},
+       d_en: 'After the first verified visits the shop gets its own woven thread in the Al Dhafra Tapestry and a place in the Place Cup.', d_ar: 'بعد أول زيارات موثّقة، يحصل المحل على خيط خاص به في نسيج الظفرة ومكان في كأس الأماكن.',
+       needs_en: 'Needs: the shop’s Seal and real visits', needs_ar: 'يحتاج: ختم المحل نفسه وزيارات حقيقية'},
       {id: 'errand', en: 'Provisions for the road to the farm', ar: 'تموين للطريق إلى المزرعة',
-       d_en: 'An optional real errand while you play: stock up before the drive. It is not part of the mystery.', d_ar: 'مشوار حقيقي اختياري وأنت تلعب: تزوّد قبل الطريق. ليس جزءًا من اللغز.',
+       d_en: 'An optional real errand while you play: stock up before the drive. It is not part of the mystery.', d_ar: 'مشوار حقيقي اختياري وأنت تلعب: تزوّد بما تحتاجه قبل الطريق. وهو ليس جزءًا من اللغز.',
        needs_en: 'Needs: the shop’s OK to be shown here', needs_ar: 'يحتاج: موافقة المحل ليظهر هنا'}
     ]
   }

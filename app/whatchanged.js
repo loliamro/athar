@@ -22,12 +22,12 @@
   let at = 0, misses = 0, found = 0, done = false;
   function round() {
     const r = ROUNDS[at]; misses = 0; done = false;
-    window.openSheet(`<div class="wc"><span class="mono">${L('EXAMPLE ROUND', 'جولة مثال')} ${at + 1}/${ROUNDS.length} · ${L('ONE THING WAS ADDED', 'أُضيف شيء واحد')}</span>
+    window.openSheet(`<div class="wc"><span class="mono">${L('EXAMPLE ROUND', 'جولة تجريبية')} ${at + 1}/${ROUNDS.length} · ${L('ONE THING WAS ADDED', 'أُضيف شيء واحد')}</span>
       <h3 dir="auto">${L('What changed?', 'ما الذي تغيّر؟')}</h3>
       <div class="pic"><span>${L('BEFORE', 'قبل')}</span><img src="${r.img}" alt="${L('The photograph as it was', 'الصورة كما كانت')}"></div>
       <div class="pic"><span>${L('NOW · TAP IT', 'الآن · المس التغيير')}</span><canvas id="wc-c" aria-label="${L('The same photograph. Tap the change.', 'الصورة نفسها. المس التغيير.')}"></canvas></div>
       <p class="fb" id="wc-fb">${L('The second photograph has one new thing in it. Tap where it is.', 'في الصورة الثانية شيء جديد. المس مكانه.')}</p>
-      <p class="fine">${L('The Athar team added the object to the second copy. The photograph itself is a licensed photograph of Al Dhafra.', 'فريق أثر أضاف الشيء إلى النسخة الثانية. والصورة نفسها صورة مرخّصة للظفرة.')}</p>
+      <p class="fine">${L('The Athar team added the object to the second copy. The photograph itself is a licensed photograph of Al Dhafra.', 'أضاف فريق أثر هذا الشيء إلى النسخة الثانية. أما الصورة نفسها فمرخّصة وهي من الظفرة.')}</p>
       <div class="row"><button class="btn soft" id="wc-hint">${L('Hint', 'تلميح')}</button><button class="btn soft" id="wc-close">${L('Close', 'إغلاق')}</button></div></div>`);
     const cv = $('#wc-c'), im = new Image(); im.onload = () => {
       cv.width = im.naturalWidth; cv.height = im.naturalHeight; const g = cv.getContext('2d'); g.drawImage(im, 0, 0);
@@ -75,7 +75,7 @@
       <div class="pic"><span>${L('BEFORE', 'قبل')}</span><img src="${img}" alt=""></div>
       <div class="pic"><span>${L('AFTER · TAP WHAT IS NEW', 'بعد · المس الجديد')}</span><canvas id="wc-c" aria-label="${L('The same scene. Tap the new object.', 'المشهد نفسه. المس الشيء الجديد.')}"></canvas></div>
       <p class="fb" id="wc-fb">${L('Something was left behind at the scene. Tap it.', 'تُرك شيء في المشهد. المسه.')}</p>
-      <p class="fine">${L('Fiction: the Athar team added the object to the second copy of a licensed photograph of the Liwa oasis.', 'قصة متخيَّلة: فريق أثر أضاف الشيء إلى النسخة الثانية من صورة مرخّصة لواحة ليوا.')}</p>
+      <p class="fine">${L('Fiction: the Athar team added the object to the second copy of a licensed photograph of the Liwa oasis.', 'من الخيال: أضاف فريق أثر الشيء إلى النسخة الثانية من صورة مرخّصة لواحة ليوا.')}</p>
       <div class="row"><button class="btn soft" id="wc-hint">${L('Hint', 'تلميح')}</button><button class="btn soft" id="wc-close">${L('Not now', 'ليس الآن')}</button></div></div>`);
     const cv = $('#wc-c'), im = new Image(); im.onload = () => { cv.width = im.naturalWidth; cv.height = im.naturalHeight; const g = cv.getContext('2d'); g.drawImage(im, 0, 0); glyph(g, n, px * cv.width, py * cv.height, cv.width * .06); }; im.src = img;
     cv.addEventListener('click', e => { if (done) return; const b = cv.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
