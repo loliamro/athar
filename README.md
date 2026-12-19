@@ -115,6 +115,8 @@ Libraries (loaded from jsDelivr at runtime): [jsQR](https://github.com/cozmo/jsQ
 ## Business model
 Businesses pay a small fee per redeemed reward and per Golden Drop (paid marketing), plus sponsors for seasons and the Grand Final. Prices are assumptions until confirmed with local businesses.
 
+The current community-first model, with sources, financial scenarios and impact measures, is in [docs/BUSINESS-MODEL.md](docs/BUSINESS-MODEL.md); it replaces the per-reward fee idea above.
+
 ## Plan
 - **By 15 December:** web app with photo check-in, points, live map, a Golden Drop, rewards with real local partners, Dune Guardian and leaderboard. Tested by at least 2 real people at Liwa International Festival, with recording and written feedback.
 - **By 19 December:** demo video, pitch deck, comparison with the official app, Baadr and loyalty apps, list of AI tools used.
