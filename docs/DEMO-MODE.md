@@ -1,73 +1,91 @@
-# Demo Mode (الوضع التجريبي)
+# The demo (الوضع التجريبي)
 
-One device plays the whole two-player mystery, on the app's real screens. The second player, the farm, the farm's Seal and the later visitor are simulated, and the screen says so all the time: "Demo Mode — Simulated Session" / "الوضع التجريبي — جلسة محاكاة".
-
-It is separate from the earlier "Try the interactive demo" for judges (`app/demo.js`, `app/demo-guide.js`), which still works as before.
+One button, one demonstration, six stages. You control it: nothing moves until you press Next. It runs on Athar's own screens. The second player, the farm, the scan and the later visitor are simulated, and the screen says so all the time: "Demo · simulated session" / "عرض · جلسة محاكاة".
 
 ## Start
 
-- **Demo Mode | الوضع التجريبي** on the opening screen, or **Demo Mode** in Profile, under More.
-- Direct links: `index.html?demomode=guided` or `index.html?demomode=free`. Add `&lang=ar` for Arabic.
+Tap the round **Demo / العرض** button on the right edge of Athar. It opens the demonstration directly, in the app's current language.
 
-| Choice | What happens |
-|---|---|
-| Guided presentation | Plays all 11 stages by pressing the app's own buttons, in about 75 seconds. Touch the app or press pause to take over. |
-| Free simulation | You play. The partner answers when it is their turn. |
+- Drag it up or down. Push it to the right to hide it; a small handle stays on the edge. Tap or pull the handle to bring it back.
+- It tucks itself into the edge when words or a control are under it, and it disappears in the camera and in full-screen stories.
+- Keyboard: arrows up and down move it, right hides it, left brings it back.
 
-## Controls
+`index.html?demomode=1` opens the demonstration directly (add `&lang=ar`). The older `guided` and `free` links open the same one.
 
-On a phone the controls sit under the app. On a laptop (900 px and wider) they stand beside it. They never cover it.
+## Present
 
 | Control | What it does |
 |---|---|
-| ‹ ▶ › | Previous checkpoint, play or pause, next stage. Playing again after a pause starts the current stage again. |
-| Yellow button | The simulated partner's next action. It appears only when they have one. |
-| Player 1 / Player 2 | Shows the other phone. Each sees only their own evidence and what was shown to them. The strip turns blue for Player 2. |
-| Automatic / Manual partner | Automatic answers after 0.5 to 5 seconds. Manual waits for the yellow button. |
-| Simulate Scan | Opens the farm's phone, reads the QR on its screen and gives it to the app's scanner. |
-| Restart stage, Restart demo | Back to that stage's checkpoint, or to the beginning. |
-| Stages | Jump to any stage. |
-| Explore | Feed, 24-hour story, photo post, stamps, clues, AI suggestion and speech, Al Khairat House, business portal, weekly analytics, an expired Seal. |
-| Exit Demo Mode | Deletes the simulated session and opens your own Athar. |
+| Next | Plays one motion, then waits for you, for as long as you like. |
+| Back | One step back, with the case exactly as it was then. |
+| Exit | Deletes the simulated session and opens your own Athar. |
+| عربي / English | The same step again, in the other language. |
 
-## Stages
+- Next is dimmed while something moves. Pressing it then finishes that motion at once. A double press never skips a step.
+- On a laptop: arrow keys, presentation clickers (PageUp, PageDown), and the keys 1 to 6 to go straight to a stage when time is short.
+- At the last step of a stage the app is live and you can touch it. Before that, touches on the app do nothing.
 
-1 A mystery for two · 2 A friend joins · 3 Different evidence · 4 Join the torn halves · 5 Search the scene · 6 Name the thief · 7 Go there, scan the Seal · 8 The ending · 9 Leave something behind · 10 The community · 11 What the farm gains
+## The steps and what to say
 
-Jumping to a stage replays the game's own actions up to that point (`build()` in `engine.js`). If the case is already there, it is kept.
+21 steps and the closing line. All the motion together takes about 25 seconds; the rest of the time is yours.
+
+| Stage | Press | What you see | Say |
+|---|---|---|---|
+| 1 Nobody has the full story | (start) | The case, Liwa 1970 | "Liwa, 1970. The star charts are gone. Two friends open the same case." |
+| | Next | Player 1 clears Moza and Hamad | "Maryam can clear only these two." |
+| | Next | Player 2's phone clears Rashid and Obaid | "Her friend can clear only the other two. They need each other." |
+| 2 Put the halves together | Next | The torn page | "Each one holds half of a page." |
+| | Next | The halves join, one suspect is left | "Together they can read it. One man has no alibi." |
+| | Next | The two photos | "They check the scene." |
+| | Next | The object is found | "One thing was left behind, and it is his." |
+| | Next | The accusation | "They name the thief together." |
+| 3 The case leads to a real place | Next | The farm | "But the ending is not at home. It opens at a farm in Liwa." |
+| | Next | The scan button | "They both have to go there." |
+| | Next | The places | "That is our idea: a game that makes people go out and explore Al Dhafra." |
+| 4 Visit. Scan. Unlock. | Next | The farm's Seal | "This is the farm's screen. The code keeps changing, so a photo of it does not work." |
+| | Next | The scan frame | "You arrive and scan it. Today the scan is simulated." |
+| | Next | The visit is confirmed | "The visit is confirmed." |
+| | Next | The ending | "And the ending opens, with the farmer's own words." |
+| 5 Leave your أثر | Next | Bury your half | "Then you leave your أثر for the next visitor." |
+| | Next | Your half was found | "Someone finds it later, and a new story starts." |
+| | Next | The stamped photo | "You share your day, with the stamp of the place." |
+| | Next | The community | "Today's memory is tomorrow's discovery." |
+| 6 Every visit helps a local shop | Next | Al Khairat House | "Al Khairat House in Madinat Zayed is our first confirmed partner." |
+| | Next | The owner's weekly view | "Joining is free, and the owner sees the visits we bring. These numbers are samples." |
+| End | Finish | The two halves of أثر join | "Nobody has the full story. ما أحد عنده القصة كاملة." |
+
+### بالعربية
+
+1. ليوا، ١٩٧٠. اختفت خرائط النجوم، وصديقان يفتحان القضية نفسها. / مريم تبرّئ هذين فقط. / وصديقها يبرّئ الآخرَين فقط. كلٌّ منهما يحتاج الآخر.
+2. مع كل واحد نصف ورقة. / معًا يقرآنها، وواحد بلا عذر. / يفتّشان المكان. / شيء واحد تُرك هناك، وهو له. / ويسمّيان السارق معًا.
+3. لكن النهاية ليست في البيت. تُفتح في مزرعة في ليوا. / وعليهما أن يذهبا إليها. / هذه فكرتنا: لعبة تُخرج الناس ليستكشفوا الظفرة.
+4. هذه شاشة المزرعة. الرمز يتغيّر باستمرار، فصورته لا تنفع. / تصل وتمسحه، والمسح اليوم محاكاة. / تأكّدت الزيارة. / وتُفتح النهاية، وفيها كلمات المزارع نفسه.
+5. ثم تترك أثرك للزائر التالي. / يجده أحدهم لاحقًا، فتبدأ قصة جديدة. / تشارك يومك، وعليه ختم المكان. / ذكرى اليوم اكتشاف الغد.
+6. بيت الخيرات في مدينة زايد أول شريك مؤكّد لنا. / الانضمام مجاني، ويرى المالك الزيارات التي نجلبها. وهذه الأرقام للمثال.
 
 ## How it is built
 
 | File | Part |
 |---|---|
 | `app/demo-mode/isolate.js` | First script on the page. Private storage, separate database, server requests refused. |
-| `app/demo-mode/engine.js` | The server's story rules for two players, the partner, the checkpoints, the Seal check. |
-| `app/demo-mode/panel.js` | The way in, the controls, the guided presentation. |
+| `app/demo-mode/engine.js` | The server's story rules for two players, the simulated people, the checkpoints, the Seal check. |
+| `app/demo-mode/panel.js` | The floating button and the six stages. |
 | `app/demo-mode/host.js` | Demonstration data for the real business portal. |
 | `app/demo-mode/demo-mode.css` | Its look, from Athar's own tokens. |
 
-### Isolation
+Every stage presses the app's own buttons. Going to a stage replays the game's own actions up to that point (`build()` in `engine.js`), and going back a step replays the stage unseen up to that step. A step ends at `q.hold()` in `panel.js`.
 
-- Demo Mode belongs to one browser tab. The flag and all demo data live in that tab's `sessionStorage`.
-- In that tab `localStorage` is replaced by a private store, with a separate part for each player. Your real storage is never read or written, so there is nothing to restore if the tab crashes.
-- The app's database is opened under another name and deleted on exit.
-- Requests to the Athar server are refused before they leave the device, along with any upload to another site.
-- If a browser does not allow this, Demo Mode does not start.
+**Isolation.** The demo belongs to one browser tab. In that tab `localStorage` is a private store and the app's database has another name; both are deleted on Exit. Your real data is never read or written. Requests to the Athar server are refused before they leave the device. If a browser does not allow this, the button does not appear.
 
-### Seals
-
-The demo farm's signing key is made on the device, cannot be exported, and exists only in the demo database. The app's own signature and time-window checks run on it. Expired, forged and reused codes are refused in the demo too.
-
-Normal Athar refuses a demo Seal, because neither the app nor the server knows that farm. No production check was changed.
+**Seals.** The demo farm's signing key is made on the device and cannot be exported. The app's own signature and time checks run on it, and expired, forged and reused codes are refused. Normal Athar refuses a demo Seal. No production check was changed.
 
 ## Limits
 
-- The first load needs a connection. After it, the mystery, the portal and the simulated scan work without one. On the https site, a refresh works offline too.
-- The AI suggestion and speech-to-text download a model the first time (from Hugging Face). Some networks block that, and then the screen says so. Try them on the presentation device beforehand.
-- The weekly numbers before this week are samples, and the portal says so.
-- The Missing Minutes and 998 are real tools and stay outside Demo Mode. A rehearsal started there uses the server.
-- A new checkpoint clears what was made in the demo after it, such as a story you posted.
-- The guided presentation always has the same culprit. In a free game the culprit is random; checkpoints use the fixed one.
+- The first load needs a connection. After that it works without one, refresh included.
+- The AI suggestion and speech-to-text are not in the demonstration, because they need a model download that some networks block. They are still in the app.
+- The counts beside the places, the community accounts and the weekly numbers are examples, and the sentence on screen says so.
+- The earlier "interactive demo" (`?demo=1`) still works by link. Its button left the welcome screen so that there is one demo to choose.
+- On very narrow phones (320 px) the welcome screen has no free space for the round button, so only its handle shows there.
 
 ## Tests
 

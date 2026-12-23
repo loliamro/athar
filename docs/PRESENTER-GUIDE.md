@@ -1,6 +1,6 @@
 # Presenting Athar: the interactive demo (about 4 minutes)
 
-Open **https://loliamro.github.io/athar/?demo=1** on a phone, or tap **Try the interactive demo** on the welcome screen.
+Open **https://loliamro.github.io/athar/?demo=1** on a phone. For the one-minute stage demonstration, use the round **Demo** button instead: see [DEMO-MODE.md](DEMO-MODE.md).
 The demo is the real app running against a stand-in on the phone: nothing reaches real people, farms or the database. Salem (the friend), Abu Saeed (the farmer) and the companion are scripted and labelled. Leaving the demo restores the phone's own Athar.
 
 The bar at the bottom shows each step. **Next** moves on, and the red button does the one thing the real world would otherwise need (another person, a trip, a farmer, a QR code). Let the judge tap everything else.

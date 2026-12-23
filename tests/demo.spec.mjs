@@ -12,8 +12,7 @@ test('the whole journey in demo mode, with nothing sent to the real database', a
   await page.goto('/index.html?nosplash');
   await page.evaluate(() => { localStorage.setItem('athar.lang', 'en'); localStorage.setItem('athar.bio', 'my real bio'); });
   await page.reload();
-  await expect(page.locator('#si-demo')).toContainText('Try the interactive demo');
-  await page.click('#si-demo');
+  await page.goto('/index.html?nosplash&demo=1');                                            // its button left the welcome screen (one demo button now: app/demo-mode); the link stays
   await page.waitForFunction(() => window.ATHAR_DEMO && ATHAR_DEMO.on);
   const leaks = []; page.on('request', r => { if (/supabase\.co/.test(r.url())) leaks.push(r.url()); });
   expect(await page.evaluate(() => localStorage.getItem('athar.bio'))).toBeNull();          // set aside, not mixed in

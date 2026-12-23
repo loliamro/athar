@@ -1,50 +1,83 @@
-// Demo Mode, part 3 of 4: the way in (always loaded, a button and one screen) and the presenter's controls (only in Demo Mode).
-// The panel docks under the app on a phone and beside it on a laptop, so it never covers the app.
-// Play presses the app's own buttons, one after another, with a visible touch mark. It draws no screen of its own.
+// Demo Mode, part 3 of 4: the one floating button (always loaded) and the one six-stage demonstration (only in Demo Mode).
+// Each stage presses the app's own buttons on the app's own screens, then waits. The presenter has Back, Next and Exit.
+// The friend, the farm and the scan are simulated by engine.js, and the screen says so all the time.
 (() => {
   const DM = window.ATHAR_DM; if (!DM) return;
   const AR = () => document.documentElement.lang === 'ar';
   const L = (en, ar) => AR() ? ar : en;
   const $ = s => document.querySelector(s);
   const app = () => $('#app');
-  const ICO = {prev: 'M15 5 8 12l7 7', next: 'M9 5l7 7-7 7', play: 'M8 5v14l11-7z', pause: 'M8 5v14M16 5v14', up: 'M6 15l6-6 6 6', down: 'M6 9l6 6 6-6', x: 'M6 6l12 12M18 6L6 18'};
+  const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ICO = {x: 'M6 6l12 12M18 6L6 18', play: 'M8 5v14l11-7z', next: 'M9 5l7 7-7 7', back: 'M15 5 8 12l7 7'};
   const ico = k => `<svg viewBox="0 0 24 24" aria-hidden="true" class="dm-i dm-i-${k}"><path d="${ICO[k]}"/></svg>`;
 
-  // ---------- the way in ----------
-  let back = null;
-  function launcher() {
-    if ($('.dm-l')) return;
-    back = document.activeElement;
-    const el = document.createElement('div'); el.className = 'dm-l'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('translate', 'no');
-    app().appendChild(el);
-    const draw = () => {
-      el.setAttribute('aria-label', L('Demo Mode', 'الوضع التجريبي'));
-      el.innerHTML = `<div class="dm-l-top"><div class="logo"><b>athar</b><span lang="ar">أثر</span></div><div><button class="dm-l-lang" id="dm-l-lang">${AR() ? 'English' : 'عربي'}</button><button class="dm-l-x" id="dm-l-x" aria-label="${L('Close', 'إغلاق')}">${ico('x')}</button></div></div>
-        <h2>${L('Demo Mode', 'الوضع التجريبي')}</h2><div class="dm-weave" aria-hidden="true"></div>
-        <p>${L('The whole two-player mystery on one device. The second player, the farm and the farm’s Seal are simulated. Nothing is sent to anyone, and your own Athar stays as it is.', 'اللغز كاملًا للاعبَين على جهاز واحد. اللاعب الثاني والمزرعة وختمها مُحاكاة. لا يُرسَل شيء لأحد، ويبقى أثرك الخاص كما هو.')}</p>
-        ${DM.available ? `<button class="dm-pick a" id="dm-guided"><b>${L('Guided presentation', 'عرض موجّه')}</b><span>${L('Plays the story in about 90 seconds. Pause it at any moment and take over.', 'يعرض القصة في نحو ٩٠ ثانية. أوقفه في أي لحظة وأكمل بنفسك.')}</span></button>
-        <button class="dm-pick b" id="dm-free"><b>${L('Free simulation', 'محاكاة حرّة')}</b><span>${L('Play it yourself with a simulated partner, and open every part of Athar.', 'العب بنفسك مع شريك مُحاكى، وافتح كل أجزاء أثر.')}</span></button>`
-          : `<p class="dm-no">${L('Demo Mode needs private storage that this browser does not allow. Open Athar in Chrome, Edge or Safari over https.', 'يحتاج الوضع التجريبي إلى تخزين لا يسمح به هذا المتصفح. افتح أثر في Chrome أو Edge أو Safari عبر https.')}</p>`}
-        <button class="dm-l-back" id="dm-l-back">${L('Back to Athar', 'ارجع إلى أثر')}</button>`;
-      const close = () => { el.remove(); document.removeEventListener('keydown', key); if (back && back.isConnected) back.focus(); };
-      $('#dm-l-x').onclick = $('#dm-l-back').onclick = close; el._close = close;
-      $('#dm-l-lang').onclick = () => { window.setLang(AR() ? 'en' : 'ar'); draw(); $('#dm-l-lang').focus(); };
-      if (DM.available) { const go = k => b => { b.currentTarget.disabled = true; DM.start(k, AR() ? 'ar' : 'en'); }; $('#dm-guided').onclick = go('guided'); $('#dm-free').onclick = go('free'); }
-    };
-    const key = e => { if (e.key === 'Escape') { e.stopPropagation(); el._close(); }
-      if (e.key === 'Tab') { const f = [...el.querySelectorAll('button')], i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); } } };
-    document.addEventListener('keydown', key);
-    draw(); ($('#dm-guided') || $('#dm-l-x')).focus();
+  // =============================================== the floating button (normal Athar) ==================================
+  // One round button on the right edge. It can be moved up and down, pushed into the edge, and pulled out again.
+  // It steps aside by itself (leaving the small handle) whenever words or a control are under it.
+  function floating() {
+    if (!DM.available || (window.ATHAR_DEMO && ATHAR_DEMO.on)) return;
+    const S = (() => { try { return JSON.parse(localStorage.getItem('athar.dmfab')) || {}; } catch { return {}; } })();   // {y: 0..1, hid}
+    const save = () => localStorage.setItem('athar.dmfab', JSON.stringify({y: S.y, hid: S.hid}));
+    const SIZE = 60, b = document.createElement('button'); b.className = 'dm-fab'; b.type = 'button'; b.setAttribute('translate', 'no');
+    b.innerHTML = `<span class="dm-fab-c">${ico('play')}<b></b></span><span class="dm-fab-h" aria-hidden="true"></span>`;
+    app().appendChild(b);
+    const paint = () => { b.querySelector('b').textContent = L('Demo', 'العرض'); b.lang = AR() ? 'ar' : 'en'; b.setAttribute('aria-label', b.classList.contains('tuck') ? L('Show the demo button', 'أظهر زر العرض') : L('Watch the Athar demo, about one minute', 'شاهد عرض أثر، نحو دقيقة')); };
+    let y = 0, peek = 0, where = '', drag = null;
+    const H = () => app().clientHeight, limits = () => { const n = $('#app > .intro') ? null : $('.nav'); return [76, H() - (n ? n.offsetHeight : 12) - SIZE - 10]; };
+    const clamp = v => { const [a, z] = limits(); return Math.max(a, Math.min(z, v)); };
+    const place = v => { y = clamp(v); b.style.top = y + 'px'; };
+    // is there anything to read or press where the circle would stand at this height?
+    function busy(top) {
+      const A = app().getBoundingClientRect(), x1 = A.right - 8, x0 = x1 - SIZE, y0 = A.top + top, y1 = y0 + SIZE, seen = new Set();
+      for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) {
+        const e = document.elementsFromPoint(x0 + (SIZE - 1) * i / 4, y0 + (SIZE - 1) * j / 4).find(n => !b.contains(n)); if (!e || seen.has(e)) continue; seen.add(e);
+        if (e.closest('button,a,input,textarea,select,label,canvas,video,[role=button]')) return true;
+        for (const n of e.childNodes) if (n.nodeType === 3 && n.data.trim()) { const r = document.createRange(); r.selectNodeContents(n); for (const q of r.getClientRects()) if (q.right > x0 && q.left < x1 && q.bottom > y0 && q.top < y1) return true; }
+      }
+      return false;
+    }
+    const layer = () => { const sp = $('#splash'); return $('#app > .cm, #app > .sv, #app > .rw, #app > .rw-offer, #app > .tr-view, #ar') || (sp && getComputedStyle(sp).display !== 'none'); };
+    const sheet = () => $('.sheet.on');
+    function settle() {
+      if (drag) return;
+      const full = !!layer(); b.hidden = full; if (full) return;                        // camera, stories, AR: the whole screen is theirs
+      const intro = $('#app > .intro'), sig = intro ? 'i' + (intro.querySelector('h3') || {}).textContent : ($('.view.on') || {}).id + innerWidth + 'x' + innerHeight;
+      if (sig !== where) {                                                              // a new screen: the nearest free spot to where the person left it
+        where = sig; const want = clamp((S.y ?? .52) * H()); let best = want;
+        if (!sheet()) for (let d = 0; d < H(); d += 14) { const u = [want - d, want + d].find(v => v === clamp(v) && !busy(v)); if (u !== undefined) { best = u; break; } }
+        place(best);
+      } else place(y);
+      b.classList.toggle('tuck', S.hid ? !peek : !peek && (!!sheet() || busy(y))); paint();
+    }
+    let t = 0; const later = (ms = 140) => { if (!t) t = setTimeout(() => { t = 0; settle(); }, ms); };          // the app changes often: look at a steady pace, never postpone
+    new MutationObserver(m => { if (m.some(x => !b.contains(x.target))) later(260); }).observe(app(), {childList: true, subtree: true, attributes: true, attributeFilter: ['class']});
+    app().addEventListener('scroll', () => later(90), true); addEventListener('resize', () => later());
+    const lang0 = window.setLang; window.setLang = function () { const r = lang0.apply(this, arguments); paint(); where = ''; later(); return r; };
+    const show = () => { S.hid = false; save(); clearTimeout(peek); peek = setTimeout(() => { peek = 0; settle(); }, 5000); settle(); };
+    const hide = () => { S.hid = true; clearTimeout(peek); peek = 0; save(); settle(); };
+    let moved = false;
+    b.addEventListener('pointerdown', e => { if (e.button) return; moved = false; drag = {x: e.clientX, y: e.clientY, top: y, tuck: b.classList.contains('tuck')}; b.setPointerCapture(e.pointerId); });
+    b.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (!moved && Math.hypot(dx, dy) < 7) return; moved = true; b.classList.add('drag'); place(drag.top + dy); if (!drag.tuck) b.style.setProperty('--dx', Math.max(0, dx) + 'px'); });
+    const drop = e => { if (!drag) return; const d = drag, dx = e.clientX - d.x; drag = null; b.classList.remove('drag'); b.style.removeProperty('--dx'); if (!moved) return;
+      S.y = y / H(); save(); if (!d.tuck && dx > 26) hide(); else if (d.tuck && dx < -12) show(); else settle(); };
+    b.addEventListener('pointerup', drop); b.addEventListener('pointercancel', drop);
+    b.addEventListener('click', () => { if (moved) { moved = false; return; } if (b.classList.contains('tuck')) return show(); enter(); });
+    b.addEventListener('keydown', e => { const k = e.key; if (k === 'ArrowUp' || k === 'ArrowDown') { e.preventDefault(); place(y + (k === 'ArrowUp' ? -24 : 24)); S.y = y / H(); save(); settle(); } else if (k === 'ArrowRight' || k === 'Delete') { e.preventDefault(); hide(); } else if (k === 'ArrowLeft') { e.preventDefault(); show(); } });
+    paint(); settle(); [600, 1500, 3500].forEach(ms => setTimeout(settle, ms));
   }
-  DM.open = launcher;
-  document.addEventListener('click', e => { if (e.target.closest('[data-dm-open]')) { e.preventDefault(); launcher(); } });
-  if (!DM.on) return;
+  function enter() {
+    if ($('.dm-curtain')) return; const c = document.createElement('div'); c.className = 'dm-curtain'; c.innerHTML = '<b lang="ar">أثر</b>'; document.body.appendChild(c);
+    setTimeout(() => DM.start('guided', AR() ? 'ar' : 'en'), REDUCE ? 0 : 260);
+  }
+  DM.open = enter;
+  if (!DM.on) { floating(); return; }
 
-  // ====================================================================================================================
+  // =============================================== the demonstration ===================================================
   const E = window.ATHAR_DM_ENGINE, DS = window.ATHAR_DEMO_STATE; if (!E) return;
-  const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const get = k => localStorage.getItem('dm.' + k), put = (k, v) => localStorage.setItem('dm.' + k, v);
-  let k = +(get('stage') || 0), playing = false, tray = get('tray') === '1', part = get('part') || 'controls', ready = false, note = '';
+  let k = +(get('stage') || 0), beat = 0, playing = false, done = false, ready = false, whose = '1';
+  // the presenter has the control: a stage is a few steps, each step is one motion, and between steps everything waits for Next
+  let step = 0, goal = 0, quick = false, gate = null, rested = null;               // goal = the step a replay stops at; quick = without the motion
 
   // ---------- where the case is now, read from the case itself ----------
   function level() {
@@ -58,119 +91,69 @@
     return E.chose(s, E.P1, 'leave') ? 8 : 7;
   }
 
-  // ---------- playing: small steps that can be paused, skipped or stopped at any point ----------
+  // ---------- small steps that stop at once when the presenter moves on ----------
   const STOP = {}; let run = 0;
   const alive = t => { if (t !== run) throw STOP; };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   function kit(t) {
-    const wait = async ms => { await sleep(ms); alive(t); };
+    const wait = async ms => { for (const end = Date.now() + ms; Date.now() < end && !quick;) { await sleep(Math.min(40, Math.max(1, end - Date.now()))); alive(t); } if (quick) await sleep(20); alive(t); };
+    const hold = async () => { alive(t); if (step < goal) { step++; return; }
+      quick = false; playing = false; put('step', step); words(); const press = new Promise(ok => { gate = ok; }); if (rested) rested(); await press; alive(t); step++; playing = true; hush(); words(); };
     const seen = (sel, doc = document) => [...doc.querySelectorAll(sel)].find(e => e.getClientRects().length && !e.disabled);
-    const until = async (f, ms = 7000) => { for (const end = Date.now() + ms; ;) { alive(t); const r = f(); if (r) return r; if (Date.now() > end) throw new Error('waited too long'); await sleep(60); } };
-    const tap = async (sel, doc = document) => {
-      let e = await until(() => seen(sel, doc)); e.scrollIntoView({block: 'center', behavior: REDUCE ? 'auto' : 'smooth'}); await wait(450);
-      e = await until(() => seen(sel, doc)); mark(e, doc); await wait(380); alive(t);
-      const c0 = window.confirm; window.confirm = () => true; try { e.click(); } finally { window.confirm = c0; }
-      return e;
-    };
-    // the partner's turn: they act by themselves in Automatic; while the guide is playing it also asks a Manual partner
-    const partner = async key => { await wait(Math.min(E.delay, 1600)); const n = E.partnerNext(); if (n && n.key === key) await E.step(); await until(() => (E.partnerNext() || {}).key !== key); };
-    return {wait, until, tap, partner, alive: () => alive(t)};
+    const until = async (f, ms = 7000) => { for (const end = Date.now() + ms; ;) { alive(t); const r = f(); if (r) return r; if (Date.now() > end) throw new Error('waited too long'); await sleep(40); } };
+    const say = n => { alive(t); beat = n; words(); };
+    // bring a part of the screen into view, calmly; at = where it should stand (0 top, .5 middle)
+    const to = async (sel, at = .5, ms = 650, doc = document) => { const e = await until(() => typeof sel === 'string' ? seen(sel, doc) : sel), s = scroller(e), r = e.getBoundingClientRect(), b = s === doc.scrollingElement ? {top: 0} : s.getBoundingClientRect();
+      if (at === 'near') { if (r.top >= b.top + 8 && r.bottom <= b.top + s.clientHeight - 8) return e; at = .6; }
+      const z = r.height > s.clientHeight ? 0 : at, y = s.scrollTop + r.top - b.top - (s.clientHeight - r.height) * z; await glide(s, Math.max(0, Math.min(s.scrollHeight - s.clientHeight, y)), ms, t); return e; };
+    const tap = async sel => { let e = await to(sel, .55, 420); e = await until(() => seen(sel)); mark(e); await wait(420);
+      const c0 = window.confirm; window.confirm = () => true; try { e.click(); } finally { window.confirm = c0; } return e; };
+    const partner = async key => { await until(() => (E.partnerNext() || {}).key === key || 1); const n = E.partnerNext(); if (n && n.key === key) await E.step(); alive(t); };
+    return {wait, hold, until, say, to, tap, partner, ring};
   }
-  function mark(e, doc = document, x, y) {
-    const r = e.getBoundingClientRect(), f = doc !== document && doc.defaultView.frameElement ? doc.defaultView.frameElement.getBoundingClientRect() : {left: 0, top: 0};
-    const m = document.createElement('i'); m.className = 'dm-tap'; m.style.left = f.left + (x ?? r.left + r.width / 2) + 'px'; m.style.top = f.top + (y ?? r.top + r.height / 2) + 'px';
-    document.body.appendChild(m); setTimeout(() => m.remove(), 900);
-  }
-  async function glide(el, to, ms, t) { const a = el.scrollTop, d = to - a; if (REDUCE) { el.scrollTop = to; return; } for (let s = performance.now(), p = 0; p < 1;) { await new Promise(requestAnimationFrame); alive(t); p = Math.min(1, (performance.now() - s) / ms); el.scrollTop = a + d * (1 - Math.pow(1 - p, 3)); } }
-
-  const home = async () => { window.closeSheet(); window.show('walk'); $('#v-walk').scrollTop = 0; await window.storyRefresh(); };
-  const openCase = async () => { await home(); window.storyOpen(); };
-
-  // ---------- the stages, in the game's own order. level = what must already have happened ----------
-  const STAGES = [
-    {id: 'mystery', level: 0, t: ['A mystery for two', 'لغز للاثنين'], c: ['Nobody has the full story. Each player gets a different half.', 'ما أحد عنده القصة كاملة. كل لاعب يحصل على نصف مختلف.'],
-      view: async () => { window.closeSheet(); window.show('walk'); window.storyIntro(0); },
-      play: async q => { await q.wait(2600); await q.tap('#si-next'); const n = await q.until(() => $('#si-name')); if (!n.value) n.value = L('Guest', 'ضيف'); await q.wait(900); await q.tap('#si-next'); await q.until(() => $('.si-clue')); await q.wait(3000); await q.tap('[data-si-go="look"]'); await q.wait(500); }},
-    {id: 'friend', level: 1, t: ['A friend joins', 'ينضم صديق'], c: ['Send one link. A second player opens it and the case begins. Salem is simulated.', 'أرسل رابطًا واحدًا. يفتحه لاعب ثانٍ وتبدأ القضية. سالم مُحاكى.'],
-      view: home, play: async q => { await q.wait(900); await q.tap('#v-walk [data-obj-go="link"]'); await q.partner('join'); await q.wait(1500); }},
-    {id: 'evidence', level: 2, t: ['Different evidence', 'أدلة مختلفة'], c: ['Two alibis here, two on the other phone. Neither player can solve it alone.', 'عذران هنا وعذران على الهاتف الآخر. لا يستطيع أي لاعب حلّها وحده.'],
-      view: openCase, play: async q => { await q.wait(2300); await see('2'); await q.wait(2700); await see('1'); await q.wait(700); await q.tap('[data-show-all]'); await q.partner('show'); await q.wait(700); }},
-    {id: 'halves', level: 3, t: ['Join the torn halves', 'اجمع النصفين'], c: ['Salem’s half has arrived. Slide the two together and the names appear.', 'وصل نصف سالم. حرّك النصفين ليلتقيا فتظهر الأسماء.'],
-      view: openCase, play: async (q, t) => { await q.wait(1200); let r = await q.until(() => $('.cj-slide')); r.scrollIntoView({block: 'center'}); mark(r);
-        for (let v = 0; v <= 100; v += 4) { await q.wait(50); r = $('.cj-slide'); if (!r) break; r.value = v; r.dispatchEvent(new Event('input', {bubbles: true})); }
-        await q.until(() => $('.cs-reveal')); await q.wait(2300); }},
-    {id: 'scene', level: 4, t: ['Search the scene', 'فتّش المشهد'], c: ['One thing was left behind under the palms. It belongs to the person with no alibi.', 'شيء واحد تُرك تحت النخيل. هو لمن ليس له عذر.'],
-      view: openCase, play: async q => { await q.wait(500); const b = await q.until(() => $('[data-cs-scene]')), n = +b.dataset.who; await q.tap('[data-cs-scene]');
-        const cv = await q.until(() => { const c = $('#wc-c'); return c && c.width > 310 && c; }); cv.scrollIntoView({block: 'center', behavior: 'smooth'}); await q.wait(1500);
-        const r = cv.getBoundingClientRect(), x = r.left + r.width * [.22, .7, .45, .78, .3][n - 1], y = r.top + r.height * [.74, .66, .8, .72, .62][n - 1];
-        mark(cv, document, x, y); await q.wait(350); cv.dispatchEvent(new MouseEvent('click', {bubbles: true, clientX: x, clientY: y})); await q.wait(1500); await q.tap('.wc .btn.clay'); await q.wait(500); }},
-    {id: 'accuse', level: 5, t: ['Name the thief', 'سمِّ السارق'], c: ['Four people are cleared. One name is left. The players accuse together.', 'أربعة ثبتت براءتهم. بقي اسم واحد. يتّهمه اللاعبان معًا.'],
-      view: openCase, play: async q => { await q.wait(800); await q.tap('.cs-main[data-accuse]'); await q.until(() => E.cur().status !== 'active'); await q.wait(2300); }},
-    {id: 'seal', level: 6, t: ['Go there, scan the Seal', 'اذهب وامسح الختم'], c: ['The ending opens only at a real farm. Its Seal is signed and changes every 30 seconds, so a photo of it is useless.', 'النهاية لا تُفتح إلا في مزرعة حقيقية. ختمها موقّع ويتغيّر كل ٣٠ ثانية، فصورته لا تنفع.'],
-      view: openCase, play: async q => { await q.wait(1500); await phone('seal'); await q.wait(3200); await scan(q); await q.until(() => $('#sheet-in .res .burst')); if ((E.partnerNext() || {}).key === 'visit') await q.partner('visit'); await q.until(() => E.cur().status !== 'solved'); await q.wait(1900); }},
-    {id: 'ending', level: 7, t: ['The ending', 'النهاية'], c: ['Both players are there. Each reads a different ending, with the farmer’s own words.', 'اللاعبان هناك. كلٌّ يقرأ نهاية مختلفة، وفيها كلمات المزارع نفسه.'],
-      view: openCase, play: async (q, t) => { await q.wait(2600); const s = $('#sheet-in'); await glide(s, Math.min(s.scrollHeight - s.clientHeight, 420), 1800, t); await q.wait(1800); }},
-    {id: 'leave', level: 7, t: ['Leave something behind', 'اترك أثرًا'], c: ['Bury your half for a stranger. Someone who comes later digs it up, and the story goes on.', 'ادفن نصفك لغريب. من يأتي بعدك ينبشه، فتستمر القصة.'],
-      view: openCase, play: async q => { await q.wait(500); await q.tap('[data-st-choose][data-c="bury"]'); await q.partner('keep'); await q.partner('stranger'); await q.wait(1800); }},
-    {id: 'community', level: 8, t: ['The community', 'المجتمع'], c: ['Photos, 24-hour stories and place stamps. The accounts shown here are labelled examples.', 'صور وقصص لـ٢٤ ساعة وأختام أماكن. الحسابات المعروضة هنا أمثلة موسومة.'],
-      view: async () => { window.closeSheet(); window.ATHAR_MODE.set('com'); $('#v-feed').scrollTop = 0; },
-      play: async (q, t) => { await q.wait(1500); await glide($('#v-feed'), 620, 2200, t); await q.wait(900); window.openCamera({mode: 'story'}); await q.tap('#cm-demo'); await q.wait(2300); }},
-    {id: 'business', level: 8, t: ['What the farm gains', 'ما تكسبه المزرعة'], c: ['Visits, requests and sales the owner marked as paid, week by week. These are sample numbers.', 'الزيارات والطلبات والمبيعات المدفوعة، أسبوعًا بأسبوع. هذه أرقام نموذجية.'],
-      view: async () => { await home(); await phone('seal'); }, play: async q => { const d = () => $('.dm-ph iframe').contentDocument; await q.wait(700); await q.tap('#nh-met', d()); await q.wait(5200); }},
-  ];
-
-  // ---------- moving between stages: one move at a time, the last press wins ----------
-  function closeLayers() { closePhone(); ['#cm-x', '#rw-x', '.sv-x', '#sv-x'].forEach(s => { const b = $(s); if (b) b.click(); }); document.querySelectorAll('#app > .intro, #app > .cm, #app > .sv, #app > .rw').forEach(e => e.remove()); }
-  let want = null, moving = null;
-  function go(n, opt = {}) {
-    run++; want = {n: Math.max(0, Math.min(STAGES.length - 1, n)), ...opt};
-    return moving || (moving = (async () => {
-      try { while (want) { const w = want; want = null; await enter(w); } } finally { moving = null; }
-      draw(); if (playing) loop();
-    })());
-  }
-  async function enter({n, fresh}) {
-    E.cancel(); closeLayers(); k = n; put('stage', k); note = '';
-    const s = STAGES[k];
-    if (E.me() !== E.P1) await E.switchTo('1');
-    if (fresh || level() !== s.level) await E.build(s.level);
-    draw();
-    await s.view();
-  }
-  async function loop() {
-    const t = ++run, s = STAGES[k];
-    try { await s.play(kit(t), t); }
-    catch (e) { if (e === STOP) return; console.warn('Demo Mode, stage ' + s.id + ':', e.message); }   // the screen was changed by hand: the next stage restores itself
-    if (t !== run) return;
-    if (k < STAGES.length - 1) return go(k + 1);
-    playing = false; note = L('That is Athar. Every screen is open for you to try.', 'هذا هو أثر. كل الشاشات مفتوحة لتجرّبها.'); draw();
-  }
-  function setPlay(on) {
-    if (!on) return pause(); if (playing) return;
-    const over = k === STAGES.length - 1 && note; playing = true;          // Play at the very end starts again
-    go(over ? 0 : k, {fresh: !!over}); draw();                              // in the middle, the stage starts again from its checkpoint
+  const scroller = e => { for (let p = e.parentElement; p; p = p.parentElement) { const o = p.ownerDocument.defaultView.getComputedStyle(p).overflowY; if (/auto|scroll/.test(o) && p.scrollHeight > p.clientHeight + 2) return p; } return e.ownerDocument.scrollingElement; };
+  async function glide(el, to, ms, t) { const a = el.scrollTop, d = to - a; if (Math.abs(d) < 3) return; if (REDUCE || quick) { el.scrollTop = to; return; } for (let s = performance.now(), p = 0; p < 1;) { await new Promise(requestAnimationFrame); alive(t); p = quick ? 1 : Math.min(1, (performance.now() - s) / ms); el.scrollTop = a + d * (p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2); } }
+  // positions are measured on screen, so they hold inside the farm's frame too
+  function at(e, doc = document) { const r = e.getBoundingClientRect(), fr = doc !== document ? doc.defaultView.frameElement : null, f = fr ? fr.getBoundingClientRect() : {left: 0, top: 0}, z = fr ? f.width / fr.clientWidth || 1 : 1; return {x: f.left + r.left * z, y: f.top + r.top * z, w: r.width * z, h: r.height * z}; }
+  function mark(e, x, y) { if (quick) return; const r = at(e), m = document.createElement('i'); m.className = 'dm-tap'; m.style.left = (x ?? r.x + r.w / 2) + 'px'; m.style.top = (y ?? r.y + r.h / 2) + 'px'; document.body.appendChild(m); setTimeout(() => m.remove(), 900); }
+  // a frame around what the sentence speaks about. It waits with the presenter, so it follows its target if the app redraws or scrolls
+  let ringed = null;
+  const unring = () => { ringed = null; document.querySelectorAll('.dm-ring').forEach(m => m.remove()); };
+  function ring(sel) {
+    unring(); const me = ringed = {}, marks = [];
+    (function follow() {
+      if (ringed !== me) return; const d = $('.device').getBoundingClientRect(), list = [...document.querySelectorAll(sel)].filter(e => e.getClientRects().length);
+      while (marks.length < list.length) { const m = document.createElement('i'); m.className = 'dm-ring'; document.body.appendChild(m); marks.push(m); }
+      marks.forEach((m, i) => { const r = list[i] && at(list[i]); if (!r) { m.hidden = true; return; }
+        const x = Math.max(d.left + 3, r.x - 5), y = Math.max(d.top + 3, r.y - 5), w = Math.min(d.right - 3, r.x + r.w + 5) - x, h = Math.min(d.bottom - 3, r.y + r.h + 5) - y; m.hidden = h < 12 || w < 12;
+        const css = `left:${x}px;top:${y}px;width:${Math.max(0, w)}px;height:${Math.max(0, h)}px`; if (m.dataset.at !== css) { m.dataset.at = css; m.style.cssText = css; } });
+      requestAnimationFrame(follow);
+    })();
   }
 
-  async function see(v) {
-    const was = $('#sheet').classList.contains('on') && $('#sheet-in .cs-line, #sheet-in .st-visit, #sheet-in [data-st-choose], #sheet-in .st-doc');
-    if (!(await E.switchTo(v))) { window.toast(L('Player 2 has not joined yet.', 'اللاعب ٢ لم ينضم بعد.')); return; }
-    window.closeSheet(); if (was) window.storyOpen(); else if ($('#v-me').classList.contains('on')) window.show('me');
-    draw();
+  // ---------- one colour wipe: between stages, and from one player's phone to the other's ----------
+  async function wipe(cls, html, f, hold = 0) {
+    if (quick) { unring(); return f(); }
+    unring(); const w = document.createElement('div'); w.className = 'dm-wipe ' + cls; w.innerHTML = html; $('.device').appendChild(w);
+    await sleep(REDUCE ? 0 : 300); try { await f(); await sleep(hold); } finally { w.classList.add('out'); setTimeout(() => w.remove(), REDUCE ? 0 : 340); }
+  }
+  const P = v => v === '2' ? [L('Player 2', 'اللاعب ٢'), L('Salem (simulated)', 'سالم (مُحاكى)')] : [L('Player 1', 'اللاعب ١'), NAME()];
+  const NAME = () => L('Maryam', 'مريم');
+  async function see(v, q) {
+    await wipe('p' + v, `<b>${P(v)[0]}</b><span>${v === '2' ? L('Salem joins on his own phone (simulated)', 'سالم ينضم من هاتفه (محاكاة)') : P(v)[1]}</span>`, async () => { await E.switchTo(v); whose = v; words(); window.closeSheet(); await openCase(); }, q ? 750 : 0);
+    if (q) await q.wait(320);
   }
 
   // ---------- the farm's phone: the real business portal, in a frame ----------
   function closePhone() { const p = $('.dm-ph'); if (p) p.remove(); }
+  const farm = () => $('.dm-ph iframe').contentDocument;
   async function phone(where) {
     let p = $('.dm-ph');
-    if (!p) {
-      window.closeSheet(); p = document.createElement('div'); p.className = 'dm-ph'; p.setAttribute('translate', 'no');
-      p.innerHTML = `<div class="dm-ph-h"><b>${L('The farm’s phone', 'هاتف المزرعة')}</b><span>${L('Simulated', 'محاكاة')}</span><button aria-label="${L('Close', 'إغلاق')}">${ico('x')}</button></div><iframe title="${L('Athar for business, demo farm', 'أثر للأعمال، مزرعة تجريبية')}" src="app/business.html"></iframe>`;
-      p.querySelector('button').onclick = () => { closePhone(); draw(); }; app().appendChild(p); draw();
-    }
-    const f = p.querySelector('iframe'), ok = () => { try { return f.contentDocument && f.contentDocument.querySelector('#seal-qr svg') && f.contentDocument.querySelector('#nh-met'); } catch { return null; } };
-    for (let n = 0; !ok() && n < 120 && p.isConnected; n++) await sleep(100);
-    if (where && where !== 'seal' && ok()) f.contentDocument.querySelector(where).click();
-    return p;
+    if (!p) { window.closeSheet(); p = document.createElement('div'); p.className = 'dm-ph'; p.innerHTML = `<iframe title="${L('Athar for business, demo farm', 'أثر للأعمال، مزرعة تجريبية')}" src="app/business.html"></iframe>`; app().appendChild(p); }
+    const f = p.querySelector('iframe'), ok = () => { try { return f.contentDocument.querySelector('#seal-qr svg') && f.contentDocument.querySelector('.dm-host') && f.contentDocument.querySelector('#nh-met'); } catch { return null; } };
+    for (let n = 0; !ok() && n < 200 && p.isConnected; n++) await sleep(50);
+    if (where && ok()) f.contentDocument.querySelector(where).click();
+    whose = 'farm'; words(); return p;
   }
   // read the code that is on the farm's screen with the same QR reader the app's camera uses
   async function readScreen(p) {
@@ -181,118 +164,178 @@
       const r = window.jsQR && window.jsQR(g.getImageData(0, 0, 680, 680).data, 680, 680); return r && r.data;
     } catch { return null; }
   }
-  let scanning = false;
   async function scan(q) {
-    if (scanning) return; scanning = true; draw();
-    try {
-      const p = await phone('seal'), i = document.createElement('div'); i.className = 'dm-scan'; i.innerHTML = `<i></i><span>${L('Simulated scan', 'مسح مُحاكى')}</span>`; p.appendChild(i);
-      if (q) await q.wait(1300); else await sleep(1300);
-      const code = await readScreen(p) || await DS.sealCode();
-      closePhone(); window.openSheet('<div></div>'); await window.handleCode(code);
-    } finally { scanning = false; draw(); }
+    const p = await phone(), i = document.createElement('div'); i.className = 'dm-scan'; i.innerHTML = `<i></i><span>${L('Simulated scan', 'مسح مُحاكى')}</span>`; p.appendChild(i);
+    try { const f = p.querySelector('iframe').contentDocument, b = f.querySelector('#seal-qr svg').getBoundingClientRect(), g = i.firstChild.style; Object.assign(g, {position: 'absolute', width: b.width + 'px', left: b.left + 'px', top: b.top + 'px'}); Object.assign(i.lastChild.style, {position: 'absolute', top: b.top + b.height / 2 - 20 + 'px'}); } catch { /* centred */ }
+    if (q) { await q.wait(900); await q.hold(); } else await sleep(1350); const code = await readScreen(p) || await DS.sealCode();
+    closePhone(); whose = '1'; words(); window.openSheet('<div></div>'); await window.handleCode(code);
   }
-  // the app's own scanner keeps working here with a camera; this adds one button to it, in Demo Mode only
-  const scan0 = window.openScan;
-  window.openScan = function (lead) { scan0(lead); const sc = $('#sc'); if (!sc) return; const b = document.createElement('button'); b.className = 'btn clay dm-simscan'; b.textContent = L('Simulate Scan', 'محاكاة المسح'); b.onclick = () => { pause(); scan(); }; sc.after(b); };
+  // in the demonstration the app's own scan button leads to the farm's Seal, not to this device's camera
+  window.openScan = () => go(3);
 
-  // ---------- free simulation: the rest of Athar, each opened where it already lives ----------
-  const com = v => { window.closeSheet(); window.ATHAR_MODE.set('com'); if (v) window.show(v); };
-  const EXPLORE = [
-    ['feed', ['Photo feed', 'صور المجتمع'], () => com()],
-    ['story', ['24-hour story and stamps', 'قصة ٢٤ ساعة وأختام'], () => { com(); window.openCamera({mode: 'story'}); }],
-    ['post', ['Photo post', 'منشور صورة'], () => { com(); window.openCamera({mode: 'post'}); }],
-    ['stamps', ['Your place stamps', 'أختام أماكنك'], () => { window.closeSheet(); window.show('me'); $('[data-ptab="stamps"]').click(); }],
-    ['clues', ['Clues people left', 'أدلة تركها الناس'], () => { window.closeSheet(); window.show('evidence'); }],
-    ['ai', ['AI clue suggestion and speech', 'اقتراح الذكاء الاصطناعي والصوت'], () => words()],
-    ['shop', ['Al Khairat House', 'بيت الخيرات'], () => { window.closeSheet(); window.show('atlas'); const b = $('[data-biz]'); if (b) b.click(); }],
-    ['seal', ['Business portal and Seal', 'بوابة الأعمال والختم'], () => phone('seal')],
-    ['weeks', ['Weekly analytics', 'إحصاءات أسبوعية'], () => phone('#nh-met')],
-    ['old', ['Try an old Seal code', 'جرّب رمز ختم قديم'], async () => { window.openSheet('<div></div>'); await window.handleCode(await E.oldCode()); }],
+  // the case shows a paper on top only until it has been drawn once; this one arrived behind the wipe, so it is still news
+  const unread = key => { const sn = JSON.parse(localStorage.getItem('athar.story.seen') || '{}'); E.state.items.forEach(i => { if (i.key === key) delete sn[i.id]; }); localStorage.setItem('athar.story.seen', JSON.stringify(sn)); };
+
+  const keepNews = key => { const t = run, s = step, id = setInterval(() => t === run && s === step ? unread(key) : clearInterval(id), 100); };                  // and it stays news for as long as the presenter speaks about it
+
+  // ---------- the six stages. level = what must already have happened (engine.js plays the game's own rules up to it) ----------
+  const hush = () => { const t = $('#toast'); if (t) t.classList.remove('on'); };        // a message that belongs to the moment before
+  const home = async () => { window.closeSheet(); window.show('walk'); $('#v-walk').scrollTop = 0; await window.storyRefresh(); };
+  const openCase = async () => { await home(); window.storyOpen(); for (let n = 0; n < 60 && !$('#sheet-in .st-top, #sheet-in .cs-scene'); n++) await sleep(30); $('#sheet-in').scrollTop = 0; };
+  const STAGES = [
+    {id: 'halves', steps: 3, level: 2, h: ['Nobody has the full story.', 'ما أحد عنده القصة كاملة.'], c: [
+      ['Liwa, 1970. Two players, two different clues, one mystery.', 'ليوا، ١٩٧٠. لاعبان، ودليلان مختلفان، ولغز واحد.'],
+      ['Player 1 can clear only Moza and Hamad.', 'اللاعب ١ يبرّئ موزة وحمد فقط.'],
+      ['Player 2 can clear only Rashid and Obaid. They need each other.', 'واللاعب ٢ يبرّئ راشد وعبيد فقط. كلٌّ منهما يحتاج الآخر.']],
+      view: openCase, play: async q => { await q.hold(); q.say(1); await q.to('.cs-line', .45); q.ring('.cs-p.cleared');
+        await q.hold(); await see('2', q); q.say(2); await q.to('.cs-line', .45, 450); q.ring('.cs-p.cleared'); }},
+    {id: 'solve', steps: 5, level: 3, h: ['Put the halves together.', 'اجمعا النصفين.'], c: [
+      ['Each player holds half of a torn page. Together, they can read it.', 'مع كل لاعب نصف ورقة ممزّقة. وباجتماعهما تُقرأ.'],
+      ['Four people have an alibi. Only the collector does not.', 'أربعة لديهم عذر. وحده جامع التحف بلا عذر.'],
+      ['One thing was left at the scene. It is his.', 'شيء واحد تُرك في المكان، وهو له.'],
+      ['They name the thief together. Case solved.', 'يسمّيان السارق معًا. حُلّت القضية.']],
+      view: openCase, play: async q => { await q.to('.cs-join', .4); await q.hold(); let r = await q.until(() => $('.cj-slide')); mark(r, at(r).x + (AR() ? at(r).w - 12 : 12));
+        for (let v = 0, end = false; !end; end = v === 100, v = Math.min(100, v + (quick ? 25 : 4))) { await q.wait(38); r = $('.cj-slide'); if (!r) break; r.value = v; r.dispatchEvent(new Event('input', {bubbles: true})); }
+        await q.until(() => $('.cs-reveal')); q.say(1); await q.to('.cs-reveal', .25, 350); q.ring('.cs-p.last');
+        await q.hold(); unring(); const n = +(await q.until(() => $('[data-cs-scene]'))).dataset.who; q.say(2); await q.tap('[data-cs-scene]');
+        const cv = await q.until(() => { const c = $('#wc-c'); return c && c.width > 310 && c; }); await q.to(cv, .4, 350);
+        await q.hold(); const b = cv.getBoundingClientRect(), x = b.left + b.width * [.22, .7, .45, .78, .3][n - 1], y = b.top + b.height * [.74, .66, .8, .72, .62][n - 1];
+        mark(cv, x, y); await q.wait(380); cv.dispatchEvent(new MouseEvent('click', {bubbles: true, clientX: x, clientY: y})); await q.wait(1500); await q.tap('.wc .btn.clay');
+        await q.to(await q.until(() => $('.cs-main[data-accuse]')), .6); q.ring('.cs-p.last');
+        await q.hold(); unring(); await q.tap('.cs-main[data-accuse]'); await q.until(() => E.cur().status !== 'active'); q.say(3); await q.wait(300); $('#sheet-in').scrollTop = 0; }},
+    {id: 'place', steps: 3, level: 6, h: ['The case leads to a real place.', 'القضية تقودكما إلى مكان حقيقي.'], c: [
+      ['Their ending opens at a farm in Liwa.', 'نهايتهما تُفتح في مزرعة في ليوا.'],
+      ['Both players go there to unlock it. This one is a demo farm.', 'يذهب اللاعبان إليها ليفتحاها. وهذه مزرعة تجريبية.'],
+      ['Every case is a reason to explore Al Dhafra. (Example counts)', 'كل قضية سبب لاستكشاف الظفرة. (الأعداد للمثال)']],
+      view: openCase, play: async q => { q.ring('#sheet-in .st-top h3');
+        await q.hold(); unring(); q.say(1); await q.to('.st-visit [data-st-scan]', .8, 800); q.ring('.st-visit [data-st-scan]');
+        await q.hold(); unring();
+        await wipe('', '', async () => { window.closeSheet(); window.show('atlas'); const s = $('#v-atlas'); s.scrollTop = 0; s.scrollTop = $('#locs').getBoundingClientRect().top - s.getBoundingClientRect().top - 64; }); q.say(2); await q.wait(500); const v = $('#v-atlas'); await glide(v, v.scrollTop + 230, 1500, run); }},
+    {id: 'seal', steps: 4, level: 6, h: ['Visit. Scan. Unlock.', 'زُر. امسح. افتح النهاية.'], c: [
+      ['The farm shows its Athar Seal: a code that keeps changing.', 'تعرض المزرعة ختم أثر: رمز يتغيّر باستمرار.'],
+      ['Visitors scan it on arrival. Here the scan is simulated.', 'يمسحه الزوّار عند وصولهم. والمسح هنا محاكاة.'],
+      ['The visit is confirmed.', 'تأكّدت الزيارة.'],
+      ['And the ending opens, with the farmer’s own words.', 'وتُفتح النهاية، وفيها كلمات المزارع نفسه.']],
+      view: async () => { await home(); await phone(); const f = farm(), s = f.scrollingElement, top = f.querySelector('.dm-host').offsetHeight + 12, q = f.querySelector('#seal-qr').getBoundingClientRect(), h = f.querySelector('#seal-name, #place-name') || [...f.querySelectorAll('h1,h2,h3')].filter(x => x.getClientRects().length && x.getBoundingClientRect().top < q.top).pop(), t = h ? h.getBoundingClientRect().top : q.top;
+        s.scrollTop += q.bottom - t + top + 20 < s.clientHeight ? t - top : q.top - top; },
+      play: async q => { await q.hold(); q.say(1); await scan(q); await q.until(() => $('#sheet-in .res .burst')); q.say(2); if ((E.partnerNext() || {}).key === 'visit') await q.partner('visit'); await q.until(() => E.cur().status !== 'solved');
+        await q.hold(); await wipe('', '', openCase); q.say(3); }},
+    {id: 'leave', steps: 4, level: 7, h: ['Leave your أثر.', 'اترك أثرك.'], c: [
+      ['Bury your half here for the next visitor.', 'ادفن نصفك هنا للزائر التالي.'],
+      ['Someone finds it later, and a new story starts from yours.', 'يجده أحدهم لاحقًا، فتبدأ من قصتك قصة جديدة.'],
+      ['Share the day, with the stamp of the place.', 'شارك يومك، وعليه ختم المكان.'],
+      ['Today’s memories become tomorrow’s discoveries. (Example accounts)', 'ذكريات اليوم اكتشافات الغد. (حسابات للمثال)']],
+      view: async () => { await openCase(); const b = $('[data-st-choose][data-c="bury"]'); if (b) b.scrollIntoView({block: 'center'}); },
+      play: async q => { q.ring('[data-st-choose][data-c="bury"]');
+        await q.hold(); unring(); await q.tap('[data-st-choose][data-c="bury"]'); await q.until(() => level() === 8); await q.wait(500);
+        await wipe('', `<b>${L('Later', 'لاحقًا')}</b><span>${L('Another visitor scans the farm’s Seal (simulated)', 'زائر آخر يمسح ختم المزرعة (محاكاة)')}</span>`, async () => { window.closeSheet(); await E.step(); await E.step(); hush(); await sleep(500); unread('was_found'); await openCase(); }, 700); q.say(1); await q.wait(450); await q.to('.st-latest', 'near', 350); q.ring('.st-latest'); keepNews('was_found');
+        await q.hold(); unring();
+        await wipe('', '', async () => { window.closeSheet(); window.ATHAR_MODE.set('com'); $('#v-feed').scrollTop = 0; window.openCamera({mode: 'story'}); await q.until(() => $('#cm-demo')); $('#cm-demo').click(); }); q.say(2);
+        await q.hold(); await q.tap('#cm-go'); await q.until(() => !$('.cm')); q.say(3); await q.wait(700); hush(); const v = $('#v-feed'), m = $('#v-feed .modebar'); await glide(v, v.scrollTop + $('#tr-strip').getBoundingClientRect().top - v.getBoundingClientRect().top - (m ? m.offsetHeight : 0) - 4, 800, run); q.ring('#tr-strip [data-sr="me"]'); }},
+    {id: 'business', steps: 2, level: 8, h: ['Every visit helps a local shop.', 'كل زيارة تدعم محلًا محليًّا.'], c: [
+      ['Al Khairat House, Madinat Zayed: our first confirmed partner.', 'بيت الخيرات في مدينة زايد: أول شريك مؤكّد لنا.'],
+      ['Joining is free. Owners see the visits Athar brings. (Sample numbers)', 'الانضمام مجاني، ويرى المالك الزيارات التي يجلبها أثر. (أرقام للمثال)']],
+      view: async () => { window.closeSheet(); window.show('atlas'); $('[data-biz]').click(); await sleep(120); $('#sheet-in').scrollTop = 0; },
+      play: async q => { await q.to('.biz-id .biz-st.v', 'near', 700); q.ring('.biz-id .biz-st.v');
+        await q.hold(); await wipe('', '', async () => { await phone('#nh-met'); await sleep(250); farm().scrollingElement.scrollTop = 0; }); q.say(1); }},
   ];
-  // the matcher (app/story-ai.js) and the voice model (app/emergency/mm.js), both on this device
-  function words() {
-    window.openSheet(`<div class="dm-ai" translate="no"><h3>${L('Which half fits you?', 'أي نصف يناسبك؟')}</h3><p class="fine">${L('An open model reads your words on this device and suggests a half of the mystery. The words never leave it. The first use downloads the model.', 'نموذج مفتوح يقرأ كلماتك على هذا الجهاز ويقترح نصفًا من اللغز. الكلمات لا تغادره. أول استخدام ينزّل النموذج.')}</p>
-      <label class="field"><span>${L('Your words (this is an example)', 'كلماتك (هذا مثال)')}</span><textarea id="dm-w" rows="3" maxlength="280" dir="auto">${L('We walked by the fishing boats in Mirfa at sunset.', 'مشينا عند قوارب الصيد في المرفأ وقت الغروب.')}</textarea></label>
-      <div class="row2"><button class="btn soft" id="dm-rec">${L('Speak instead', 'تكلّم بدلًا من الكتابة')}</button><button class="btn clay" id="dm-fit">${L('Suggest a half', 'اقترح نصفًا')}</button></div><p class="dm-ai-r" id="dm-air" role="status"></p></div>`);
-    const out = t => { const e = $('#dm-air'); if (e) e.textContent = t; };
-    $('#dm-fit').onclick = async e => { const b = e.currentTarget, v = $('#dm-w').value.trim(); if (!v) return; b.disabled = true; out(L('Getting the model ready…', 'نجهّز النموذج…'));
-      try { const AI = await import(new URL('app/story-ai.js', document.baseURI).href), r = await AI.matchPiece([{text: v, source: ''}], {onProgress: (f, p) => out(`${L('Downloading the model', 'ننزّل النموذج')} ${Math.round(p || 0)}%`)}), R = window.STORY.ROLE[r.role]; out(L(`Suggested: ${R.who.en}’s half.${r.sure ? '' : ' It is a close call.'}`, `الاقتراح: نصف ${R.who.ar}.${r.sure ? '' : ' والفارق بسيط.'}`)); }
-      catch { out(L('The model could not be downloaded on this network. The rest of the demo works without it.', 'تعذّر تنزيل النموذج على هذه الشبكة. بقية العرض تعمل بدونه.')); } b.disabled = false; };
-    let rec = null;
-    $('#dm-rec').onclick = async e => { const b = e.currentTarget; if (rec) return rec.stop();
-      try {
-        const st = await navigator.mediaDevices.getUserMedia({audio: true}), ch = []; rec = new MediaRecorder(st); rec.ondataavailable = x => ch.push(x.data);
-        rec.onstop = async () => { st.getTracks().forEach(x => x.stop()); rec = null; b.textContent = L('Speak again', 'تكلّم مرة أخرى'); if (!$('#dm-w')) return; out(L('Turning your voice into text on this device…', 'نحوّل صوتك إلى نص على هذا الجهاز…'));
-          try { const MM = await import(new URL('app/emergency/mm.js', document.baseURI).href), r = await MM.transcribe(new Blob(ch, {type: ch[0] ? ch[0].type : 'audio/webm'}), {onProgress: (f, p) => out(`${L('Downloading the voice model', 'ننزّل نموذج الصوت')} ${Math.round(p || 0)}%`)}); if ($('#dm-w')) $('#dm-w').value = r.text; out(L('Check the text, then suggest a half.', 'راجع النص ثم اقترح نصفًا.')); }
-          catch { out(L('The voice model could not be used here. Type instead.', 'تعذّر استخدام نموذج الصوت هنا. اكتب بدلًا منه.')); } };
-        rec.start(); setTimeout(() => rec && rec.state === 'recording' && rec.stop(), 20000); b.textContent = L('Stop', 'أوقف'); out(L('Recording…', 'نسجّل…'));
-      } catch { rec = null; out(L('The microphone is not available. Type instead.', 'الميكروفون غير متاح. اكتب بدلًا منه.')); } };
+  const LAST = STAGES.length;                                                       // one step after the sixth stage: the closing line
+
+  // ---------- moving: one move at a time, the last press wins ----------
+  function closeLayers() { unring(); closePhone(); ['#cm-x', '#rw-x', '.sv-x', '#sv-x'].forEach(s => { const b = $(s); if (b) b.click(); }); document.querySelectorAll('#app > .intro, #app > .cm, #app > .sv, #app > .rw, .dm-end').forEach(e => e.remove()); }
+  let want = null, moving = null;
+  function go(n, opt = {}) {
+    run++; playing = false; want = {n: Math.max(0, Math.min(LAST, n)), ...opt};
+    return moving || (moving = (async () => {
+      try { while (want) { const w = want; want = null; quick = false; await wipe('', '', () => arrive(w)); } } finally { moving = null; words(); }
+    })());
+  }
+  // Next: the next step. While something moves, Next only finishes that motion, so a double press never skips a step.
+  let pressed = 0;
+  function next() {
+    const now = Date.now(), twice = now - pressed < 300; pressed = now; if (moving) return;
+    if (playing) { if (!twice) quick = true; return; }
+    if (k === LAST) return exit();
+    if (done) return go(k + 1);
+    if (gate) { const g = gate; gate = null; playing = true; g(); }
+  }
+  // Back: the step before, with the case exactly as it was then
+  function back() { if (moving) return; if (k === LAST) return go(k - 1, {fresh: true, step: 99}); if (step) return go(k, {fresh: true, step: step - 1}); if (k) go(k - 1, {fresh: true, step: 99}); }
+  async function arrive({n, fresh, step: to = 0}) {
+    E.cancel(); gate = null; step = 0; closeLayers(); hush(); k = n; put('stage', k); beat = 0; done = false; whose = '1'; words();
+    if (k === LAST) { done = true; window.closeSheet(); finale(); return words(); }
+    const s = STAGES[k];
+    if (E.me() !== E.P1) await E.switchTo('1');
+    if (fresh || level() !== s.level) { E.state.name = NAME(); await E.build(s.level); }
+    try { await s.view(); } catch (e) { console.warn('Demo Mode, opening ' + s.id + ':', e.message); if (!want) { await sleep(300); await s.view().catch(() => {}); } }   // a slow phone: once more, and never stuck
+    words(); if (!want) await play(Math.min(to, s.steps - 1));
+  }
+  // start the stage and carry it, unseen, to the step asked for; from there on every step waits for the presenter
+  function play(to) {
+    const t = ++run, s = STAGES[k]; goal = to; quick = true; playing = true;
+    return new Promise(ok => { rested = ok; (async () => {
+      try { await s.play(kit(t), t); }
+      catch (e) { if (e === STOP) return; console.warn('Demo Mode, stage ' + s.id + ':', e.message); }
+      if (t !== run) return;
+      quick = false; playing = false; done = true; hush(); step = s.steps - 1; put('step', step); words();
+    })().finally(ok); });
+  }
+  const exit = () => { run++; E.cancel(); const c = document.createElement('div'); c.className = 'dm-curtain'; c.innerHTML = '<b lang="ar">أثر</b>'; document.body.appendChild(c); DM.exit(); };
+
+  // the closing line: the word أثر arrives as two torn halves and joins, as the page did
+  function finale() {
+    const e = document.createElement('div'); e.className = 'dm-end'; e.innerHTML = `<div class="dm-word" lang="ar" role="img" aria-label="أثر"><i>أثر</i><i>أثر</i></div><div class="dm-weave" aria-hidden="true"></div>
+      <p class="a" lang="${L('en', 'ar')}">${L('Nobody has the full story.', 'ما أحد عنده القصة كاملة.')}</p><p class="b" lang="${L('ar', 'en')}" dir="${L('rtl', 'ltr')}">${L('ما أحد عنده القصة كاملة.', 'Nobody has the full story.')}</p><button id="dm-again">${L('Watch again', 'شاهده مرة أخرى')}</button>`;
+    app().appendChild(e); $('#dm-again').onclick = () => go(0, {fresh: true});
   }
 
-  // ---------- the panel ----------
-  const tag = document.createElement('div'); tag.className = 'dm-tag'; tag.setAttribute('translate', 'no'); tag.setAttribute('role', 'note');
-  const bar = document.createElement('section'); bar.className = 'dm-p'; bar.setAttribute('translate', 'no');
-  document.body.append(tag, bar);
-  const fit = () => document.documentElement.style.setProperty('--dm-h', bar.offsetHeight + 'px'); new ResizeObserver(fit).observe(bar);
-  let sig = '';
-  function draw() {
-    const s = STAGES[k], v2 = E.me() === E.P2, n = ready ? E.partnerNext() : null, wide = innerWidth >= 900, open = tray || wide;
-    const now = [k, playing, open, part, v2, n && n.key, E.auto, E.delay, AR(), ready, scanning, !!$('.dm-ph'), note, !!moving, !!E.state.players[E.P2]].join('|');
-    if (now === sig) return; sig = now;
-    const foc = bar.contains(document.activeElement) ? document.activeElement.id : null, sc = bar.querySelector('.dm-tray'), top = sc ? sc.scrollTop : 0;
-    tag.innerHTML = `<b>${L('Demo Mode — Simulated Session', 'الوضع التجريبي — جلسة محاكاة')}</b><span>${v2 ? L('Player 2’s phone', 'هاتف اللاعب ٢') : L('Player 1’s phone', 'هاتف اللاعب ١')}</span>`; tag.dir = bar.dir = AR() ? 'rtl' : 'ltr'; tag.classList.toggle('p2', v2);
-    bar.setAttribute('aria-label', L('Demo controls', 'أدوات العرض')); bar.classList.toggle('open', open);
-    const B = (id, txt, cls = '', dis) => `<button id="dm-${id}" class="${cls}" ${dis ? 'disabled' : ''}>${txt}</button>`;
-    bar.innerHTML = `<div class="dm-row"><button id="dm-prev" aria-label="${L('Previous checkpoint', 'المرحلة السابقة')}" ${k ? '' : 'disabled'}>${ico('prev')}</button>
-        <button id="dm-play" class="dm-main" aria-label="${playing ? L('Pause', 'إيقاف مؤقت') : L('Play', 'تشغيل')}" aria-pressed="${playing}">${ico(playing ? 'pause' : 'play')}</button>
-        <button id="dm-next" aria-label="${L('Next stage', 'المرحلة التالية')}" ${k < STAGES.length - 1 ? '' : 'disabled'}>${ico('next')}</button>
-        <div class="dm-now"><small><bdi dir="ltr">${k + 1} / ${STAGES.length}</bdi></small><b>${L(...s.t)}</b></div>
-        ${wide ? '' : `<button id="dm-more" aria-expanded="${open}" aria-label="${open ? L('Hide the controls', 'أخفِ الأدوات') : L('More controls', 'أدوات أكثر')}">${ico(open ? 'down' : 'up')}</button>`}</div>
-      <p class="dm-c" aria-live="polite">${ready ? note || L(...s.c) : L('Preparing the demo…', 'نجهّز العرض…')}</p>
-      ${n && !playing ? `<button id="dm-step" class="dm-step"><small>${L('Simulated partner', 'الشريك المُحاكى')}</small><b>${n.label}</b></button>` : ''}
-      ${open ? `<div class="dm-tray">
-        <div class="dm-tabs" role="tablist">${[['controls', L('Controls', 'التحكم')], ['stages', L('Stages', 'المراحل')], ['explore', L('Explore', 'استكشف')]].map(([a, b]) => `<button role="tab" id="dm-t-${a}" data-part="${a}" aria-selected="${part === a}">${b}</button>`).join('')}</div>
-        ${part === 'controls' ? `<div class="dm-seg" role="group" aria-label="${L('Whose phone you see', 'هاتف من تشاهد')}"><button id="dm-p1" aria-pressed="${!v2}">${L('Player 1', 'اللاعب ١')}</button><button id="dm-p2" aria-pressed="${v2}" ${E.state.players[E.P2] ? '' : 'disabled'}>${L('Player 2', 'اللاعب ٢')}</button></div>
-        <div class="dm-seg" role="group" aria-label="${L('Simulated partner', 'الشريك المُحاكى')}"><button id="dm-auto" aria-pressed="${E.auto}">${L('Automatic partner', 'شريك تلقائي')}</button><button id="dm-man" aria-pressed="${!E.auto}">${L('Manual partner', 'شريك يدوي')}</button></div>
-        ${E.auto ? `<label class="dm-delay"><span>${L('Partner answers after', 'يردّ الشريك بعد')} <b>${(E.delay / 1000).toFixed(1)} ${L('s', 'ث')}</b></span><input type="range" id="dm-delay" min="500" max="5000" step="500" value="${E.delay}"></label>` : ''}<div class="dm-grid">${B('scan', L('Simulate Scan', 'محاكاة المسح'), 'v', scanning)}${B('restage', L('Restart stage', 'أعد المرحلة'))}${B('restart', L('Restart demo', 'أعد العرض'))}${B('exit', L('Exit Demo Mode', 'اخرج من الوضع التجريبي'))}</div>`
-          : part === 'stages' ? `<ol class="dm-list">${STAGES.map((x, i) => `<li><button id="dm-s-${i}" data-stage="${i}" ${i === k ? 'aria-current="step"' : ''}><small>${i + 1}</small>${L(...x.t)}</button></li>`).join('')}</ol>`
-          : `<div class="dm-grid">${EXPLORE.map(([id, tt]) => B('x-' + id, L(...tt))).join('')}</div>`}</div>` : ''}`;
-    const on = (id, f) => { const b = document.getElementById('dm-' + id); if (b) b.onclick = f; };
-    on('prev', () => go(k - 1)); on('next', () => go(k + 1)); on('play', () => setPlay(!playing));
-    on('more', () => { tray = !tray; put('tray', tray ? '1' : '0'); draw(); });
-    on('step', () => E.step().then(() => draw()));
-    on('p1', () => { pause(); see('1'); }); on('p2', () => { pause(); see('2'); });
-    on('auto', () => { E.auto = true; draw(); }); on('man', () => { E.auto = false; draw(); });
-    on('scan', () => { pause(); scan(); }); on('restage', () => go(k, {fresh: true})); on('restart', () => go(0, {fresh: true}));
-    on('exit', () => { if (confirm(L('Exit Demo Mode? The simulated session is deleted and your own Athar opens as you left it.', 'تخرج من الوضع التجريبي؟ تُحذف جلسة المحاكاة ويفتح أثرك الخاص كما تركته.'))) { run++; E.cancel(); DM.exit(); } });
-    const dl = $('#dm-delay'); if (dl) { dl.oninput = () => { dl.previousElementSibling.querySelector('b').textContent = `${(dl.value / 1000).toFixed(1)} ${L('s', 'ث')}`; }; dl.onchange = () => { E.delay = dl.value; }; }
-    bar.querySelectorAll('[data-part]').forEach(b => b.onclick = () => { part = b.dataset.part; put('part', part); draw(); });
-    bar.querySelectorAll('[data-stage]').forEach(b => b.onclick = () => go(+b.dataset.stage));
-    EXPLORE.forEach(([id, , f]) => on('x-' + id, () => { pause(); closeLayers(); f(); }));
-    if (foc) { const f = document.getElementById(foc); if (f) f.focus({preventScroll: true}); } const tr = bar.querySelector('.dm-tray'); if (tr) tr.scrollTop = top;
-    fit();
+  // ---------- the frame: a headline and one sentence above, Back and Next below ----------
+  const bar = document.createElement('section'); bar.className = 'dm'; bar.setAttribute('translate', 'no');
+  const shield = document.createElement('div'); shield.className = 'dm-shield';                    // until a stage's last step a stray touch does nothing; then the app is live
+  document.body.append(bar); $('.device').appendChild(shield);
+  function frame() {                                                                                // every sentence is laid out at once, so the app never changes size when the words change
+    const stack = (cls, list) => `<div class="dm-stack ${cls}">${list.map(([id, t]) => `<span data-w="${id}">${t}</span>`).join('')}</div>`;
+    bar.dir = AR() ? 'rtl' : 'ltr'; bar.setAttribute('aria-label', L('Athar demonstration', 'عرض أثر'));
+    const word = t => t.replace(/أثر/, m => AR() ? m : `<bdi lang="ar">${m}</bdi>`);
+    bar.innerHTML = `<header class="dm-h"><div class="dm-t"><button id="dm-exit" aria-label="${L('Exit the demo', 'اخرج من العرض')}">${ico('x')}<span>${L('Exit', 'خروج')}</span></button><span class="dm-sim" role="note">${L('Demo · simulated session', 'عرض · جلسة محاكاة')}</span><button id="dm-lang" lang="${L('ar', 'en')}">${L('عربي', 'English')}</button></div>
+        <div class="dm-say" aria-live="polite">${stack('dm-hl', STAGES.map((s, i) => [i, word(L(...s.h))]).concat([[LAST, L('That is Athar.', 'هذا هو أثر.')]]))}${stack('dm-c', STAGES.flatMap((s, i) => s.c.map((c, j) => [i + '.' + j, L(...c)])).concat([[LAST + '.0', L('One mystery, two friends, and a real place to go.', 'لغز واحد، وصديقان، ومكان حقيقي تذهبان إليه.')]]))}</div>
+        <div class="dm-who"></div></header>
+      <footer class="dm-f"><button id="dm-back">${ico('back')}<span>${L('Back', 'السابق')}</span></button><div class="dm-n"><b></b><span class="dm-seg" aria-hidden="true">${STAGES.map(() => '<i></i>').join('')}</span></div><button id="dm-next"><span></span>${ico('next')}</button></footer>`;
+    $('#dm-exit').onclick = exit; $('#dm-back').onclick = back; $('#dm-next').onclick = next;
+    $('#dm-lang').onclick = () => window.setLang(AR() ? 'en' : 'ar');
   }
-  const pause = () => { if (playing) { playing = false; run++; draw(); } };
-  // touching the app while it plays means "I will take it from here"
-  document.addEventListener('pointerdown', e => { if (e.isTrusted && playing && e.target.closest('#app')) { pause(); note = L('Paused. You have the controls.', 'توقّف العرض. التحكم معك.'); draw(); } }, true);
-  // follow someone who plays by hand
-  setInterval(() => { if (!ready || moving) return; if (!playing && E.me() === E.P1) { const l = level(); if (Math.floor(l) !== STAGES[k].level) { const i = STAGES.findIndex(x => x.level === Math.floor(l)); if (i >= 0) { k = i; put('stage', k); note = ''; } } } draw(); }, 400);
-  addEventListener('resize', () => draw());
-  const lang0 = window.setLang; window.setLang = function () { const r = lang0.apply(this, arguments); localStorage.setItem('biz.lang', AR() ? 'ar' : 'en'); closePhone(); draw(); return r; };
+  function words() {
+    bar.querySelectorAll('.dm-hl span').forEach(e => e.classList.toggle('on', +e.dataset.w === k));
+    bar.querySelectorAll('.dm-c span').forEach(e => e.classList.toggle('on', e.dataset.w === k + '.' + beat));
+    const w = bar.querySelector('.dm-who'), duo = k < 2 && whose !== 'farm'; w.className = 'dm-who w' + whose + (duo ? ' duo' : '') + (k === LAST ? ' off' : '');
+    const one = v => `<span class="t${v}${whose === v ? ' on' : ''}"><b>${P(v)[0]}</b> ${P(v)[1]}</span>`;
+    w.innerHTML = whose === 'farm' ? `<span class="on"><b>${L('The farm’s phone', 'هاتف المزرعة')}</b> ${L('demo farm', 'مزرعة تجريبية')}</span>` : duo ? `<span class="t1${whose === '1' ? ' on' : ''}"><b>${P('1')[0]}</b></span><span class="t2${whose === '2' ? ' on' : ''}"><b>${P('2')[0]}</b> ${L('(simulated)', '(محاكاة)')}</span>` : one('1');
+    bar.querySelector('.dm-n b').textContent = k === LAST ? '' : L(`${k + 1} of ${LAST}`, `${'٠١٢٣٤٥٦'[k + 1]} من ${'٠١٢٣٤٥٦'[LAST]}`);
+    bar.querySelectorAll('.dm-seg i').forEach((e, i) => { e.className = i < k ? 'on' : i === k ? 'now' : ''; e.style.setProperty('--p', i === k ? (step + 1) / STAGES[i].steps : 1); });
+    $('#dm-back').disabled = !k && !step; const nx = $('#dm-next'); nx.classList.toggle('busy', playing || !!moving); nx.querySelector('span').textContent = k === LAST ? L('Open Athar', 'افتح أثر') : k === LAST - 1 && step === STAGES[k].steps - 1 ? L('Finish', 'الختام') : L('Next', 'التالي');
+    document.documentElement.classList.toggle('dm-playing', !done || !!moving); document.documentElement.classList.toggle('dm-moving', !!moving); document.documentElement.classList.toggle('dm-last', k === LAST);
+  }
+  function fit() {                                                                                 // on a big screen the app is shown larger, as a phone; on a phone it takes all the room there is
+    const st = document.documentElement.style, wide = innerWidth >= 900;
+    st.setProperty('--dm-top', bar.querySelector('.dm-h').offsetHeight + 'px'); st.setProperty('--dm-bot', bar.querySelector('.dm-f').offsetHeight + 'px');
+    st.setProperty('--dm-zoom', wide ? Math.max(1, Math.min(2, (innerHeight - 48) / 760)).toFixed(3) : 1);
+  }
+  addEventListener('resize', fit);
+  // arrow keys, and the PageUp / PageDown that presentation clickers send
+  addEventListener('keydown', e => { if (e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return; const f = AR() ? 'ArrowLeft' : 'ArrowRight', b = AR() ? 'ArrowRight' : 'ArrowLeft';
+    if ((e.key === f || e.key === 'PageDown') && k < LAST) { e.preventDefault(); if (!e.repeat) next(); } else if ((e.key === b || e.key === 'PageUp') && (k || step)) { e.preventDefault(); if (!e.repeat) back(); }
+    else if (/^[1-6]$/.test(e.key)) go(e.key - 1, {fresh: true}); });                                     // 1 to 6: straight to a stage, when time is short
+  const lang0 = window.setLang; window.setLang = function () { const was = document.documentElement.lang, r = lang0.apply(this, arguments); if (was !== document.documentElement.lang) { localStorage.setItem('biz.lang', AR() ? 'ar' : 'en'); frame(); fit(); words(); if (ready) go(k, {fresh: true, step}); } return r; };   // the same step again, in the other language
 
   // ---------- start: get what the demo needs onto the device first, so the hall's network matters less ----------
   const script = (test, src) => test() ? Promise.resolve() : new Promise(ok => { const s = document.createElement('script'); s.src = src; s.onload = s.onerror = () => ok(); document.head.append(s); });
   async function boot() {
-    draw();
+    frame(); words(); fit(); document.fonts && document.fonts.ready.then(fit); E.auto = true; E.delay = 400;
     await Promise.all([script(() => window.qrcode, 'app/vendor/qrcode.js'), script(() => window.jsQR, 'app/vendor/jsQR.js')]);
     ['app/business.html', 'app/app.css', 'app/business-athar.css', 'app/nasib-host.js', 'app/demo-mode/host.js'].forEach(u => fetch(u).catch(() => {}));
-    new Image().src = 'assets/photo-plain/dhafra/liwa-oasis-palms-view.jpg';
-    const first = get('begun') !== '1';
-    if (first) { await E.build(0); put('begun', '1'); tray = DM.kind === 'free' && innerHeight > 700; put('tray', tray ? '1' : '0'); if (DM.kind === 'free') window.storyIntro(0); }
-    else { await NASIB.init(); await window.storyRefresh(); }                                           // after a refresh: the same case, paused where it was
-    ready = true; draw();
-    if (first && DM.kind === 'guided') { playing = true; go(0); }
+    ['assets/photo-plain/dhafra/liwa-oasis-palms-view.jpg'].forEach(u => { new Image().src = u; });
+    ready = true; const p = go(k, {fresh: k < LAST, step: +(get('step') || 0)}); setTimeout(() => document.documentElement.classList.add('dm-ready'), 340); await p;
   }
-  window.ATHAR_DM_PANEL = {go, level, STAGES, scan, phone, see, play: () => setPlay(true), pause, get stage() { return k; }, get playing() { return playing; }, get ready() { return ready; }, get moving() { return !!moving; }};
-  boot().catch(e => { console.error('Demo Mode could not start:', e); note = L('The demo could not start. Exit and try again.', 'تعذّر بدء العرض. اخرج وحاول مرة أخرى.'); ready = true; draw(); });
+  window.ATHAR_DM_PANEL = {go, level, STAGES, LAST, scan, phone, see, get stage() { return k; }, get beat() { return beat; }, get step() { return step; }, next, back, get playing() { return playing; }, get done() { return done; }, get ready() { return ready; }, get moving() { return !!moving; }};
+  boot().catch(e => { console.error('Demo Mode could not start:', e); document.documentElement.classList.add('dm-ready'); document.documentElement.classList.remove('dm-playing'); window.toast(L('The demo could not start. Exit and try again.', 'تعذّر بدء العرض. اخرج وحاول مرة أخرى.')); });
 })();

@@ -14,7 +14,7 @@
   const head = `<div class="logo"><b>athar</b><span>أثر</span></div>`;
   const steps = [
     // 1 · curiosity
-    () => `<div>${head}${window.ATHAR_DM && !ATHAR_DM.on ? '<button class="dm-open" data-dm-open translate="no"><span>Demo Mode</span><span lang="ar">الوضع التجريبي</span></button>' : ''}<span class="st-fic" style="margin-top:22px">${L('A MYSTERY GAME · AL DHAFRA', 'لعبة لغز · الظفرة')}</span>
+    () => `<div>${head}<span class="st-fic" style="margin-top:22px">${L('A MYSTERY GAME · AL DHAFRA', 'لعبة لغز · الظفرة')}</span>
         <div class="giant" lang="ar" style="margin-top:6px">النصف</div><div class="wv" style="background-image:url(assets/dune/weave/weave-caravan.svg)"></div></div>
       <div><p class="ar-t" lang="ar">ما أحد عنده القصة كاملة.</p><h3>Nobody has the full story.</h3>
         <p class="t" dir="auto" style="font-size:18px">${viaFriend ? L('A friend sent you half of a mystery. Your half is waiting.', 'صديق أرسل لك نصف لغز. ونصفك ينتظرك.')
@@ -40,12 +40,10 @@
     box.innerHTML = `${steps[i]()}
       <div class="si-foot">${i < 2 ? `<div class="dots">${[0, 1, 2].map(k => `<span class="${k <= i ? 'on' : ''}"></span>`).join('')}</div>
         <button class="btn clay si-next" id="si-next">${i === 0 ? L('Start', 'ابدأ') : L('Get my half', 'أعطني نصفي')}</button>
-        ${i === 0 && !(window.ATHAR_DEMO && ATHAR_DEMO.on) ? `<button class="btn soft si-demo" id="si-demo">${L('Try the interactive demo', 'جرّب التجربة التفاعلية')}</button>` : ''}
         ${i === 0 ? `<button class="si-skip" id="si-skip">${L('Just look around', 'تجوّل فقط')}</button>` : ''}` : ''}
       <button class="lang" id="si-lang">${LANG === 'ar' ? 'English' : 'عربي'}</button></div>`;
     box.scrollTop = 0; if (typeof fillStamps === 'function') fillStamps(box);
     const nx = $('#si-next'), sk = $('#si-skip'), ch = $('#si-change');
-    const dm = $('#si-demo'); if (dm) dm.onclick = () => ATHAR_DEMO.enter(LANG);
     if (nx) nx.onclick = next; if (sk) sk.onclick = () => done('look'); if (ch) ch.onclick = () => { picking = true; draw(); };
     $('#si-lang').onclick = () => { setLang(LANG === 'ar' ? 'en' : 'ar'); draw(); };
     box.querySelectorAll('[data-si-role]').forEach(b => b.onclick = () => changeRole(b.dataset.siRole));

@@ -1,164 +1,180 @@
-// Demo Mode (app/demo-mode): one device plays both sides of the mystery, on the app's real screens, in a session that
-// cannot touch the person's own Athar or the real database. docs/DEMO-MODE.md describes it.
+// Demo Mode (app/demo-mode): one floating button, one six-stage demonstration on the app's real screens, in a session
+// that cannot touch the person's own Athar or the real database. docs/DEMO-MODE.md describes it.
+// The tests of the first version (free play, a script panel, eleven stages) were replaced on 24 December 2026 because that
+// interface was replaced; what they protected (isolation, Seals, offline use, layout, both languages) is tested here.
+// Nothing plays by itself: each press of Next is one motion, and Back is one step back.
 import {test, expect} from '@playwright/test';
 
 const only390 = info => test.skip(info.project.name !== 'phone-390', 'behaviour, not layout: one size is enough');
 test.setTimeout(150_000);
 test.use({actionTimeout: 15000});
 
-async function start(page, kind = 'free', lang = 'en') {
+async function normal(page, lang = 'en') {
   await page.goto('/index.html?nosplash');
   await page.evaluate(l => { localStorage.setItem('athar.lang', l); localStorage.setItem('athar.bio', 'my real bio'); localStorage.setItem('athar.name.test', 'keep me'); }, lang);
-  await page.reload();
-  await page.click('.dm-open');
-  page.sent = []; await page.click(kind === 'free' ? '#dm-free' : '#dm-guided');
-  await page.waitForFunction(() => window.ATHAR_DM_PANEL && ATHAR_DM_PANEL.ready);
-  page.on('request', r => { if (/supabase\.co/.test(r.url())) page.sent.push(r.url()); });
+  await page.reload(); await page.waitForSelector('.dm-fab:not([hidden])', {state: 'attached'}); await page.waitForTimeout(500);
 }
-const go = (page, n) => page.evaluate(n => ATHAR_DM_PANEL.go(n), n);
+async function press(page) { if (await page.evaluate(() => document.querySelector('.dm-fab').classList.contains('tuck'))) await page.click('.dm-fab'); await page.click('.dm-fab'); }
+const ready = page => page.waitForFunction(() => window.ATHAR_DM_PANEL && ATHAR_DM_PANEL.ready);
+async function start(page, lang = 'en') {
+  await normal(page, lang); await press(page); page.sent = [];
+  await ready(page); page.on('request', r => { if (/supabase\.co/.test(r.url())) page.sent.push(r.url()); });
+}
+const go = (page, n) => page.evaluate(n => ATHAR_DM_PANEL.go(n, {fresh: true}), n);
+const st = page => page.evaluate(() => ({k: ATHAR_DM_PANEL.stage, done: ATHAR_DM_PANEL.done, moving: ATHAR_DM_PANEL.moving}));
 const level = page => page.evaluate(() => ATHAR_DM_PANEL.level());
+const still = page => page.waitForFunction(() => !ATHAR_DM_PANEL.playing && !ATHAR_DM_PANEL.moving, null, {timeout: 25000});
+const where = page => page.evaluate(() => [ATHAR_DM_PANEL.stage, ATHAR_DM_PANEL.step, ATHAR_DM_PANEL.beat, ATHAR_DM_PANEL.level()].join('/'));
+const press1 = async page => { await page.click('#dm-next'); await still(page); };
+const rest = async (page, k) => { for (let i = 0; i < 8; i++) { await still(page); const s = await st(page); expect(s.k).toBe(k); if (s.done) return; await page.evaluate(() => ATHAR_DM_PANEL.next()); } throw new Error('the stage has no end'); };   // to the last step of a stage
 const session = page => page.evaluate(() => { const s = ATHAR_DM_ENGINE.cur(); return s && {status: s.status, reunion: s.reunion}; });
-const manual = page => page.evaluate(() => { ATHAR_DM_ENGINE.auto = false; });
 const real = page => page.evaluate(() => { const f = document.createElement('iframe'); f.src = 'about:blank'; document.body.append(f); const s = f.contentWindow.localStorage, o = {}; for (let i = 0; i < s.length; i++) o[s.key(i)] = s.getItem(s.key(i)); f.remove(); return o; });
 
-test('normal Athar is unchanged, and the way in opens, closes and speaks both languages', async ({page}, info) => {
-  await page.goto('/index.html?nosplash');
-  expect(await page.evaluate(() => [ATHAR_DM.on, ATHAR_DEMO.on, !!window.ATHAR_DM_ENGINE, !!window.ATHAR_DM_PANEL, document.querySelectorAll('.dm-p,.dm-tag').length, document.documentElement.className.includes('is-dm'),
+test('normal Athar: untouched browser functions, one demo button and no other way in', async ({page}) => {
+  await normal(page);
+  expect(await page.evaluate(() => [ATHAR_DM.on, ATHAR_DEMO.on, !!window.ATHAR_DM_ENGINE, !!window.ATHAR_DM_PANEL, document.querySelectorAll('.dm,.dm-shield').length, document.documentElement.className.includes('is-dm'),
     /native code/.test(Function.prototype.toString.call(window.fetch)), /native code/.test(Function.prototype.toString.call(IDBFactory.prototype.open))])).toEqual([false, false, false, false, 0, false, true, true]);
-  await expect(page.locator('#si-demo')).toBeVisible();                                     // the earlier interactive demo is still there
-  const b = page.locator('.dm-open'); await expect(b).toContainText('Demo Mode'); await expect(b).toContainText('الوضع التجريبي');
-  const box = await b.boundingBox(); expect(box.height).toBeGreaterThanOrEqual(44);
-  await b.click(); await expect(page.locator('.dm-l')).toBeVisible(); await expect(page.locator('#dm-guided')).toBeFocused();
-  await page.click('#dm-l-lang'); await expect(page.locator('#dm-free')).toContainText('محاكاة حرّة');
-  expect(await page.evaluate(() => { const e = document.querySelector('.dm-l'); return e.scrollWidth - e.clientWidth; })).toBeLessThanOrEqual(0);
-  await page.keyboard.press('Escape'); await expect(page.locator('.dm-l')).toHaveCount(0);
-  expect(await page.evaluate(() => ATHAR_DM.on)).toBe(false);
+  expect(await page.locator('.dm-fab').count()).toBe(1);
+  await expect(page.locator('#si-demo, .dm-open, [data-dm-open], .dm-l')).toHaveCount(0);
+  await page.click('#si-next'); await expect(page.locator('#si-name')).toBeVisible();              // the game itself starts as before
 });
 
-test('the whole mystery by hand with a manual partner: join, share, halves, scene, accusation, Seal, ending, burial', async ({page}, info) => {
-  only390(info); await start(page); await manual(page);
-  page.on('dialog', d => d.accept());
-  await page.click('#si-next'); await page.fill('#si-name', 'Mariam'); await page.click('#si-next'); await page.click('[data-si-go="look"]');
-  await page.click('#v-walk [data-obj-go="link"]'); await page.waitForTimeout(2200);
-  expect(await session(page)).toBeNull();                                                    // Manual: nobody moves until asked
-  await page.click('#dm-step'); await expect.poll(() => level(page)).toBe(2);
-  await page.click('#v-walk [data-obj-go="open"]'); await page.click('[data-show-all]'); await page.waitForTimeout(2000);
-  expect(await page.evaluate(() => ATHAR_DM_ENGINE.shared())).toBe(false);
-  await page.click('#dm-step'); await expect(page.locator('.cj-slide')).toBeVisible();
-  await page.click('[data-cs-joinbtn]'); await expect(page.locator('.cs-reveal')).toBeVisible();
-  const who = +(await page.locator('[data-cs-scene]').getAttribute('data-who'));
-  expect(who).toBe(await page.evaluate(() => ATHAR_DM_ENGINE.state.secrets.culprit));         // the evidence alone leads to the dealt culprit
-  await page.click('[data-cs-scene]'); await page.waitForFunction(() => document.querySelector('#wc-c').width > 310);
-  const cv = await page.locator('#wc-c').boundingBox();
-  await page.locator('#wc-c').click({position: {x: cv.width * [.22, .7, .45, .78, .3][who - 1], y: cv.height * [.74, .66, .8, .72, .62][who - 1]}});
-  await page.click('.wc .btn.clay'); await page.locator('.cs-main[data-accuse]').click();
-  await expect.poll(async () => (await session(page)).status).toBe('solved');
-  // the player scans alone first: the ending waits for the partner, as on the server
-  await page.click('[data-st-scan]'); await page.click('.dm-simscan');
-  await expect(page.locator('#sheet-in .burst')).toBeVisible({timeout: 15000});
-  expect((await session(page)).status).toBe('solved');
-  await page.click('#dm-step'); await expect.poll(async () => await session(page)).toEqual({status: 'reunited', reunion: 'together'});
-  await page.evaluate(() => { closeSheet(); storyOpen(); });
-  await page.click('[data-st-choose][data-c="bury"]'); await expect.poll(() => level(page)).toBe(8);
-  await page.click('#dm-step'); await page.click('#dm-step');                                  // Salem keeps his half; a later visitor finds yours
-  await expect.poll(() => page.evaluate(() => ATHAR_DM_ENGINE.state.items.some(i => i.key === 'was_found'))).toBe(true);
-  expect(page.sent).toEqual([]);
+test('the floating button: right edge, never over words, controls or the bottom bar; it can be moved, hidden and brought back', async ({page}, info) => {
+  await normal(page); await page.click('#si-skip'); await page.waitForTimeout(900);
+  const look = () => page.evaluate(() => {
+    const b = document.querySelector('.dm-fab'), tuck = b.classList.contains('tuck'), r = (tuck ? b.querySelector('.dm-fab-h') : b).getBoundingClientRect(), hits = [];
+    if (!tuck) for (let i = 0; i < 9; i++) for (let j = 0; j < 9; j++) { const x = r.left + 1 + (r.width - 2) * i / 8, y = r.top + 1 + (r.height - 2) * j / 8, e = document.elementsFromPoint(x, y).find(n => !b.contains(n));
+      if (e && e.closest('button,a,input,textarea,[role=button]')) hits.push(e.tagName); }
+    const n = document.querySelector('.nav').getBoundingClientRect(); return {tuck, hits, right: innerWidth - r.right <= 9, nav: r.bottom <= n.top, w: r.width, over: document.documentElement.scrollWidth - innerWidth}; });
+  for (const v of ['walk', 'atlas', 'feed', 'me', 'msgs']) { await page.evaluate(v => show(v), v); await page.waitForTimeout(900); const r = await look(); expect([v, r.hits, r.right, r.nav, r.over <= 0]).toEqual([v, [], true, true, true]); expect(r.w).toBeGreaterThanOrEqual(r.tuck ? 14 : 56); }
+  only390(info);
+  await page.evaluate(() => show('walk')); await page.waitForTimeout(900);
+  const box = () => page.locator('.dm-fab').boundingBox(), tuck = () => page.evaluate(() => document.querySelector('.dm-fab').classList.contains('tuck'));
+  const drag = async (dx, dy) => { const b = await box(); await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await page.mouse.down(); await page.mouse.move(b.x + b.width / 2 + dx, b.y + b.height / 2 + dy, {steps: 6}); await page.mouse.up(); await page.waitForTimeout(700); };
+  await page.click('.dm-fab', {trial: true}); const y0 = (await box()).y; await drag(0, 120); expect((await box()).y).toBeGreaterThan(y0 + 60); expect(await page.evaluate(() => ATHAR_DM.on)).toBe(false);   // a drag is not a tap
+  if (await tuck()) await page.click('.dm-fab');
+  await drag(60, 0); expect(await tuck()).toBe(true);                                               // pushed into the edge
+  await page.reload(); await page.waitForTimeout(900); expect(await tuck()).toBe(true);               // and it stays there
+  await drag(-40, 0); expect(await tuck()).toBe(false); await drag(60, 0); await page.click('.dm-fab'); expect(await tuck()).toBe(false);   // pulled, or tapped
+  await page.focus('.dm-fab'); await page.keyboard.press('ArrowRight'); expect(await tuck()).toBe(true); await page.keyboard.press('ArrowLeft'); expect(await tuck()).toBe(false);
+  await page.evaluate(() => { show('feed'); openCamera({mode: 'story'}); }); await expect(page.locator('.dm-fab')).toBeHidden();   // the camera has the whole screen
 });
 
-test('guided presentation plays every stage by itself, can be paused, and finishes', async ({page}, info) => {
-  only390(info); await start(page, 'guided');
-  await expect(page.locator('.dm-tag')).toContainText('Demo Mode — Simulated Session');
-  await page.waitForFunction(() => ATHAR_DM_PANEL.stage === 1, null, {timeout: 25000});
-  await page.click('#dm-play'); const at = await page.evaluate(() => ATHAR_DM_PANEL.stage); await page.waitForTimeout(2500);
-  expect(await page.evaluate(() => [ATHAR_DM_PANEL.stage, ATHAR_DM_PANEL.playing])).toEqual([at, false]);
-  const t0 = Date.now(), warn = []; page.on('console', m => { if (/Demo Mode, stage/.test(m.text())) warn.push(m.text()); });
-  await page.click('#dm-play');
-  await page.waitForFunction(() => ATHAR_DM_PANEL.stage === 10 && !ATHAR_DM_PANEL.playing, null, {timeout: 110000});
-  expect(warn).toEqual([]);                                                                   // no stage had to be rescued
-  expect(Date.now() - t0).toBeLessThan(100000);
-  expect(await session(page)).toEqual({status: 'closed', reunion: 'together'});
-  await expect(page.frameLocator('.dm-ph iframe').locator('.dm-host')).toContainText('not a real business');
-  expect(page.sent).toEqual([]);
+test('the presenter has the control: nothing moves without Next, each press is one motion, and the real screens are used', async ({page}, info) => {
+  only390(info); await start(page); await still(page);
+  const warn = []; page.on('console', m => { if (/Demo Mode/.test(m.text())) warn.push(m.text()); });
+  expect(await page.evaluate(() => [...document.querySelectorAll('.dm button')].filter(b => b.getClientRects().length).map(b => b.id))).toEqual(['dm-exit', 'dm-lang', 'dm-back', 'dm-next']);
+  await expect(page.locator('#dm-back')).toBeDisabled();
+  const seen = [await where(page)], see = {
+    '0/2': async () => { await expect(page.locator('.dm-who .t2')).toHaveClass(/on/); await expect(page.locator('.dm-c .on')).toContainText('Rashid and Obaid'); await expect(page.locator('.cs-p.cleared')).toHaveCount(2);
+      expect(await page.evaluate(async () => (await NASIB.storyMe()).items.filter(i => i.key.startsWith('ev.')).map(i => i.data.suspect).sort().join())).toBe('1,3'); },   // what the sentence says is what player 2 holds
+    '1/4': async () => expect((await session(page)).status).toBe('solved'),
+    '2/2': async () => expect(page.locator('#v-atlas')).toHaveClass(/on/),
+    '3/0': async () => { await expect(page.locator('.dm-who')).toContainText('The farm’s phone'); await expect(page.frameLocator('.dm-ph iframe').locator('.dm-host')).toContainText('not a real business'); },
+    '3/1': async () => { await expect(page.locator('.dm-scan')).toContainText('Simulated scan'); expect((await session(page)).status).toBe('solved'); },
+    '3/3': async () => { expect(await session(page)).toEqual({status: 'reunited', reunion: 'together'}); await expect(page.locator('#sheet-in .st-top')).toContainText('Your ending is here'); },
+    '4/1': async () => expect(page.locator('#sheet-in .st-latest')).toContainText('Your half was found'),
+    '4/3': async () => { expect(await page.evaluate(() => ATHAR_DM_ENGINE.state.traces.length)).toBe(1); await expect(page.locator('#v-feed')).toHaveClass(/on/); },   // the story was really posted, inside the demo
+    '5/0': async () => expect(page.locator('#sheet-in')).toContainText('CONFIRMED LOCAL BUSINESS PARTNER'),
+    '5/1': async () => { await expect(page.frameLocator('.dm-ph iframe').locator('.bz-wk')).toBeVisible(); await expect(page.locator('.dm-c .on')).toContainText('Sample numbers'); }};
+  let longest = 0;
+  for (let n = 0; n < 40; n++) {
+    const t = Date.now(); await press1(page); longest = Math.max(longest, Date.now() - t); const w = await where(page); seen.push(w); const [k, s] = w.split('/'); if (see[k + '/' + s]) await see[k + '/' + s]();
+    if (['0', '2'].includes(s)) { await page.waitForTimeout(700); expect(await where(page)).toBe(w); }   // it waits
+    if (k === '6') break;
+  }
+  expect(seen.length).toBe(await page.evaluate(() => ATHAR_DM_PANEL.STAGES.reduce((a, s) => a + s.steps, 1))); expect(new Set(seen).size).toBe(seen.length); expect(longest).toBeLessThan(6000);
+  await page.waitForTimeout(3000); expect(await where(page)).toBe(seen.at(-1));
+  await expect(page.locator('.dm-end')).toContainText('Nobody has the full story.'); await expect(page.locator('.dm-end')).toContainText('ما أحد عنده القصة كاملة.');
+  expect(warn).toEqual([]); expect(page.sent).toEqual([]);
+  await page.click('#dm-again'); await still(page); expect(await where(page)).toBe(seen[0]); await expect(page.locator('.dm-end')).toHaveCount(0);
 });
 
-test('each phone shows only what that player may see, and switching loses nothing', async ({page}, info) => {
-  only390(info); await start(page); await manual(page); await go(page, 2);
-  const ev = () => page.evaluate(async () => (await NASIB.storyMe()).items.filter(i => i.key.startsWith('ev.')).map(i => i.data.suspect).sort().join());
-  const a = await ev();
-  await page.click('#dm-p2'); await expect(page.locator('.dm-tag')).toContainText('Player 2'); await expect(page.locator('.cs-line')).toBeVisible();
-  const b = await ev(); expect(a).toBe('2,4'); expect(b).toBe('1,3');
-  await page.click('[data-show-all]');                                                       // Player 2 acts through the real screen
-  await page.click('#dm-p1'); await expect.poll(ev).toBe('1,2,3,4'); expect(await level(page)).toBe(2);
+test('Back goes one step back, with the case exactly as it was, all the way to the start', async ({page}, info) => {
+  only390(info); await start(page); await still(page); const seen = [await where(page)];
+  while (!seen.at(-1).startsWith('6')) { await page.evaluate(() => ATHAR_DM_PANEL.next()); await still(page); seen.push(await where(page)); }
+  for (const w of seen.slice(0, -1).reverse()) { await page.click('#dm-back'); await still(page); expect(await where(page)).toBe(w); }
+  await expect(page.locator('#dm-back')).toBeDisabled();
 });
 
-test('stages: every checkpoint restores its own state; previous, restart and very fast presses are safe', async ({page}, info) => {
-  only390(info); await start(page);
-  const want = await page.evaluate(() => ATHAR_DM_PANEL.STAGES.map(s => s.level));
-  for (const n of [10, 3, 7, 0, 6, 2, 9, 5, 1, 4, 8]) { await go(page, n); expect([n, await page.evaluate(() => ATHAR_DM_PANEL.stage), await level(page)]).toEqual([n, n, want[n]]); }
-  await page.click('#dm-prev'); await expect.poll(() => page.evaluate(() => !ATHAR_DM_PANEL.moving && ATHAR_DM_PANEL.stage)).toBe(7);
-  await page.evaluate(() => { for (let i = 0; i < 40; i++) document.getElementById(['dm-next', 'dm-prev', 'dm-next', 'dm-play'][i % 4])?.click(); });
-  await page.evaluate(() => { ATHAR_DM_PANEL.pause(); return ATHAR_DM_PANEL.go(3); }); await page.waitForTimeout(2500);
-  expect([await page.evaluate(() => ATHAR_DM_PANEL.stage), await level(page)]).toEqual([3, 3]);
-  for (let i = 0; i < 3; i++) { await page.evaluate(() => ATHAR_DM_PANEL.go(0, {fresh: true})); expect(await page.evaluate(() => [ATHAR_DM_ENGINE.state.sessions.length, ATHAR_DM_ENGINE.state.visits.length, ATHAR.balance()])).toEqual([0, 0, 0]); await go(page, 10); expect(await level(page)).toBe(8); }
+test('a double press never skips a step, a press during a motion only finishes it, and keys and clickers work', async ({page}, info) => {
+  only390(info); await start(page); await still(page); const s = () => page.evaluate(() => [ATHAR_DM_PANEL.stage, ATHAR_DM_PANEL.step].join('/'));
+  await page.dblclick('#dm-next'); await still(page); expect(await s()).toBe('0/1');
+  await page.click('#dm-next'); await page.waitForTimeout(400); await page.click('#dm-next'); await still(page); expect(await s()).toBe('0/2');
+  await page.keyboard.press('PageDown'); await still(page); expect(await s()).toBe('1/0'); await page.keyboard.press('ArrowRight'); await page.waitForTimeout(500); await page.keyboard.press('ArrowRight'); await still(page); expect(await s()).toBe('1/1'); await expect(page.locator('.cs-reveal')).toBeVisible();   // the halves are joined although the motion was cut short
+  await page.keyboard.press('PageUp'); await still(page); expect(await s()).toBe('1/0'); await page.keyboard.press('ArrowLeft'); await still(page); expect(await s()).toBe('0/2');
+  await page.keyboard.press('6'); await still(page); expect(await s()).toBe('5/0'); await page.keyboard.press('2'); await still(page); expect([await s(), await level(page)]).toEqual(['1/0', 3]);
+  await page.evaluate(() => { for (let i = 0; i < 40; i++) document.getElementById(['dm-next', 'dm-next', 'dm-back'][i % 3]).click(); }); await still(page); await rest(page, (await st(page)).k);
 });
 
-test('a refresh keeps the case, paused where it was', async ({page}, info) => {
-  only390(info); await start(page); await go(page, 5); await page.reload();
-  await page.waitForFunction(() => window.ATHAR_DM_PANEL && ATHAR_DM_PANEL.ready);
-  expect([await page.evaluate(() => [ATHAR_DM_PANEL.stage, ATHAR_DM_PANEL.playing]), await level(page)]).toEqual([[5, false], 5]);
+test('a highlight stands on its target, also after the app scrolls or redraws', async ({page}, info) => {
+  only390(info); await start(page); await still(page);
+  const off = () => page.evaluate(() => { const m = document.querySelector('.dm-ring:not([hidden])'), r = m && m.getBoundingClientRect(); return !m ? null : [...document.querySelectorAll('.cs-p.cleared,.cs-p.last,.st-top h3,[data-st-scan],[data-c="bury"],.st-latest,[data-sr="me"],.biz-st.v')].some(e => { const q = e.getBoundingClientRect(); return Math.abs(q.top - 5 - r.top) < 3 && Math.abs(q.bottom + 5 - r.bottom) < 3; }); });
+  for (const [k, n] of [[0, 1], [1, 1], [2, 0], [2, 1], [4, 0], [4, 1], [4, 3], [5, 0]]) { await page.evaluate(([k, n]) => ATHAR_DM_PANEL.go(k, {fresh: true, step: n}), [k, n]); await still(page); await page.waitForTimeout(700); if (k === 4 && n === 1) { await page.evaluate(() => storyRefresh()); await page.waitForTimeout(1500); await page.evaluate(() => storyRefresh()); await page.waitForTimeout(600); } expect([k, n, await off()]).toEqual([k, n, true]); }
+  await page.evaluate(() => { document.querySelector('#sheet-in').scrollTop += 25; }); await page.waitForTimeout(150); expect(await off()).toBe(true);
 });
 
-test('an automatic partner answers by itself; its timers end with a restart', async ({page}, info) => {
-  only390(info); await start(page); await page.evaluate(() => { ATHAR_DM_ENGINE.delay = 500; }); await go(page, 1);
-  await page.click('#v-walk [data-obj-go="link"]'); await expect.poll(() => level(page)).toBe(2);
-  await go(page, 1); await page.click('#v-walk [data-obj-go="link"]'); await page.evaluate(() => ATHAR_DM_PANEL.go(0, {fresh: true})); await page.waitForTimeout(1500);
-  expect(await level(page)).toBe(0);
+test('between steps a stray touch does nothing; at the end of a stage the app is live, and its scan button leads to the Seal', async ({page}, info) => {
+  only390(info); await start(page); await go(page, 2); await still(page); const w = await where(page);
+  await page.mouse.click(200, 500); expect(await where(page)).toBe(w); expect(await page.evaluate(() => getComputedStyle(document.querySelector('.dm-shield')).display)).toBe('block');
+  await rest(page, 2); expect(await page.evaluate(() => getComputedStyle(document.querySelector('.dm-shield')).display)).toBe('none');
+  await page.evaluate(() => storyOpen()); await page.click('[data-st-scan]'); await page.waitForFunction(() => ATHAR_DM_PANEL.stage === 3);
+});
+
+test('language: the demo follows the app, and changing it keeps the step', async ({page}, info) => {
+  only390(info); await start(page, 'ar'); await expect(page.locator('.dm')).toHaveAttribute('dir', 'rtl'); await expect(page.locator('.dm-n')).toContainText('١ من ٦');
+  await go(page, 3); await press1(page); await page.click('#dm-lang'); await still(page); expect(await where(page)).toBe('3/1/1/6');   // the same step
+  await expect(page.locator('.dm-hl .on')).toHaveText('Visit. Scan. Unlock.'); await expect(page.locator('.dm-n')).toContainText('4 of 6'); await expect(page.frameLocator('.dm-ph iframe').locator('.dm-host')).toContainText('DEMO FARM');
+  await page.click('#dm-lang'); await expect(page.locator('.dm-hl .on')).toHaveText('زُر. امسح. افتح النهاية.');
+  expect(await page.evaluate(() => [...document.querySelectorAll('.dm-stack span')].filter(e => /[A-Za-z]/.test(e.textContent)).length)).toBe(0);     // nothing left untranslated
+});
+
+test('a refresh returns to the same step; the old links open the one demonstration', async ({page}, info) => {
+  only390(info); await start(page); await go(page, 3); await press1(page); await page.reload(); await ready(page); await still(page); expect(await where(page)).toBe('3/1/1/6');
+  for (const q of ['guided', 'free&lang=ar']) { await page.evaluate(() => sessionStorage.clear()); const p = await page.context().newPage(); await p.goto('/index.html?demomode=' + q); await ready(p); expect(await p.evaluate(() => [ATHAR_DM.kind, document.documentElement.lang])).toEqual(['guided', /ar/.test(q) ? 'ar' : 'en']); await p.close(); }
 });
 
 test('Seals: a true demo Seal passes the real check; expired, forged, reused and other codes do not; normal Athar refuses it', async ({page, context}, info) => {
-  only390(info); await start(page); await go(page, 6);
+  only390(info); await start(page); await go(page, 2);
   const r = await page.evaluate(async () => { const good = await ATHAR_DEMO_STATE.sealCode(), old = await ATHAR_DM_ENGINE.oldCode();
     const bad = good.slice(0, -6) + (good.slice(-6) === 'AAAAAA' ? 'BBBBBB' : 'AAAAAA'), other = good.replace('demo-farm-liwa', 'some-real-place'), e = async c => { const x = await NASIB.seal(c); return x.ok || x.error; };
     return {good, res: [await e(old), await e(bad), await e(other), await e('hello'), await e(good), await e(good)]}; });
   expect(r.res).toEqual(['expired', 'signature', 'demo', 'format', true, 'used']);
   const p2 = await context.newPage(); await p2.route(/supabase\.co/, x => x.abort()); await p2.goto('/index.html?nosplash');     // another tab: normal Athar, same browser
   expect(await p2.evaluate(() => ATHAR_DM.on)).toBe(false);
-  const n = await p2.evaluate(c => ATHAR.checkIn(c), r.good); expect(n.ok).toBe(false);
-  expect(await p2.evaluate(() => ATHAR.balance())).toBe(0);
-  await p2.evaluate(() => openScan()); await expect(p2.locator('#sc')).toBeAttached(); await expect(p2.locator('.dm-simscan')).toHaveCount(0);
+  const n = await p2.evaluate(c => ATHAR.checkIn(c), r.good); expect(n.ok).toBe(false); expect(await p2.evaluate(() => ATHAR.balance())).toBe(0);
+  await p2.evaluate(() => openScan()); await expect(p2.locator('#sc')).toBeAttached();                // and its scanner is the real one
 });
 
-test('isolation: nothing real is read, changed or sent, and leaving puts everything back', async ({page}, info) => {
+test('isolation: nothing real is read, changed or sent, and Exit works from every stage', async ({page}, info) => {
   only390(info); await start(page); const before = await real(page); expect(before['athar.bio']).toBe('my real bio');
   expect(await page.evaluate(() => [localStorage.getItem('athar.bio'), Object.keys(localStorage).includes('athar.bio'), localStorage['athar.bio']])).toEqual([null, false, undefined]);
-  await go(page, 10); await page.evaluate(async () => { localStorage.clear(); localStorage.setItem('athar.bio', 'demo'); await fetch('https://ylryisqrisnhrrqyznyw.supabase.co/rest/v1/feedback', {method: 'POST', body: '{}'});
+  await go(page, 4); await page.evaluate(async () => { localStorage.setItem('athar.bio', 'demo'); await fetch('https://ylryisqrisnhrrqyznyw.supabase.co/rest/v1/feedback', {method: 'POST', body: '{}'});
     try { new WebSocket('wss://ylryisqrisnhrrqyznyw.supabase.co/x'); } catch {} navigator.sendBeacon('https://ylryisqrisnhrrqyznyw.supabase.co/x', '1'); });
   expect(await page.evaluate(() => ATHAR_DM.blocked.length)).toBe(3); expect(page.sent).toEqual([]); expect(await real(page)).toEqual(before);
-  await page.reload(); await page.waitForFunction(() => window.ATHAR_DM_PANEL && ATHAR_DM_PANEL.ready);     // storage was cleared inside the demo: it still starts
-  await page.evaluate(() => { const m = document.getElementById('dm-exit') ? null : document.getElementById('dm-more'); if (m) m.click(); });
-  page.on('dialog', d => d.accept());
-  await page.click('#dm-exit'); await page.waitForFunction(() => window.ATHAR_DM && !ATHAR_DM.on && window.ATHAR_MODE);
-  expect(await page.evaluate(() => [localStorage.getItem('athar.bio'), localStorage.getItem('athar.name.test'), Object.keys(sessionStorage).filter(k => /dm|demoMode/.test(k)).length, document.querySelectorAll('.dm-p').length])).toEqual(['my real bio', 'keep me', 0, 0]);
-  expect(await page.evaluate(async () => (await indexedDB.databases()).filter(d => /demo-mode/.test(d.name)).length)).toBe(0);
+  await page.evaluate(() => localStorage.clear()); await page.reload(); await ready(page);             // storage was cleared inside the demo: it still starts
+  await page.route(/supabase\.co/, x => x.abort());
+  for (let k = 0; k <= 6; k++) {
+    await go(page, k); await page.click(k === 6 ? '#dm-next' : '#dm-exit'); await page.waitForFunction(() => window.ATHAR_DM && !ATHAR_DM.on && window.ATHAR_MODE);
+    expect(await page.evaluate(() => [localStorage.getItem('athar.bio'), localStorage.getItem('athar.name.test'), Object.keys(sessionStorage).filter(k => /dm|demoMode/.test(k)).length, document.querySelectorAll('.dm').length])).toEqual(['my real bio', 'keep me', 0, 0]);
+    expect(await page.evaluate(async () => (await indexedDB.databases()).filter(d => /demo-mode/.test(d.name)).length)).toBe(0);
+    if (k < 6) { await page.goto('/index.html?demomode=1'); await ready(page); }
+  }
 });
 
-test('free simulation opens the feed, camera, stamps, clues, words, the partner shop, the portal and its weekly numbers', async ({page}, info) => {
-  only390(info); await start(page); await go(page, 9); if (!(await page.locator('.dm-tray').count())) await page.click('#dm-more'); await page.click('#dm-t-explore');
-  const open = async (id, sel) => { await page.click('#dm-x-' + id); await expect(page.locator(sel).first()).toBeVisible(); };
-  await open('feed', '#v-feed.on'); await open('story', '.cm'); await open('post', '.cm'); await open('stamps', '#pp-stamps'); await open('clues', '#v-evidence.on'); await open('ai', '#dm-fit');
-  await open('shop', '.biz-id'); await expect(page.locator('#sheet-in')).toContainText('PROPOSED');           // Al Khairat House keeps its honest status
-  await page.click('#dm-x-seal'); const f = page.frameLocator('.dm-ph iframe'); await expect(f.locator('#seal-qr svg')).toBeVisible(); await expect(f.locator('.dm-host')).toContainText('sample numbers');
-  await page.click('#dm-x-weeks'); await expect(f.locator('.bz-wk')).toBeVisible();
-  await page.click('#dm-x-old'); await expect(page.locator('#sheet-in .res.bad')).toContainText('expired'); expect(page.sent).toEqual([]);
+test('works without a connection once Athar is on the phone, refresh included', async ({page, context}, info) => {
+  only390(info); await normal(page); await page.evaluate(async () => { await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready; }); await page.waitForTimeout(1500);
+  await page.goto('/index.html?demomode=1'); await ready(page); await context.setOffline(true);
+  await page.reload(); await ready(page); await go(page, 3); await rest(page, 3); expect((await session(page)).status).toBe('reunited');
+  await go(page, 5); await rest(page, 5); await expect(page.frameLocator('.dm-ph iframe').locator('.bz-wk')).toBeVisible(); await context.setOffline(false);
 });
 
-for (const lang of ['en', 'ar']) test(`layout ${lang}: the controls never cover the app, nothing overflows, targets are large enough`, async ({page}) => {
-  await start(page, 'free', lang); await go(page, 2);
-  const check = () => page.evaluate(() => { const r = e => document.querySelector(e).getBoundingClientRect(), a = r('.device'), p = r('.dm-p'), t = r('.dm-tag'); const side = innerWidth >= 900;
-    return {over: document.documentElement.scrollWidth - innerWidth, clear: side ? a.right <= p.left + 1 : a.bottom <= p.top + 1, tag: t.bottom <= a.top + 1, app: Math.round(a.height), small: [...document.querySelectorAll('.dm-p button')].filter(b => b.offsetHeight < 44).map(b => b.id), wide: [...document.querySelectorAll('.dm-p button')].filter(b => b.scrollWidth > b.clientWidth + 1).map(b => b.id), dir: document.querySelector('.dm-p').dir}; });
-  const good = c => { expect(c.over).toBeLessThanOrEqual(0); expect([c.clear, c.tag, c.small, c.wide, c.dir]).toEqual([true, true, [], [], lang === 'ar' ? 'rtl' : 'ltr']); expect(c.app).toBeGreaterThan(180); };
-  good(await check()); if (!(await page.locator('.dm-tray').count())) await page.click('#dm-more'); else await page.click('#dm-more').then(() => page.click('#dm-more'));
-  for (const t of ['controls', 'stages', 'explore']) { await page.click('#dm-t-' + t); await page.waitForTimeout(100); good(await check()); }
-  await page.setViewportSize({width: 1280, height: 720}); await page.waitForTimeout(600); good(await check());
-  if (lang === 'ar') expect(await page.locator('.dm-tag').innerText()).toContain('الوضع التجريبي — جلسة محاكاة');
+for (const lang of ['en', 'ar']) test(`layout ${lang}: words and controls never cover the app, nothing is cut off, targets are large enough`, async ({page}) => {
+  await start(page, lang);
+  const check = () => page.evaluate(() => { const r = e => document.querySelector(e).getBoundingClientRect(), a = r('.device'), h = r('.dm-h'), f = r('.dm-f'), wide = innerWidth >= 900, vis = [...document.querySelectorAll('.dm button')].filter(b => b.getClientRects().length);
+    return {over: document.documentElement.scrollWidth - innerWidth, clear: wide ? (a.left >= h.right - 1 || a.right <= h.left + 1) : h.bottom <= a.top + 1 && a.bottom <= f.top + 1, small: vis.filter(b => b.offsetHeight < 44 || b.offsetWidth < 44).map(b => b.id),
+      cut: [...vis, ...document.querySelectorAll('.dm-stack .on, .dm-who span, .dm-n b, .dm-sim')].filter(e => e.scrollWidth > e.clientWidth + 2 && e.clientWidth).map(e => e.textContent), inside: a.top >= 0 && a.bottom <= innerHeight + 1, app: Math.round(a.height), size: parseFloat(getComputedStyle(document.querySelector('.dm-c')).fontSize)}; });
+  const good = c => { expect(c.over).toBeLessThanOrEqual(0); expect([c.clear, c.inside, c.small, c.cut]).toEqual([true, true, [], []]); expect(c.app).toBeGreaterThan(300); expect(c.size).toBeGreaterThanOrEqual(14); };
+  for (let k = 0; k < 6; k++) { await go(page, k); good(await check()); }
+  for (const s of [{width: 768, height: 1024}, {width: 1280, height: 720}, {width: 1920, height: 1080}]) { await page.setViewportSize(s); await page.waitForTimeout(300); for (const k of [0, 3, 5]) { await go(page, k); good(await check()); } }
 });

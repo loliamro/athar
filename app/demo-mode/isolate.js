@@ -24,10 +24,10 @@
   async function sweep() { try { for (const d of await indexedDB.databases()) if (d.name && d.name.startsWith(DBPRE) && Date.now() - +d.name.slice(DBPRE.length).split('-')[0] > 12 * 3600e3) await dropDb(d.name); } catch { /* not supported: harmless */ } }
 
   const home = () => page.replace(/app\/business\.html$/, '');
-  function start(kind = 'guided', lang) {
+  function start(kind, lang) {                                                  // there is one demonstration; old links to the two former kinds still open it
     let l = lang; try { l = l || localStorage.getItem('athar.lang') || 'en'; } catch { l = l || 'en'; }
     wipe();
-    const f = {kind: kind === 'free' ? 'free' : 'guided', id: Date.now() + '-' + Math.random().toString(36).slice(2, 8)};
+    const f = {kind: 'guided', id: Date.now() + '-' + Math.random().toString(36).slice(2, 8)};
     tab.setItem(FLAG, JSON.stringify(f));
     const set = (k, v) => tab.setItem(PRE + 's:' + k, v);
     set('athar.demo', 'on'); set('athar.lang', l === 'ar' ? 'ar' : 'en'); set('biz.lang', l === 'ar' ? 'ar' : 'en');
@@ -41,7 +41,7 @@
   const DM = window.ATHAR_DM = {on: false, kind: null, start, exit, blocked: [], available: !!(tab && window.crypto && crypto.subtle && window.indexedDB)};
 
   if (!flag) {
-    // a direct link: index.html?demomode=guided (or free), and &lang=ar
+    // a direct link: index.html?demomode=1, and &lang=ar
     if (q.has('demomode') && DM.available && window.top === window) start(q.get('demomode'), q.get('lang'));
     return;
   }
