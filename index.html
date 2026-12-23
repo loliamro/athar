@@ -10,6 +10,7 @@
 <link rel="apple-touch-icon" href="assets/icons-app/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Athar">
+<script src="app/demo-mode/isolate.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>window.ATHAR_REGISTRY = 'app/places.json';</script>
 <script src="app/core.js"></script>
@@ -18,9 +19,11 @@
 <script src="app/nasib-config.js"></script>
 <script src="app/nasib.js"></script>
 <script src="app/demo.js"></script>
+<script src="app/demo-mode/engine.js"></script>
 <link rel="stylesheet" href="app/nasib.css">
 <link rel="stylesheet" href="app/story.css">
 <link rel="stylesheet" href="app/modes.css">
+<link rel="stylesheet" href="app/demo-mode/demo-mode.css">
 <script src="app/filters.js"></script>
 <script src="app/stamps.js"></script>
 <script src="app/camera.js"></script>
@@ -710,6 +713,7 @@
     <div class="section-h"><span class="ar" lang="ar">المزيد</span><span class="mono">MORE</span></div>
     <div class="menu-list">
       <button data-rewind data-sub-en="A short film made only from what you really did this year." data-sub-ar="فيلم قصير مصنوع من الأشياء التي فعلتها فعلًا هذه السنة."><span>Athar Rewind</span><span class="ar" lang="ar">أثر ريوايند</span></button>
+      <button data-dm-open data-sub-en="Play the whole mystery on one device with a simulated partner." data-sub-ar="العب اللغز كاملًا على جهاز واحد مع شريك مُحاكى."><span>Demo Mode</span><span class="ar" lang="ar">الوضع التجريبي</span></button>
       <button data-fb-open><span>What did you think?</span><span class="ar" lang="ar">رأيك</span></button>
       <button data-sub-en="Earn grains by scanning a place’s Seal. Spend them at places that offer a reward." data-sub-ar="تكسب الحبّات بمسح ختم المكان وتصرفها في الأماكن التي تقدّم مكافأة." data-go="pouch"><span>Rewards: earn and spend grains</span><span class="ar" lang="ar">المكافآت</span></button>
       <a href="emergency.html" class="menu-em"><span>Emergency: 998 and The Missing Minutes</span><span class="ar" lang="ar">الطوارئ</span></a>
@@ -2117,6 +2121,7 @@ function showIntro(){let i=0;const box=document.createElement('div');box.classNa
 <script src="app/whatchanged.js"></script>
 <script src="app/messages.js"></script>
 <script src="app/modes.js"></script>
+<script src="app/demo-mode/panel.js"></script>
 <script>NASIB.init().catch(()=>{}).finally(()=>{window.nasibHome&&nasibHome()});</script>
 </body>
 </html>

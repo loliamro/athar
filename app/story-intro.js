@@ -14,7 +14,7 @@
   const head = `<div class="logo"><b>athar</b><span>أثر</span></div>`;
   const steps = [
     // 1 · curiosity
-    () => `<div>${head}<span class="st-fic" style="margin-top:22px">${L('A MYSTERY GAME · AL DHAFRA', 'لعبة لغز · الظفرة')}</span>
+    () => `<div>${head}${window.ATHAR_DM && !ATHAR_DM.on ? '<button class="dm-open" data-dm-open translate="no"><span>Demo Mode</span><span lang="ar">الوضع التجريبي</span></button>' : ''}<span class="st-fic" style="margin-top:22px">${L('A MYSTERY GAME · AL DHAFRA', 'لعبة لغز · الظفرة')}</span>
         <div class="giant" lang="ar" style="margin-top:6px">النصف</div><div class="wv" style="background-image:url(assets/dune/weave/weave-caravan.svg)"></div></div>
       <div><p class="ar-t" lang="ar">ما أحد عنده القصة كاملة.</p><h3>Nobody has the full story.</h3>
         <p class="t" dir="auto" style="font-size:18px">${viaFriend ? L('A friend sent you half of a mystery. Your half is waiting.', 'صديق أرسل لك نصف لغز. ونصفك ينتظرك.')

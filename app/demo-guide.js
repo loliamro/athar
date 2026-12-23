@@ -3,7 +3,7 @@
 // stands in for it (a scripted friend, travelling to the farm, the farmer, the Seal scan). Everything else the judge
 // does with their own hands. Only loaded in demo mode (app/demo.js).
 (() => {
-  if (!window.ATHAR_DEMO || !ATHAR_DEMO.on) return;
+  if (!window.ATHAR_DEMO || !ATHAR_DEMO.on || (window.ATHAR_DM && ATHAR_DM.on)) return;   // Demo Mode has its own controls (app/demo-mode)
   const AR = () => typeof LANG !== 'undefined' && LANG === 'ar';
   const L = (en, ar) => AR() ? ar : en;
   const $ = s => document.querySelector(s);

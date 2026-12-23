@@ -1,0 +1,82 @@
+/* Demo Mode. Athar's own tokens, type and square edges. Every class starts with dm-, and every layout rule that touches
+   the app itself is behind html.is-dm, so nothing here applies in normal use except the way in. */
+.dm-i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:square}
+.dm-i-play{fill:currentColor;stroke:none}.dm-i-pause{stroke-width:4;stroke-linecap:butt}
+[dir=rtl] .dm-i-prev,[dir=rtl] .dm-i-next{transform:scaleX(-1)}
+
+/* the way in: one small button on the opening screen, one row in the profile */
+.dm-open{position:absolute;top:calc(20px + var(--sat));inset-inline-end:max(18px,calc((100% - var(--col))/2 + 18px));display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:2px solid var(--k);background:var(--i);font-weight:700;font-size:12.5px;line-height:1.1}
+.dm-open span+span{border-inline-start:2px solid var(--v);padding-inline-start:8px;font-family:var(--ar);font-size:14px}
+.dm-open:active{background:var(--k);color:var(--i)}
+.dm-l{position:absolute;inset:0;z-index:120;background:var(--i);color:var(--k);overflow:auto;display:flex;flex-direction:column;gap:14px;padding:calc(20px + var(--sat)) max(20px,calc((100% - var(--col))/2)) calc(20px + var(--sab));animation:vin .35s var(--out)}
+.dm-l-top{display:flex;justify-content:space-between;align-items:center}.dm-l-top>div:last-child{display:flex;gap:6px}
+.dm-l-top button{min-width:44px;height:44px;padding:0 12px;border:2px solid var(--k);font-weight:700;font-size:13px;display:grid;place-items:center}
+.dm-l h2{font-weight:800;font-size:clamp(38px,11vw,58px);letter-spacing:-.035em;line-height:1;margin-top:auto}
+[lang=ar] .dm-l h2{font-family:var(--ar);letter-spacing:0;line-height:1.25}
+.dm-weave{height:18px;flex:none;background:url(../../assets/dune/weave/weave-caravan.svg) repeat-x 0/auto 100%}
+.dm-l>p{font-size:16px;line-height:1.5;max-width:52ch}
+.dm-pick{display:grid;gap:4px;text-align:start;padding:18px;border:2px solid var(--k);transition:transform .35s var(--out)}
+.dm-pick b{font-size:21px;font-weight:800;letter-spacing:-.01em}.dm-pick span{font-size:14.5px;line-height:1.45}
+.dm-pick.a{background:var(--v);color:#fff;border-color:var(--v)}.dm-pick.b{background:var(--i)}
+.dm-pick:active{transform:scale(.985)}.dm-pick:disabled{opacity:.5}
+.dm-l-back{min-height:44px;margin-bottom:auto;font-weight:700;text-decoration:underline;text-underline-offset:5px}
+.dm-no{border:2px solid var(--v);padding:14px}
+.dm-l :focus-visible,.dm-open:focus-visible{outline:3px solid var(--u);outline-offset:2px}
+
+/* in Demo Mode the app gives up a strip at the top and the panel's height at the bottom, so nothing is covered */
+html.is-dm{--dm-top:calc(26px + env(safe-area-inset-top));--dm-h:118px;--sat:0px;--sab:0px}
+html.is-dm .device{inset:var(--dm-top) 0 var(--dm-h) 0;padding:0}
+html.is-dm body{background:var(--k)}
+.dm-tag{position:fixed;inset:0 0 auto 0;height:var(--dm-top);padding:env(safe-area-inset-top) 12px 0;z-index:400;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--s);color:var(--k);font-size:12px;line-height:1;white-space:nowrap}
+.dm-tag b{font-weight:800;overflow:hidden;text-overflow:ellipsis}.dm-tag span{font-weight:600}
+.dm-tag.p2{background:var(--u);color:#fff}
+.dm-p{position:fixed;inset:auto 0 0 0;z-index:390;background:var(--k);color:var(--i);padding:8px 12px calc(10px + env(safe-area-inset-bottom));display:grid;gap:8px;max-height:62dvh;grid-template-rows:auto auto auto minmax(0,1fr)}
+[lang=ar] .dm-p,[lang=ar] .dm-tag,[lang=ar] .dm-l{font-family:var(--arui)}
+.dm-p button{color:inherit;font:inherit}.dm-p button:disabled{opacity:.35}
+.dm-p :focus-visible{outline:3px solid var(--s);outline-offset:1px}
+.dm-row{display:flex;align-items:center;gap:6px}
+.dm-row>button{flex:none;width:44px;height:44px;display:grid;place-items:center;border:1.5px solid #5d564f}
+.dm-row .dm-main{background:var(--v);border-color:var(--v);color:#fff}
+.dm-now{flex:1;min-width:0;padding-inline:8px;display:grid;gap:1px}
+.dm-now small{font-size:12px;color:var(--s);font-weight:700;font-variant-numeric:tabular-nums}
+.dm-now b{font-size:15px;font-weight:800;line-height:1.15}
+.dm-c{font-size:14px;line-height:1.4;color:#efe8db;min-height:2.8em}
+.dm-step{display:grid;gap:1px;text-align:start;padding:8px 12px;min-height:44px;background:var(--s);color:var(--k)!important}
+.dm-step small{font-size:12px}.dm-step b{font-size:15px;font-weight:800}
+.dm-tray{overflow:auto;display:grid;gap:8px;align-content:start;overscroll-behavior:contain;padding:2px}
+.dm-seg,.dm-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.dm-seg button{text-align:center;min-height:44px;padding:4px 6px;border:1.5px solid #5d564f;font-weight:700;font-size:13.5px}.dm-seg button+button{border-inline-start:0}
+.dm-seg [aria-pressed=true]{background:var(--i);color:var(--k);border-color:var(--i)}
+.dm-delay{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;font-size:13px;min-height:36px}.dm-delay input{width:100%;accent-color:var(--s)}
+.dm-tabs{border-bottom:1.5px solid #5d564f}.dm-tabs button{min-height:44px;font-weight:700;font-size:14px;color:#cfc7b9;border-bottom:4px solid transparent}
+.dm-tabs [aria-selected=true]{color:var(--i);border-color:var(--v)}
+.dm-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.dm-grid button{min-height:46px;padding:6px 10px;border:1.5px solid #5d564f;font-weight:700;font-size:13.5px;line-height:1.25;text-align:start}
+.dm-grid button.v{background:var(--v);border-color:var(--v);color:#fff}
+.dm-list{list-style:none;margin:0;padding:0}.dm-list button{width:100%;min-height:44px;display:flex;gap:12px;align-items:center;text-align:start;font-weight:600;font-size:14.5px;border-bottom:1px solid #3a3530}
+.dm-list small{width:22px;color:var(--s);font-weight:700;font-variant-numeric:tabular-nums}.dm-list [aria-current]{background:var(--i);color:var(--k)}.dm-list [aria-current] small{color:var(--v);padding-inline-start:6px}
+
+/* the farm's phone, the simulated scan, the touch mark */
+.dm-ph{position:absolute;inset:0;z-index:96;background:var(--i);display:grid;grid-template-rows:auto 1fr;animation:vin .35s var(--out)}
+.dm-ph-h{display:flex;align-items:center;gap:10px;background:var(--k);color:var(--i);padding-inline-start:14px;min-height:46px}.dm-ph-h b{font-weight:800;font-size:16px}.dm-ph-h span{color:var(--s);font-size:13px;font-weight:600}
+.dm-ph-h button{margin-inline-start:auto;width:46px;height:46px;display:grid;place-items:center;color:inherit}
+.dm-ph iframe{width:100%;height:100%;border:0;background:var(--i)}
+.dm-scan{position:absolute;inset:46px 0 0;display:grid;place-items:center;align-content:center;gap:14px;background:rgb(25 25 25/.45);color:#fff;font-weight:700}
+.dm-scan i{width:min(66%,280px);aspect-ratio:1;position:relative;overflow:hidden;background:linear-gradient(#fff,#fff) 0 0/40px 5px,linear-gradient(#fff,#fff) 0 0/5px 40px,linear-gradient(#fff,#fff) 100% 0/40px 5px,linear-gradient(#fff,#fff) 100% 0/5px 40px,linear-gradient(#fff,#fff) 0 100%/40px 5px,linear-gradient(#fff,#fff) 0 100%/5px 40px,linear-gradient(#fff,#fff) 100% 100%/40px 5px,linear-gradient(#fff,#fff) 100% 100%/5px 40px;background-repeat:no-repeat}
+.dm-scan i::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--v);animation:dm-sweep 1.2s var(--out) both}
+.dm-scan span{background:var(--k);padding:8px 12px;font-size:14px}
+@keyframes dm-sweep{from{transform:translateY(0)}to{transform:translateY(276px)}}
+.dm-tap{position:fixed;z-index:380;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:5px solid var(--v);background:rgb(237 67 43/.25);pointer-events:none;animation:dm-tap .85s var(--out) both}
+@keyframes dm-tap{0%{transform:scale(1.5);opacity:0}35%{transform:scale(1);opacity:1}55%{transform:scale(.72);opacity:1}100%{transform:scale(1.15);opacity:0}}
+.dm-simscan{width:100%;margin-top:12px}
+.dm-ai .field{margin-top:14px}.dm-ai textarea{width:100%}.dm-ai-r{min-height:1.5em;margin:14px 0 6px;font-weight:700;font-size:17px;line-height:1.4}
+
+/* a laptop or projector: the controls stand beside the app */
+@media (min-width:900px){
+  html.is-dm .device{inset:var(--dm-top) 360px 0 0}
+  .dm-p{inset:var(--dm-top) 0 0 auto;width:360px;max-height:none;padding:18px;gap:14px;align-content:start;grid-template-rows:auto auto auto minmax(0,1fr)}
+  .dm-c{font-size:17px;min-height:4.2em}.dm-now b{font-size:18px}
+}
+/* short windows (small phones, phones on their side) */
+@media (max-height:600px) and (max-width:899px){.dm-c{font-size:13px;min-height:0}.dm-p{gap:5px;padding-top:6px}}
+@media (prefers-reduced-motion:reduce){.dm-l,.dm-ph,.dm-tap,.dm-scan i::after{animation-duration:.01s}}
