@@ -31,13 +31,17 @@ const NASIB = (() => {
     return Object.fromEntries(rows.map(r => [r.id, r.name]));
   };
   let placeCache = null;
+  // Places our own automated tests left on the server (a random tag, then a fixed test name) are not offered to people.
+  // Only after six hours, so that a running test still finds its own place. Real places never match these names.
+  const offered = p => !(/^[A-Z][a-z0-9]{5} (Hamad palm farm|Saeed date farm|Mirfa corniche cafe|Test (farm|shop|bakery)( 2)?)$/.test(p.name) && Date.now() - Date.parse(p.created_at) > 216e5);
   async function places(force) {
-    if (!placeCache || force) placeCache = must(await sb.from('places').select('id,name,name_ar,kind,region,menu,owner,lat,lon,pub'));
+    if (!placeCache || force) placeCache = must(await sb.from('places').select('id,name,name_ar,kind,region,menu,owner,lat,lon,pub,created_at'));
     return placeCache;
   }
   const placeOf = async id => (await places()).find(p => p.id === id) || (await places(true)).find(p => p.id === id);
 
   const api = {
+    offered,
     ready: false,
     on(f) { listeners.add(f); return () => listeners.delete(f); },
     init, get me() { return me; }, get profile() { return profile; },
@@ -159,7 +163,7 @@ const NASIB = (() => {
     async statements(incidentId) { return must(await sb.from('incident_reports').select('*').eq('incident_id', incidentId).order('submitted_at')); },
     async closeIncident(id) { return must(await sb.from('incidents').update({closed_at: new Date().toISOString()}).eq('id', id)); },
     async twinOf(placeId) { const r = must(await sb.from('places').select('id,name,twin').eq('id', placeId).maybeSingle()); return r; },
-    async twinPlaces() { return must(await sb.from('places').select('id,name,name_ar,twin')); },
+    async twinPlaces() { return must(await sb.from('places').select('id,name,name_ar,twin,created_at')).filter(offered); },
     async memory(placeId) { return must(await sb.from('memory_notes').select('*').eq('place_id', placeId).order('created_at', {ascending: false})); },
     async proposeMemory(place_id, kind, text, season, source = 'rehearsal') { return must(await sb.from('memory_notes').insert({place_id, kind, text, season: season || null, source}).select().single()); },
     async approveMemory(id, ok) { return ok ? must(await sb.from('memory_notes').update({approved: true, approved_at: new Date().toISOString()}).eq('id', id).select().single()) : must(await sb.from('memory_notes').delete().eq('id', id)); },

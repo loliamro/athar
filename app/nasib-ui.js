@@ -172,7 +172,7 @@
     const [waiting, ps] = await Promise.all([NASIB.relaysWaitingAt([sealed.id]), NASIB.places()]);
     const full = waiting.length ? await NASIB.relays(waiting.map(r => r.id)) : [];
     if (el.dataset.kind && el.dataset.kind !== 'relay') return;
-    const opts = ps.filter(p => p.id !== sealed.id).map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
+    const opts = ps.filter(p => p.id !== sealed.id && (!NASIB.offered || NASIB.offered(p))).map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
     el.innerHTML = `${full.map(r => `<div class="nb-relay"><div class="nb-sub"><b>${esc(r.title)}</b><span class="mono">${r.legs.length} ${r.legs.length === 1 ? 'STOP' : 'STOPS'} · STARTED BY ${esc(r.creatorName.toUpperCase())}</span></div>${relayStrip(r.legs)}
         <label class="field"><span>Your mark on it</span><input data-rw="${r.id}" maxlength="200" dir="auto" placeholder="What this place gave you"></label>
         <label class="field"><span>Where it goes next</span><select data-rn="${r.id}">${opts}</select></label><button class="btn gold" style="width:100%" data-pass="${r.id}">Take it and pass it on</button></div>`).join('')}
@@ -217,7 +217,7 @@
     if (!fr.length) return openPeople();
     openSheet(`<div class="kicker" style="padding:0">BURY A SURPRISE · FROM ANYWHERE</div><h3 style="margin-top:8px">It opens only when they scan the place’s Seal</h3>
       <label class="field"><span>For</span><select id="sp-to">${fr.map(f => `<option value="${f.id}">${esc(f.name)}</option>`).join('')}</select></label>
-      <label class="field"><span>Where</span><select id="sp-at">${ps.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></label>
+      <label class="field"><span>Where</span><select id="sp-at">${ps.filter(p => !NASIB.offered || NASIB.offered(p)).map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></label>
       <label class="field"><span>Your words</span><textarea id="sp-w" maxlength="400" dir="auto" placeholder="Ask Saeed for the khalas from the third row. I already told him."></textarea></label>
       <button class="btn clay" style="width:100%" id="sp-go">Bury it there</button><p class="fine">They see that something is waiting and who it is from. The words open only while their visit there is verified by the Seal.</p>`);
     $('#sp-go').onclick = async () => { const w = $('#sp-w').value.trim(); if (!w) return toast('Write something to bury');

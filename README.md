@@ -88,7 +88,9 @@ Both said it made them want to explore more of Al Dhafra and that they would use
 - A continuous Community feed, 24-hour stories, replies, profile pages and Messages (example content is labelled).
 - A confirmed local business partner, Al Khairat House (19 December 2026): its profile, logo and photographs, directions and stamp are in the app. On 24 December the shop agreed, as reported by our team, to set up its own Seal; it is not switched on yet, and there are no rewards or offers.
 - An anonymous six-question feedback form with an evidence export; a business model; this evidence page.
-- Automated suite, final full run on 19 December 2026 at commit `e54cb39` (app build `athar-v59`): 119 passed, 28 skipped (tests that run at one phone width), 0 failed. Details: [JUDGES.md §1.4](JUDGES.md#14-verified-automated-tests).
+- **Latest full run, 24 December 2026 (app build `athar-v66`): 148 passed, 56 skipped (tests that run at one phone width), 0 failed.**
+- **Permanent address: `https://loliamro.github.io/athar/` is printed on the team's badges as a QR code. Do not rename this repository or the GitHub account, make the repository private, or switch off GitHub Pages. Every push to `main` reaches the same address, so the badges never need a new code.**
+- Automated suite, full run on 19 December 2026 at commit `e54cb39` (app build `athar-v59`): 119 passed, 28 skipped (tests that run at one phone width), 0 failed. Details: [JUDGES.md §1.4](JUDGES.md#14-verified-automated-tests).
 
 ## Honest limits of the current MVP
 
