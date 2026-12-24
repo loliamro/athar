@@ -62,7 +62,7 @@ html.dm-last .device{inset:0 0 var(--dm-bot) 0}html.dm-last .dm-h{visibility:hid
 @keyframes dm-tap{0%{transform:scale(1.6);opacity:0}35%{transform:scale(1);opacity:1}55%{transform:scale(.7);opacity:1}100%{transform:scale(1.15);opacity:0}}
 .dm-ring{position:fixed;z-index:370;border:4px solid var(--v);pointer-events:none;animation:dm-ring .5s var(--out) both}
 @keyframes dm-ring{from{transform:scale(1.08);opacity:0}}
-.dm-wipe{position:absolute;inset:0;z-index:310;background:var(--k);display:grid;place-content:center;justify-items:center;text-align:center;gap:6px;padding:20px;animation:dm-wipe .3s var(--out) both}
+.dm-wipe{position:absolute;inset:0;z-index:310;background:var(--k);color:#F5EFE3;display:grid;place-content:center;justify-items:center;text-align:center;gap:6px;padding:20px;animation:dm-wipe .3s var(--out) both}
 [lang=ar] .dm-wipe{animation-name:dm-wipe-r}
 .dm-wipe.p2{background:var(--u);color:#fff}.dm-wipe.p1{background:var(--s);color:var(--k)}.dm-wipe b{font-weight:800;font-size:46px;letter-spacing:-.03em;line-height:1.1}.dm-wipe span{font-size:18px;font-weight:600;line-height:1.35}
 [lang=ar] .dm-wipe b{letter-spacing:0}

@@ -1,6 +1,6 @@
 // Athar service worker: keeps the app working on weak desert signal.
 // App files: network first, fall back to the saved copy. Photos, fonts and libraries: saved copy first.
-const CACHE = 'athar-v63';
+const CACHE = 'athar-v64';
 const CORE = [
   './', 'index.html', 'assets/photo-plain/palm-grove.jpg', 'assets/photo-plain/liwa-fort.jpg', 'assets/photo-plain/falcon.jpg', 'assets/photo-plain/moreeb.jpg', 'emergency.html', 'app/emergency/mm.js', 'lab/mm-eval/scenarios.json', 'classic.html', 'dune.html', 'manifest.webmanifest', 'assets/fonts/fonts.css', 'assets/dune/motion.css',
   'app/core.js', 'app/nasib.js', 'app/nasib-ui.js', 'app/nasib-host.js', 'app/nasib-config.js', 'app/nasib.css', 'app/story.css', 'app/modes.css', 'app/modes.js', 'app/feed-data.js', 'app/biz-config.js', 'app/messages.js', 'app/whatchanged.js', 'app/story-text.js', 'app/story-ui.js', 'app/story-ai.js', 'app/story-intro.js', 'app/filters.js', 'app/stamps.js', 'app/camera.js', 'app/traces.js', 'app/stories.js', 'app/feedback.js', 'app/demo.js', 'app/demo-mode/isolate.js', 'app/demo-mode/engine.js', 'app/demo-mode/panel.js', 'app/demo-mode/host.js', 'app/demo-mode/demo-mode.css', 'app/vendor/qrcode.js', 'app/vendor/jsQR.js', 'app/demo-guide.js', 'app/rewind.js', 'app/places.json', 'app/business.html', 'app/app.css', 'app/business-athar.css',
