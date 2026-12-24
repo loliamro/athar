@@ -3,7 +3,7 @@
 // and sees what Athar actually brought it. Uses the page's helpers ($, esc, toast, openSheet, closeSheet, lang, place).
 (() => {
   const L = (en, ar) => (lang === 'ar' ? ar : en);
-  const REGIONS = [['liwa', 'Liwa', 'ليوا'], ['moreeb', 'Tal Moreeb', 'تل مريب'], ['mirfa', 'Mirfa', 'المرفأ'], ['madinat', 'Madinat Zayed', 'مدينة زايد'], ['ruwais', 'Ruwais', 'الرويس'], ['ghayathi', 'Ghayathi', 'غياثي'], ['sila', 'Al Sila', 'السلع'], ['delma', 'Delma', 'دلما']];
+  const REGIONS = AREAS;                                  // defined once, in business.html
   const STATUS = {sent: ['New', 'جديد'], accepted: ['Accepted', 'مقبول'], declined: ['Declined', 'مرفوض'], ready: ['Ready', 'جاهز'], fulfilled: ['Done', 'تم'], received: ['Received', 'وصل']};
   const cfg = () => JSON.parse(localStorage.getItem('biz.nasib') || '{}'), saveCfg = c => localStorage.setItem('biz.nasib', JSON.stringify(c));
   let connected = false, timer = null, lastCount = -1;
@@ -40,6 +40,7 @@
     if (!connected) { box.innerHTML = `<p class="small">${err ? esc(err) : L('Connecting to Athar…', 'نتصل بأثر…')}</p>`; return; }
     const grp = (id, title, line, buttons) => `<section class="bz-grp" id="${id}"><h2>${title}</h2><p class="small">${line}</p><div class="bz-btns">${buttons}</div></section>`;
     box.innerHTML = `<div class="bz-next" id="nh-next" hidden></div>
+      ${window !== window.top ? '' : grp('bz-me', L('Your business', 'محلك في أثر'), L('Name, photos, hours, location and rewards.', 'الاسم والصور والأوقات والموقع والمكافآت.'), `<button class="btn soft" id="nh-me">${L('Edit your business', 'عدّل بيانات محلك')}</button>`)}
       ${grp('bz-offer', L('Requests and what you offer', 'الطلبات وما تعرضه'), L('Families of your visitors can ask you for something. You decide.', 'أهل زوارك يقدرون يطلبون منك شي. القرار لك.'),
         `<button class="btn soft" id="nh-req">${L('Requests', 'الطلبات')} <span id="nh-n"></span></button><button class="btn soft" id="nh-menu">${L('What people can ask for', 'شو يقدرون يطلبون')}</button><button class="btn soft" id="nh-up">${L('Post a season update', 'انشر خبر الموسم')}</button><span id="bz-drop-slot"></span>`)}
       ${grp('bz-story', L('The story at your place', 'القصة في مكانك'), L('Optional: let a chapter of Athar’s mystery end here, in your own words.', 'اختياري: خلّ فصل من لغز أثر ينتهي عندك، بكلماتك.'),
@@ -53,7 +54,7 @@
     const more = $('#bz-more-slot'); ['b-log', 'b-card'].forEach(id => { const el = document.getElementById(id); if (el) more.before(el); }); more.replaceWith('');
     $$('#v-seal > .row').forEach(r => { if (!r.children.length) r.hidden = true; });
     $('#nh-req').onclick = openRequests; $('#nh-menu').onclick = openMenu; $('#nh-up').onclick = openUpdate; $('#nh-met').onclick = openMetrics;
-    $('#nh-twin').onclick = openTwin; $('#nh-mem').onclick = openMemory; $('#nh-story').onclick = openStory; $('#nh-stamp').onclick = openStamp;
+    $('#nh-twin').onclick = openTwin; $('#nh-mem').onclick = openMemory; $('#nh-story').onclick = openStory; $('#nh-stamp').onclick = openStamp; if ($('#nh-me')) $('#nh-me').onclick = openProfile;
     nextStep();
   }
   // what needs the owner now: the first that applies, one button
@@ -70,6 +71,7 @@
       const twinOk = me.twin && ((me.twin.access || []).length || (me.twin.landmarks || []).length);
       const step = newN ? [L(`${newN} new ${newN === 1 ? 'request' : 'requests'} from visitors’ families`, `${newN} طلب جديد من أهل زوارك`), L('Answer them', 'رد عليهم'), openRequests]
         : memN ? [L('A visitor suggested a lesson for your place', 'زائر اقترح درس لمكانك'), L('Review it', 'راجعه'), openMemory]
+        : !(me.twin && me.twin.profile) && $('#nh-me') ? [L('Add your photos and opening hours', 'أضف صورك وأوقات العمل'), L('Edit your business', 'عدّل بيانات محلك'), openProfile]
         : !(me.menu || []).length ? [L('Tell families what they can ask you for', 'قول للأهالي شو يقدرون يطلبون منك'), L('Add what you offer', 'أضف اللي تعرضه'), openMenu]
         : !twinOk ? [L('Write down your way in, for emergencies', 'اكتب طريقك للمكان، للطوارئ'), L('Emergency access', 'الطريق للمكان'), openTwin]
         : !(h && h.on_air) ? [L('Optional: let a story chapter end at your place', 'اختياري: خلّ فصل من القصة ينتهي عندك'), L('See how', 'شوف كيف'), openStory]
@@ -120,6 +122,48 @@
       const items = $$('.nh-item').map((r, k) => ({id: 'i' + (k + 1), name: r.querySelector('[data-k=name]').value.trim(), aed: +r.querySelector('[data-k=aed]').value || null, kind: r.querySelector('[data-k=kind]').value, when: r.querySelector('[data-k=when]').value.trim()})).filter(i => i.name);
       saveCfg({...cfg(), menu: items, name_ar: $('#nh-ar').value.trim(), region: $('#nh-reg').value});
       closeSheet(); await connect(); toast(L('Saved', 'انحفظ'));
+    };
+  }
+  // ---------- your business: name, area, words, hours, location, photographs and rewards, changed by the owner only ----------
+  // The words and photographs live in this place's own record (places.twin.profile): the server lets only its owner write it.
+  const photo = file => new Promise((ok, no) => { const im = new Image(), u = URL.createObjectURL(file); im.onerror = () => no(new Error(L('This photo could not be opened. Try another.', 'ما قدرنا نفتح الصورة. جرّب غيرها.')));
+    im.onload = () => { let side = 720, q = .75, out; do { const s = Math.min(1, side / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); out = c.toDataURL('image/jpeg', q); side *= .85; q -= .05; } while (out.length > 110000 && side > 250);
+      URL.revokeObjectURL(u); ok(out); }; im.src = u; });
+  async function openProfile() {
+    if (!connected) return toast(L('This needs a connection. Try again in a moment.', 'هذا يحتاج اتصال. جرّب بعد لحظة.'));
+    const c = cfg(), cur = (await NASIB.twinOf(place.id))?.twin || null, p = (cur || {}).profile || {}; let photos = [...(p.photos || [])], at = null;
+    const all = [T.en.cats, T.ar.cats], k = Math.max(0, all[0].indexOf(place.category), all[1].indexOf(place.category));
+    openSheet(`<h1>${L('Your business', 'محلك في أثر')}</h1><p class="lead">${L('People who scan your Seal see your photos, words and hours.', 'اللي يمسحون ختمك يشوفون صورك وكلامك وأوقاتك.')}</p>
+      <label class="field"><span>${L('Name', 'الاسم')}</span><input id="pf-name" maxlength="40" dir="auto" value="${esc(place.name)}"></label>
+      <label class="field"><span>${L('Name in Arabic', 'الاسم بالعربي')}</span><input id="pf-ar" maxlength="60" dir="rtl" value="${esc(c.name_ar || '')}"></label>
+      <label class="field"><span>${L('Type', 'النوع')}</span><select id="pf-cat">${T[lang].cats.map((x, i) => `<option ${i === k ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
+      <label class="field"><span>${L('Area', 'المنطقة')}</span><select id="pf-area">${REGIONS.map(r => `<option value="${r[0]}" ${r[0] === (c.region || 'liwa') ? 'selected' : ''}>${L(r[1], r[2])}</option>`).join('')}</select></label>
+      <label class="field"><span>${L('A few words about it', 'كلمات عن المحل')}</span><textarea id="pf-about" maxlength="240" rows="3" dir="auto">${esc(p.about || '')}</textarea></label>
+      <label class="field"><span>${L('Opening hours', 'أوقات العمل')}</span><input id="pf-hours" maxlength="80" dir="auto" value="${esc(p.hours || '')}" placeholder="${L('e.g. every day, 8 am to 11 pm', 'مثلاً: كل يوم، ٨ الصبح إلى ١١ الليل')}"></label>
+      <h2>${L('Photos (up to 3)', 'الصور (لحد ٣)')}</h2><p class="small">${L('Your own photos only, and no one’s face without asking them.', 'صورك أنت بس، وبدون وجوه أحد إلا بإذنه.')}</p>
+      <div id="pf-ph" style="display:flex;gap:8px;margin-top:8px"></div>
+      <label class="btn soft" id="pf-addl" style="margin-top:8px;display:flex;cursor:pointer">${L('Add a photo', 'أضف صورة')}<input type="file" accept="image/*" id="pf-file" style="position:absolute;opacity:0;width:1px;height:1px"></label>
+      <h2>${L('Location', 'الموقع')}</h2><p class="small" id="pf-locn">${place.lat != null ? `${place.lat}, ${place.lon}` : L('Not set. Stand in your shop and press the button.', 'غير محدد. وقّف في محلك واضغط الزر.')}</p><button class="btn soft" type="button" id="pf-loc" style="margin-top:8px">${T[lang].useLoc}</button>
+      <h2>${T[lang].rewardsTitle}</h2><div id="pf-rw"></div><button class="btn soft" type="button" id="pf-rwadd">${T[lang].addReward}</button>
+      <p class="small" style="margin-top:16px">${L('Only this phone can change your business or show its Seal. Keep using this browser, and do not clear its data.', 'هذا الهاتف بس يقدر يغيّر محلك أو يعرض ختمه. استخدم نفس المتصفح ولا تمسح بياناته.')}</p>
+      <div class="row" style="margin-top:12px"><button class="btn soft" onclick="closeSheet()">${L('Cancel', 'إلغاء')}</button><button class="btn clay" id="pf-save">${L('Save', 'احفظ')}</button></div>`);
+    const paint = () => { $('#pf-ph').innerHTML = photos.map((u, i) => `<figure style="flex:1;max-width:33%;margin:0"><img src="${esc(u)}" alt="" style="width:100%;height:84px;object-fit:cover;border:2px solid var(--ink)"><button class="btn soft" data-rm="${i}" type="button" style="width:100%;height:40px;padding:0;margin-top:4px">${L('Remove', 'احذف')}</button></figure>`).join('');
+      $('#pf-addl').style.display = photos.length < 3 ? 'flex' : 'none'; $$('[data-rm]').forEach(b => b.onclick = () => { photos.splice(+b.dataset.rm, 1); paint(); }); };
+    paint(); (place.rewards.length ? place.rewards : []).forEach(r => rewardRow(r, null, '#pf-rw')); $('#pf-rwadd').onclick = () => rewardRow(undefined, null, '#pf-rw');
+    $('#pf-file').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { photos.push(await photo(f)); paint(); } catch (x) { toast(x.message); } };
+    $('#pf-loc').onclick = async () => { $('#pf-locn').textContent = T[lang].gettingLoc; at = await ATHAR.myLocation(12000); if (!$('#pf-locn')) return; if (at && areaNear(at)) $('#pf-area').value = areaNear(at);
+      $('#pf-locn').textContent = at ? T[lang].locSaved(at.lat.toFixed(4), at.lon.toFixed(4), Math.round(at.acc)) : T[lang].locFail; };
+    $('#pf-save').onclick = async () => {
+      const name = $('#pf-name').value.trim(); if (!name) return toast(T[lang].nameFirst); $('#pf-save').disabled = true;
+      let n = Math.max(0, ...place.rewards.map(r => +r.id.slice(1) || 0)); const i = $('#pf-cat').selectedIndex;
+      const rewards = [...$('#pf-rw').children].map(d => ({id: d.dataset.id, name: d.querySelector('[data-k=name]').value.trim(), cost: Math.max(50, +d.querySelector('[data-k=cost]').value || 0)})).filter(r => r.name).map(r => ({...r, id: r.id || 'r' + (++n)}));
+      const next = {...place, name, category: i === k ? place.category : T[lang].cats[i], rewards, ...(at ? {lat: +at.lat.toFixed(4), lon: +at.lon.toFixed(4)} : {})}, conf = {...c, name_ar: $('#pf-ar').value.trim(), region: $('#pf-area').value};
+      if (i !== k) delete conf.kind;
+      try {
+        await NASIB.registerPlace({id: next.id, name, name_ar: conf.name_ar, kind: conf.kind || next.category, region: conf.region, pub: next.pub, lat: next.lat, lon: next.lon, menu: conf.menu || []});
+        await NASIB.saveTwin(place.id, {...(cur || {landmarks: [], access: []}), name, profile: {about: $('#pf-about').value.trim(), hours: $('#pf-hours').value.trim(), photos}});
+        place = next; saveCfg(conf); await ATHAR.kvSet('biz.place', place); $('#p-name').textContent = name; closeSheet(); toast(L('Saved', 'انحفظ')); nextStep();
+      } catch (e) { toast(e.message); const b = $('#pf-save'); if (b) b.disabled = false; }
     };
   }
   function openUpdate() {
@@ -218,7 +262,7 @@
       const access = $$('.nh-ac').map((r, i) => { const old = cur.access[i] || {}, ok = r.querySelector('[data-k=ok]').checked, en = r.querySelector('[data-k=en]').value.trim(), ar = r.querySelector('[data-k=ar]').value.trim();
         const changed = en !== (old.en || '') || ar !== (old.ar || '');
         return {id: 'a' + (i + 1), en, ar, verified: ok, verifiedBy: ok ? (changed || !old.verified ? who : old.verifiedBy) : null, verifiedOn: ok ? (changed || !old.verified ? today : old.verifiedOn) : null}; }).filter(a => a.en || a.ar);
-      try { await NASIB.saveTwin(place.id, {name: place.name, landmarks, access, meet: $('#nh-meet').value.trim(), signal: $('#nh-sig').value.trim(), updated: today}); closeSheet(); toast(L('Saved', 'انحفظ')); } catch (e) { toast(e.message); }
+      try { await NASIB.saveTwin(place.id, {...(cur.profile ? {profile: cur.profile} : {}), name: place.name, landmarks, access, meet: $('#nh-meet').value.trim(), signal: $('#nh-sig').value.trim(), updated: today}); closeSheet(); toast(L('Saved', 'انحفظ')); } catch (e) { toast(e.message); }
     };
   }
   // ---------- ذاكرة المكان: lessons proposed after rehearsals; public only once the owner approves ----------

@@ -58,6 +58,7 @@
     <p class="lead" data-t="setupLead"></p>
     <label class="field"><span data-t="placeName"></span><input id="s-name" maxlength="40" dir="auto"></label>
     <label class="field"><span data-t="type"></span><select id="s-cat"></select></label>
+    <label class="field"><span data-t="area"></span><select id="s-area"></select></label>
     <h2 data-t="rewardsTitle"></h2>
     <div id="s-rewards"></div>
     <button class="btn soft" id="s-addr" type="button" data-t="addReward"></button>
@@ -100,6 +101,7 @@
     <div class="list" id="log"></div>
     <div style="margin-top:18px"><button class="btn" id="b-back2" data-t="backSeal"></button></div>
   </section>
+  <p style="margin:34px 0 10px;text-align:center" id="b-home"><a href="../index.html" data-t="home" style="color:inherit;font-weight:700"></a></p>
 </div>
 
 <div class="sheet" id="sheet"><div class="in" id="sheet-in"></div></div>
@@ -113,7 +115,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 const T = {
   en: { forBiz: 'for business', langBtn: 'عربي', setupTitle: 'Set up your place',
     setupLead: 'This phone becomes your Athar Seal. It creates a secret key that never leaves this phone, and shows a code that changes every 30 seconds. Visitors scan it to check in.',
-    placeName: 'Place name', type: 'Type', rewardsTitle: 'Rewards visitors can get with points', addReward: 'Add a reward', reward: 'Reward', points: 'Points',
+    placeName: 'Place name', type: 'Type', area: 'Area', home: 'Back to the Athar app', rewardsTitle: 'Rewards visitors can get with points', addReward: 'Add a reward', reward: 'Reward', points: 'Points',
     location: 'Location', locNote: 'Optional but recommended: visitors far away from your saved location cannot check in.', useLoc: "Use this phone's location",
     gettingLoc: 'Getting location…', locSaved: (a, b, c) => `Saved: ${a}, ${b} (about ${c} m accuracy)`, locFail: 'Could not get location. You can continue without it.',
     create: 'Create my Athar Seal', nameFirst: 'Add your place name first',
@@ -133,7 +135,7 @@ const T = {
     heatNote: 'Summer tip: between 11 am and 4 pm, run Drops only indoors.' },
   ar: { forBiz: 'للمحلات', langBtn: 'English', setupTitle: 'سجّل مكانك',
     setupLead: 'هذا الجوال يصير «ختم أثر» حقك. يصنع مفتاح سري ما يطلع من الجوال أبداً، ويعرض رمز يتغيّر كل 30 ثانية. الزوار يمسحونه عشان يسجّلون زيارتهم.',
-    placeName: 'اسم المكان', type: 'النوع', rewardsTitle: 'مكافآت يقدر الزوار يحصلونها بالنقاط', addReward: 'أضف مكافأة', reward: 'المكافأة', points: 'النقاط',
+    placeName: 'اسم المكان', type: 'النوع', area: 'المنطقة', home: 'ارجع لتطبيق أثر', rewardsTitle: 'مكافآت يقدر الزوار يحصلونها بالنقاط', addReward: 'أضف مكافأة', reward: 'المكافأة', points: 'النقاط',
     location: 'الموقع', locNote: 'اختياري لكن ننصح فيه: الزوار البعيدين عن موقعك ما يقدرون يسجلون حضور.', useLoc: 'استخدم موقع هذا الجوال',
     gettingLoc: 'جاري تحديد الموقع…', locSaved: (a, b, c) => `تم الحفظ: ${a}، ${b} (دقة تقريباً ${c} م)`, locFail: 'ما قدرنا نحدد الموقع. تقدر تكمل بدونه.',
     create: 'أنشئ ختم أثر', nameFirst: 'اكتب اسم المكان أول',
@@ -152,13 +154,17 @@ const T = {
     dropLive: (b) => `الهبّة الذهبية شغّالة: +${b} نقطة لكل زيارة`, dropLeft: 'متبقي', dropStarted: 'بدأت الهبّة الذهبية', dropEnded: 'انتهت الهبّة الذهبية',
     heatNote: 'نصيحة الصيف: من 11 الصبح لين 4 العصر، خلّ الهبّات داخل المكان بس.' }
 };
-let lang = localStorage.getItem('biz.lang') || 'en';
+let lang = localStorage.getItem('biz.lang') || (localStorage.getItem('athar.lang') === 'ar' ? 'ar' : 'en');   // opened from the Arabic app: starts in Arabic
+// Al Dhafra areas, with an approximate centre so that using the phone's location also picks the area
+const AREAS = [['liwa', 'Liwa', 'ليوا', 23.13, 53.78], ['moreeb', 'Tal Moreeb', 'تل مريب', 22.98, 53.78], ['mirfa', 'Mirfa', 'المرفأ', 24.10, 53.49], ['madinat', 'Madinat Zayed', 'مدينة زايد', 23.66, 53.70], ['ruwais', 'Ruwais', 'الرويس', 24.09, 52.70], ['ghayathi', 'Ghayathi', 'غياثي', 23.84, 52.81], ['sila', 'Al Sila', 'السلع', 24.04, 51.76], ['delma', 'Delma', 'دلما', 24.50, 52.31]];
+const areaNear = l => { const d = a => Math.hypot((a[3] - l.lat) * 111, (a[4] - l.lon) * 101), a = [...AREAS].sort((x, y) => d(x) - d(y))[0]; return d(a) < 60 ? a[0] : null; };
 const t = k => T[lang][k];
 function applyLang() {
   document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   $$('[data-t]').forEach(el => { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; });
   $('#lang').textContent = t('langBtn');
   $('#s-cat').innerHTML = t('cats').map(c => `<option>${c}</option>`).join('');
+  { const a = $('#s-area').value || 'liwa'; $('#s-area').innerHTML = AREAS.map(r => `<option value="${r[0]}">${lang === 'ar' ? r[2] : r[1]}</option>`).join(''); $('#s-area').value = a; }
   $('#s-name').placeholder = lang === 'ar' ? 'مثلاً: ركن كرك ليوا' : 'e.g. Liwa Karak Corner';
   $$('#s-rewards input[data-k=name]').forEach(i => i.placeholder = t('reward'));
   $$('#s-rewards input[data-k=cost]').forEach(i => i.placeholder = t('points'));
@@ -173,12 +179,12 @@ const toast = m => { const el = $('#toast'); el.textContent = m; el.classList.ad
 const show = id => $$('.view').forEach(v => v.classList.toggle('on', v.id === id));
 
 // ---------- setup ----------
-function rewardRow(r = { name: '', cost: '' }, hint) {
-  const d = document.createElement('div'); d.className = 'row'; d.style.marginBottom = '8px';
+function rewardRow(r = { name: '', cost: '' }, hint, box = '#s-rewards') {
+  const d = document.createElement('div'); if (r.id) d.dataset.id = r.id; d.className = 'row'; d.style.marginBottom = '8px';
   d.innerHTML = `<label class="field" style="flex:2;margin:0"><input data-k="name" placeholder="${hint ? esc(hint.name) : t('reward')}" value="${esc(r.name)}" maxlength="40" dir="auto"></label>
     <label class="field" style="margin:0"><input data-k="cost" type="number" inputmode="numeric" placeholder="${hint ? hint.cost : t('points')}" value="${r.cost}" min="50" step="50"></label>`;
-  d.addEventListener('input', () => $('#s-rewards').dataset.touched = 1);
-  $('#s-rewards').append(d);
+  d.addEventListener('input', () => $(box).dataset.touched = 1);
+  $(box).append(d);
 }
 t('defaults').forEach(([n, c]) => rewardRow(undefined, { name: n, cost: c }));
 $('#s-addr').onclick = () => rewardRow();
@@ -186,6 +192,7 @@ let loc = null;
 $('#s-loc').onclick = async () => {
   $('#s-locnote').textContent = t('gettingLoc');
   loc = await ATHAR.myLocation(12000);
+  if (loc && areaNear(loc)) $('#s-area').value = areaNear(loc);
   $('#s-locnote').textContent = loc ? t('locSaved')(loc.lat.toFixed(4), loc.lon.toFixed(4), Math.round(loc.acc)) : t('locFail');
 };
 
@@ -193,7 +200,7 @@ $('#s-loc').onclick = async () => {
 // rewards stay empty (the owner decides), and the location is the one on the shop's public Maps listing until they use their own.
 function khairatPreset() {
   if (new URLSearchParams(location.search).get('shop') !== 'khairat') return;
-  $('#s-name').value = 'Al Khairat House'; $('#s-cat').value = t('cats')[5];
+  $('#s-name').value = 'Al Khairat House'; $('#s-cat').value = t('cats')[5]; $('#s-area').value = 'madinat';
   loc = {lat: 23.6618, lon: 53.7324, acc: 0};
   if ($('#k-prep')) { $('#k-prep').textContent = ''; $('#k-prep').remove(); }
   const n = document.createElement('p'); n.id = 'k-prep'; n.className = 'small'; n.style.cssText = 'border:2px solid var(--k);padding:10px;margin-bottom:14px';
@@ -212,6 +219,7 @@ $('#s-go').onclick = async () => {
   place = { id: ATHAR.rid(8), name, category: $('#s-cat').value, pub: kp.pub, lat: loc ? +loc.lat.toFixed(4) : null, lon: loc ? +loc.lon.toFixed(4) : null, rewards };
   privateKey = kp.privateKey;
   if (new URLSearchParams(location.search).get('shop') === 'khairat' && !localStorage.getItem('biz.nasib')) localStorage.setItem('biz.nasib', JSON.stringify({kind: 'shop', region: 'madinat', ...(name === 'Al Khairat House' ? {name_ar: 'بيت الخيرات'} : {})}));
+  if (!localStorage.getItem('biz.nasib')) localStorage.setItem('biz.nasib', JSON.stringify({region: $('#s-area').value}));
   await ATHAR.kvSet('biz.place', place); await ATHAR.kvSet('biz.key', privateKey);
   startSeal();
 };
@@ -308,6 +316,7 @@ $('#b-log').onclick = () => {
   show('v-log');
 };
 
+if (window !== window.top) $('#b-home').remove();          // inside the interactive demo there is no other app to go back to
 // ---------- boot ----------
 (async () => {
   applyLang(); khairatPreset();

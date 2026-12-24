@@ -679,6 +679,7 @@
     <div class="section-h"><span class="ar">أماكن الظفرة</span><span class="mono">PLACES · RANKED BY THE PLACE CUP</span></div>
     <div id="locs"></div>
     <div id="next-places"></div>
+    <div id="reg-biz" class="menu-list"></div>
     <div class="section-h" style="margin-top:18px"><span class="ar" lang="ar">الخريطة</span><span class="mono">THE MAP · 5 PLACES</span></div>
     <div class="map" id="map"></div>
     <p class="fine" style="margin:12px 18px 24px">Map: satellite view of Liwa and the Rub' al Khali (NASA MODIS, public domain), halftone. Pin positions are schematic.</p>
@@ -712,6 +713,7 @@
     <div id="me-nasib" hidden></div>
     <div class="section-h"><span class="ar" lang="ar">المزيد</span><span class="mono">MORE</span></div>
     <div class="menu-list">
+      <button id="me-biz" data-sub-en="Own a shop, farm or café? Register it yourself, or open your dashboard." data-sub-ar="عندك محل أو مزرعة أو مقهى؟ سجّله بنفسك، أو افتح لوحة إدارته." onclick="location.href='app/business.html'"><span>Athar for Business</span><span class="ar" lang="ar">أثر للأعمال</span></button>
       <button data-rewind data-sub-en="A short film made only from what you really did this year." data-sub-ar="فيلم قصير مصنوع من الأشياء التي فعلتها فعلًا هذه السنة."><span>Athar Rewind</span><span class="ar" lang="ar">أثر ريوايند</span></button>
       <button data-fb-open><span>What did you think?</span><span class="ar" lang="ar">رأيك</span></button>
       <button data-sub-en="Earn grains by scanning a place’s Seal. Spend them at places that offer a reward." data-sub-ar="تكسب الحبّات بمسح ختم المكان وتصرفها في الأماكن التي تقدّم مكافأة." data-go="pouch"><span>Rewards: earn and spend grains</span><span class="ar" lang="ar">المكافآت</span></button>
@@ -1248,7 +1250,7 @@ function renderAtlas(){
     return `<div class="loc" data-place-go="${p.id}" role="button" tabindex="0"><div class="id ph" style="background-image:url(${p.img||p.idw})"></div><div class="t">
       <span class="mono">${B2(`CUP NO. ${i+1} · ${fmt(score(p))} · ${live} TRACES TODAY`,`المركز ${i+1} · ${fmt(score(p))} · ${live} آثار اليوم`)}</span><p class="ar" lang="ar">${p.ar}</p><p class="en">${p.name}</p>
       <p class="offer"><b>${B2(SEASONS[NOWS].name+' now:',({winter:'الشتاء',spring:'الربيع',summer:'الصيف',autumn:'الخريف'})[NOWS]+' الآن:')}</b> ${esc(p.offers[NOWS])}</p></div></div>`}).join('');
-  renderRealPlace();renderNextPlaces();
+  renderRealPlace();renderNextPlaces();$('#reg-biz').innerHTML=`<button class="has-sub" onclick="location.href='app/business.html'"><span>${B2('Register your business','سجّل محلك في أثر')}</span><small class="sub">${B2('Free. Set up your own page and Athar Seal on your phone.','مجانًا. جهّز صفحتك وختم أثر من هاتفك.')}</small></button>`;
 }
 function renderNextPlaces(){const el=$('#next-places');if(!el||!window.ATHAR_STAMPS)return;
   const ids=['delma','ghayathi','ruwais','sila'],ph={delma:'assets/photo-plain/dhafra/delma-sunrise.jpg'};
@@ -1460,6 +1462,10 @@ function openScan(lead){openSheet(`<h3>Seal your visit</h3><p class="lead">${lea
 // match a business to a place by its full name, else by whole words (so 'Date farm stall' is not read as 'Tal')
 function nearestPlace(name){const n=(name||'').toLowerCase(),words=n.split(/[^a-z0-9\u0600-\u06ff]+/).filter(Boolean);
   return PLACES.find(p=>n.includes(p.name.toLowerCase()))||PLACES.find(p=>words.includes(p.name.toLowerCase().split(' ')[0]))||PLACES.find(p=>p.id==='farm')}
+// what the owner wrote and photographed in Athar for Business: shown only to someone who has just scanned that place's Seal
+async function bizHere(id){try{const p=((await NASIB.twinOf(id))||{}).twin?.profile,el=$('#biz-here');if(!p||!el)return;
+  const ph=(p.photos||[]).filter(u=>/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(u)).slice(0,3);if(!ph.length&&!p.about&&!p.hours)return;
+  el.innerHTML=`<div style="border:2px solid var(--k);background:#fff;padding:12px;margin:14px 0;text-align:start"><span class="mono" style="font-size:11px">${B2('FROM THE OWNER','من صاحب المكان')}</span>${ph.length?`<div style="display:flex;gap:6px;margin-top:8px">${ph.map(u=>`<img src="${u}" alt="" style="flex:1;min-width:0;height:110px;object-fit:cover">`).join('')}</div>`:''}${p.about?`<p dir="auto" style="margin-top:8px">${esc(p.about)}</p>`:''}${p.hours?`<p dir="auto" class="fine" style="margin-top:6px">${esc(p.hours)}</p>`:''}</div>`}catch{}}
 async function handleCode(text){
   const c=ATHAR.parse(text);if(!c)return bad('This is not an Athar code.');
   if(c.kind==='card'){ATHAR.addLocalPlace(c);REG=await ATHAR.registry();return bad(`${c.name} was added (unverified). Now scan their live Seal.`)}
@@ -1477,10 +1483,11 @@ async function handleCode(text){
   const target=nearestPlace(r.place.name),sd=store('sealed');sd[target.id]=Date.now();save('sealed',sd);
   $('#sheet-in').innerHTML=`<div class="grab"></div><div class="res"><div class="burst"><i></i><i></i><i></i><i></i><i></i></div><div class="big">${r.pts?'+'+r.pts:'Sealed'}</div><p style="font-weight:600;font-size:18px">${esc(r.place.name)}</p>
     <p style="margin:8px 0 4px">${r.place.verified&&!srv?'<span class="badge">Verified place</span>':srv?'<span class="badge">Seal checked by Athar</span>':'<span class="badge warn">Unverified place</span>'} ${r.drop?`<span class="badge warn">Golden Drop +${r.drop.bonus}</span>`:''} <span class="badge" style="background:${SEASONS[NOWS].hex};color:#fff">×${SEASONS[NOWS].mult} for the Place Cup</span></p>
+    <div id="biz-here"></div>
     <div class="digbox" id="dig-here"></div>
     <div class="leave-tabs"><button data-leave="trace" class="on">Story here<small>YOUR FRIENDS · 24 H</small></button><button data-leave="bury">Bury a note<small>HIDDEN · OPENS ONLY HERE</small></button>${srv?'<button data-leave="nasib">لك نصيب<small>SEND THIS MOMENT</small></button><button data-leave="relay">ورّث أثرك<small>PASS THE ATHAR</small></button>':''}</div>
     <div id="leave-pane" style="text-align:start"></div></div>`;
-  renderDig($('#dig-here'),target.id);
+  renderDig($('#dig-here'),target.id);if(srv)bizHere(srv.id);
   const pane=kind=>{$$('[data-leave]').forEach(b=>b.classList.toggle('on',b.dataset.leave===kind));$('#leave-pane').dataset.kind=kind;   // panels that load late check this before drawing
     if(kind==='trace'){$('#leave-pane').innerHTML=`<p class="small" style="margin:10px 0">Share a story from here: the camera already knows the place and its stamp.</p><button class="btn clay" id="tr-cam" style="width:100%">Open the camera</button>`;$('#tr-cam').onclick=()=>{closeSheet();openCamera({mode:'story'})};return}
     if(kind==='nasib'){nasibPane($('#leave-pane'),srv);return}
