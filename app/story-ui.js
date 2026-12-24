@@ -80,14 +80,15 @@
           : theirs ? L('Put the two clues together and answer.', 'ضع الدليلين معًا وأجب.') : L(`You have one clue. ${act.partnerName} has the other. Compare them.`, `معك دليل واحد. والآخر مع ${act.partnerName}. قارنا بينهما.`),
         go: {label: isCase ? (theirs ? L('Find who did it', 'اعرف الفاعل') : L('Open the case', 'افتح القضية')) : theirs ? L('Answer together', 'أجيبا معًا') : L('Compare clues', 'قارن الأدلة'), act: 'open'}};
     }
+    const shopAt = s => !!(s.place && s.place.kind === 'shop');
     const sol = ss.find(s => s.chapter === 1 && s.status === 'solved');
     if (sol && !chosen(sol, 'second') && !autoSecond[sol.id]) { autoSecond[sol.id] = 1; NASIB.storyChoose(sol.id, 'second', 'share').then(() => refresh()).catch(() => {}); }   // one choice fewer: the hidden line is shared
     if (sol) return sol.place ? {state: 'visit', s: sol, kick: L('THE NEXT PART IS AT A REAL PLACE', 'الجزء التالي في مكان حقيقي'), title: L(`Meet ${sol.partnerName} at ${sol.place.name}`, `قابل ${sol.partnerName} في ${sol.place.name_ar || sol.place.name}`),
-        line: L('Go there together and both scan the farm’s Seal. The ending is only given in person.', 'عند صاحب المكان شيء لا يناله إلا من يأتي بنفسه. كلاكما يمسح ختم المكان.'), go: {label: L('See the visit', 'تفاصيل الزيارة'), act: 'open'}}
+        line: L(`Go there together and both scan the ${shopAt(sol) ? 'shop' : 'farm'}’s Seal. The ending is only given in person.`, 'عند صاحب المكان شيء لا يناله إلا من يأتي بنفسه. كلاكما يمسح ختم المكان.'), go: {label: L('See the visit', 'تفاصيل الزيارة'), act: 'open'}}
       : {state: 'visit', s: sol, kick: L('THE NEXT PART', 'الجزء التالي'), title: L('No place has taken this chapter yet', 'لم يستقبل أي مكان هذا الفصل بعد'), line: L('You can go on from where you are.', 'يمكنكما الإكمال من مكانكما.'), go: {label: L('Go on', 'تابع'), act: 'open'}};
     const reu = ss.find(s => s.chapter === 1 && s.status === 'reunited' && !chosen(s, 'leave'));
     if (reu) return {state: 'decide', s: reu, kick: reu.reunion === 'together' ? L('YOU MET', 'التقيتما') : L('YOU WENT ON APART', 'أكملتما عن بُعد'),
-      title: L('Your ending is here', 'نهايتك هنا'), line: L('Read what happened at the farm. You can bury your half for a stranger, or simply keep it.', 'احتفظ به، أو أعطه، أو ادفنه لغريب. قضيتك تمضي في طريق مختلف كل مرة.'), go: {label: L('Choose', 'اختر'), act: 'open'}};
+      title: L('Your ending is here', 'نهايتك هنا'), line: L(`Read what happened at the ${shopAt(reu) ? 'shop' : 'farm'}. You can bury your half for a stranger, or simply keep it.`, 'احتفظ به، أو أعطه، أو ادفنه لغريب. قضيتك تمضي في طريق مختلف كل مرة.'), go: {label: L('Choose', 'اختر'), act: 'open'}};
     const sp4 = ss.find(s => s.chapter === 4 && (s.status === 'solved' || s.status === 'reunited') && !ended4(s));
     if (sp4) return {state: 'visit4', s: sp4, kick: L('SPRING · THE LAST PART', 'الربيع · الجزء الأخير'), title: L('Watch a farm pollinate its palms', 'شاهد مزرعة تنبّت نخيلها'),
       line: L('Scan the Seal at any farm where pollination has started. You can go alone, or finish from home.', 'امسح الختم في أي مزرعة بدأ فيها التنبيت. يمكنك الذهاب وحدك، أو الإنهاء من البيت.'), go: {label: L('See the visit', 'تفاصيل الزيارة'), act: 'open'}};
@@ -187,7 +188,7 @@
     const rows = [
       [true, L('DISCOVERED', 'اكتشفت'), L('The missing star charts.', 'خرائط النجوم المفقودة.')],
       [connected, L('CONNECTED', 'ترابطتما'), connected ? L(`Your half and ${partner}’s half.`, `نصفك ونصف ${partner}.`) : L('Your half and a friend’s half.', 'نصفك ونصف صديق.')],
-      [solved, L('INVESTIGATING', 'تحقّق'), solved ? L('The farm visit.', 'زيارة المزرعة.') : (o.state === 'solve' ? (o.s && localStorage.getItem('athar.scene.' + o.s.id) ? L('You looked closer at the scene.', 'دقّقت في المشهد.') : o.s && localStorage.getItem('athar.join.' + o.s.id) ? L('The halves are joined. Look closer at the scene.', 'اجتمع النصفان. دقّق في المشهد.') : L('Join the two halves.', 'اجمع النصفين.')) : t2({en: 'Invite a friend.', ar: 'ادعُ صديقًا.'}))],
+      [solved, L('INVESTIGATING', 'تحقّق'), solved ? (o.s && o.s.place && o.s.place.kind === 'shop' ? L('The shop visit.', 'زيارة المحل.') : L('The farm visit.', 'زيارة المزرعة.')) : (o.state === 'solve' ? (o.s && localStorage.getItem('athar.scene.' + o.s.id) ? L('You looked closer at the scene.', 'دقّقت في المشهد.') : o.s && localStorage.getItem('athar.join.' + o.s.id) ? L('The halves are joined. Look closer at the scene.', 'اجتمع النصفان. دقّق في المشهد.') : L('Join the two halves.', 'اجمع النصفين.')) : t2({en: 'Invite a friend.', ar: 'ادعُ صديقًا.'}))],
       [solved && ['decide', 'share', 'continue'].includes(o.state), L('FINAL DEDUCTION', 'الاستنتاج الأخير'), L('Who took the collection.', 'من أخذ المجموعة.')]
     ];
     const cur = rows.findIndex(r => !r[0]);
@@ -297,7 +298,7 @@
     if (!S.player) { el.innerHTML = `<p class="fine" style="margin:14px 0">${L('No mystery yet.', 'لا لغز بعد.')} <button class="act" data-obj-go="start">${L('Start →', 'ابدأ ←')}</button></p>`; return; }
     const ss = S.sessions.filter(s => s.status !== 'declined'), now = ss.filter(live), done = ss.filter(s => s.status === 'closed');
     const ep = s => s.chapter === 4 ? L('Episode 2 · The key in the pollen', 'الحلقة ٢ · المفتاح في الطلع') : L('Episode 1 · Who took the star charts?', 'الحلقة ١ · الصندوق الذي نام بين النخيل');
-    const row = (s, open) => `<button class="my-row ${open ? 'now' : ''}" data-obj-go="open"><span class="mono">${esc(ep(s))}</span><b>${L('With', 'مع')} ${esc(s.partnerName)}</b><small>${open ? esc(ciStatus(s)) : s.reunion === 'together' ? L('Solved · met at the farm', 'حُلّ · التقيتما في المزرعة') : L('Solved', 'حُلّ')}</small></button>`;
+    const row = (s, open) => `<button class="my-row ${open ? 'now' : ''}" data-obj-go="open"><span class="mono">${esc(ep(s))}</span><b>${L('With', 'مع')} ${esc(s.partnerName)}</b><small>${open ? esc(ciStatus(s)) : s.reunion === 'together' ? (s.place && s.place.kind === 'shop' ? L('Solved · met at the shop', 'حُلّ · التقيتما في المحل') : L('Solved · met at the farm', 'حُلّ · التقيتما في المزرعة')) : L('Solved', 'حُلّ')}</small></button>`;
     const got = S.items.filter(i => i.mine && i.key === 'found').length, left = S.items.filter(i => i.mine && i.key === 'after.bury').length, changed = S.items.filter(i => i.mine && i.key === 'was_found').length;
     const chain = `<div class="tr-chain" aria-label="${L('Your traces', 'آثارك')}">
       <div><b class="mono">${got}</b><span>${L('found from visitors before you', 'وجدتها من زوار قبلك')}</span></div><i aria-hidden="true"></i>
@@ -346,7 +347,7 @@
     if (d.rule && i.mine) body += `<p class="st-pencil">${L(`Pencilled at the edge: “Whoever holds ${R[d.partner_role].en.toLowerCase()}’s half: in theirs, trust ${STORY.HAND[d.rule].en}.”`, `بقلم رصاص على الحافة: «من يحمل نصيب ${R[d.partner_role].ar}: في نصيبه، صدّق ${STORY.HAND[d.rule].ar}.»`)}</p>`;
     (r.extra || []).forEach(x => { body += x.who === 'keeper' ? `<blockquote class="st-keeper"><span class="mono">${L('THE KEEPER OF THE PLACE, IN THEIR OWN WORDS', 'صاحب المكان، بكلماته')}</span><p dir="auto">${esc(x.en)}</p></blockquote>` : `<p class="st-extra">${esc(t2(x))}</p>`; });
     if (r.next) body += `<p class="st-next"><span class="mono">${L('YOUR INVESTIGATION GOES ON', 'قضيتك تستمر')}</span>${esc(t2(r.next))}</p>`;
-    if (/^(reunion\.(?!apart)|spring\.place)/.test(i.key) && i.mine && !still && (d.place_id || (sess && sess.place_id))) body += `<button class="act hv-play" data-voice="${esc(d.place_id || sess.place_id)}">▶ ${L('Hear the owner’s welcome', 'اسمع ترحيب صاحب المكان')}</button>`;
+    if (/^(reunion\.(?!apart)|spring\.place)/.test(i.key) && !d.novoice && i.mine && !still && (d.place_id || (sess && sess.place_id))) body += `<button class="act hv-play" data-voice="${esc(d.place_id || sess.place_id)}">▶ ${L('Hear the owner’s welcome', 'اسمع ترحيب صاحب المكان')}</button>`;
     if (r.offer && i.mine && !still) body += `<div class="st-offer"><span>${own(r.offer.product)}${r.offer.aed != null ? ` · ${AED(r.offer.aed)}` : ''}</span><button class="act" data-st-order="${i.id}">${L('Ask the place for it', 'اطلبه من المكان')}</button><small>${L('Optional. The case never needs it.', 'اختياري. القضية لا تحتاجه أبدًا.')}</small></div>`;
     let acts = '';
     if (!still && sess && i.mine && i.session_id && !i.shared_to && /^(piece\.|night\.|spring\.(sketch|names|kept|two|found|kept_line))/.test(i.key) && sess.status !== 'invited')
@@ -561,11 +562,11 @@
     const pn = L(s.place.name, s.place.name_ar || s.place.name);
     return `<div class="st-visit">
       <dl>
-        <dt>${L('Why here', 'لماذا هنا')}</dt><dd>${(() => { const sv = S.items.find(i => i.session_id === s.id && i.key === 'case.solved'); return sv ? L(`In the case, this is where ${t2(STORY.SUSPECTS[sv.data.culprit].name)} dug up the box in 1970.`, `في القضية، هنا نبش ${t2(STORY.SUSPECTS[sv.data.culprit].name)} الصندوق عام ١٩٧٠.`) : L('In the case, this is the kind of farm where the box was hidden in 1969.', 'في القضية، هذه هي المزرعة التي خُبّئ فيها الصندوق عام ١٩٦٩.'); })()}</dd>
+        <dt>${L('Why here', 'لماذا هنا')}</dt><dd>${s.place && s.place.kind === 'shop' ? L('The trail leads from the palms to town. The case is fiction; this shop is real.', 'الأثر يقود من النخيل إلى المدينة. القضية خيال، وهذا المحل حقيقي.') : (() => { const sv = S.items.find(i => i.session_id === s.id && i.key === 'case.solved'); return sv ? L(`In the case, this is where ${t2(STORY.SUSPECTS[sv.data.culprit].name)} dug up the box in 1970.`, `في القضية، هنا نبش ${t2(STORY.SUSPECTS[sv.data.culprit].name)} الصندوق عام ١٩٧٠.`) : L('In the case, this is the kind of farm where the box was hidden in 1969.', 'في القضية، هذه هي المزرعة التي خُبّئ فيها الصندوق عام ١٩٦٩.'); })()}</dd>
         <dt>${L('What you find', 'ماذا تجد')}</dt><dd>${L('A different ending for each of you, and the owner’s own words, given only in person.', 'نهاية مختلفة لكل منكما، وكلمات صاحب المكان، لا تُعطى إلا حضوريًّا.')}</dd>
         <dt>${L('Who comes', 'من يأتي')}</dt><dd>${L(`You and ${s.partnerName}, both scanning the Seal within two hours of each other.`, `أنت و${s.partnerName}، وكلاكما يمسح الختم خلال ساعتين من بعض.`)}</dd>
         <dt>${L('What you earn', 'ماذا تكسب')}</dt><dd>${L('The next chapter. Scanning the Seal also earns 30 grains (once every 4 hours per place).', 'الفصل التالي. ومسح الختم يكسبك أيضًا ٣٠ حبة (مرة كل ٤ ساعات لكل مكان).')}</dd>
-        <dt>${L('When', 'متى')}</dt><dd>${L('Check the opening hours with the farm before you go. Never drive in the midday heat for this.', 'تأكّد من مواعيد المزرعة قبل أن تذهب. ولا تقد في حرّ الظهيرة لأجل هذا.')}</dd>
+        <dt>${L('When', 'متى')}</dt><dd>${s.place && s.place.kind === 'shop' ? L('Check the opening hours with the shop before you go.', 'تأكّد من مواعيد المحل قبل أن تذهب.') : L('Check the opening hours with the farm before you go. Never drive in the midday heat for this.', 'تأكّد من مواعيد المزرعة قبل أن تذهب. ولا تقد في حرّ الظهيرة لأجل هذا.')}</dd>
       </dl>
       <p class="st-where"><b>${esc(pn)}</b></p>
       <div class="st-obj-acts in"><button class="btn clay" data-st-scan="1">${L('I’m there: scan the Seal', 'أنا هناك: امسح الختم')}</button><button class="st-alt" data-st-meet="${s.id}">${L(`Did ${s.partnerName} arrive?`, `هل وصل ${s.partnerName}؟`)}</button><button class="st-alt" data-st-apart="${s.id}">${L('We can’t travel: go on apart', 'لا نستطيع السفر: نكمل عن بُعد')}</button></div></div>`;
@@ -735,7 +736,7 @@
       const d = await NASIB.storyDig(placeId).catch(() => ({found: false}));
       if (d.found) notes.push(L('You dug up someone else’s half of a case.', 'نبشت نصف قضية شخص آخر.'));
       await refresh();
-      for (const s of S.sessions.filter(x => x.status === 'solved' && x.place_id === placeId)) {
+      for (const s of S.sessions.filter(x => x.place_id === placeId && x.chapter === 1 && (x.status === 'solved' || (x.status === 'reunited' && x.reunion === 'together' && !chosen(x, 'leave'))))) {
         const r = await NASIB.storyReunite(s.id, false).catch(() => ({ok: false}));
         notes.push(r.ok ? L(`You and ${s.partnerName} met here. Your investigation moved.`, `التقيت أنت و${s.partnerName} هنا. قضيتكما تحرّكت.`) : L(`${s.partnerName} has not sealed here yet. When they do, your chapter goes on.`, `${s.partnerName} لم يختم هنا بعد. حين يفعل، يستمر فصلكما.`));
       }

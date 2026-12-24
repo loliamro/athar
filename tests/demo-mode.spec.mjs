@@ -2,6 +2,7 @@
 // that cannot touch the person's own Athar or the real database. docs/DEMO-MODE.md describes it.
 // The tests of the first version (free play, a script panel, eleven stages) were replaced on 24 December 2026 because that
 // interface was replaced; what they protected (isolation, Seals, offline use, layout, both languages) is tested here.
+// Since 24 December 2026 the place is Al Khairat House, the real partner, with a sample Seal that says so; the wording checks follow.
 // Nothing plays by itself: each press of Next is one motion, and Back is one step back.
 import {test, expect} from '@playwright/test';
 
@@ -70,9 +71,9 @@ test('the presenter has the control: nothing moves without Next, each press is o
       expect(await page.evaluate(async () => (await NASIB.storyMe()).items.filter(i => i.key.startsWith('ev.')).map(i => i.data.suspect).sort().join())).toBe('1,3'); },   // what the sentence says is what player 2 holds
     '1/4': async () => expect((await session(page)).status).toBe('solved'),
     '2/2': async () => expect(page.locator('#v-atlas')).toHaveClass(/on/),
-    '3/0': async () => { await expect(page.locator('.dm-who')).toContainText('The farm’s phone'); await expect(page.frameLocator('.dm-ph iframe').locator('.dm-host')).toContainText('not a real business'); },
+    '3/0': async () => { await expect(page.locator('.dm-who')).toContainText('The shop’s phone'); await expect(page.frameLocator('.dm-ph iframe').locator('.dm-host')).toContainText('can only come from the shop’s own phone'); },
     '3/1': async () => { await expect(page.locator('.dm-scan')).toContainText('Simulated scan'); expect((await session(page)).status).toBe('solved'); },
-    '3/3': async () => { expect(await session(page)).toEqual({status: 'reunited', reunion: 'together'}); await expect(page.locator('#sheet-in .st-top')).toContainText('Your ending is here'); },
+    '3/3': async () => { expect(await session(page)).toEqual({status: 'reunited', reunion: 'together'}); await expect(page.locator('#sheet-in .st-top')).toContainText('Your ending is here'); await expect(page.locator('#sheet-in')).toContainText('its benefit to local businesses'); await expect(page.locator('#sheet-in')).not.toContainText(/AED|\(Demo\)|Hear the owner/); },
     '4/1': async () => expect(page.locator('#sheet-in .st-latest')).toContainText('Your half was found'),
     '4/3': async () => { expect(await page.evaluate(() => ATHAR_DM_ENGINE.state.traces.length)).toBe(1); await expect(page.locator('#v-feed')).toHaveClass(/on/); },   // the story was really posted, inside the demo
     '5/0': async () => expect(page.locator('#sheet-in')).toContainText('CONFIRMED LOCAL BUSINESS PARTNER'),
@@ -124,7 +125,7 @@ test('between steps a stray touch does nothing; at the end of a stage the app is
 test('language: the demo follows the app, and changing it keeps the step', async ({page}, info) => {
   only390(info); await start(page, 'ar'); await expect(page.locator('.dm')).toHaveAttribute('dir', 'rtl'); await expect(page.locator('.dm-n')).toContainText('١ من ٦');
   await go(page, 3); await press1(page); await page.click('#dm-lang'); await still(page); expect(await where(page)).toBe('3/1/1/6');   // the same step
-  await expect(page.locator('.dm-hl .on')).toHaveText('Visit. Scan. Unlock.'); await expect(page.locator('.dm-n')).toContainText('4 of 6'); await expect(page.frameLocator('.dm-ph iframe').locator('.dm-host')).toContainText('DEMO FARM');
+  await expect(page.locator('.dm-hl .on')).toHaveText('Visit. Scan. Unlock.'); await expect(page.locator('.dm-n')).toContainText('4 of 6'); await expect(page.frameLocator('.dm-ph iframe').locator('.dm-host')).toContainText('SAMPLE CODE');
   await page.click('#dm-lang'); await expect(page.locator('.dm-hl .on')).toHaveText('زُر. امسح. افتح النهاية.');
   expect(await page.evaluate(() => [...document.querySelectorAll('.dm-stack span')].filter(e => /[A-Za-z]/.test(e.textContent)).length)).toBe(0);     // nothing left untranslated
 });

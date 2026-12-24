@@ -62,6 +62,7 @@ test('Al Khairat House: confirmed partner with its real logo and photographs; no
   expect(loaded).toEqual([true, true, true]);                                   // storefront, logo, produce
   const text = await sheet.innerText();
   expect(text).toMatch(/This is not sponsorship/);                              // partner status is not sponsorship
-  expect(text).toMatch(/no reward, offer or Seal has been switched on/);        // and activates nothing
+  expect(text).toMatch(/no reward or offer has been agreed/);        // and activates nothing
+  expect(text).toMatch(/has agreed to set one up but has not switched it on|Our server checks it/);   // the Seal is called live only when biz-config.js holds the shop's checked place id (24 Dec 2026)
   expect(text).not.toMatch(/\bAED\b|discount|\+971/i);
 });

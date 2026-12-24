@@ -86,13 +86,13 @@ Both said it made them want to explore more of Al Dhafra and that they would use
 - The case simplified to one objective and one action; the torn Half, an automatic Journal, and a scene step (*What changed?*) leading to the accusation.
 - Places led by photographs; a "next visitor" tab at every place; a notice when someone finds what you left.
 - A continuous Community feed, 24-hour stories, replies, profile pages and Messages (example content is labelled).
-- A confirmed local business partner, Al Khairat House (19 December 2026): its profile, logo and photographs, directions and stamp are in the app. Rewards, offers and a Seal are not switched on.
+- A confirmed local business partner, Al Khairat House (19 December 2026): its profile, logo and photographs, directions and stamp are in the app. On 24 December the shop agreed, as reported by our team, to set up its own Seal; it is not switched on yet, and there are no rewards or offers.
 - An anonymous six-question feedback form with an evidence export; a business model; this evidence page.
 - Automated suite, final full run on 19 December 2026 at commit `e54cb39` (app build `athar-v59`): 119 passed, 28 skipped (tests that run at one phone width), 0 failed. Details: [JUDGES.md §1.4](JUDGES.md#14-verified-automated-tests).
 
 ## Honest limits of the current MVP
 
-- No real farm or shop has confirmed joining; the farm stage uses a labelled demo farm. Real Seals need a place's own device.
+- One shop, Al Khairat House, has confirmed its collaboration in writing, but it has not switched on a live Seal; the interactive demo shows a labelled sample code for it. Real Seals need a place's own device.
 - A valid Seal scan authenticates a signed code; it is not independent proof that someone is physically there.
 - The feed, accounts, chat threads and some rounds are simulated example content.
 - Real-user testing is two people, and the changes made from their feedback are not yet retested. A recording of the current build is pending.

@@ -1,6 +1,6 @@
 // Demo Mode, part 3 of 4: the one floating button (always loaded) and the one six-stage demonstration (only in Demo Mode).
 // Each stage presses the app's own buttons on the app's own screens, then waits. The presenter has Back, Next and Exit.
-// The friend, the farm and the scan are simulated by engine.js, and the screen says so all the time.
+// The place is Al Khairat House, a real shop. The friend, the code and the scan are simulated by engine.js, and the screen says so all the time.
 (() => {
   const DM = window.ATHAR_DM; if (!DM) return;
   const AR = () => document.documentElement.lang === 'ar';
@@ -149,7 +149,7 @@
   const farm = () => $('.dm-ph iframe').contentDocument;
   async function phone(where) {
     let p = $('.dm-ph');
-    if (!p) { window.closeSheet(); p = document.createElement('div'); p.className = 'dm-ph'; p.innerHTML = `<iframe title="${L('Athar for business, demo farm', 'أثر للأعمال، مزرعة تجريبية')}" src="app/business.html"></iframe>`; app().appendChild(p); }
+    if (!p) { window.closeSheet(); p = document.createElement('div'); p.className = 'dm-ph'; p.innerHTML = `<iframe title="${L('Athar for business, sample code', 'أثر للأعمال، رمز نموذجي')}" src="app/business.html"></iframe>`; app().appendChild(p); }
     const f = p.querySelector('iframe'), ok = () => { try { return f.contentDocument.querySelector('#seal-qr svg') && f.contentDocument.querySelector('.dm-host') && f.contentDocument.querySelector('#nh-met'); } catch { return null; } };
     for (let n = 0; !ok() && n < 200 && p.isConnected; n++) await sleep(50);
     if (where && ok()) f.contentDocument.querySelector(where).click();
@@ -204,18 +204,18 @@
         await q.to(await q.until(() => $('.cs-main[data-accuse]')), .6); q.ring('.cs-p.last');
         await q.hold(); unring(); await q.tap('.cs-main[data-accuse]'); await q.until(() => E.cur().status !== 'active'); q.say(3); await q.wait(300); $('#sheet-in').scrollTop = 0; }},
     {id: 'place', steps: 3, level: 6, h: ['The case leads to a real place.', 'القضية تقودكما إلى مكان حقيقي.'], c: [
-      ['Their ending opens at a farm in Liwa.', 'نهايتهما تُفتح في مزرعة في ليوا.'],
-      ['Both players go there to unlock it. This one is a demo farm.', 'يذهب اللاعبان إليها ليفتحاها. وهذه مزرعة تجريبية.'],
+      ['Their ending opens at a real shop in Madinat Zayed.', 'نهايتهما تُفتح في محل حقيقي في مدينة زايد.'],
+      ['Both players go to Al Khairat House, our first partner, to unlock it.', 'يذهب اللاعبان إلى بيت الخيرات، أول شريك لنا، ليفتحاها.'],
       ['Every case is a reason to explore Al Dhafra. (Example counts)', 'كل قضية سبب لاستكشاف الظفرة. (الأعداد للمثال)']],
       view: openCase, play: async q => { q.ring('#sheet-in .st-top h3');
         await q.hold(); unring(); q.say(1); await q.to('.st-visit [data-st-scan]', .8, 800); q.ring('.st-visit [data-st-scan]');
         await q.hold(); unring();
         await wipe('', '', async () => { window.closeSheet(); window.show('atlas'); const s = $('#v-atlas'); s.scrollTop = 0; s.scrollTop = $('#locs').getBoundingClientRect().top - s.getBoundingClientRect().top - 64; }); q.say(2); await q.wait(500); const v = $('#v-atlas'); await glide(v, v.scrollTop + 230, 1500, run); }},
     {id: 'seal', steps: 4, level: 6, h: ['Visit. Scan. Unlock.', 'زُر. امسح. افتح النهاية.'], c: [
-      ['The farm shows its Athar Seal: a code that keeps changing.', 'تعرض المزرعة ختم أثر: رمز يتغيّر باستمرار.'],
-      ['Visitors scan it on arrival. Here the scan is simulated.', 'يمسحه الزوّار عند وصولهم. والمسح هنا محاكاة.'],
+      ['The shop shows an Athar Seal: a code that keeps changing. (Sample code)', 'يعرض المحل ختم أثر: رمز يتغيّر باستمرار. (رمز نموذجي)'],
+      ['Visitors scan it on arrival. Here the code and the scan are simulated.', 'يمسحه الزوّار عند وصولهم. والرمز والمسح هنا محاكاة.'],
       ['The visit is confirmed.', 'تأكّدت الزيارة.'],
-      ['And the ending opens, with the farmer’s own words.', 'وتُفتح النهاية، وفيها كلمات المزارع نفسه.']],
+      ['And the ending opens, with the shop’s own words.', 'وتُفتح النهاية، وفيها كلمات المحل نفسه.']],
       view: async () => { await home(); await phone(); const f = farm(), s = f.scrollingElement, top = f.querySelector('.dm-host').offsetHeight + 12, q = f.querySelector('#seal-qr').getBoundingClientRect(), h = f.querySelector('#seal-name, #place-name') || [...f.querySelectorAll('h1,h2,h3')].filter(x => x.getClientRects().length && x.getBoundingClientRect().top < q.top).pop(), t = h ? h.getBoundingClientRect().top : q.top;
         s.scrollTop += q.bottom - t + top + 20 < s.clientHeight ? t - top : q.top - top; },
       play: async q => { await q.hold(); q.say(1); await scan(q); await q.until(() => $('#sheet-in .res .burst')); q.say(2); if ((E.partnerNext() || {}).key === 'visit') await q.partner('visit'); await q.until(() => E.cur().status !== 'solved');
@@ -228,7 +228,7 @@
       view: async () => { await openCase(); const b = $('[data-st-choose][data-c="bury"]'); if (b) b.scrollIntoView({block: 'center'}); },
       play: async q => { q.ring('[data-st-choose][data-c="bury"]');
         await q.hold(); unring(); await q.tap('[data-st-choose][data-c="bury"]'); await q.until(() => level() === 8); await q.wait(500);
-        await wipe('', `<b>${L('Later', 'لاحقًا')}</b><span>${L('Another visitor scans the farm’s Seal (simulated)', 'زائر آخر يمسح ختم المزرعة (محاكاة)')}</span>`, async () => { window.closeSheet(); await E.step(); await E.step(); hush(); await sleep(500); unread('was_found'); await openCase(); }, 700); q.say(1); await q.wait(450); await q.to('.st-latest', 'near', 350); q.ring('.st-latest'); keepNews('was_found');
+        await wipe('', `<b>${L('Later', 'لاحقًا')}</b><span>${L('Another visitor scans the shop’s Seal (simulated)', 'زائر آخر يمسح ختم المحل (محاكاة)')}</span>`, async () => { window.closeSheet(); await E.step(); await E.step(); hush(); await sleep(500); unread('was_found'); await openCase(); }, 700); q.say(1); await q.wait(450); await q.to('.st-latest', 'near', 350); q.ring('.st-latest'); keepNews('was_found');
         await q.hold(); unring();
         await wipe('', '', async () => { window.closeSheet(); window.ATHAR_MODE.set('com'); $('#v-feed').scrollTop = 0; window.openCamera({mode: 'story'}); await q.until(() => $('#cm-demo')); $('#cm-demo').click(); }); q.say(2);
         await q.hold(); await q.tap('#cm-go'); await q.until(() => !$('.cm')); q.say(3); await q.wait(700); hush(); const v = $('#v-feed'), m = $('#v-feed .modebar'); await glide(v, v.scrollTop + $('#tr-strip').getBoundingClientRect().top - v.getBoundingClientRect().top - (m ? m.offsetHeight : 0) - 4, 800, run); q.ring('#tr-strip [data-sr="me"]'); }},
@@ -309,7 +309,7 @@
     bar.querySelectorAll('.dm-c span').forEach(e => e.classList.toggle('on', e.dataset.w === k + '.' + beat));
     const w = bar.querySelector('.dm-who'), duo = k < 2 && whose !== 'farm'; w.className = 'dm-who w' + whose + (duo ? ' duo' : '') + (k === LAST ? ' off' : '');
     const one = v => `<span class="t${v}${whose === v ? ' on' : ''}"><b>${P(v)[0]}</b> ${P(v)[1]}</span>`;
-    w.innerHTML = whose === 'farm' ? `<span class="on"><b>${L('The farm’s phone', 'هاتف المزرعة')}</b> ${L('demo farm', 'مزرعة تجريبية')}</span>` : duo ? `<span class="t1${whose === '1' ? ' on' : ''}"><b>${P('1')[0]}</b></span><span class="t2${whose === '2' ? ' on' : ''}"><b>${P('2')[0]}</b> ${L('(simulated)', '(محاكاة)')}</span>` : one('1');
+    w.innerHTML = whose === 'farm' ? `<span class="on">${k === 5 ? `<b>${L('Example owner’s view', 'مثال لشاشة المالك')}</b> ${L('sample numbers', 'أرقام للمثال')}` : `<b>${L('The shop’s phone', 'هاتف المحل')}</b> ${L('sample code', 'رمز نموذجي')}`}</span>` : duo ? `<span class="t1${whose === '1' ? ' on' : ''}"><b>${P('1')[0]}</b></span><span class="t2${whose === '2' ? ' on' : ''}"><b>${P('2')[0]}</b> ${L('(simulated)', '(محاكاة)')}</span>` : one('1');
     bar.querySelector('.dm-n b').textContent = k === LAST ? '' : L(`${k + 1} of ${LAST}`, `${'٠١٢٣٤٥٦'[k + 1]} من ${'٠١٢٣٤٥٦'[LAST]}`);
     bar.querySelectorAll('.dm-seg i').forEach((e, i) => { e.className = i < k ? 'on' : i === k ? 'now' : ''; e.style.setProperty('--p', i === k ? (step + 1) / STAGES[i].steps : 1); });
     $('#dm-back').disabled = !k && !step; const nx = $('#dm-next'); nx.classList.toggle('busy', playing || !!moving); nx.querySelector('span').textContent = k === LAST ? L('Open Athar', 'افتح أثر') : k === LAST - 1 && step === STAGES[k].steps - 1 ? L('Finish', 'الختام') : L('Next', 'التالي');
@@ -333,7 +333,7 @@
     frame(); words(); fit(); document.fonts && document.fonts.ready.then(fit); E.auto = true; E.delay = 400;
     await Promise.all([script(() => window.qrcode, 'app/vendor/qrcode.js'), script(() => window.jsQR, 'app/vendor/jsQR.js')]);
     ['app/business.html', 'app/app.css', 'app/business-athar.css', 'app/nasib-host.js', 'app/demo-mode/host.js'].forEach(u => fetch(u).catch(() => {}));
-    ['assets/photo-plain/dhafra/liwa-oasis-palms-view.jpg'].forEach(u => { new Image().src = u; });
+    ['assets/photo-plain/dhafra/liwa-oasis-palms-view.jpg', ...['business-logo.png', 'storefront.jpg', 'fresh-produce.jpg'].map(f => 'docs/partnerships/khairat-house/photos/' + f)].forEach(u => { new Image().src = u; });
     ready = true; const p = go(k, {fresh: k < LAST, step: +(get('step') || 0)}); setTimeout(() => document.documentElement.classList.add('dm-ready'), 340); await p;
   }
   window.ATHAR_DM_PANEL = {go, level, STAGES, LAST, scan, phone, see, get stage() { return k; }, get beat() { return beat; }, get step() { return step; }, next, back, get playing() { return playing; }, get done() { return done; }, get ready() { return ready; }, get moving() { return !!moving; }};

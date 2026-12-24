@@ -28,7 +28,7 @@ This page follows the official scoring criteria. Every claim links to evidence i
 2. On **Play**, tap **Invite a friend** and send the link to phone B (a second browser also works). Opening it gives B the *other* half.
 3. Both open the case and tap **Show my evidence**. Each phone then sees the other's alibis stay hidden on a torn half until you **slide the halves together**.
 4. Tap **Look closer at the scene** (find the one object that was added), then **Accuse**. The culprit is drawn per pair and kept on the server; neither phone can read it.
-5. The ending opens only after a place's Seal is scanned. Real Seals need a place's own device, so judges can use **Try the interactive demo** (first screen), which simulates the friend, a farm and a previous visitor on one phone and is labelled DEMO throughout.
+5. The ending opens only after a place's Seal is scanned. Real Seals need a place's own device, so judges can use **Try the interactive demo** (first screen), which is set at Al Khairat House (a real shop) and simulates the friend, the code, the scan and a previous visitor on one phone, labelled throughout.
 
 The automated tests play the full game as separate browser contexts ("phones") against the live database: see 1.4. A manual two-phone run on real phones is **PENDING** ([checklist](docs/TWO-DEVICE-TEST.md)).
 
@@ -50,13 +50,13 @@ Further technical notes: [docs/BACKEND.md](docs/BACKEND.md) (setup, security rul
 | Buried halves and the notification that someone found yours | **Real** records; in-app only, no push notifications |
 | Story camera, filters, location stamps, 24-hour stories | **Real**, on the phone |
 | Business app: Seal, requests, weekly numbers from real records | **Real** |
-| Interactive demo, Demo farm · Liwa, Salem (demo friend), "previous visitor" | **Simulated**, labelled DEMO |
+| Interactive demo: the second player (Salem), the Seal code, the scan, the "previous visitor", the weekly numbers | **Simulated**, labelled on screen. The place shown, Al Khairat House, is real: its name, photographs, address and the words in the ending |
 | Community feed (80 items), 14+ accounts, likes, example replies, 21 story circles | **Simulated** example content from made-up accounts; photographs are real and licensed ([credits](assets/photo-plain/dhafra/CREDITS.md)). Your own posts, likes and replies are real on your phone. |
 | Messages | Small chat; the six threads are **simulated** with scripted, labelled replies. Real friend-to-friend chat is not built. |
 | *What changed?* quick rounds | Example rounds; the added object is disclosed on screen |
 | Companion and desert identities | Rule-based, **not** AI |
 | On-device AI (suggesting a half, speech to text) | **Real**, runs in the browser; no content leaves the phone |
-| Al Khairat House | **Real business, confirmed collaboration** (19 Dec 2026); profile, map pin, directions, stamp, photographs and logo are in the app. **Not** switched on: rewards, offers, a Seal, visits. Not sponsorship. |
+| Al Khairat House | **Real business, confirmed collaboration** (19 Dec 2026); profile, map pin, directions, stamp, photographs and logo are in the app. On 24 Dec the team reported its agreement to set up its own Seal and be in the demonstration; **not** switched on yet: the Seal, rewards, offers, visits. Not sponsorship. |
 | Emergency (998 first; The Missing Minutes) | Real tool; it never diagnoses; simulations labelled |
 | Anonymous feedback form | **Real**, working; **0 real submissions so far** |
 

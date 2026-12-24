@@ -15,7 +15,11 @@
   const ROLES = ['navigator', 'weaver', 'farmer', 'falconer'];
   const me = () => DM.viewer === '2' ? P2 : P1, other = u => u === P1 ? P2 : P1;
   const now = () => new Date().toISOString(), nid = p => `${p}-${D.seq++}`;
-  const place = () => DS.FARM_PLACE();
+  // The place in the demonstration is Al Khairat House, the real partner (docs/partnerships/khairat-house). A real Seal can
+  // come only from the shop's own phone, so the code here is a sample: its key exists only in this tab, and the screen says so.
+  // No product, price, reward or visit is shown for the shop, and its words are its representative's own.
+  const place = () => ({...DS.FARM_PLACE(), name: L('Al Khairat House', 'بيت الخيرات'), name_ar: 'بيت الخيرات', kind: 'shop', region: 'madinat-zayed', menu: []});
+  const WORDS = () => L('We are pleased to support the project because of its benefit to local businesses in Al Dhafra. (19 December 2026, our translation)', 'يسعدنا دعم المشروع لما فيه من فائدة للمحلات المحلية في منطقة الظفرة. (١٩ ديسمبر ٢٠٢٦)');
   const name = u => u === P1 ? (D.name || L('Player 1', 'اللاعب ١')) : L('Salem (simulated)', 'سالم (مُحاكى)');
   const need = (ok, en, ar) => { if (!ok) throw new Error(L(en, ar)); };
 
@@ -49,7 +53,7 @@
   const visitOf = (u, within = 3 * 3600e3) => D.visits.filter(v => v.user_id === u && Date.now() - Date.parse(v.created_at) < within).slice(-1)[0];
   const chose = (s, u, key) => D.choices.find(c => c.session_id === s.id && c.user_id === u && c.key === key);
   const host = () => D.story || {place_id: FARM, on_air: true, spring_open: false, per_day: 10,
-    fragment: L('My grandfather counted the rows from the well too. Ask me and I will show you.', 'جدي بعد كان يعدّ الصفوف من البئر. اسألني وأوريك.'), product: place().menu[0].name, product_aed: place().menu[0].aed};
+    fragment: WORDS(), product: null, product_aed: null};
 
   function deal(s) {                                                    // story_case_deal
     const r = Math.floor(Math.random() * 5) + 1, c = DM.kind === 'free' && !quiet ? r : 5;
@@ -81,7 +85,7 @@
       const s = sess(id); if (s.status !== 'active') return {ok: ['solved', 'reunited', 'closed'].includes(s.status), status: s.status};
       if (who === D.secrets.culprit) {
         s.status = 'solved';
-        [s.a, s.b].forEach(x => { give(x, id, 1, 'case.solved', {culprit: who, role: role(s, x)}); give(x, id, 2, 'second.' + role(s, x), {partner_role: role(s, other(x))}); });
+        [s.a, s.b].forEach(x => { give(x, id, 1, 'case.solved', {culprit: who, role: role(s, x), kind: 'shop', place: place().name}); give(x, id, 2, 'second.' + role(s, x), {partner_role: role(s, other(x))}); });
         return {ok: true, status: 'solved'};
       }
       s.tries++; const c = D.secrets.clears, k = u === s.a ? c.slice(0, 2) : c.slice(2);
@@ -101,7 +105,7 @@
       if (choice === 'bury') D.caches.push({id: nid('c'), from: u, role: role(s, u), found_by: null, season: 'winter'});
       if (choice === 'give') give(other(u), id, 3, 'given', {name: name(u), role: role(s, u)});
       const kept = x => (chose(s, x, 'second') || {}).choice === 'keep';
-      give(u, id, 3, 'after.' + choice, {role: role(s, u), kept_from_me: kept(other(u)), i_kept: kept(u), together: s.reunion === 'together'});
+      give(u, id, 3, 'after.' + choice, {kind: 'shop', role: role(s, u), kept_from_me: kept(other(u)), i_kept: kept(u), together: s.reunion === 'together'});
       if (chose(s, s.a, 'leave') && chose(s, s.b, 'leave')) s.status = 'closed';
       return {ok: true};
     },
@@ -111,7 +115,7 @@
       if (!apart) { const a = visitOf(s.a), b = visitOf(s.b); if (!a || !b) return {ok: false, waiting: !a && !b ? 'both' : !a ? 'a' : 'b', me_a: u === s.a}; }
       s.status = 'reunited'; s.reunion = apart ? 'apart' : 'together';
       const h = host(), kept = x => (chose(s, x, 'second') || {}).choice === 'keep', sh = x => (chose(s, x, 'second') || {}).choice === 'share';
-      [s.a, s.b].forEach(x => give(x, id, 2, apart ? 'reunion.apart' : 'reunion.' + role(s, x), {place: place().name, place_id: FARM, partner_role: role(s, other(x)), fragment: apart ? null : h.fragment, product: h.product, aed: h.product_aed,
+      [s.a, s.b].forEach(x => give(x, id, 2, apart ? 'reunion.apart' : 'reunion.' + role(s, x), {kind: 'shop', novoice: true, place: place().name, place_id: FARM, partner_role: role(s, other(x)), fragment: apart ? null : h.fragment, product: h.product, aed: h.product_aed,
         both_shared: sh(s.a) && sh(s.b), i_kept: kept(x), they_kept: kept(other(x)), missing: ROLES.filter(r => r !== s.a_role && r !== s.b_role).sort()[0]}));
       return {ok: true, status: 'reunited', reunion: s.reunion};
     },
@@ -132,7 +136,7 @@
     const no = (error, en, ar) => ({ok: false, error, why: L(en, ar)});
     const p = ATHAR.parse(text);
     if (!p || p.kind !== 'seal') return no('format', 'This is not an Athar Seal code.', 'هذا ليس رمز ختم أثر.');
-    if (p.placeId !== FARM) return no('demo', 'Demo Mode accepts only the demo farm’s Seal. Exit Demo Mode to scan real places.', 'الوضع التجريبي يقبل ختم المزرعة التجريبية فقط. اخرج منه لتمسح أماكن حقيقية.');
+    if (p.placeId !== FARM) return no('demo', 'Demo Mode accepts only its own sample Seal. Exit Demo Mode to scan real places.', 'الوضع التجريبي يقبل ختمه النموذجي فقط. اخرج منه لتمسح أماكن حقيقية.');
     if (!(await ATHAR.verify(D.pub, p.body, p.sig))) return no('signature', 'The code signature is not valid. It did not come from this place.', 'توقيع الرمز غير صحيح. لم يصدر من هذا المكان.');
     if (Math.abs(ATHAR.windowNow() - p.win) > 1) return no('expired', 'This code has expired. Scan the live code on their screen.', 'انتهت صلاحية هذا الرمز. امسح الرمز الحي على شاشتهم.');
     if (D.visits.some(v => v.user_id === u && v.win === p.win)) return no('used', 'You already used this code. Wait for the next one (30 seconds).', 'استخدمت هذا الرمز. انتظر الرمز التالي (٣٠ ثانية).');
@@ -146,7 +150,7 @@
     const u = me(), o = other(u), s = cur(), n = name(o);
     if (!s) return D.players[P1] && !D.players[P2] ? {key: 'join', label: L(`${name(P2)} opens the invitation`, `${name(P2)} يفتح الدعوة`)} : null;
     if (s.status === 'active' && !hasEv(s, o, true)) return {key: 'show', label: L(`${n} shows their evidence`, `${n} يعرض أدلته`)};
-    if (s.status === 'solved' && !visitOf(o)) return {key: 'visit', label: L(`${n} scans the farm’s Seal`, `${n} يمسح ختم المزرعة`)};
+    if (s.status === 'solved' && !visitOf(o)) return {key: 'visit', label: L(`${n} scans the shop’s sample Seal`, `${n} يمسح ختم المحل النموذجي`)};
     if (s.status === 'solved' && visitOf(u)) return {key: 'meet', label: L('Both arrived: open the ending', 'وصل الاثنان: افتح النهاية')};
     if (s.status === 'reunited' && chose(s, u, 'leave') && !chose(s, o, 'leave')) return {key: 'keep', label: L(`${n} keeps their half`, `${n} يحتفظ بنصفه`)};
     if (D.caches.some(c => c.from === u && !c.found_by)) return {key: 'stranger', label: L('A later visitor digs up your half', 'زائر لاحق ينبش نصفك')};
@@ -165,7 +169,7 @@
     } else if (key === 'visit') {
       if (!s || s.status !== 'solved' || visitOf(o)) return false;
       const r = await checkSeal(o, await DS.sealCode()); if (!r.ok) return false;              // the partner's scan is checked too
-      say(L(`${name(o)} scanned the Seal at the farm.`, `${name(o)} مسح ختم المزرعة.`)); if (visitOf(u) && !atSeal) act.reunite(o, s.id, false);   // during the presenter's own scan, the app itself opens the ending
+      say(L(`${name(o)} scanned the sample Seal.`, `${name(o)} مسح الختم النموذجي.`)); if (visitOf(u) && !atSeal) act.reunite(o, s.id, false);   // during the presenter's own scan, the app itself opens the ending
     } else if (key === 'meet') { if (!s || !act.reunite(o, s.id, false).ok) return false;
     } else if (key === 'keep') { if (!s || s.status !== 'reunited' || chose(s, o, 'leave')) return false; act.choose(o, s.id, 'leave', 'keep');
     } else if (key === 'stranger') {
@@ -187,6 +191,7 @@
     async addFriend() { throw new Error(L('In Demo Mode your friend is simulated: use the presenter controls.', 'في الوضع التجريبي صديقك مُحاكى: استخدم أدوات العرض.')); },
     async visits() { return D.visits.filter(v => v.user_id === me()).slice().reverse(); },
     async hereAt() { return visitOf(me(), 2 * 3600e3) ? [FARM] : []; },
+    async places() { return [place()]; },
     async placeOf(id) { return id === FARM ? place() : undefined; },
     async seal(text) { const u = me(), r = await checkSeal(u, text); if (r.ok) { const n = partnerNext(); if (cfg().auto && n && n.key === 'visit') await partnerAct('visit', true); } DS.emit(); return r; },
     // moments and requests, in the shapes the app and the business portal use
@@ -216,7 +221,7 @@
     async storyShowAll(id) { const n = act.showAll(me(), id); auto('show'); DS.emit(); return n; },
     async storySay(id, text) { const s = sess(id), o = other(me()); msg(id, me(), text); if (cfg().auto && !quiet && s.status === 'active') soon(async () => msg(id, o, L('Agreed. Let us look at who has no paper speaking for them.', 'متفق. خلنا نشوف منو ما عنده ورقة تشهد له.'))); DS.emit(); return true; },
     async storyHint(id) { const s = sess(id); if (s.status !== 'active') return {ok: false}; if (!D.items.some(i => i.session_id === id && i.user_id === me() && i.key === 'hint')) give(me(), id, 1, 'hint', {case: true}); DS.emit(); return {ok: true}; },
-    async storyAccuse(id, who) { const r = act.accuse(me(), id, +who); if (r.ok) { const o = other(me()); if (!chose(sess(id), o, 'second')) act.choose(o, id, 'second', 'share'); msg(id, o, L('We got it! The next part is at the farm. See you there?', 'حلّيناها! الجزء الجاي في المزرعة. نتلاقى هناك؟')); } DS.emit(); return r; },
+    async storyAccuse(id, who) { const r = act.accuse(me(), id, +who); if (r.ok) { const o = other(me()); if (!chose(sess(id), o, 'second')) act.choose(o, id, 'second', 'share'); msg(id, o, L('We got it! The next part is at the shop. See you there?', 'حلّيناها! الجزء الجاي في المحل. نتلاقى هناك؟')); } DS.emit(); return r; },
     async storyChoose(id, key, choice) { const r = act.choose(me(), id, key, choice); if (key === 'leave') { auto('keep'); if (choice === 'bury') { auto('stranger', 2); } } DS.emit(); return r; },
     async storyReunite(id, apart) { const r = act.reunite(me(), id, !!apart); DS.emit(); return r; },
     async storyDig(at) { const r = act.dig(me(), at); DS.emit(); return r; },
@@ -235,15 +240,15 @@
   Object.defineProperty(NASIB, 'me', {get: me, configurable: true});
   Object.defineProperty(NASIB, 'profile', {get: () => me() === P2 ? (D.players[P2] ? {id: P2, name: L('Salem', 'سالم'), code: 'DEMO02'} : null) : D.name ? {id: P1, name: D.name, code: 'DEMO01'} : null, configurable: true});
 
-  // ---------- the farm's phone: the business portal opens in this tab with the demo farm's own Seal ----------
+  // ---------- the shop's phone: the business portal opens in this tab with the sample Seal ----------
   // once, however many parts of the page ask at the same time: two keys would mean Seals that do not verify
   let prepared = null;
   const prepare = () => prepared || (prepared = DS.sealCode().then(seedPortal));
   async function seedPortal() {
     const key = await ATHAR.kvGet('demo.farm.key'), p = place();
-    await ATHAR.kvSet('biz.place', {id: FARM, name: p.name, category: 'Farm', pub: D.pub, lat: null, lon: null, rewards: [{id: 'r1', name: L('(Demo) Karak and luqaimat', '(تجريبي) كرك ولقيمات'), cost: 50}]});
+    await ATHAR.kvSet('biz.place', {id: FARM, name: p.name, category: 'Shop', pub: D.pub, lat: null, lon: null, rewards: []});
     await ATHAR.kvSet('biz.key', key);
-    localStorage.setItem('biz.nasib', JSON.stringify({menu: p.menu, name_ar: p.name_ar, kind: 'farm', region: 'liwa'}));
+    localStorage.setItem('biz.nasib', JSON.stringify({menu: p.menu, name_ar: p.name_ar, kind: 'shop', region: 'madinat-zayed'}));
   }
 
   // ---------- checkpoints: a stage is reached by playing the game's own rules up to it, never by drawing a finished screen ----------
@@ -255,7 +260,7 @@
       DM.setViewer('1'); reset(); DM.clearPhones(); if (window.closeSheet) window.closeSheet();
       ['2', '1'].forEach(v => { DM.setViewer(v); if (level > 0 || v === '2') localStorage.setItem('athar.onboarded', '1'); localStorage.setItem('athar.fb.asked', '1'); localStorage.setItem('athar.si.name', nm); });
       sessionStorage.setItem('athar.notif', '1');
-      await api.init.call(NASIB); ATHAR.addLocalPlace({placeId: FARM, pub: D.pub, name: place().name, lat: '', lon: '', rewards: [{id: 'r1', name: L('(Demo) Karak and luqaimat', '(تجريبي) كرك ولقيمات'), cost: 50}]});
+      await api.init.call(NASIB); ATHAR.addLocalPlace({placeId: FARM, pub: D.pub, name: place().name, lat: '', lon: '', rewards: []});
       if (level >= 1) { await NASIB.setName(nm); await NASIB.storyJoin('farmer', null, 'auto'); }
       if (level >= 2) await partnerAct('join');
       const s = cur(), both = (k, v) => ['2', '1'].forEach(x => { DM.setViewer(x); localStorage.setItem(k, v); });

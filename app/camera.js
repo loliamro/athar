@@ -286,7 +286,7 @@
     $('#cm-aud-b').onclick = pickFriends;
     $('#cm-flip').onclick = () => { S.facing = S.facing === 'environment' ? 'user' : 'environment'; S_stop(); startVideo(); };
     $('#cm-x').onclick = close;
-    if ($('#cm-demo')) $('#cm-demo').onclick = () => { const img = new Image(); img.onload = () => useImage(img, 'demo-palms'); img.src = 'assets/photo-plain/palm-grove.jpg'; };
+    if ($('#cm-demo')) $('#cm-demo').onclick = () => { const img = new Image(); img.onload = () => useImage(img, 'demo-palms'); img.src = S && S.place === 'khairat' ? 'docs/partnerships/khairat-house/photos/fresh-produce.jpg' : 'assets/photo-plain/palm-grove.jpg'; };
     $('#cm-place').onclick = openPlaces;
     $('#cm-lib').onchange = e => fromFile(e.target.files[0]);
     $('#cm-cam').onchange = e => fromFile(e.target.files[0]);

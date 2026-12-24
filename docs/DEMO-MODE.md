@@ -1,6 +1,6 @@
 # The demo (الوضع التجريبي)
 
-One button, one demonstration, six stages. You control it: nothing moves until you press Next. It runs on Athar's own screens. The second player, the farm, the scan and the later visitor are simulated, and the screen says so all the time: "Demo · simulated session" / "عرض · جلسة محاكاة".
+One button, one demonstration, six stages. You control it: nothing moves until you press Next. It runs on Athar's own screens. The place is Al Khairat House, our real partner: its name, photos, address and the words in the ending are real. It has not switched on a live Seal, so the code shown is a sample and is labelled as one. The second player, the code, the scan and the later visitor are simulated, and the screen says so all the time: "Demo · simulated session" / "عرض · جلسة محاكاة".
 
 ## Start
 
@@ -39,13 +39,13 @@ Tap the round **Demo / العرض** button on the right edge of Athar. It opens 
 | | Next | The two photos | "They check the scene." |
 | | Next | The object is found | "One thing was left behind, and it is his." |
 | | Next | The accusation | "They name the thief together." |
-| 3 The case leads to a real place | Next | The farm | "But the ending is not at home. It opens at a farm in Liwa." |
+| 3 The case leads to a real place | Next | The shop | "But the ending is not at home. It opens at a real shop: Al Khairat House, in Madinat Zayed." |
 | | Next | The scan button | "They both have to go there." |
 | | Next | The places | "That is our idea: a game that makes people go out and explore Al Dhafra." |
-| 4 Visit. Scan. Unlock. | Next | The farm's Seal | "This is the farm's screen. The code keeps changing, so a photo of it does not work." |
+| 4 Visit. Scan. Unlock. | Next | The sample Seal | "This is what the shop's screen would show. Today it is a sample code." |
 | | Next | The scan frame | "You arrive and scan it. Today the scan is simulated." |
 | | Next | The visit is confirmed | "The visit is confirmed." |
-| | Next | The ending | "And the ending opens, with the farmer's own words." |
+| | Next | The ending | "And the ending opens, with the shop's own words." |
 | 5 Leave your أثر | Next | Bury your half | "Then you leave your أثر for the next visitor." |
 | | Next | Your half was found | "Someone finds it later, and a new story starts." |
 | | Next | The stamped photo | "You share your day, with the stamp of the place." |
@@ -77,7 +77,7 @@ Every stage presses the app's own buttons. Going to a stage replays the game's o
 
 **Isolation.** The demo belongs to one browser tab. In that tab `localStorage` is a private store and the app's database has another name; both are deleted on Exit. Your real data is never read or written. Requests to the Athar server are refused before they leave the device. If a browser does not allow this, the button does not appear.
 
-**Seals.** The demo farm's signing key is made on the device and cannot be exported. The app's own signature and time checks run on it, and expired, forged and reused codes are refused. Normal Athar refuses a demo Seal. No production check was changed.
+**Seals.** The sample Seal's signing key is made on the device and cannot be exported. The app's own signature and time checks run on it, and expired, forged and reused codes are refused. Normal Athar refuses a demo Seal. No production check was changed.
 
 ## Limits
 

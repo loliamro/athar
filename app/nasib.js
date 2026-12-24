@@ -174,9 +174,11 @@ const NASIB = (() => {
       const msgs = ids.length ? must(await sb.from('story_msgs').select('*').in('session_id', ids).order('created_at').limit(300)) : [];
       const choices = ids.length ? must(await sb.from('story_choices').select('*').in('session_id', ids)) : [];
       const n = await names([...sessions.flatMap(s => [s.a, s.b]), ...items.map(i => i.user_id)]);
-      const ps = await places();
+      // a shop is not a farm: chapters that end at a shop say so (the server stores the category the owner chose)
+      const ps = (await places()).map(p => /^(shop|محل)$/i.test(p.kind || '') ? {...p, kind: 'shop'} : p);
+      const shopOf = i => { const s = sessions.find(x => x.id === i.session_id), p = s && ps.find(x => x.id === s.place_id); return p && p.kind === 'shop' && /^(case\.solved|reunion\.|after\.)/.test(i.key) ? p : null; };
       return {player, choices, msgs,
-        items: items.map(i => ({...i, mine: i.user_id === me, fromName: n[i.user_id] || ''})),
+        items: items.map(i => { const p = shopOf(i); return p ? {...i, data: {...i.data, kind: 'shop', ...(i.key === 'case.solved' ? {place: p.name} : {})}} : i; }).map(i => ({...i, mine: i.user_id === me, fromName: n[i.user_id] || ''})),
         sessions: sessions.map(s => ({...s, meA: s.a === me, partner: s.a === me ? s.b : s.a, partnerName: n[s.a === me ? s.b : s.a] || '',
           myRole: s.a === me ? s.a_role : s.b_role, partnerRole: s.a === me ? s.b_role : s.a_role, place: ps.find(p => p.id === s.place_id) || null}))};
     },

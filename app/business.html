@@ -211,6 +211,7 @@ $('#s-go').onclick = async () => {
   const kp = await ATHAR.newKeyPair();
   place = { id: ATHAR.rid(8), name, category: $('#s-cat').value, pub: kp.pub, lat: loc ? +loc.lat.toFixed(4) : null, lon: loc ? +loc.lon.toFixed(4) : null, rewards };
   privateKey = kp.privateKey;
+  if (new URLSearchParams(location.search).get('shop') === 'khairat' && !localStorage.getItem('biz.nasib')) localStorage.setItem('biz.nasib', JSON.stringify({kind: 'shop', region: 'madinat', ...(name === 'Al Khairat House' ? {name_ar: 'بيت الخيرات'} : {})}));
   await ATHAR.kvSet('biz.place', place); await ATHAR.kvSet('biz.key', privateKey);
   startSeal();
 };

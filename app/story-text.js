@@ -53,7 +53,7 @@ const STORY = (() => {
              ar: 'أحدهم نبش الصندوق تحت النخيل وأخذ خرائط النجوم. خمسة أشخاص كانوا يعرفون مكانه. أدلتك تبرّئ بعضهم. وأدلة صاحبك تبرّئ غيرهم. معًا، اعرفا من بقي.'}}),
     ...Object.fromEntries([1, 2, 3, 4, 5].map(n => ['ev.' + n, d => ({kind: 'evidence', title: ALIBI[n].title, body: ALIBI[n].body, clears: n})])),
     'case.solved': d => ({kind: 'letter', title: {en: `It was ${SUSPECTS[d.culprit].name.en}`, ar: `الفاعل: ${SUSPECTS[d.culprit].name.ar}`}, body: WHY[d.culprit],
-      next: {en: 'The next part is at the farm where it happened.', ar: 'الجزء التالي في المزرعة التي حدث فيها ذلك.'}}),
+      next: d.kind === 'shop' ? {en: `The trail leads to town: ${d.place}, a real shop.`, ar: `الأثر يقود إلى المدينة: ${d.place}، وهو محل حقيقي.`} : {en: 'The next part is at the farm where it happened.', ar: 'الجزء التالي في المزرعة التي حدث فيها ذلك.'}}),
     // ---------- first clue: who you are, in two sentences ----------
     'prologue.navigator': d => ({kind: 'letter', title: {en: 'Your half: Rashid’s testimony', ar: 'نصفك: شهادة راشد'},
       body: {en: 'Rashid brought the box ashore at Mirfa in 1969. In spring 1970 it was found dug up and empty. He is one of five suspects.', ar: 'راشد أوصل الصندوق إلى شاطئ المرفأ عام ١٩٦٩. وفي ربيع ١٩٧٠ وُجد منبوشًا وفارغًا. وهو واحد من خمسة مشتبه بهم.'}}),
@@ -111,7 +111,7 @@ const STORY = (() => {
     'reunion.apart': d => reunion(d, {en: 'You finished from where you are. The farm still keeps what only visitors receive.', ar: 'أكملت من مكانك. والمزرعة ما زالت تحتفظ بما لا يناله إلا الزوار.'}),
 
     'given': d => ({kind: 'note', title: {en: `${d.name} gave you their half`, ar: `${d.name} أعطاك نصفه`}, body: {en: 'You now hold two halves. It changes your spring.', ar: 'معك الآن نصفان. وهذا يغيّر ربيعك.'}}),
-    'after.bury': d => after(d, {en: 'You buried your half at the farm. A stranger who scans it later may find it and start from your investigation. You will know when, never who.', ar: 'دفنت نصفك في المزرعة. غريب يمسحها لاحقًا قد يجده ويبدأ من قضيتك. ستعرف متى، ولن تعرف من.'}),
+    'after.bury': d => after(d, d.kind === 'shop' ? {en: 'You buried your half at the shop. A stranger who scans its Seal later may find it and start from your investigation. You will know when, never who.', ar: 'دفنت نصفك في المحل. غريب يمسح ختمه لاحقًا قد يجده ويبدأ من قضيتك. ستعرف متى، ولن تعرف من.'} : {en: 'You buried your half at the farm. A stranger who scans it later may find it and start from your investigation. You will know when, never who.', ar: 'دفنت نصفك في المزرعة. غريب يمسحها لاحقًا قد يجده ويبدأ من قضيتك. ستعرف متى، ولن تعرف من.'}),
     'after.keep': d => after(d, {en: 'You kept your half. It comes with you into spring.', ar: 'احتفظت بنصفك. يرافقك إلى الربيع.'}),
     'after.give': d => after(d, {en: 'You gave your half away. Your friend now holds two.', ar: 'أعطيت نصفك. صاحبك يحمل الآن نصفين.'}),
     'found': d => ({kind: 'letter', title: {en: 'You found someone’s half', ar: 'وجدت نصف أحدهم'},
@@ -159,7 +159,10 @@ const STORY = (() => {
       next: {en: 'Your investigation goes on after the summer heat.', ar: 'قضيتك تستمر بعد حرّ الصيف.'}}),
   };
 
+  // the case is fiction; a shop is a real place, so nothing about the shop itself is made up here
+  const IN_TOWN = {en: 'The trail leaves the palms and ends in town. The case is fiction. The shop is real, so say hello at the counter.', ar: 'يخرج الأثر من بين النخيل وينتهي في المدينة. القضية خيال، والمحل حقيقي، فسلّم على من فيه.'};
   function reunion(d, own) {
+    if (d.kind === 'shop') own = d.place ? IN_TOWN : {en: 'You finished from where you are. The shop still keeps what only visitors receive.', ar: 'أكملت من مكانك. والمحل ما زال يحتفظ بما لا يناله إلا الزوار.'};
     const out = {kind: 'reunion', title: {en: d.place ? `At ${d.place}` : 'From where you are', ar: d.place ? `في ${d.place}` : 'من مكانك'}, body: own, extra: []};
     if (d.fragment) out.extra.push({who: 'keeper', en: d.fragment, ar: d.fragment});
     if (d.both_shared) out.extra.push({en: 'You both showed your hidden lines. Together they point to a third person: ' + ROLE[d.missing].who.en + '.', ar: 'كلاكما كشف سطره المخفي. ومعًا يشيران إلى شخص ثالث: ' + ROLE[d.missing].who.ar + '.'});
@@ -170,7 +173,7 @@ const STORY = (() => {
     return out;
   }
   function after(d, own) {
-    const next = d.together ? {en: 'Next: spring, when farms pollinate their palms.', ar: 'التالي: الربيع، حين تنبّت المزارع نخيلها.'} : {en: 'Next: spring. You can still visit the farm any time.', ar: 'التالي: الربيع. وما زال بإمكانك زيارة المزرعة في أي وقت.'};
+    const next = d.together ? {en: 'Next: spring, when farms pollinate their palms.', ar: 'التالي: الربيع، حين تنبّت المزارع نخيلها.'} : d.kind === 'shop' ? {en: 'Next: spring. You can still visit the shop any time.', ar: 'التالي: الربيع. وما زال بإمكانك زيارة المحل في أي وقت.'} : {en: 'Next: spring. You can still visit the farm any time.', ar: 'التالي: الربيع. وما زال بإمكانك زيارة المزرعة في أي وقت.'};
     const extra = [];
     if (d.kept_from_me) extra.push({en: 'You never saw their hidden line. It will come back.', ar: 'لم ترَ سطره المخفي أبدًا. وسيعود.'});
     return {kind: 'letter', title: {en: 'What you did with your half', ar: 'ما فعلته بنصفك'}, body: own, extra, next};

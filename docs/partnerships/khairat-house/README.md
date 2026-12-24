@@ -47,8 +47,11 @@ Partner status changes labels only; it does not switch on rewards, offers, a Sea
 ## Why it matters for Al Dhafra
 Athar sends visitors to real places during the quiet months. A neighbourhood food shop is a plain, everyday place to start with: visitors can find it, get there, and buy directly from it if they choose. We propose no commission and no cost to small businesses ([business model](../../BUSINESS-MODEL.md)). One shop is a start, not a result: we have no figures on visits or sales.
 
-## Next steps (proposed, none agreed yet)
-1. The shop sets up its own Athar Seal in the business app.
+## Update, 24 December 2026
+Our team reports that the shop agreed to set up its own Athar Seal and to be included in our demonstration. The written message is not in this evidence folder yet; until it is added, treat this as the team's report. **The Seal is not switched on yet**: only the owner can create it, on his own phone. `seal` in `app/biz-config.js` stays `null` until the team has checked the place id with him in person.
+
+## Next steps
+1. The shop sets up its own Athar Seal in the business app (agreed, not done yet).
 2. The shop chooses, if it wishes, one small thing to offer, and the hours.
 3. We test the visit flow with the shop and its first real visitors, and record the shop's feedback.
 

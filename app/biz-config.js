@@ -13,6 +13,10 @@ window.ATHAR_BIZ = {
   khairat: {
     status: 'partner',
     since: '2026-12-19',
+    // 24 December 2026: the team reports that the shop agreed to set up its own Seal and to be in the demonstration of the mystery.
+    // seal: null until the owner has pressed Create on his own phone AND the team has checked the place id with him in person;
+    // then the place id goes here (for example seal: 'a1B2c3D4'). Anyone can register a place under any name, so only this id counts.
+    seal: null,
     // proposed by the Athar team, NOT confirmed by the shop; each shows what it needs before it can go live
     proposals: [
       {id: 'stop', en: 'The supplies stop', ar: 'محطة التموين',

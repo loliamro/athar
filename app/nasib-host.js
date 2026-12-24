@@ -155,6 +155,8 @@
   async function openStory() {
     const [hosts, m] = await Promise.all([NASIB.storyHosts(), NASIB.hostStoryMetrics(place.id).catch(() => null)]);
     const h = hosts.find(x => x.place_id === place.id) || {on_air: false, per_day: 10};
+    // for Al Khairat House the first words offered are the shop's own (19 December 2026); the owner can change them before saving
+    if (!h.fragment && place.name === 'Al Khairat House') h.fragment = 'يسعدنا دعم المشروع لما فيه من فائدة للمحلات المحلية في منطقة الظفرة.';
     const line = (n, en, ar) => `<div class="item" style="display:block"><b style="font-size:26px">${n}</b><div class="small">${L(en, ar)}</div></div>`;
     openSheet(`<h1>${L('The story at your place', 'القصة في مكانك')}</h1>
       <p class="lead">${L('Nobody has the full story. Two people each hold half of an invented 1969 story; the chapter only goes on when both stand at your place and seal it.', 'ما أحد عنده القصة كاملة. شخصان كل واحد معه نصف قصة متخيَّلة من ١٩٦٩؛ والفصل لا يكمل إلا إذا وقف الاثنان في مكانك وختماه.')}</p>

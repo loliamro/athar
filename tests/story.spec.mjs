@@ -363,3 +363,54 @@ test('a new player reaches their first clue in three screens, and rewards explai
     await c.close();
   }
 });
+
+// Added 24 December 2026: a shop as the place where the chapter ends (the path Al Khairat House will use), against the real server.
+// The code is read off the owner's screen with the app's own QR reader, checked by the server, and opens both endings.
+test('a shop as the place: the prepared form, its QR read from the screen, the server check, and both endings', async ({browser}) => {
+  const ctx = [], people = [], places = [];
+  try {
+    const [hc, shop] = await phone(browser); ctx.push(hc); places.push(shop);
+    await shop.goto('/app/business.html?shop=khairat'); await expect(shop.locator('#s-name')).toHaveValue('Al Khairat House');
+    await shop.fill('#s-name', `${tag} Test shop`); await shop.click('#s-go');       // never registers the real shop's name
+    await expect(shop.locator('#nh-story')).toBeVisible({timeout: 30000});
+    await shop.click('#nh-story'); await shop.check('#hs-on'); await shop.fill('#hs-frag', 'Welcome to the test shop.'); await shop.click('#hs-save');
+    await expect(shop.locator('#nh-ston')).not.toBeEmpty({timeout: 15000});
+    const row = await shop.evaluate(async () => (await NASIB.places(true)).find(p => p.id === place.id));
+    expect(row).toMatchObject({kind: 'shop', region: 'madinat'});
+    const readScreen = () => shop.evaluate(async () => { await new Promise(ok => { if (window.jsQR) return ok(); const t = document.createElement('script'); t.src = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js'; t.onload = ok; document.head.append(t); });
+      const i = new Image(); i.src = 'data:image/svg+xml,' + encodeURIComponent(document.querySelector('#seal-qr svg').outerHTML); await i.decode();
+      const c = document.createElement('canvas'); c.width = c.height = 640; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 640, 640); x.drawImage(i, 0, 0, 640, 640); return jsQR(x.getImageData(0, 0, 640, 640).data, 640, 640).data; });
+    const [ac, A] = await newPlayer(browser, `${tag} Noura`); ctx.push(ac); people.push(A); await A.click('[data-si-go="look"]');
+    // refused by the server: a forged signature and a true code that is five minutes old
+    const real = await readScreen(); expect(real).toContain('ATHAR1|');
+    const forged = real.slice(0, -6) + (real.endsWith('AAAAAA') ? 'BBBBBB' : 'AAAAAA');
+    const old = await shop.evaluate(async () => { const b = ['ATHAR1', place.id, ATHAR.windowNow() - 10, '', ''].join('|'); return b + '|' + await ATHAR.sign(privateKey, b); });
+    expect((await A.evaluate(c => NASIB.seal(c), forged)).error).toBe('badsig');
+    expect((await A.evaluate(c => NASIB.seal(c), old)).error).toBe('expired');
+    // she scans once before starting, so the server chooses this shop for the chapter
+    await scan(A, await readScreen()); await expect(A.locator('#sheet-in')).toContainText('Seal checked by Athar', {timeout: 20000});
+    // the invitation link, as a player sends it
+    await home(A); await A.evaluate(() => { Object.defineProperty(navigator, 'share', {value: undefined, configurable: true}); navigator.clipboard.writeText = t => { window.__sent = t; return Promise.resolve(); }; });
+    await go(A); await expect(A.locator('#toast')).toContainText('Link copied');
+    const link = (await A.evaluate(() => window.__sent)).match(/\?join=\S+/)[0];
+    const [bc, B] = await newPlayer(browser, `${tag} Reem`, '/index.html' + link); ctx.push(bc); people.push(B); await B.click('[data-si-go="story"]');
+    const sid = await A.evaluate(async () => { const m = await NASIB.storyMe(), s = m.sessions[0]; if (s.status === 'invited') await NASIB.storyAccept(s.id, true); return s.id; });
+    await A.evaluate(s => NASIB.storyShowAll(s), sid); await B.evaluate(s => NASIB.storyShowAll(s), sid);
+    const cleared = await A.evaluate(() => NASIB.storyMe().then(m => m.items.filter(i => /^ev\./.test(i.key)).map(i => +i.key.slice(3))));
+    const who = [1, 2, 3, 4, 5].find(n => !cleared.includes(n)); await A.evaluate(([s, w]) => NASIB.storyAccuse(s, w), [sid, who]);
+    await home(A); await expect(objective(A)).toContainText(`at ${tag} Test shop`, {timeout: 20000}); await expect(objective(A)).toContainText('the shop’s Seal');
+    await go(A); await expect(A.locator('.st-visit')).toContainText('this shop is real');
+    await scan(A, await readScreen());
+    await scan(B, await readScreen()); await expect(B.locator('.st-sealnote')).toContainText('met here', {timeout: 20000});
+    for (const p of [A, B]) { await home(p); await expect(objective(p)).toContainText('Your ending is here', {timeout: 20000}); await go(p);
+      await expect(p.locator('.st-reunion:visible')).toContainText('The case is fiction. The shop is real'); await expect(p.locator('.st-keeper:visible')).toContainText('Welcome to the test shop.');
+      expect(await p.locator('#sheet-in').innerText()).not.toMatch(/at the farm/); }
+    const m = await shop.evaluate(() => NASIB.hostStoryMetrics(place.id)); expect(m).toMatchObject({chapters: 1, together: 1});
+  } finally {
+    for (const p of places) await p.evaluate(async () => { const {createClient} = await import('https://esm.sh/@supabase/supabase-js@2.45.4');
+      const sb = createClient(window.ATHAR_NASIB.url, window.ATHAR_NASIB.key, {auth: {storageKey: 'athar.nasib.auth'}}); await sb.from('places').delete().eq('id', place.id); }).catch(() => {});
+    for (const p of people) await p.evaluate(async () => { const {createClient} = await import('https://esm.sh/@supabase/supabase-js@2.45.4');
+      const sb = createClient(window.ATHAR_NASIB.url, window.ATHAR_NASIB.key, {auth: {storageKey: 'athar.nasib.auth'}}); if (NASIB.me) await sb.from('profiles').delete().eq('id', NASIB.me); }).catch(() => {});
+    for (const c of ctx) await c.close();
+  }
+});
