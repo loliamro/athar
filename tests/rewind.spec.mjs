@@ -24,7 +24,7 @@ test('a year of real activity is offered once, can wait, and plays as a film wit
     // a real year: two photographs and one Seal really scanned
     for (const ph of ['falcon.jpg', 'moreeb.jpg']) {
       await A.evaluate(() => ATHAR_MODE.set('com')).then(() => A.click('.nav [data-go="post"]')); await A.click('#cr-post'); await A.setInputFiles('#cm-lib', 'assets/photo-plain/' + ph);
-      await A.click('#cm-go'); await A.fill('#po-text', 'A moment'); await A.click('#po-go');
+      await A.click('#cm-go'); await A.fill('#po-text', 'A moment'); await A.evaluate(() => { document.querySelector('#toast').textContent = ''; }); await A.click('#po-go');   // the message of the previous post must not count
       await expect(A.locator('#toast')).toContainText('Shared');
     }
     const code = await farm.evaluate(() => ATHAR.makeSeal(place, privateKey, getDrop()));
