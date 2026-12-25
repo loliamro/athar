@@ -580,7 +580,7 @@
       <div class="st-obj-acts in"><button class="btn clay" data-st-scan="1">${L('I’m there: scan the Seal', 'أنا هناك: امسح الختم')}</button><button class="st-alt" data-sp-end="${s.id}" data-apart="0">${L('I already scanned it', 'مسحته بالفعل')}</button><button class="st-alt" data-sp-end="${s.id}" data-apart="1">${L('I can’t go: finish from here', 'لا أستطيع: أُنهي من مكاني')}</button></div></div>`;
   }
   const leaveHTML = s => `<div class="st-leave"><button class="btn clay" data-st-choose="${s.id}" data-k="leave" data-c="keep">${L('Done: keep my half', 'تم: أحتفظ بنصفي')}</button>
-    ${s.reunion === 'together' ? `<button class="st-alt" data-st-choose="${s.id}" data-k="leave" data-c="bury">${L('Or bury it here for a stranger to find', 'أو ادفنه هنا ليجده غريب')}</button>` : ''}</div>`;
+    ${s.reunion === 'together' ? `<button class="st-alt" data-st-choose="${s.id}" data-k="leave" data-c="bury">${L('Or bury it here for a stranger to find', 'أو ادفنه هنا ليجده غريب')}</button>` : ''}</div>${window.ATHAR_CR ? ATHAR_CR.cta() : ''}`;
   // other people you could play with (a secondary list, under the main action)
   function othersHTML() {
     const free = S.partners.filter(x => !x.busy), sp = S.spring && S.spring.open && S.spring.done ? S.spring : null;

@@ -239,6 +239,20 @@
       play: async q => { await q.to('.biz-id .biz-st.v', 'near', 700); q.ring('.biz-id .biz-st.v');
         await q.hold(); await wipe('', '', async () => { await phone('#nh-met'); await sleep(250); farm().scrollingElement.scrollTop = 0; }); q.say(1); }},
   ];
+  // an optional extra scene inside stage 5, opened only by the key 7 (or by the card in Community): the Next, Back and 1 to 6 sequence is the same as without it
+  const EXTRA = {id: 'rewards', steps: 3, level: 8, h: ['Share. Earn. Come back.', 'شارك. اكسب. وارجع.'], c: [
+      ['They share the discovery, stamped. This post has 24 likes. (Simulated)', 'يشاركان اكتشافهما وعليه الختم. لهذا المنشور ٢٤ إعجابًا. (محاكاة)'],
+      ['Every 25 likes earns 10 Grains. (Simulated likes)', 'كل ٢٥ إعجابًا تكسب ١٠ حبات. (إعجابات مُحاكاة)'],
+      ['Grains are spent at local shops: a reason to come back. (Example rewards)', 'تُصرف الحبات في المحلات المحلية: سبب للعودة. (مكافآت للمثال)']],
+      view: async () => { const R = window.ATHAR_CR.demo, till = async f => { for (let n = 0; n < 150; n++) { const r = f(); if (r) return r; await sleep(30); } throw new Error('waited too long'); };
+        window.closeSheet(); window.ATHAR_MODE.set('com'); window.openCamera({mode: 'post', place: 'khairat'}); (await till(() => $('#cm-demo'))).click(); await till(() => $('#cm-edit') && !$('#cm-edit').hidden); const y = window.ATHAR_CAM.state.st.y / 1920; $('#cm-go').click();
+        await till(() => $('#po-go') && !$('#cap-prev').hidden); $('#po-text').value = L('We solved it. This is where it ended.', 'حلّيناها. وهنا كانت النهاية.'); $('#po-go').click();
+        const id = (await till(() => window.myPosts()[0])).id; await R.prepare(id, E.state.pub, y); $('.mypost .pimg').loading = 'eager'; await till(() => $('.mypost .pimg').naturalWidth); hush(); extraPost = id;
+        const v = $('#v-feed'), b = v.getBoundingClientRect(), r = $('[data-cr-line]').getBoundingClientRect(); v.scrollTop += r.bottom - b.bottom + 74; },
+      play: async q => { q.ring('[data-cr-line]');
+        await q.hold(); unring(); q.say(1); window.ATHAR_CR.demo.like(extraPost); { const v = $('#v-feed'), over = $('.cr-win').getBoundingClientRect().bottom + 10 - $('.nav').getBoundingClientRect().top; if (over > 0) await glide(v, v.scrollTop + over, 350, run); } await q.wait(1200);
+        await q.hold(); await q.wait(60); window.openPouch(); q.say(2); const r = await q.until(() => $('#sheet-in .pouch .list-row .btn.gold')); await q.wait(300); await q.to(r, .5, 700); q.ring('#sheet-in .pouch .list-row:has(.btn.gold)'); }};
+  let extra = false, extraPost = null; const cur = () => extra ? EXTRA : STAGES[k];
   const LAST = STAGES.length;                                                       // one step after the sixth stage: the closing line
 
   // ---------- moving: one move at a time, the last press wins ----------
@@ -260,11 +274,11 @@
     if (gate) { const g = gate; gate = null; playing = true; g(); }
   }
   // Back: the step before, with the case exactly as it was then
-  function back() { if (moving) return; if (k === LAST) return go(k - 1, {fresh: true, step: 99}); if (step) return go(k, {fresh: true, step: step - 1}); if (k) go(k - 1, {fresh: true, step: 99}); }
-  async function arrive({n, fresh, step: to = 0}) {
-    E.cancel(); gate = null; step = 0; closeLayers(); hush(); k = n; put('stage', k); beat = 0; done = false; whose = '1'; words();
+  function back() { if (moving) return; if (k === LAST) return go(k - 1, {fresh: true, step: 99}); if (extra) return go(k, {fresh: true, extra: step > 0, step: step ? step - 1 : 99}); if (step) return go(k, {fresh: true, step: step - 1}); if (k) go(k - 1, {fresh: true, step: 99}); }
+  async function arrive({n, fresh, step: to = 0, extra: x = false}) {
+    E.cancel(); gate = null; step = 0; closeLayers(); hush(); k = n; extra = x && k === 4; put('stage', k); beat = 0; done = false; whose = '1'; words();
     if (k === LAST) { done = true; window.closeSheet(); finale(); return words(); }
-    const s = STAGES[k];
+    const s = cur();
     if (E.me() !== E.P1) await E.switchTo('1');
     if (fresh || level() !== s.level) { E.state.name = NAME(); await E.build(s.level); }
     try { await s.view(); } catch (e) { console.warn('Demo Mode, opening ' + s.id + ':', e.message); if (!want) { await sleep(300); await s.view().catch(() => {}); } }   // a slow phone: once more, and never stuck
@@ -272,7 +286,7 @@
   }
   // start the stage and carry it, unseen, to the step asked for; from there on every step waits for the presenter
   function play(to) {
-    const t = ++run, s = STAGES[k]; goal = to; quick = true; playing = true;
+    const t = ++run, s = cur(); goal = to; quick = true; playing = true;
     return new Promise(ok => { rested = ok; (async () => {
       try { await s.play(kit(t), t); }
       catch (e) { if (e === STOP) return; console.warn('Demo Mode, stage ' + s.id + ':', e.message); }
@@ -298,20 +312,20 @@
     bar.dir = AR() ? 'rtl' : 'ltr'; bar.setAttribute('aria-label', L('Athar demonstration', 'عرض أثر'));
     const word = t => t.replace(/أثر/, m => AR() ? m : `<bdi lang="ar">${m}</bdi>`);
     bar.innerHTML = `<header class="dm-h"><div class="dm-t"><button id="dm-exit" aria-label="${L('Exit the demo', 'اخرج من العرض')}">${ico('x')}<span>${L('Exit', 'خروج')}</span></button><span class="dm-sim" role="note">${L('Demo · simulated session', 'عرض · جلسة محاكاة')}</span><button id="dm-lang" lang="${L('ar', 'en')}">${L('عربي', 'English')}</button></div>
-        <div class="dm-say" aria-live="polite">${stack('dm-hl', STAGES.map((s, i) => [i, word(L(...s.h))]).concat([[LAST, L('That is Athar.', 'هذا هو أثر.')]]))}${stack('dm-c', STAGES.flatMap((s, i) => s.c.map((c, j) => [i + '.' + j, L(...c)])).concat([[LAST + '.0', L('One mystery, two friends, and a real place to go.', 'لغز واحد، وصديقان، ومكان حقيقي تذهبان إليه.')]]))}</div>
+        <div class="dm-say" aria-live="polite">${stack('dm-hl', STAGES.map((s, i) => [i, word(L(...s.h))]).concat([['x', word(L(...EXTRA.h))]], [[LAST, L('That is Athar.', 'هذا هو أثر.')]]))}${stack('dm-c', STAGES.flatMap((s, i) => s.c.map((c, j) => [i + '.' + j, L(...c)])).concat(EXTRA.c.map((c, j) => ['x.' + j, L(...c)]), [[LAST + '.0', L('One mystery, two friends, and a real place to go.', 'لغز واحد، وصديقان، ومكان حقيقي تذهبان إليه.')]]))}</div>
         <div class="dm-who"></div></header>
       <footer class="dm-f"><button id="dm-back">${ico('back')}<span>${L('Back', 'السابق')}</span></button><div class="dm-n"><b></b><span class="dm-seg" aria-hidden="true">${STAGES.map(() => '<i></i>').join('')}</span></div><button id="dm-next"><span></span>${ico('next')}</button></footer>`;
     $('#dm-exit').onclick = exit; $('#dm-back').onclick = back; $('#dm-next').onclick = next;
     $('#dm-lang').onclick = () => window.setLang(AR() ? 'en' : 'ar');
   }
   function words() {
-    bar.querySelectorAll('.dm-hl span').forEach(e => e.classList.toggle('on', +e.dataset.w === k));
-    bar.querySelectorAll('.dm-c span').forEach(e => e.classList.toggle('on', e.dataset.w === k + '.' + beat));
+    bar.querySelectorAll('.dm-hl span').forEach(e => e.classList.toggle('on', e.dataset.w === String(extra ? 'x' : k)));
+    bar.querySelectorAll('.dm-c span').forEach(e => e.classList.toggle('on', e.dataset.w === (extra ? 'x' : k) + '.' + beat));
     const w = bar.querySelector('.dm-who'), duo = k < 2 && whose !== 'farm'; w.className = 'dm-who w' + whose + (duo ? ' duo' : '') + (k === LAST ? ' off' : '');
     const one = v => `<span class="t${v}${whose === v ? ' on' : ''}"><b>${P(v)[0]}</b> ${P(v)[1]}</span>`;
     w.innerHTML = whose === 'farm' ? `<span class="on">${k === 5 ? `<b>${L('Example owner’s view', 'مثال لشاشة المالك')}</b> ${L('sample numbers', 'أرقام للمثال')}` : `<b>${L('The shop’s phone', 'هاتف المحل')}</b> ${L('sample code', 'رمز نموذجي')}`}</span>` : duo ? `<span class="t1${whose === '1' ? ' on' : ''}"><b>${P('1')[0]}</b></span><span class="t2${whose === '2' ? ' on' : ''}"><b>${P('2')[0]}</b> ${L('(simulated)', '(محاكاة)')}</span>` : one('1');
     bar.querySelector('.dm-n b').textContent = k === LAST ? '' : L(`${k + 1} of ${LAST}`, `${'٠١٢٣٤٥٦'[k + 1]} من ${'٠١٢٣٤٥٦'[LAST]}`);
-    bar.querySelectorAll('.dm-seg i').forEach((e, i) => { e.className = i < k ? 'on' : i === k ? 'now' : ''; e.style.setProperty('--p', i === k ? (step + 1) / STAGES[i].steps : 1); });
+    bar.querySelectorAll('.dm-seg i').forEach((e, i) => { e.className = i < k ? 'on' : i === k ? 'now' : ''; e.style.setProperty('--p', i === k ? (step + 1) / cur().steps : 1); });
     $('#dm-back').disabled = !k && !step; const nx = $('#dm-next'); nx.classList.toggle('busy', playing || !!moving); nx.querySelector('span').textContent = k === LAST ? L('Open Athar', 'افتح أثر') : k === LAST - 1 && step === STAGES[k].steps - 1 ? L('Finish', 'الختام') : L('Next', 'التالي');
     document.documentElement.classList.toggle('dm-playing', !done || !!moving); document.documentElement.classList.toggle('dm-moving', !!moving); document.documentElement.classList.toggle('dm-last', k === LAST);
   }
@@ -324,8 +338,8 @@
   // arrow keys, and the PageUp / PageDown that presentation clickers send
   addEventListener('keydown', e => { if (e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return; const f = AR() ? 'ArrowLeft' : 'ArrowRight', b = AR() ? 'ArrowRight' : 'ArrowLeft';
     if ((e.key === f || e.key === 'PageDown') && k < LAST) { e.preventDefault(); if (!e.repeat) next(); } else if ((e.key === b || e.key === 'PageUp') && (k || step)) { e.preventDefault(); if (!e.repeat) back(); }
-    else if (/^[1-6]$/.test(e.key)) go(e.key - 1, {fresh: true}); });                                     // 1 to 6: straight to a stage, when time is short
-  const lang0 = window.setLang; window.setLang = function () { const was = document.documentElement.lang, r = lang0.apply(this, arguments); if (was !== document.documentElement.lang) { localStorage.setItem('biz.lang', AR() ? 'ar' : 'en'); frame(); fit(); words(); if (ready) go(k, {fresh: true, step}); } return r; };   // the same step again, in the other language
+    else if (/^[1-6]$/.test(e.key)) go(e.key - 1, {fresh: true}); else if (e.key === '7' && window.ATHAR_CR) go(4, {fresh: true, extra: true}); });                                     // 1 to 6: straight to a stage, when time is short
+  const lang0 = window.setLang; window.setLang = function () { const was = document.documentElement.lang, r = lang0.apply(this, arguments); if (was !== document.documentElement.lang) { localStorage.setItem('biz.lang', AR() ? 'ar' : 'en'); frame(); fit(); words(); if (ready) go(k, {fresh: true, step, extra}); } return r; };   // the same step again, in the other language
 
   // ---------- start: get what the demo needs onto the device first, so the hall's network matters less ----------
   const script = (test, src) => test() ? Promise.resolve() : new Promise(ok => { const s = document.createElement('script'); s.src = src; s.onload = s.onerror = () => ok(); document.head.append(s); });
@@ -336,6 +350,6 @@
     ['assets/photo-plain/dhafra/liwa-oasis-palms-view.jpg', ...['business-logo.png', 'storefront.jpg', 'fresh-produce.jpg'].map(f => 'docs/partnerships/khairat-house/photos/' + f)].forEach(u => { new Image().src = u; });
     ready = true; const p = go(k, {fresh: k < LAST, step: +(get('step') || 0)}); setTimeout(() => document.documentElement.classList.add('dm-ready'), 340); await p;
   }
-  window.ATHAR_DM_PANEL = {go, level, STAGES, LAST, scan, phone, see, get stage() { return k; }, get beat() { return beat; }, get step() { return step; }, next, back, get playing() { return playing; }, get done() { return done; }, get ready() { return ready; }, get moving() { return !!moving; }};
+  window.ATHAR_DM_PANEL = {go, level, STAGES, LAST, scan, phone, see, get stage() { return k; }, get extra() { return extra; }, EXTRA, get beat() { return beat; }, get step() { return step; }, next, back, get playing() { return playing; }, get done() { return done; }, get ready() { return ready; }, get moving() { return !!moving; }};
   boot().catch(e => { console.error('Demo Mode could not start:', e); document.documentElement.classList.add('dm-ready'); document.documentElement.classList.remove('dm-playing'); window.toast(L('The demo could not start. Exit and try again.', 'تعذّر بدء العرض. اخرج وحاول مرة أخرى.')); });
 })();

@@ -258,7 +258,7 @@
     try {
       const nm = D.name || L('Guest', 'ضيف');
       DM.setViewer('1'); reset(); DM.clearPhones(); if (window.closeSheet) window.closeSheet();
-      ['2', '1'].forEach(v => { DM.setViewer(v); if (level > 0 || v === '2') localStorage.setItem('athar.onboarded', '1'); localStorage.setItem('athar.fb.asked', '1'); localStorage.setItem('athar.si.name', nm); });
+      ['2', '1'].forEach(v => { DM.setViewer(v); if (level > 0 || v === '2') localStorage.setItem('athar.onboarded', '1'); localStorage.setItem('athar.fb.asked', '1'); localStorage.setItem('athar.rw.offer.' + new Date().getFullYear(), 'offered'); localStorage.setItem('athar.si.name', nm); });
       sessionStorage.setItem('athar.notif', '1');
       await api.init.call(NASIB); ATHAR.addLocalPlace({placeId: FARM, pub: D.pub, name: place().name, lat: '', lon: '', rewards: []});
       if (level >= 1) { await NASIB.setName(nm); await NASIB.storyJoin('farmer', null, 'auto'); }

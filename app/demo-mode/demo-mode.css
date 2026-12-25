@@ -110,3 +110,6 @@ html.dm-last .device{inset:0 0 var(--dm-bot) 0}html.dm-last .dm-h{visibility:hid
 /* small phones */
 @media (max-height:640px) and (max-width:899px){.dm-hl,[dir=rtl] .dm-hl{font-size:20px}.dm-c{font-size:14.5px;line-height:1.3}.dm-say{padding-bottom:8px;gap:3px}.dm-who span{padding-block:6px;font-size:13px}.dm-f{padding-block:7px}.dm-f button{min-height:48px;font-size:16px}.dm-word{font-size:130px}}
 @media (prefers-reduced-motion:reduce){.dm-wipe,.dm-wipe.out,.dm-end *,.dm-curtain,.dm-tap,.dm-ring,.dm-scan i::after{animation-duration:.01s!important;animation-delay:0s!important}}
+
+/* the tucked button waits outside the edge: the app itself must never scroll sideways to it (it moved 14 px after the welcome screen) */
+#app{overflow:clip}

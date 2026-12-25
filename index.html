@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="app/story.css">
 <link rel="stylesheet" href="app/modes.css">
 <link rel="stylesheet" href="app/demo-mode/demo-mode.css">
+<link rel="stylesheet" href="app/community-rewards.css">
 <script src="app/filters.js"></script>
 <script src="app/stamps.js"></script>
 <script src="app/camera.js"></script>
@@ -1486,7 +1487,7 @@ async function handleCode(text){
     <div id="biz-here"></div>
     <div class="digbox" id="dig-here"></div>
     <div class="leave-tabs"><button data-leave="trace" class="on">Story here<small>YOUR FRIENDS · 24 H</small></button><button data-leave="bury">Bury a note<small>HIDDEN · OPENS ONLY HERE</small></button>${srv?'<button data-leave="nasib">لك نصيب<small>SEND THIS MOMENT</small></button><button data-leave="relay">ورّث أثرك<small>PASS THE ATHAR</small></button>':''}</div>
-    <div id="leave-pane" style="text-align:start"></div></div>`;
+    <div id="leave-pane" style="text-align:start"></div>${window.ATHAR_CR?ATHAR_CR.cta():''}</div>`;
   renderDig($('#dig-here'),target.id);if(srv)bizHere(srv.id);
   const pane=kind=>{$$('[data-leave]').forEach(b=>b.classList.toggle('on',b.dataset.leave===kind));$('#leave-pane').dataset.kind=kind;   // panels that load late check this before drawing
     if(kind==='trace'){$('#leave-pane').innerHTML=`<p class="small" style="margin:10px 0">Share a story from here: the camera already knows the place and its stamp.</p><button class="btn clay" id="tr-cam" style="width:100%">Open the camera</button>`;$('#tr-cam').onclick=()=>{closeSheet();openCamera({mode:'story'})};return}
@@ -2126,6 +2127,7 @@ function showIntro(){let i=0;const box=document.createElement('div');box.classNa
 <script src="app/demo-guide.js"></script>
 <script src="app/whatchanged.js"></script>
 <script src="app/messages.js"></script>
+<script src="app/community-rewards.js"></script>
 <script src="app/modes.js"></script>
 <script src="app/demo-mode/panel.js"></script>
 <script>NASIB.init().catch(()=>{}).finally(()=>{window.nasibHome&&nasibHome()});</script>

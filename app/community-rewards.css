@@ -1,0 +1,33 @@
+/* Community rewards. Athar's own tokens, square edges, no new colours. */
+.cr-card{margin:14px 18px 18px;border:2px solid var(--k);padding:14px;display:grid;gap:8px;background:var(--i)}
+.cr-tag{justify-self:start;background:var(--s);color:var(--k);font-size:12px;font-weight:700;line-height:1.2;padding:4px 8px}
+.cr-card h3{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.cr-card p{font-size:14.5px;line-height:1.45}
+.cr-nums{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px}.cr-nums b{font-size:24px;font-weight:800;color:var(--u);font-variant-numeric:tabular-nums}
+.cr-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.cr-card small,.cr-line small{font-size:13px;line-height:1.4;font-weight:600}
+.cr-acts{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}.cr-acts .btn{height:auto;min-height:46px;padding:8px 16px}
+.cr-see{min-height:44px;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.cr-bar{display:block;height:12px;border:2px solid var(--k);background:var(--i);overflow:hidden}
+.cr-bar i{display:block;height:100%;background:var(--v);transform:scaleX(var(--p));transform-origin:0 50%}[lang=ar] .cr-bar i{transform-origin:100% 50%}
+.cr-line{margin:10px 18px 0;display:grid;gap:6px}
+.pview .cr-line{margin:10px 0 0}
+.cr-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:14.5px}
+.cr-likes{display:inline-flex;align-items:center;gap:7px}html .cr-likes svg{color:var(--v);fill:var(--v)}.cr-likes b{font-size:17px}
+.cr-got{color:var(--d)}
+.cr-win{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--s);color:var(--k);padding:10px 12px;margin-top:2px}
+.cr-line.hit small{font-size:17px;font-weight:800}
+.cr-win span{white-space:nowrap}.cr-win .cr-now{display:inline-block;min-width:3ch}
+.cr-win>b{white-space:nowrap;font-size:24px;font-weight:800;letter-spacing:-.02em}.cr-win span{font-size:14px;font-weight:600}.cr-win .cr-now{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;margin-inline-start:4px}
+[lang=ar] .cr-card h3,[lang=ar] .cr-win>b{letter-spacing:0}
+.cr-line.hit .cr-likes svg{animation:cr-beat .6s var(--out) both}
+.cr-line.hit .cr-bar i{animation:cr-fill .55s var(--out) both}
+.cr-line.hit .cr-win{animation:cr-in .5s .4s var(--out) both}
+@keyframes cr-beat{0%{transform:scale(1)}35%{transform:scale(1.7)}100%{transform:scale(1)}}
+@keyframes cr-fill{from{transform:scaleX(.96)}to{transform:scaleX(1)}}
+@keyframes cr-in{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+[lang=ar] .cr-line.hit .cr-win{animation-name:cr-in-r}@keyframes cr-in-r{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+.cr-cta{margin-top:14px;padding-top:12px;border-top:2px solid var(--k);display:grid;gap:8px;text-align:start}.cr-cta p{font-size:14.5px;line-height:1.4;font-weight:600}
+.cr-cta .btn{height:auto;min-height:48px;padding:8px 14px;width:100%}
+@media (prefers-reduced-motion:reduce){.cr-line.hit *{animation:none!important}}
+@media (max-width:359px){.cr-win>b,.cr-win .cr-now{font-size:20px}.cr-win{padding:9px 10px}.cr-win span{font-size:13px}}
