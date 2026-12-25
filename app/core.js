@@ -30,9 +30,14 @@ const ATHAR = (() => {
     });
   }
   async function kvGet(k) { const db = await idb(); return new Promise((ok, no) => {
-    const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); }); }
-  async function kvSet(k, v) { const db = await idb(); return new Promise((ok, no) => {
-    const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = () => ok(); t.onerror = () => no(t.error); }); }
+    const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => { const v = q.result; ok(v && v.isBytes ? new Blob([v.bytes], {type: v.type}) : v); }; q.onerror = () => no(q.error); }); }
+  // Safari in private browsing refuses to store a picture file as it is; then its bytes are stored, and kvGet gives the picture back
+  async function kvSet(k, v) {
+    try { return await kvPut(k, v); }
+    catch (e) { if (!(v instanceof Blob)) throw e; return kvPut(k, {isBytes: true, type: v.type, bytes: await v.arrayBuffer()}); }
+  }
+  async function kvPut(k, v) { const db = await idb(); return new Promise((ok, no) => {
+    const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = () => ok(); t.onerror = t.onabort = () => no(t.error || new Error('not stored')); }); }
 
   // ---------- keys and signatures (ECDSA P-256, Web Crypto) ----------
   const ALG = { name: 'ECDSA', namedCurve: 'P-256' }, SIG = { name: 'ECDSA', hash: 'SHA-256' };

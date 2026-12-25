@@ -18,6 +18,7 @@ Tap the round **Demo / العرض** button on the right edge of Athar. It opens 
 |---|---|
 | Next | Plays one motion, then waits for you, for as long as you like. |
 | Back | One step back, with the case exactly as it was then. |
+| Key 7 | Optional: shares, likes and Grains, 3 steps, then Next opens stage 6. Next alone never enters it. See `COMMUNITY-REWARDS.md`. |
 | Exit | Deletes the simulated session and opens your own Athar. |
 | عربي / English | The same step again, in the other language. |
 
