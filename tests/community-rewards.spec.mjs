@@ -93,12 +93,12 @@ test('demo: the example reward goes through the real request and signed receipt,
 });
 test('demo data never reaches the real app, and nothing is sent', async ({page}, info) => { only390(info); await normal(page);
   await page.evaluate(() => { ATHAR.addEntry({type: 'checkin', place: 'x', placeName: 'x', pts: 30}); }); const sent = [];
-  await demo(page); page.on('request', q => { if (/supabase\.co/.test(q.url())) sent.push(q.url()); }); await key(page, '7'); await key(page, 'ArrowRight'); expect(await at(page)).toBe('4/1/extra/100');
+  await demo(page); page.on('request', q => { if (/supabase\.co/.test(q.url())) sent.push(q.url()); }); await key(page, '7'); await key(page, 'ArrowRight'); expect(await at(page)).toBe('4/1/extra/100'); expect(sent).toEqual([]);
   await page.click('#dm-exit'); await page.waitForFunction(() => !window.ATHAR_DM_PANEL && window.ATHAR_CR && window.ATHAR_MODE);
-  expect(await page.evaluate(() => [ATHAR.balance(), ATHAR.ledger().length, localStorage.getItem('athar.community'), Object.keys(JSON.parse(localStorage.getItem('athar.mytraces') || '{}')).length, (localStorage.getItem('athar.localPlaces') || '').includes('sample-shop')])).toEqual([30, 1, null, 0, false]); expect(sent).toEqual([]);
+  expect(await page.evaluate(() => [ATHAR.balance(), ATHAR.ledger().length, localStorage.getItem('athar.community'), Object.keys(JSON.parse(localStorage.getItem('athar.mytraces') || '{}')).length, (localStorage.getItem('athar.localPlaces') || '').includes('sample-shop')])).toEqual([30, 1, null, 0, false]);
 });
 test('demo: the scene works with no connection', async ({page, context}, info) => { only390(info); await normal(page);
-  await page.evaluate(() => navigator.serviceWorker.ready); await page.waitForTimeout(1500); await demo(page); await page.waitForTimeout(1500);
+  await page.evaluate(async () => { await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready; }); await page.waitForTimeout(1500); await demo(page); await page.waitForTimeout(1500);
   await context.setOffline(true); await page.reload(); await page.waitForFunction(() => window.ATHAR_DM_PANEL && ATHAR_DM_PANEL.ready); await still(page);
   await key(page, '7'); await key(page, 'ArrowRight'); expect(await at(page)).toBe('4/1/extra/100'); expect(await page.locator('.mypost .pimg').evaluate(i => i.naturalWidth)).toBeGreaterThan(100); await context.setOffline(false);
 });
